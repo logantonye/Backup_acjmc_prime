@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import '../../vendor/wireui/wireui/ts/global.css';
+@source '../../vendor/wireui/wireui';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+
+    html,
+    body,
+    #root {
+        height: 100%;
+        font-family: "Montserrat", sans-serif;
+        @apply text-gray-700 bg-blue-50 scroll-smooth;
+    }
+
+    h1,
+    h2 {
+        /* font-family: "Kalnia", serif; */
+        font-weight: 500;
+    }
+
+    h1 {
+        @apply text-3xl md:text-5xl;
+    }
+
+    h2 {
+        @apply text-2xl md:text-3xl;
+    }
+
+    h3 {
+        @apply text-lg md:text-2xl;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply text-blue-950;
+    }
+
+    img {
+        object-fit: cover;
+    }
+
+    section {
+        @apply py-10 md:py-20 px-4 md:px-0;
+    }
+
+    .mw {
+        @apply max-w-7xl mx-auto;
+    }
+
+    input {
+        @apply text-base border-gray-200 h-max w-full px-4 py-2 border-b-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
+    }
+
+    select {
+        @apply text-base bg-gray-200 border-gray-200 h-max w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
+    }
+
+    textarea,
+    .file {
+        @apply text-base border-gray-200 h-32 w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none resize-none;
+    }
+
+    .btn1 {
+        @apply text-lg md:text-2xl font-semibold bg-white md:px-32 py-4 h-max text-blue-950 relative w-full md:w-max block text-center;
+    }
+
+    .btn2 {
+        @apply text-lg md:text-2xl font-semibold text-white md:px-32 py-4 h-max bg-blue-950 relative w-full md:w-max block text-center;
+    }
+
+    .print-grid {
+        display: none;
+    }
+
+    @media print {
+        .print-grid {
+            display: grid;
+        }
+
+        .hidden-print {
+            display: none;
+        }
+    }
+}
