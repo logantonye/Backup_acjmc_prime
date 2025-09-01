@@ -16,8 +16,17 @@ class Complaint extends Model
         'title',
         'location',
         'incident_at',
+        'complaint_at',
         'description',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'incident_at' => 'date',
+            'complaint_at' => 'date',
+        ];
+    }
 
     public function status()
     {

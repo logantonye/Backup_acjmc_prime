@@ -6,8 +6,8 @@
                 <p class="text-gray-400 hidden md:block">Dashboard Reports</p>
             </div>
             <div class="flex gap-4 md:gap-6"><a
-                    class="bg-blue-950 text-white px-4 py-2 flex items-center gap-2 rounded-full"
-                    href="/dashboard/cases/create"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    class="bg-blue-950 text-white px-4 py-2 flex items-center gap-2 rounded-full" wire:navigate
+                    href="{{ route('complaints.create') }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="currentColor" aria-hidden="true" data-slot="icon" class="h-6">
                         <path fill-rule="evenodd"
                             d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
@@ -24,7 +24,8 @@
                         </path>
                     </svg>Create Report</a></div>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"><a class="no-underline" href="/dashboard/open">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <a class="no-underline" wire:navigate href="{{ route('complaints.opened') }}">
                 <div
                     class="bg-red-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -41,14 +42,16 @@
                                 </path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-red-600 md:hidden font-medium">2</h4>
+                        <h4 class="text-2xl text-red-600 md:hidden font-medium">{{ $user->open_complaints }}</h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-red-600 hidden md:block">2</h4>
-                        <p class="md:text-sm text-xs -mt-1 text-red-400 font-normal">Complaint(s)</p>
+                        <h4 class="text-3xl text-red-600 hidden md:block">{{ $user->open_complaints }}</h4>
+                        <p class="md:text-sm text-xs -mt-1 text-red-400 font-normal">{{ Str::plural('Complaint',
+                            $user->open_complaints) }}</p>
                     </div>
                 </div>
-            </a><a class="no-underline" href="/dashboard/suspects">
+            </a>
+            <a class="no-underline" href="/dashboard/suspects">
                 <div
                     class="bg-green-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -61,14 +64,15 @@
                                 </path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-green-600 md:hidden font-medium">1</h4>
+                        <h4 class="text-2xl text-green-600 md:hidden font-medium">{{ $user->suspects_count }}</h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-green-600 hidden md:block">1</h4>
-                        <p class="md:text-sm text-xs -mt-1 text-green-400 font-normal">Suspect(s)</p>
+                        <h4 class="text-3xl text-green-600 hidden md:block">{{ $user->suspects_count }}</h4>
+                        <p class="md:text-sm text-xs -mt-1 text-green-400 font-normal">{{ Str::plural('Suspect',
+                            $user->suspects_count) }}</p>
                     </div>
                 </div>
-            </a><a class="no-underline" href="/dashboard">
+            </a><a class="no-underline" wire:navigate href="{{ route('complaints.transferred') }}">
                 <div
                     class="bg-yellow-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -91,7 +95,7 @@
                         <p class="md:text-sm text-xs -mt-1 text-amber-400 font-normal">Complaints Transferred</p>
                     </div>
                 </div>
-            </a><a class="no-underline" href="/dashboard/close">
+            </a><a class="no-underline" wire:navigate href="{{ route('complaints.closed') }}">
                 <div
                     class="bg-blue-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -107,11 +111,12 @@
                                 </path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-blue-600 md:hidden font-medium">0</h4>
+                        <h4 class="text-2xl text-blue-600 md:hidden font-medium">{{ $user->closed_complaints }}</h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-blue-600 hidden md:block">0</h4>
-                        <p class="md:text-sm text-xs -mt-1 text-blue-400 font-normal">Complaints Closed</p>
+                        <h4 class="text-3xl text-blue-600 hidden md:block">{{ $user->closed_complaints }}</h4>
+                        <p class="md:text-sm text-xs -mt-1 text-blue-400 font-normal">{{ Str::plural('Complaint',
+                            $user->closed_complaints) }} Closed</p>
                     </div>
                 </div>
             </a><a class="no-underline" href="/dashboard/detention">
@@ -134,7 +139,7 @@
                         <p class="md:text-sm text-xs -mt-1 text-red-400 font-normal">Suspects In Detention</p>
                     </div>
                 </div>
-            </a><a class="no-underline" href="/dashboard/court">
+            </a><a class="no-underline" wire:navigate href="{{ route('complaints.court') }}">
                 <div
                     class="bg-green-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -147,11 +152,12 @@
                                     clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-green-600 md:hidden font-medium">1</h4>
+                        <h4 class="text-2xl text-green-600 md:hidden font-medium">{{ $user->closed_complaints }}</h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-green-600 hidden md:block">1</h4>
-                        <p class="md:text-sm text-xs -mt-1 text-green-400 font-normal">Complaints Charged To Court</p>
+                        <h4 class="text-3xl text-green-600 hidden md:block">{{ $user->closed_complaints }}</h4>
+                        <p class="md:text-sm text-xs -mt-1 text-green-400 font-normal">{{ Str::plural('Complaint',
+                            $user->closed_complaints) }} Charged To Court</p>
                     </div>
                 </div>
             </a><a class="no-underline" href="/dashboard/with-warrant">
@@ -195,19 +201,21 @@
                         </p>
                     </div>
                 </div>
-            </a></div>
+            </a>
+        </div>
         <div class="grid md:grid-cols-3 gap-6">
             <div class="bg-white shadow md:col-span-3 h-max">
                 <div class="border-b border-gray-300-2 border-gray-300 p-4 flex justify-between">
-                    <h3>Recent Complaints</h3><a class="flex gap-1 items-center" href="/dashboard/cases">View more<svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-4">
+                    <h3>Recent Complaints</h3><a class="flex gap-1 items-center" wire:navigate
+                        href="{{ route('complaints') }}">View more<svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-4">
                             <path fill-rule="evenodd"
                                 d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                                 clip-rule="evenodd"></path>
                         </svg></a>
                 </div>
                 <ul class="p-4 flex flex-col">
+                    @forelse ($user->complaints as $complaint)
                     <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-300">
                         <div class="col-span-2 flex items-center gap-2"><a
                                 class="h-10 aspect-square rounded-full bg-blue-100 text-blue-950 flex justify-center items-center"
@@ -218,17 +226,17 @@
                                         d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
                                     </path>
                                 </svg></a><a class="flex flex-col" href="/dashboard/cases/42de4319">
-                                <h3 class="font-semibold text-xs max-w-[300px] truncate">phone was stolen</h3>
-                                <p class="text-xs">hin&amp;#039;</p>
+                                <h3 class="font-semibold text-xs max-w-[300px] truncate">{{ $complaint->title }}</h3>
+                                <p class="text-xs">{{ $complaint->cnumber }};</p>
                             </a></div>
                         <div class="md:flex col-span-2 flex flex-col text-sm">
                             <h3 class="font-semibold text-xs">Date</h3>
-                            <div class="text-sm">18 Aug 2025</div>
+                            <div class="text-sm">{{ $complaint->complaint_at->toDateString() }}</div>
                         </div>
                         <div class="flex items-center justify-between col-span-1 md:col-span-3 gap-6 mt-2 md:mt-0">
                             <div class="flex-col hidden md:flex">
                                 <h3 class="font-semibold text-xs">Status</h3>
-                                <div class="text-amber-700 text-sm">Concluded Investigation</div>
+                                <div class="text-amber-700 text-sm">{{ $complaint->status->name }}</div>
                             </div><button class="flex gap-2 md:pr-4 items-center cursor-pointer"
                                 id="headlessui-menu-button-:r8:" type="button" aria-haspopup="menu"
                                 aria-expanded="false" data-headlessui-state=""><svg xmlns="http://www.w3.org/2000/svg"
@@ -240,38 +248,11 @@
                                 </svg></button>
                         </div>
                     </li>
-                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-300">
-                        <div class="col-span-2 flex items-center gap-2"><a
-                                class="h-10 aspect-square rounded-full bg-blue-100 text-blue-950 flex justify-center items-center"
-                                href="/dashboard/cases/e61b0f02"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"
-                                    data-slot="icon" class="h-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
-                                    </path>
-                                </svg></a><a class="flex flex-col" href="/dashboard/cases/e61b0f02">
-                                <h3 class="font-semibold text-xs max-w-[300px] truncate">Stealing</h3>
-                                <p class="text-xs">sdfksdf</p>
-                            </a></div>
-                        <div class="md:flex col-span-2 flex flex-col text-sm">
-                            <h3 class="font-semibold text-xs">Date</h3>
-                            <div class="text-sm">18 Aug 2025</div>
-                        </div>
-                        <div class="flex items-center justify-between col-span-1 md:col-span-3 gap-6 mt-2 md:mt-0">
-                            <div class="flex-col hidden md:flex">
-                                <h3 class="font-semibold text-xs">Status</h3>
-                                <div class="text-amber-700 text-sm">Charged To Court</div>
-                            </div><button class="flex gap-2 md:pr-4 items-center cursor-pointer"
-                                id="headlessui-menu-button-:re:" type="button" aria-haspopup="menu"
-                                aria-expanded="false" data-headlessui-state=""><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    aria-hidden="true" data-slot="icon" class="h-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
-                                    </path>
-                                </svg></button>
-                        </div>
+                    @empty
+                    <li class="p-2 flex flex-col">
+                        <p>No Complaints available</p>
                     </li>
+                    @endforelse
                 </ul>
             </div>
             <div class="bg-white shadow md:col-span-3 h-max">
@@ -299,6 +280,7 @@
                         </svg></a>
                 </div>
                 <ul class="p-4 flex flex-col">
+                    @forelse ($user->suspects as $suspect)
                     <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-300">
                         <div class="col-span-2 flex items-center gap-2"><a
                                 class="h-10 aspect-square rounded-full bg-blue-100 text-blue-950 flex justify-center items-center"
@@ -330,6 +312,11 @@
                                 </svg></button>
                         </div>
                     </li>
+                    @empty
+                    <li class="p-2 flex flex-col">
+                        <p>No suspects yet</p>
+                    </li>
+                    @endforelse
                 </ul>
             </div>
         </div>

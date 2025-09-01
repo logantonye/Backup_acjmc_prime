@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\OffenceController;
 use App\Livewire\About;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
 use App\Livewire\App\Complaints\Court;
+use App\Livewire\App\Complaints\Create;
 use App\Livewire\App\Complaints\Opened;
+use App\Livewire\App\Complaints\Transferred;
 use App\Livewire\App\Dashboard;
 use App\Livewire\App\History;
 use App\Livewire\App\Messages;
@@ -31,6 +34,10 @@ Route::get('login', Login::class)
     ->middleware('guest')
     ->name('login');
 
+Route::prefix('api')->middleware('auth')->group(function () {
+    Route::get('offences', OffenceController::class)->name('api.offences');
+});
+
 Route::middleware('auth')->prefix('app')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
@@ -41,7 +48,11 @@ Route::middleware('auth')->prefix('app')->group(function () {
     Route::get('reports', Reports::class)->name('reports');
     Route::get('history', History::class)->name('history');
     Route::get('profile', Profile::class)->name('profile');
-    Route::get('complaints/opened', Opened::class)->name('complaints.opened');
-    Route::get('complaints/closed', Closed::class)->name('complaints.closed');
-    Route::get('complaints/court', Court::class)->name('complaints.court');
+    Route::prefix('complaints')->group(function () {
+        Route::get('create', Create::class)->name('complaints.create');
+        Route::get('opened', Opened::class)->name('complaints.opened');
+        Route::get('closed', Closed::class)->name('complaints.closed');
+        Route::get('court', Court::class)->name('complaints.court');
+        Route::get('transferred', Transferred::class)->name('complaints.transferred');
+    });
 });
