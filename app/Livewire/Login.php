@@ -4,12 +4,38 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use Illuminate\Support\Facades\Auth;
+use App\Concerns\Concerns\RateLimited;
+use Illuminate\Support\Facades\Session;
 
 #[Layout('components.layouts.dist')]
 class Login extends Component
 {
-    public function render()
+    use RateLimited;
+
+    public string $email = '';
+
+    public string $password = '';
+
+    public function login()
     {
-        return view('livewire.login');
+        $this->validate();
+        $this->ensureIsNotRateLimited(monitor: $this->email, key: 'email');
+        if (Auth::attempt($this->only(['email', 'password']))) {
+            $this->limiterClear($this->email);
+            Session::regenerate();
+            return $this->redirect(route('dashboard'), navigate: true);
+        }
+        $this->limiterHit($this->email);
+        $this->danger(title: 'Login Failed', message: 'Incorrect password');
+        $this->addError('password', 'Incorrect password.');
+    }
+
+    protected function rules()
+    {
+        return [
+            'email' => ['required', 'email:rfc', 'exists:users,email'],
+            'password' => ['required'],
+        ];
     }
 }

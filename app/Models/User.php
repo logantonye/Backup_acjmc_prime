@@ -18,9 +18,20 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'fname',
+        'lname',
         'email',
+        'username',
+        'phone',
+        'id_number',
+        'role',
+        'location',
+        'status',
         'password',
+    ];
+
+    protected $with = [
+        'roleM'
     ];
 
     /**
@@ -44,5 +55,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function roleM()
+    {
+        return $this->belongsTo(Role::class, 'role', 'role');
     }
 }

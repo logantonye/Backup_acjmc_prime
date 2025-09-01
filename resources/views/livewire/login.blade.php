@@ -5,7 +5,9 @@
             <div class="absolute md:block hidden h-10 w-10 bg-blue-950 z-0 -top-4 -right-4"></div>
             <div class="absolute md:block hidden h-10 w-10 bg-blue-950 z-0 -bottom-4 -right-4"></div>
             <div class="absolute md:block hidden h-10 w-10 bg-blue-950 z-0 -bottom-4 -left-4"></div>
-            <form class="w-full flex flex-col md:gap-6 gap-4 p-4 md:p-10 bg-white relative z-10 pt-20">
+            <form wire:submit.prevent='login'
+                class="w-full flex flex-col md:gap-6 gap-4 p-4 md:p-10 bg-white relative z-10 pt-20">
+                <x-errors />
                 <p class="text-sm p-4 rounded bg-blue-50 text-blue-900 font-medium"><svg
                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
                         data-slot="icon" class="h-4 inline">
@@ -14,13 +16,13 @@
                             clip-rule="evenodd"></path>
                     </svg> This page is only for official members of staff</p><img src="/assets/logo-12b37dc5.png"
                     class="h-32 w-32 mx-auto rounded-full p-4 bg-blue-50" alt="Logo">
-                <div><label for="agency" class="block text-sm font-medium text-gray-700">Select Agency</label><select
-                        id="agency" name="agency"
+                {{-- <div><label for="agency" class="block text-sm font-medium text-gray-700">Select Agency</label>
+                    <select wire:model='agency' id="agency" name="agency"
                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-900 focus:border-blue-900 sm:text-sm"
                         required="">
                         <option value="" disabled="">Select Agency</option>
                         <optgroup label="Nigerian Police">
-                            <option value="Police">Police</option>
+                            <option value="police">Police</option>
                             <option value="Police">Tactical Division</option>
                             <option value="commissioner">Commissioner</option>
                         </optgroup>
@@ -31,7 +33,7 @@
                         <option value="" disabled=""></option>
                         <optgroup label="Other Law Enforcement Agencies">
                             <option value="dss">DSS</option>
-                            <option value="EFCC">EFCC</option>
+                            <option value="efcc">EFCC</option>
                             <option value="ndlea">NDLEA</option>
                             <option value="naptip">NAPTIP</option>
                             <option value="civil">Civil Defence</option>
@@ -60,14 +62,16 @@
                         </optgroup>
                         <option value="" disabled=""></option>
                         <optgroup label="Administration Of Criminal Justice Monitoring Council">
-                            <option value="ict">ACJMC</option>
+                            <option value="admin">ACJMC</option>
                         </optgroup>
                         <option value="" disabled=""></option>
                         <optgroup label="Other Agencies">
                             <option value="ccrr">Central Criminal Record Registry</option>
                         </optgroup>
-                    </select></div><input required="" placeholder="Email" type="text" value=""><input required=""
-                    placeholder="Password" type="password" value="">
+                    </select>
+                </div> --}}
+                <input wire:model='email' required="" placeholder="Email" type="text" value="">
+                <input wire:model='password' required="" placeholder="Password" type="password" value="">
                 <div class="w-full">
                     <div>
                         <div style="width: 304px; height: 78px;">
@@ -80,8 +84,11 @@
                                 style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
                         </div><iframe style="display: none;"></iframe>
                     </div>
-                </div><button class="btn2 md:w-full">Sign in<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                        fill="currentColor" aria-hidden="true" data-slot="icon" class="h-6 absolute right-4 top-5">
+                </div><button wire:loading.attr='disabled' class="btn2 md:w-full">
+                    <span wire:loading.remove>Sign in</span>
+                    <span wire:loading>Processing...</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+                        data-slot="icon" class="h-6 absolute right-4 top-5">
                         <path fill-rule="evenodd"
                             d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                             clip-rule="evenodd"></path>

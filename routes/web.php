@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\About;
+use App\Livewire\App\Dashboard;
 use App\Livewire\Contact;
 use App\Livewire\Login;
 use App\Livewire\Members;
@@ -18,3 +19,7 @@ Route::get('members', Members::class)->name('members');
 Route::get('login', Login::class)
     ->middleware('guest')
     ->name('login');
+
+Route::middleware('auth')->group(function () {
+    Route::get('dashboard', Dashboard::class)->name('dashboard');
+});
