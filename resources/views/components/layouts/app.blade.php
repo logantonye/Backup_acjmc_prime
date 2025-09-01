@@ -13,8 +13,8 @@
 </head>
 
 <body>
+    <x-notifications />
     <div class="grid lg:grid-cols-5 bg-white">
-        <x-notifications />
         <x-layouts.app.sidebar>
             {{ $slot }}
         </x-layouts.app.sidebar>

@@ -4,6 +4,8 @@ namespace App\Concerns\Concerns;
 
 trait Notification
 {
+    private bool $notificationChoked = false;
+
     protected function message(string $message, string $name, string $avatar, string $title = '')
     {
         $this->prepareNotification([
@@ -53,6 +55,12 @@ trait Notification
         ]);
     }
 
+    protected function choke()
+    {
+        $this->notificationChoked = true;
+        return $this;
+    }
+
     private function prepareNotification(array $data)
     {
         $data = array_merge([
@@ -64,7 +72,9 @@ trait Notification
                 'avatar' => '',
             ],
         ], $data);
-        (class_exists(\Livewire\Component::class) && $this instanceof \Livewire\Component)
+        (class_exists(\Livewire\Component::class)
+            && $this instanceof \Livewire\Component
+            && !$this->notificationChoked)
             ? $this->dispatch('notify', $data)
             : session()->put('binkap.notification', $data);
     }
