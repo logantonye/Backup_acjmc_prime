@@ -71,4 +71,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Complaint::class);
     }
+
+    public function suspects()
+    {
+        return $this->hasMany(Suspect::class);
+    }
+
+    public function victims()
+    {
+        return $this->hasMany(Victim::class);
+    }
+
+    public function witnesses()
+    {
+        return $this->hasMany(Witness::class);
+    }
 }

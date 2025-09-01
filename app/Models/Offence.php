@@ -11,4 +11,9 @@ class Offence extends Model
         'serial_no',
         'section',
     ];
+
+    public function complaints()
+    {
+        return $this->belongsToMany(Complaint::class);
+    }
 }

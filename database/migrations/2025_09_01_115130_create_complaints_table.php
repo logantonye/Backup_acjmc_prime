@@ -15,10 +15,11 @@ return new class extends Migration
             $table->id();
             $table->integer('user_id');
             $table->integer('complaint_status_id');
+            $table->string('cnumber');
             $table->string('title');
-            $table->string('alleged_offence');
             $table->string('location');
             $table->date('incident_at');
+            $table->date('complaint_at');
             $table->text('description');
             $table->timestamps();
         });

@@ -12,8 +12,8 @@ class Complaint extends Model
     protected $fillable = [
         'user_id',
         'complaint_status_id',
+        'cnumber',
         'title',
-        'alleged_offence',
         'location',
         'incident_at',
         'description',
@@ -24,8 +24,33 @@ class Complaint extends Model
         return $this->belongsTo(ComplaintStatus::class, 'complaint_status_id');
     }
 
+    public function offence()
+    {
+        return $this->belongsToMany(Offence::class);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function suspects()
+    {
+        return $this->belongsToMany(Suspect::class);
+    }
+
+    public function victims()
+    {
+        return $this->belongsToMany(Victim::class);
+    }
+
+    public function witnesses()
+    {
+        return $this->belongsTo(Witness::class);
+    }
+
+    public function files()
+    {
+        return $this->morphMany(File::class, 'file');
     }
 }
