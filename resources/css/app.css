@@ -68,7 +68,7 @@
     }
 
     hr {
-        @apply border border-gray-200 bg-gray-200;
+        @apply border border-gray-300 bg-gray-200;
     }
 
     img {
@@ -84,16 +84,16 @@
     }
 
     input {
-        @apply text-base border-gray-200 h-max w-full px-4 py-2 border-b-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
+        @apply text-base border-gray-300 h-max w-full px-4 py-2 border-b-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
     }
 
     select {
-        @apply text-base bg-gray-200 border-gray-200 h-max w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
+        @apply text-base bg-gray-200 border-gray-300 h-max w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
     }
 
     textarea,
     .file {
-        @apply text-base border-gray-200 h-32 w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none resize-none;
+        @apply text-base border-gray-300 h-32 w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none resize-none;
     }
 
     .btn1 {

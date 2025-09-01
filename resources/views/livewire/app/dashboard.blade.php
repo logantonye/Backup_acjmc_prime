@@ -198,7 +198,7 @@
             </a></div>
         <div class="grid md:grid-cols-3 gap-6">
             <div class="bg-white shadow md:col-span-3 h-max">
-                <div class="border-b border-gray-200-2 border-gray-200 p-4 flex justify-between">
+                <div class="border-b border-gray-300-2 border-gray-300 p-4 flex justify-between">
                     <h3>Recent Complaints</h3><a class="flex gap-1 items-center" href="/dashboard/cases">View more<svg
                             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                             aria-hidden="true" data-slot="icon" class="h-4">
@@ -208,7 +208,7 @@
                         </svg></a>
                 </div>
                 <ul class="p-4 flex flex-col">
-                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-200">
+                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-300">
                         <div class="col-span-2 flex items-center gap-2"><a
                                 class="h-10 aspect-square rounded-full bg-blue-100 text-blue-950 flex justify-center items-center"
                                 href="/dashboard/cases/42de4319"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -240,7 +240,7 @@
                                 </svg></button>
                         </div>
                     </li>
-                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-200">
+                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-300">
                         <div class="col-span-2 flex items-center gap-2"><a
                                 class="h-10 aspect-square rounded-full bg-blue-100 text-blue-950 flex justify-center items-center"
                                 href="/dashboard/cases/e61b0f02"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -275,7 +275,7 @@
                 </ul>
             </div>
             <div class="bg-white shadow md:col-span-3 h-max">
-                <div class="border-b border-gray-200-2 border-gray-200 p-4 flex justify-between">
+                <div class="border-b border-gray-300-2 border-gray-300 p-4 flex justify-between">
                     <h3>Recent Reports</h3><a class="flex gap-1 items-center" href="/dashboard/reports">View more<svg
                             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                             aria-hidden="true" data-slot="icon" class="h-4">
@@ -289,7 +289,7 @@
                 </ul>
             </div>
             <div class="bg-white shadow md:col-span-3 h-max">
-                <div class="border-b border-gray-200-2 border-gray-200 p-4 flex justify-between">
+                <div class="border-b border-gray-300-2 border-gray-300 p-4 flex justify-between">
                     <h3>Recent Suspects</h3><a class="flex gap-1 items-center" href="/dashboard/suspects">View more<svg
                             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                             aria-hidden="true" data-slot="icon" class="h-4">
@@ -299,7 +299,7 @@
                         </svg></a>
                 </div>
                 <ul class="p-4 flex flex-col">
-                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-200">
+                    <li class="md:grid flex justify-between grid-cols-7 py-4 border-b border-gray-300">
                         <div class="col-span-2 flex items-center gap-2"><a
                                 class="h-10 aspect-square rounded-full bg-blue-100 text-blue-950 flex justify-center items-center"
                                 href="/dashboard/suspects/219"><svg xmlns="http://www.w3.org/2000/svg" fill="none"

@@ -1,7 +1,15 @@
 <?php
 
 use App\Livewire\About;
+use App\Livewire\App\Complaints;
 use App\Livewire\App\Dashboard;
+use App\Livewire\App\History;
+use App\Livewire\App\Messages;
+use App\Livewire\App\Profile;
+use App\Livewire\App\Reports;
+use App\Livewire\App\Search;
+use App\Livewire\App\Suspects;
+use App\Livewire\App\TransferredCases;
 use App\Livewire\Contact;
 use App\Livewire\Login;
 use App\Livewire\Members;
@@ -20,6 +28,14 @@ Route::get('login', Login::class)
     ->middleware('guest')
     ->name('login');
 
-Route::middleware('auth')->group(function () {
+Route::middleware('auth')->prefix('app')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
+    Route::get('messages', Messages::class)->name('messages');
+    Route::get('search', Search::class)->name('search');
+    Route::get('complaints', Complaints::class)->name('complaints');
+    Route::get('transferred', TransferredCases::class)->name('transferred');
+    Route::get('suspects', Suspects::class)->name('suspects');
+    Route::get('reports', Reports::class)->name('reports');
+    Route::get('history', History::class)->name('history');
+    Route::get('profile', Profile::class)->name('profile');
 });
