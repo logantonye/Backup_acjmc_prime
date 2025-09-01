@@ -13,11 +13,12 @@
 </head>
 
 <body>
-    <x-notifications />
+    <x-layouts.notifications />
     <x-layouts.dist.navbar />
     {{ $slot }}
     <x-layouts.dist.footer />
     @livewireScripts()
+    @wireUiScripts
 </body>
 
 </html>

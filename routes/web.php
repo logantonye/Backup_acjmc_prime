@@ -2,6 +2,9 @@
 
 use App\Livewire\About;
 use App\Livewire\App\Complaints;
+use App\Livewire\App\Complaints\Closed;
+use App\Livewire\App\Complaints\Court;
+use App\Livewire\App\Complaints\Opened;
 use App\Livewire\App\Dashboard;
 use App\Livewire\App\History;
 use App\Livewire\App\Messages;
@@ -38,4 +41,7 @@ Route::middleware('auth')->prefix('app')->group(function () {
     Route::get('reports', Reports::class)->name('reports');
     Route::get('history', History::class)->name('history');
     Route::get('profile', Profile::class)->name('profile');
+    Route::get('complaints/opened', Opened::class)->name('complaints.opened');
+    Route::get('complaints/closed', Closed::class)->name('complaints.closed');
+    Route::get('complaints/court', Court::class)->name('complaints.court');
 });

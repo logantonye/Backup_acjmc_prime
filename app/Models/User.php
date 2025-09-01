@@ -61,4 +61,14 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class, 'role', 'role');
     }
+
+    public function history()
+    {
+        return $this->morphMany(History::class, 'history');
+    }
+
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class);
+    }
 }

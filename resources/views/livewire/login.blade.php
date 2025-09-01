@@ -7,7 +7,7 @@
             <div class="absolute md:block hidden h-10 w-10 bg-blue-950 z-0 -bottom-4 -left-4"></div>
             <form wire:submit.prevent='login'
                 class="w-full flex flex-col md:gap-6 gap-4 p-4 md:p-10 bg-white relative z-10 pt-20">
-                <x-errors />
+                <x-layouts.errors />
                 <p class="text-sm p-4 rounded bg-blue-50 text-blue-900 font-medium"><svg
                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
                         data-slot="icon" class="h-4 inline">
