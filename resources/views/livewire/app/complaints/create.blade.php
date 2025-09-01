@@ -1,4 +1,4 @@
-<div x-data="{modalIsOpen: false, step: 1}">
+<div x-data="{modalIsOpen: false, step: 1, witness: false, suspect: false}">
     <div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
         <div class="bg-white shadow col-spn-2 h-max">
             <div class="border-b-2 border-gray-300 p-4 flex justify-between items-center">
@@ -121,6 +121,8 @@
                 <div class="flex flex-col gap-4">
                     <div class="border-dashed border grid grid-cols-5 gap-4 p-4 text-gray-400 relative"><label
                             class="col-span-5 text-gray-700">Witness(es)</label>
+                        @isset($witnesses)
+                        @foreach ($witnesses as $witness)
                         <div class="flex flex-col items-center gap-1 relative group"><button type="button"
                                 class="border cursor-pointer h-max aspect-square flex flex-col justify-center items-center text-blue-950 w-full relative"><svg
                                     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
@@ -128,21 +130,29 @@
                                     <path fill-rule="evenodd"
                                         d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
                                         clip-rule="evenodd"></path>
-                                </svg></button><small class="text-xs">User Trial</small><button type="button"
+                                </svg></button><small class="text-xs">{{ $witness['fname'] }} {{ $witness['lname']
+                                }}</small>
+                            <button wire:click="removeWitness({{ $witness['id'] }})" type="button"
                                 class="absolute -top-2 -right-2 bg-white rounded-full text-red-500 opacity-100 transition-opacity duration-200"
                                 title="Remove person"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                     fill="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5">
                                     <path fill-rule="evenodd"
                                         d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
                                         clip-rule="evenodd"></path>
-                                </svg></button></div><button type="button"
+                                </svg>
+                            </button>
+                        </div>
+                        @endforeach
+                        @endisset
+                        <button x-on:click="witness = true" type="button"
                             class="border cursor-pointer h-max aspect-square flex justify-center items-center"><svg
                                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                                 aria-hidden="true" data-slot="icon" class="h-6">
                                 <path fill-rule="evenodd"
                                     d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
                                     clip-rule="evenodd"></path>
-                            </svg></button>
+                            </svg>
+                        </button>
                     </div>
                 </div>
                 <div class="col-start-2 flex flex-col gap-4 mt-auto"><button x-on:click='step = 1' type="button"
@@ -271,5 +281,20 @@
             role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.victim />
         </div>
+        <div x-cloak x-show="witness" x-transition.opacity.duration.200ms x-trap.inert.noscroll="witness"
+            x-on:keydown.esc.window="witness = false" x-on:click.self="witness = false"
+            x-on:new_witness_added="witness = false"
+            class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+            role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+            <livewire:app.complaints.create.witness />
+        </div>
+        <div x-cloak x-show="suspect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspect"
+            x-on:keydown.esc.window="suspect = false" x-on:click.self="suspect = false"
+            x-on:new_suspect_added="suspect = false"
+            class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+            role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+            <livewire:app.complaints.create.victim />
+        </div>
+
     </div>
 </div>

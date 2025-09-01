@@ -15,12 +15,17 @@ return new class extends Migration
             $table->id();
             $table->integer('user_id');
             $table->integer('complaint_status_id');
-            $table->string('cnumber');
+            $table->string('crime_number');
             $table->string('title');
             $table->string('location');
             $table->date('incident_at');
             $table->date('complaint_at');
-            $table->text('description');
+            $table->text('description')->nullable();
+            $table->string('department')->nullable();
+            $table->date('court_at')->nullable();
+            $table->string('charge_number')->nullable();
+            $table->string('court_name')->nullable();
+            $table->string('court_location')->nullable();
             $table->timestamps();
         });
     }

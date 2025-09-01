@@ -7,15 +7,43 @@ use Illuminate\Database\Eloquent\Model;
 class Suspect extends Model
 {
     protected $fillable = [
+        'offence_category_id',
         'user_id',
         'fname',
+        'mname',
         'lname',
         'email',
         'phone',
         'state',
+        'lga',
         'gender',
         'nationality',
+        'dob',
+        'search_warrant',
+        'arrest_warrant',
+        'occupation',
+        'arrested_at',
+        'detained_at',
+        'released_at',
+        'detention_duration',
+        'religion',
+        'tribe',
+        'items',
+        'exhibits',
+        'arrest_officer',
     ];
+
+    protected function casts()
+    {
+        return [
+            'dob' => 'date',
+            'arrested_at' => 'date',
+            'detailed_at' => 'date',
+            'released_at' => 'date',
+            'search_warrant' => 'bool',
+            'arrest_warrant' => 'bool',
+        ];
+    }
 
     public function user()
     {
@@ -30,5 +58,15 @@ class Suspect extends Model
     public function image()
     {
         return $this->morphOne(File::class, 'file');
+    }
+
+    public function offenceCategory()
+    {
+        return $this->belongsTo(OffenceCategory::class);
+    }
+
+    public function surety()
+    {
+        return $this->hasOne(Surety::class);
     }
 }

@@ -12,12 +12,17 @@ class Complaint extends Model
     protected $fillable = [
         'user_id',
         'complaint_status_id',
-        'cnumber',
+        'crime_number',
         'title',
         'location',
         'incident_at',
         'complaint_at',
         'description',
+        'department',
+        'court_at',
+        'charge_number',
+        'court_name',
+        'court_location',
     ];
 
     protected function casts(): array
@@ -25,6 +30,7 @@ class Complaint extends Model
         return [
             'incident_at' => 'date',
             'complaint_at' => 'date',
+            'court_at' => 'date',
         ];
     }
 
