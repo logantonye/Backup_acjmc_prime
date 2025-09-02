@@ -32,7 +32,7 @@ class Victim extends Component
     public function create()
     {
         $this->validate();
-        $victim = ModelsVictim::create([
+        $victim = ModelsVictim::query()->create([
             'user_id' => Auth::id(),
             'fname' => $this->first_name,
             'lname' => $this->last_name,
@@ -47,7 +47,7 @@ class Victim extends Component
                 'path' => $this->image->store('victims/' . Auth::id(), 'public'),
             ]);
         }
-        $this->dispatch('new_victim_added', $victim);
+        $this->dispatch('new_victim_added', $victim->toArray());
         $this->reset();
         $this->success(message: 'Victim added successfully');
     }

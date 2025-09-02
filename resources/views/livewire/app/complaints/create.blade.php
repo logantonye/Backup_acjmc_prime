@@ -18,8 +18,9 @@
                     class="md:border-r-2 border-b-2 border-gray-300 md:border-b-0 pb-4 md:pb-0 md:pr-4 flex gap-4 flex-col w-full">
                     <input wire:model='crime_registration_number' type="text" name="cnumber"
                         placeholder="Crime Registration Number" class="p-2 border border-gray-300 rounded" required=""
-                        value=""><input type="text" name="case_title" placeholder="Title of Complaint/Petition"
-                        class="p-2 border border-gray-300 rounded" required="" value="">
+                        value=""><input wire:model='title' type="text" name="case_title"
+                        placeholder="Title of Complaint/Petition" class="p-2 border border-gray-300 rounded" required=""
+                        value="">
                     <div class="flex flex-col gap-2"><label for="alleged_offence">Alleged Offence(s)</label>
                         <div class="relative z-10">
                             <x-select wire:model='offences' placeholder="Search or Select offence(s)"
@@ -95,16 +96,28 @@
             {{-- End step 1 --}}
             {{-- Step 2 --}}
             <div x-cloak x-show="step == 2" class="p-4 md:grid flex flex-col grid-cols-2 gap-4">
-                <div class="border-r-2 pr-4 flex gap-4 flex-col"><input type="text" name="assigned_department"
-                        placeholder="Department Assigned to" class="p-2 border rounded" required="" value="">
+                <div class="border-r-2 pr-4 flex gap-4 flex-col"><input wire:model='department_assigned' type="text"
+                        placeholder="Department Assigned to" class="p-2 border rounded">
                     <div class="flex flex-col gap-2">
                         <div class="flex flex-wrap gap-2"></div>
-                        <div class="flex gap-2"><textarea
-                                placeholder="Investigation Police Officer/Team(s): type in name and click add Officer/Team"
-                                class="p-2 border rounded w-full" rows="3"></textarea></div><button type="button"
-                            class="px-4 py-2 bg-blue-950 text-white rounded hover:bg-blue-900 transition-colors w-fit">Add
-                            Officer/Team</button>
+                        <x-select wire:model="officers" label="Investigating Police Officer/Teams Name"
+                            placeholder="Select or Add Investigation Officer" :async-data="route('api.officers')"
+                            option-label="name" option-value="id" multiselect>
+                            <x-slot name="afterOptions" class="flex justify-center p-2">
+                                <livewire:app.complaints.create.officer />
+                            </x-slot>
+                        </x-select>
                     </div>
+                    @if ($files)
+                    @foreach ($files as $key => $file)
+                    <div wire:key='{{ $key }}' class="flex justify-between items-center bg-gray-100 p-2 rounded mb-2">
+                        <span>{{
+                            $file->getClientOriginalName() }}</span>
+                        <x-button wire:click="removeFile({{ $key }})" label='Remove' spinner="removeFile({{ $key }})"
+                            flat red />
+                    </div>
+                    @endforeach
+                    @endif
                     <div
                         class="file border-2 border-dashed p-8 flex flex-col justify-center items-center gap-4 text-gray-400 relative rounded">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -114,7 +127,7 @@
                             </path>
                         </svg>
                         <p class="text-center text-sm">Upload any relevant files or images relating to the case</p>
-                        <input type="file" class="h-full w-full opacity-0 absolute cursor-pointer"
+                        <input wire:model='files' type="file" class="h-full w-full opacity-0 absolute cursor-pointer"
                             aria-label="Upload files" accept="image/*,application/pdf" multiple="">
                     </div>
                 </div>
@@ -223,9 +236,9 @@
                 <div class="border-r-2 pr-4 flex gap-4 flex-col">
                     <h3>Court Information</h3>
                     <div class="flex flex-col gap-2"><label for="">Date Charged to Court</label>
-                        <input wire:model='date_charged_to_court' type="date" name="date_charged"
-                            class="p-2 border rounded" max="{{ now()->toDateString() }}" value=""><span
-                            class="text-xs text-red-500">Leave blank if not applicable</span>
+                        <x-datetime-picker wire:model="date_charged_to_court" placeholder="Date Charged to Court"
+                            without-time :max="now()" />
+                        <span class="text-xs text-red-500">Leave blank if not applicable</span>
                     </div>
                     <div class="flex flex-col gap-2"><label for="charge_number">Charge Number</label>
                         <input wire:model='charge_number' type="text" name="charge_number"

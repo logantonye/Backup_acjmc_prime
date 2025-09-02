@@ -34,6 +34,11 @@ class Complaint extends Model
         ];
     }
 
+    public function officers()
+    {
+        return $this->belongsToMany(Officer::class);
+    }
+
     public function status()
     {
         return $this->belongsTo(ComplaintStatus::class, 'complaint_status_id');
@@ -61,7 +66,7 @@ class Complaint extends Model
 
     public function witnesses()
     {
-        return $this->belongsTo(Witness::class);
+        return $this->belongsToMany(Witness::class);
     }
 
     public function files()

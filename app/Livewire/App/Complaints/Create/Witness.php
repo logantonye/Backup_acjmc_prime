@@ -32,7 +32,7 @@ class Witness extends Component
     public function create()
     {
         $this->validate();
-        $witness = ModelsWitness::create([
+        $witness = ModelsWitness::query()->create([
             'user_id' => Auth::id(),
             'fname' => $this->first_name,
             'lname' => $this->last_name,
@@ -47,7 +47,7 @@ class Witness extends Component
                 'path' => $this->image->store('witnesses/' . Auth::id(), 'public'),
             ]);
         }
-        $this->dispatch('new_witness_added', $witness);
+        $this->dispatch('new_witness_added', $witness->toArray());
         $this->reset();
         $this->success(message: 'Witness added successfully');
     }

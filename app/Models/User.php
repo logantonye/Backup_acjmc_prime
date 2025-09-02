@@ -86,4 +86,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Witness::class);
     }
+
+    public function officers()
+    {
+        return $this->hasMany(Officer::class);
+    }
 }

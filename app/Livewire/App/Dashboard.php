@@ -24,6 +24,9 @@ class Dashboard extends Component
                 'complaints as closed_complaints' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::CLOSED->value),
                 'complaints as charged_to_court' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::CHARGED_TO_COURT->value),
                 'suspects',
+                'suspects as suspects_detained' => fn($query) => $query->whereNot('detained_at', null),
+                'suspects as arrested_with_warrant' => fn($query) => $query->where('arrest_warrant', true),
+                'suspects as arrested_without_warrant' => fn($query) => $query->where('arrest_warrant', false),
             ])
             ->find(Auth::id());
     }

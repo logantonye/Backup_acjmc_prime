@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\OffenceController;
+use App\Http\Controllers\Api\OfficerController;
 use App\Livewire\About;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
@@ -36,6 +37,7 @@ Route::get('login', Login::class)
 
 Route::prefix('api')->middleware('auth')->group(function () {
     Route::get('offences', OffenceController::class)->name('api.offences');
+    Route::get('officers', OfficerController::class)->name('api.officers');
 });
 
 Route::middleware('auth')->prefix('app')->group(function () {

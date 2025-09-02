@@ -18,11 +18,11 @@ return new class extends Migration
             $table->string('crime_number');
             $table->string('title');
             $table->string('location');
-            $table->date('incident_at');
-            $table->date('complaint_at');
+            $table->timestamp('incident_at');
+            $table->timestamp('complaint_at');
             $table->text('description')->nullable();
             $table->string('department')->nullable();
-            $table->date('court_at')->nullable();
+            $table->timestamp('court_at')->nullable();
             $table->string('charge_number')->nullable();
             $table->string('court_name')->nullable();
             $table->string('court_location')->nullable();

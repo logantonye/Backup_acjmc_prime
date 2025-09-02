@@ -132,10 +132,10 @@
                                     clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-red-600 md:hidden font-medium">0</h4>
+                        <h4 class="text-2xl text-red-600 md:hidden font-medium">{{ $user->suspects_detained }}</h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-red-600 hidden md:block">0</h4>
+                        <h4 class="text-3xl text-red-600 hidden md:block">{{ $user->suspects_detained }}</h4>
                         <p class="md:text-sm text-xs -mt-1 text-red-400 font-normal">Suspects In Detention</p>
                     </div>
                 </div>
@@ -173,11 +173,12 @@
                                     clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-blue-600 md:hidden font-medium">1</h4>
+                        <h4 class="text-2xl text-blue-600 md:hidden font-medium">{{ $user->arrested_with_warrant }}</h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-blue-600 hidden md:block">1</h4>
-                        <p class="md:text-sm text-xs -mt-1 text-blue-400 font-normal">Arrest(s) Made With Warrant</p>
+                        <h4 class="text-3xl text-blue-600 hidden md:block">{{ $user->arrested_with_warrant }}</h4>
+                        <p class="md:text-sm text-xs -mt-1 text-blue-400 font-normal">{{ Str::plural('Arrest',
+                            $user->arrested_with_warrant) }} Made With Warrant</p>
                     </div>
                 </div>
             </a><a class="no-underline" href="/dashboard/without-warrant">
@@ -193,11 +194,13 @@
                                     clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-green-600 md:hidden font-medium">0</h4>
+                        <h4 class="text-2xl text-green-600 md:hidden font-medium">{{ $user->arrested_without_warrant }}
+                        </h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-green-600 hidden md:block">0</h4>
-                        <p class="md:text-sm text-xs -mt-1 text-green-400 font-normal">Arrest(s) Made Without Warrant
+                        <h4 class="text-3xl text-green-600 hidden md:block">{{ $user->arrested_without_warrant }}</h4>
+                        <p class="md:text-sm text-xs -mt-1 text-green-400 font-normal">{{ Str::plural('Arrest',
+                            $user->arrested_without_warrant) }} Made Without Warrant
                         </p>
                     </div>
                 </div>

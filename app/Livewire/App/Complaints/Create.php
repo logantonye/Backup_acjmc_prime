@@ -2,7 +2,9 @@
 
 namespace App\Livewire\App\Complaints;
 
+use App\Models\Complaint;
 use App\Models\ComplaintStatus;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -27,9 +29,9 @@ class Create extends Component
 
     public string $summary = '';
 
-    public string $assigned_to = '';
+    public $officers;
 
-    public string $date_charged_to_court = '';
+    public string|null $date_charged_to_court = null;
 
     public string $charge_number = '';
 
@@ -69,6 +71,12 @@ class Create extends Component
         $this->suspects[$suspect['id']] = $suspect;
     }
 
+    #[On('new_officer_added')]
+    public function addOfficer($officer)
+    {
+        $this->officers[] = $officer['id'];
+    }
+
     public function removeVictim(int $id)
     {
         $this->victims = collect($this->victims)->forget($id)->toArray();
@@ -84,9 +92,49 @@ class Create extends Component
         $this->suspects = collect($this->suspects)->forget($id)->toArray();
     }
 
+    public function removeFile(int $key)
+    {
+        $this->files = collect($this->files)->forget($key)->toArray();
+    }
+
     public function submit()
     {
         $this->validate();
+        $complaint = Complaint::query()->create([
+            'user_id' => Auth::id(),
+            'complaint_status_id' => $this->case_status,
+            'crime_number' => $this->crime_registration_number,
+            'title' => $this->title,
+            'location' => $this->location,
+            'incident_at' => $this->date_of_incident,
+            'complaint_at' => $this->date_of_complaint,
+            'description' => $this->summary,
+            'department' => $this->department_assigned,
+            'court_at' => $this->date_charged_to_court,
+            'charge_number' => $this->charge_number,
+            'court_name' => $this->court_name,
+            'court_location' => $this->court_number,
+        ]);
+        $complaint->offence()->attach($this->offences);
+        if (isset($this->victims) && count($this->victims) > 0) {
+            $complaint->victims()->attach(collect($this->victims)->pluck('id'));
+        }
+        if (isset($this->witnesses) && count($this->witnesses)) {
+            $complaint->witnesses()->attach(collect($this->witnesses)->pluck('id'));
+        }
+        if (isset($this->suspects) && count($this->suspects) > 0) {
+            $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
+        }
+        if ($this->assigned_to) {
+            $complaint->officers()->attach($this->assigned_to);
+        }
+        if ($this->files) {
+            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
+                'path' => $file->store('complaints/' . Auth::id(), 'public'),
+            ])->toArray());
+        }
+        $this->reset();
+        sweetalert()->success('Complaint Created Successfully');
     }
 
     #[Computed()]
@@ -113,15 +161,11 @@ class Create extends Component
             'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
-            'files' => ['nullable', File::types([
+            'files.*' => ['nullable', File::types([
                 'application/pdf',
                 'image/jpeg',
                 'image/png',
                 'image/jpg',
-                'application/msword',
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                'application/vnd.ms-excel',
-                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
             ])]
         ];
     }

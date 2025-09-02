@@ -14,12 +14,12 @@ class ComplaintsObserver
      */
     public function created(Complaint $complaint): void
     {
-        History::create([
-            'user_id' => Auth::id(),
-            'history_id' => $complaint::class,
-            'history_type' => $complaint->id,
-            'history_category_id' => HistoryCategory::CASE_CREATED->value,
-        ]);
+        // History::create([
+        //     'user_id' => Auth::id(),
+        //     'history_id' => $complaint::class,
+        //     'history_type' => $complaint->id,
+        //     'history_category_id' => HistoryCategory::CASE_CREATED->value,
+        // ]);
     }
 
     /**
