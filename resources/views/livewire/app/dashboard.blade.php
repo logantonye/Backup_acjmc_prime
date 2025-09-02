@@ -230,11 +230,11 @@
                                     </path>
                                 </svg></a><a class="flex flex-col" href="/dashboard/cases/42de4319">
                                 <h3 class="font-semibold text-xs max-w-[300px] truncate">{{ $complaint->title }}</h3>
-                                <p class="text-xs">{{ $complaint->cnumber }};</p>
+                                <p class="text-xs">{{ $complaint->crime_number }}</p>
                             </a></div>
                         <div class="md:flex col-span-2 flex flex-col text-sm">
                             <h3 class="font-semibold text-xs">Date</h3>
-                            <div class="text-sm">{{ $complaint->complaint_at->toDateString() }}</div>
+                            <div class="text-sm">{{ $complaint->complaint_at->format('F jS, Y h:i A') }}</div>
                         </div>
                         <div class="flex items-center justify-between col-span-1 md:col-span-3 gap-6 mt-2 md:mt-0">
                             <div class="flex-col hidden md:flex">
@@ -274,9 +274,9 @@
             </div>
             <div class="bg-white shadow md:col-span-3 h-max">
                 <div class="border-b border-gray-300-2 border-gray-300 p-4 flex justify-between">
-                    <h3>Recent Suspects</h3><a class="flex gap-1 items-center" href="/dashboard/suspects">View more<svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-4">
+                    <h3>Recent Suspects</h3><a class="flex gap-1 items-center" wire:navigate
+                        href="{{ route('suspects') }}">View more<svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon" class="h-4">
                             <path fill-rule="evenodd"
                                 d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                                 clip-rule="evenodd"></path>

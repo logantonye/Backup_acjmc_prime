@@ -115,7 +115,7 @@ class Create extends Component
             'court_name' => $this->court_name,
             'court_location' => $this->court_number,
         ]);
-        $complaint->offence()->attach($this->offences);
+        $complaint->offences()->attach($this->offences);
         if (isset($this->victims) && count($this->victims) > 0) {
             $complaint->victims()->attach(collect($this->victims)->pluck('id'));
         }
@@ -125,8 +125,8 @@ class Create extends Component
         if (isset($this->suspects) && count($this->suspects) > 0) {
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
-        if ($this->assigned_to) {
-            $complaint->officers()->attach($this->assigned_to);
+        if ($this->officers) {
+            $complaint->officers()->attach($this->officers);
         }
         if ($this->files) {
             $complaint->files()->createMany(collect($this->files)->map(fn($file) => [

@@ -44,7 +44,7 @@ class Complaint extends Model
         return $this->belongsTo(ComplaintStatus::class, 'complaint_status_id');
     }
 
-    public function offence()
+    public function offences()
     {
         return $this->belongsToMany(Offence::class);
     }
