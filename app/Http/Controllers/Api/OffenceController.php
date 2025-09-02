@@ -25,7 +25,7 @@ class OffenceController extends Controller
             ->when(
                 $request->exists('selected'),
                 fn(Builder $query) => $query->whereIn('id', $request->input('selected', [])),
-                fn(Builder $query) => $query->limit(10)
+                fn(Builder $query) => $query->limit(25)
             )
             ->orderBy('name')
             ->get();

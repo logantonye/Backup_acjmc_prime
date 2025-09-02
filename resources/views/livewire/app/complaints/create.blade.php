@@ -52,7 +52,7 @@
                         <div class="flex flex-col items-center gap-1 relative group"><button type="button"
                                 class="border cursor-pointer h-max aspect-square flex flex-col justify-center items-center text-blue-950 w-full relative"><svg
                                     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    aria-hidden="true" data-slot="icon" class="h-6">
+                                    data-slot="icon" class="h-6">
                                     <path fill-rule="evenodd"
                                         d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
                                         clip-rule="evenodd"></path>
@@ -61,7 +61,7 @@
                             <button wire:click="removeVictim({{ $victim['id'] }})" type="button"
                                 class="absolute -top-2 -right-2 bg-white rounded-full text-red-500 opacity-100 transition-opacity duration-200"
                                 title="Remove person"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                    fill="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5">
+                                    fill="currentColor" data-slot="icon" class="h-5 w-5">
                                     <path fill-rule="evenodd"
                                         d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
                                         clip-rule="evenodd"></path>
@@ -73,7 +73,7 @@
                         <button x-on:click="modalIsOpen = true" type="button"
                             class="border cursor-pointer h-max aspect-square flex justify-center items-center"><svg
                                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                aria-hidden="true" data-slot="icon" class="h-6">
+                                data-slot="icon" class="h-6">
                                 <path fill-rule="evenodd"
                                     d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
                                     clip-rule="evenodd"></path>
@@ -84,8 +84,8 @@
                 <div class="col-start-2 flex flex-col gap-4 mt-auto">
                     <button x-on:click="step = 2"
                         class="btn2 md:w-full relative p-4 flex items-center justify-center bg-blue-950 text-white">Next<svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute right-4 top-4">
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute right-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                                 clip-rule="evenodd"></path>
@@ -121,7 +121,7 @@
                     <div
                         class="file border-2 border-dashed p-8 flex flex-col justify-center items-center gap-4 text-gray-400 relative rounded">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-10">
+                            stroke="currentColor" data-slot="icon" class="h-10">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3">
                             </path>
@@ -139,7 +139,7 @@
                         <div class="flex flex-col items-center gap-1 relative group"><button type="button"
                                 class="border cursor-pointer h-max aspect-square flex flex-col justify-center items-center text-blue-950 w-full relative"><svg
                                     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    aria-hidden="true" data-slot="icon" class="h-6">
+                                    data-slot="icon" class="h-6">
                                     <path fill-rule="evenodd"
                                         d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
                                         clip-rule="evenodd"></path>
@@ -148,7 +148,7 @@
                             <button wire:click="removeWitness({{ $witness['id'] }})" type="button"
                                 class="absolute -top-2 -right-2 bg-white rounded-full text-red-500 opacity-100 transition-opacity duration-200"
                                 title="Remove person"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                    fill="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5">
+                                    fill="currentColor" data-slot="icon" class="h-5 w-5">
                                     <path fill-rule="evenodd"
                                         d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
                                         clip-rule="evenodd"></path>
@@ -160,7 +160,7 @@
                         <button x-on:click="witness = true" type="button"
                             class="border cursor-pointer h-max aspect-square flex justify-center items-center"><svg
                                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                aria-hidden="true" data-slot="icon" class="h-6">
+                                data-slot="icon" class="h-6">
                                 <path fill-rule="evenodd"
                                     d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
                                     clip-rule="evenodd"></path>
@@ -170,15 +170,15 @@
                 </div>
                 <div class="col-start-2 flex flex-col gap-4 mt-auto"><button x-on:click='step = 1' type="button"
                         class="btn1 md:w-full border-4 border-blue-950 relative p-4 flex items-center justify-center"><svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute left-4 top-4">
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute left-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
                                 clip-rule="evenodd"></path>
                         </svg>Previous</button><button x-on:click='step = 3'
                         class="btn2 md:w-full relative p-4 flex items-center justify-center bg-blue-950 text-white">Next<svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute right-4 top-4">
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute right-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                                 clip-rule="evenodd"></path>
@@ -191,39 +191,67 @@
                 <div class="border-r-2 pr-4 flex gap-4 flex-col">
                     <div class="flex flex-col gap-2 relative">Link Suspect(s) (Optional)<div
                             class="border-dashed border grid grid-cols-4 gap-4 p-4 text-gray-400 relative">
-                            <div class="col-span-4 text-sm text-gray-500 mb-2">Linked Suspects: 0</div><button
-                                class="border cursor-pointer h-20 w-80 flex justify-center items-center"
-                                id="headlessui-menu-button-:r4l:" type="button" aria-haspopup="menu"
-                                aria-expanded="false" data-headlessui-state=""><svg xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon"
-                                    class="h-6">
-                                    <path fill-rule="evenodd"
-                                        d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-                                        clip-rule="evenodd"></path>
-                                </svg></button>
+                            <div class="col-span-4 text-sm text-gray-500 mb-2">Linked Suspects: 0</div>
+                            <div x-data="{ isOpen: false, openedWithKeyboard: false }" class="relative"
+                                x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
+                                <!-- Toggle Button -->
+                                <button type="button" x-on:click="isOpen = ! isOpen"
+                                    class="inline-flex w-max sm:min-w-sm items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-slate-100 px-16 py-10 text-sm font-medium tracking-wide transition hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:focus-visible:outline-slate-300"
+                                    aria-haspopup="true" x-on:keydown.space.prevent="openedWithKeyboard = true"
+                                    x-on:keydown.enter.prevent="openedWithKeyboard = true"
+                                    x-on:keydown.down.prevent="openedWithKeyboard = true"
+                                    x-bind:class="isOpen || openedWithKeyboard ? 'text-black dark:text-white' : 'text-slate-700 dark:text-slate-300'"
+                                    x-bind:aria-expanded="isOpen || openedWithKeyboard">
+
+                                    <x-icon name='plus' />
+                                </button>
+                                <!-- Dropdown Menu -->
+                                <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition
+                                    x-trap="openedWithKeyboard"
+                                    x-on:click.outside="isOpen = false, openedWithKeyboard = false"
+                                    x-on:keydown.down.prevent="$focus.wrap().next()"
+                                    x-on:keydown.up.prevent="$focus.wrap().previous()"
+                                    class="absolute top-26 left-0 flex w-max sm:min-w-sm flex-col overflow-hidden rounded-lg border border-slate-300 bg-slate-100 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                                    role="menu">
+                                    <button x-on:click="suspect = true"
+                                        class="bg-slate-100 flex items-center space-x-3 border-b border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-100/5 dark:hover:text-white dark:focus-visible:bg-slate-100/10 dark:focus-visible:text-white"
+                                        role="menuitem">
+                                        <x-icon name='user-plus' size="16" />
+                                        <span>Create new Suspect</span>
+                                    </button>
+                                    <button
+                                        class="bg-slate-100 flex items-center space-x-3 border-t border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-100/5 dark:hover:text-white dark:focus-visible:bg-slate-100/10 dark:focus-visible:text-white"
+                                        role="menuitem">
+                                        <x-icon name='link' size="16" />
+                                        <span>Link Existing Suspect</span>
+                                    </button>
+
+                                </div>
+                            </div>
                         </div>
                         <div class="p-4 border-4 text-amber-500 bg-amber-100 border-amber-500 text-sm"><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-4 inline">
+                                stroke="currentColor" data-slot="icon" class="h-4 inline">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z">
                                 </path>
                             </svg> You can link suspects from cases instead of trying to create them again. You can also
                             create
-                            entirely new Suspects</div>
+                            entirely new Suspects
+                        </div>
                     </div>
                 </div>
                 <div class="col-start-2 flex flex-col gap-4 mt-auto"><button x-on:click='step = 2' type="button"
                         class="btn1 md:w-full border-4 border-blue-950 relative p-4 flex items-center justify-center"><svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute left-4 top-4">
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute left-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
                                 clip-rule="evenodd"></path>
                         </svg>Previous</button><button x-on:click='step = 4'
                         class="btn2 md:w-full relative p-4 flex items-center justify-center bg-blue-950 text-white">Next<svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute right-4 top-4">
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute right-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                                 clip-rule="evenodd"></path>
@@ -265,23 +293,28 @@
                         :options="$this->complaint_statuses" option-label="name" option-value="id"
                         option-description="description" />
                 </div>
-                <div class="col-start-2 flex flex-col gap-4 mt-auto"><button x-on:click='step = 3' type="button"
+                <div class="col-start-2 flex flex-col gap-4 mt-auto">
+                    <button x-on:click='step = 3' type="button"
                         class="btn1 md:w-full border-4 border-blue-950 relative p-4 flex items-center justify-center"><svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute left-4 top-4">
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute left-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
                                 clip-rule="evenodd"></path>
-                        </svg>Previous</button><button wire:click='submit'
+                        </svg>Previous
+                    </button>
+                    <button wire:click='submit' wire:loading.class='animate-pulse'
                         class="btn2 md:w-full relative p-4 flex items-center justify-center bg-blue-950 text-white">
                         <span wire:loading.remove>Create</span>
                         <span wire:loading>Processing...</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-8 absolute right-4 top-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
+                            class="h-8 absolute right-4 top-4">
                             <path fill-rule="evenodd"
                                 d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                                 clip-rule="evenodd"></path>
-                        </svg></button></div>
+                        </svg>
+                    </button>
+                </div>
             </div>
             {{-- End Step 4 --}}
         </div>
@@ -306,7 +339,7 @@
             x-on:new_suspect_added="suspect = false"
             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
             role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
-            <livewire:app.complaints.create.victim />
+            <livewire:app.complaints.create.suspect />
         </div>
 
     </div>
