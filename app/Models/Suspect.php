@@ -41,8 +41,8 @@ class Suspect extends Model
             'arrested_at' => 'date',
             'detailed_at' => 'date',
             'released_at' => 'date',
-            'search_warrant' => 'bool',
-            'arrest_warrant' => 'bool',
+            'search_warrant' => 'boolean',
+            'arrest_warrant' => 'boolean',
         ];
     }
 

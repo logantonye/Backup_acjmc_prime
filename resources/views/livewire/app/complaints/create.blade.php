@@ -179,18 +179,22 @@
             </div>
             {{-- End Step 2 --}}
             {{-- Step 3 --}}
-            <div x-cloak x-show="step == 3" class="p-4 md:grid flex flex-col grid-cols-2 gap-4"
-                enctype="multipart/form-data">
+            <div x-cloak x-show="step == 3" class="p-4 md:grid flex flex-col grid-cols-2 gap-4">
                 <div class="border-r-2 pr-4 flex gap-4 flex-col">
                     <div x-data="{suspects: @js($suspects)}" class="flex flex-col gap-2 relative">Link Suspect(s)
-                        (Optional)<div class="border-dashed border grid grid-cols-4 gap-4 p-4 text-gray-400 relative">
-                            <div class="col-span-4 text-sm text-gray-500 mb-2">Linked Suspects: {{ count($suspects) }}
+                        (Optional)<div class="border-dashed border gap-4 p-4 text-gray-400 relative">
+                            <div class="col-span-4 text-sm text-gray-500 mb-2">
+                                Linked Suspects: {{ count($suspects) }}
                             </div>
-                            <template x-for="suspect in suspects" :key="suspect.id">
-                                <li
+                            <div class="flex flex-col space-y-3 mb-2">
+                                @foreach ($suspects as $susp)
+                                <div
                                     class="cursor-pointer p-3 rounded-lg border transition-all duration-200 bg-blue-950 text-white border-blue-950">
                                     <div class="flex items-center justify-between">
-                                        <div class="flex items-center gap-3">
+                                        <div class="flex items-center justify-between gap-3 w-full">
+                                            <p class="font-medium leading-tight">
+                                                {{ $susp['fname'] }} {{ $susp['mname'] }} {{ $susp['lname'] }}
+                                            </p>
                                             <div
                                                 class="w-5 h-5 rounded border flex items-center justify-center transition-colors border-white bg-white">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-950"
@@ -200,26 +204,11 @@
                                                         clip-rule="evenodd" />
                                                 </svg>
                                             </div>
-                                            <div>
-                                                <p class="font-medium leading-tight"
-                                                    x-text="suspect.fname + ' ' + (suspect.mname || '') + ' ' + suspect.lname">
-                                                </p>
-                                                {{-- <p class="text-xs"
-                                                    :class="isSelected(suspect.id) ? 'text-blue-200' : 'text-gray-500'">
-                                                    ID: <span x-text="suspect.id"></span>
-                                                </p> --}}
-                                            </div>
-                                        </div>
-                                        <div x-show="suspect.arrest_warrant" class="flex-shrink-0">
-                                            <span
-                                                class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium bg-white text-blue-950">
-                                                Warrant
-                                            </span>
                                         </div>
                                     </div>
-                                </li>
-                            </template>
-                            </ul>
+                                </div>
+                                @endforeach
+                            </div>
                             <div x-data="{ isOpen: false, openedWithKeyboard: false }" class="relative"
                                 x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
                                 <!-- Toggle Button -->

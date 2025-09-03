@@ -5,6 +5,7 @@ namespace App\Livewire\App\Complaints;
 use App\Models\Complaint;
 use App\Models\ComplaintStatus;
 use App\Models\Officer;
+use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
@@ -19,12 +20,6 @@ class Create extends Component
     public array $suspects = [];
 
     public string $crime_registration_number = '';
-
-    #[On('suspects-selected')]
-    public function handleSelectedSuspects($suspects)
-    {
-        $this->suspects = $suspects;
-    }
 
     public string $title = '';
 
@@ -60,6 +55,16 @@ class Create extends Component
 
     public $files;
 
+    #[On('suspects-selected')]
+    public function handleSelectedSuspects($suspects)
+    {
+        Suspect::query()
+            ->findMany($suspects)
+            ->each(function ($suspect) {
+                $this->suspects[$suspect->id] = $suspect->toArray();
+            });
+    }
+
     #[On('new_victim_added')]
     public function addVictim($victim)
     {
@@ -72,10 +77,11 @@ class Create extends Component
         $this->witnesses[$witness['id']] = $witness;
     }
 
-    #[On(['new_suspect_added', 'suspect_selected'])]
+    #[On(['new_suspect_added'])]
     public function addSuspect($suspect)
     {
         $this->suspects[$suspect['id']] = $suspect;
+        dd($this->suspects);
     }
 
     #[On('new_officer_added')]

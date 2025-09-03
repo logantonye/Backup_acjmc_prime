@@ -3,6 +3,7 @@
 namespace App\Livewire\App\Complaints\Create;
 
 use App\Models\Suspect;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Suspects extends Component
@@ -55,6 +56,7 @@ class Suspects extends Component
     protected function getSuspects()
     {
         return Suspect::query()
+        ->where('user_id', Auth::id())
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('fname', 'like', "%{$this->search}%")
