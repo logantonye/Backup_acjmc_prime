@@ -4,6 +4,7 @@ namespace App\Livewire\App\Complaints;
 
 use App\Models\Complaint;
 use App\Models\ComplaintStatus;
+use App\Models\Officer;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
@@ -15,7 +16,15 @@ class Create extends Component
 {
     use WithFileUploads;
 
+    public array $suspects = [];
+
     public string $crime_registration_number = '';
+
+    #[On('suspects-selected')]
+    public function handleSelectedSuspects($suspects)
+    {
+        $this->suspects = $suspects;
+    }
 
     public string $title = '';
 
@@ -48,8 +57,6 @@ class Create extends Component
     public $victims;
 
     public $witnesses;
-
-    public $suspects;
 
     public $files;
 
@@ -126,7 +133,13 @@ class Create extends Component
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
         if ($this->officers) {
-            $complaint->officers()->attach($this->officers);
+            $officers =  collect($this->officers)->map(function (string $officer) {
+                return Officer::query()->create([
+                    'user_id' => Auth::id(),
+                    'name' => $officer,
+                ]);
+            });
+            $complaint->officers()->attach($officers->pluck('id')->toArray());
         }
         if ($this->files) {
             $complaint->files()->createMany(collect($this->files)->map(fn($file) => [

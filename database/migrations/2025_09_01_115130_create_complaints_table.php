@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('complaints', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
+            $table->morphs('complaint');
             $table->integer('complaint_status_id');
             $table->string('crime_number');
             $table->string('title');

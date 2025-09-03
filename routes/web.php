@@ -7,6 +7,7 @@ use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
 use App\Livewire\App\Complaints\Court;
 use App\Livewire\App\Complaints\Create;
+use App\Livewire\App\Complaints\Create\Suspects as CreateSuspects;
 use App\Livewire\App\Complaints\Opened;
 use App\Livewire\App\Complaints\Transferred;
 use App\Livewire\App\Dashboard;
@@ -57,4 +58,5 @@ Route::middleware('auth')->prefix('app')->group(function () {
         Route::get('court', Court::class)->name('complaints.court');
         Route::get('transferred', Transferred::class)->name('complaints.transferred');
     });
+    Route::get('test', CreateSuspects::class);
 });

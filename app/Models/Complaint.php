@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 class Complaint extends Model
 {
     protected $fillable = [
-        'user_id',
+        'complaint_id',
+        'complaint_type',
         'complaint_status_id',
         'crime_number',
         'title',
@@ -49,9 +50,9 @@ class Complaint extends Model
         return $this->belongsToMany(Offence::class);
     }
 
-    public function user()
+    public function owner()
     {
-        return $this->belongsTo(User::class);
+        return $this->morphTo(__METHOD__);
     }
 
     public function suspects()

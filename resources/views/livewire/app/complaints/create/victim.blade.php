@@ -34,10 +34,7 @@
                 <x-select wire:model='state' name="stateOfOrigin" placeholder='Select state' :options="$this->states" />
             </div>
             <div class="flex flex-col gap-2"><label for="nationality">Nationality</label>
-                <x-select wire:model='nationality' name="nationality" placeholder="Select nationality">
-                    <x-select.option value="Nigerian">Nigerian</x-select.option>
-                    <x-select.option value="Other">Other</x-select.option>
-                </x-select>
+                <x-forms.nationality-input name="nationality" />
             </div>
             <div class="flex flex-col gap-2"><label>Gender *</label>
                 <x-select wire:model='gender' name="gender" required="" placeholder="Select gender">
