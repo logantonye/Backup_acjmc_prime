@@ -14,12 +14,15 @@ return new class extends Migration
         Schema::create('complaints', function (Blueprint $table) {
             $table->id();
             $table->morphs('complaint');
+            $table->nullableMorphs('complaint_from');
+            $table->morphs('creator');
             $table->integer('complaint_status_id');
             $table->string('crime_number');
             $table->string('title');
             $table->string('location');
             $table->timestamp('incident_at');
             $table->timestamp('complaint_at');
+            $table->timestamp('transferred_at')->nullable();
             $table->text('description')->nullable();
             $table->string('department')->nullable();
             $table->timestamp('court_at')->nullable();

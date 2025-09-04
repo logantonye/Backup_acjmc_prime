@@ -115,16 +115,18 @@
                                     <td class="px-4 py-3 whitespace-nowrap">N/A</td>
                                     <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->status->name }}</td>
                                     <td class="px-4 py-3 whitespace-nowrap">N/A</td>
-                                    <td class="px-4 py-3 whitespace-nowrap"><button
-                                            class="flex gap-2 pr-4 items-center cursor-pointer"
-                                            id="headlessui-menu-button-:r5k:" type="button" aria-haspopup="menu"
-                                            aria-expanded="false" data-headlessui-state=""><svg
-                                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                fill="currentColor" aria-hidden="true" data-slot="icon" class="h-6">
-                                                <path fill-rule="evenodd"
-                                                    d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg></button></td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <x-dropdown>
+                                            <x-slot name="trigger">
+                                                <x-icon name="ellipsis-vertical" size="10" />
+                                            </x-slot>
+                                            <x-dropdown.item wire:navigate
+                                                href="{{ route('complaints.detail', ['id' => $complaint->id]) }}"
+                                                icon="eye" label="View" />
+                                            <x-dropdown.item icon="clipboard" label="Transfer" />
+                                            <x-dropdown.item icon="pencil-square" label="Edit" />
+                                        </x-dropdown>
+                                    </td>
                                 </tr>
                                 @empty
 

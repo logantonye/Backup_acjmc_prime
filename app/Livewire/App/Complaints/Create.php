@@ -116,6 +116,8 @@ class Create extends Component
         $complaint = Complaint::query()->create([
             'complaint_id' => Auth::id(),
             'complaint_type' => User::class,
+            'creator_id' => Auth::id(),
+            'creator_type' => User::class,
             'complaint_status_id' => $this->case_status,
             'crime_number' => $this->crime_registration_number,
             'title' => $this->title,

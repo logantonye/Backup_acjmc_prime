@@ -33,7 +33,7 @@
                             <th class="px-6 py-3 text-left text-sm font-semibold">Complaint Status</th>
                             <th class="px-6 py-3 text-left text-sm font-semibold">Incident Date</th>
                             <th class="px-6 py-3 text-left text-sm font-semibold">Assigned Department</th>
-                            {{-- <th class="px-6 py-3 text-left text-sm font-semibold">Creator</th> --}}
+                            <th class="px-6 py-3 text-left text-sm font-semibold">Creator</th>
                             <th class="px-6 py-3 text-left text-sm font-semibold">Action</th>
                         </tr>
                     </thead>
@@ -47,7 +47,7 @@
                             <td class="px-6 py-4 text-sm text-gray-700">{{ $complaint->incident_at->toDateString() }}
                             </td>
                             <td class="px-6 py-4 text-sm text-gray-700">{{ $complaint->department }}</td>
-                            {{-- <td class="px-6 py-4 text-sm text-gray-700">test@test.com</td> --}}
+                            <td class="px-6 py-4 text-sm text-gray-700">{{ $complaint->creator->fullName() }}</td>
                             <td class="px-6 py-4 text-sm"><a wire:navigate
                                     href="{{ route('complaints.detail', ['id' => $complaint->id]) }}"
                                     class="text-blue-600 hover:text-blue-800 flex items-center"><svg

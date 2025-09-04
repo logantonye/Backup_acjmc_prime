@@ -8,10 +8,10 @@ use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
 use App\Livewire\App\Complaints\Court;
 use App\Livewire\App\Complaints\Create;
-use App\Livewire\App\Complaints\Create\Suspects as CreateSuspects;
 use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
 use App\Livewire\App\Complaints\Opened;
-use App\Livewire\App\Complaints\Transferred;
+use App\Livewire\App\Complaints\WithoutWarrant;
+use App\Livewire\App\Complaints\WithWarrant;
 use App\Livewire\App\Dashboard;
 use App\Livewire\App\History;
 use App\Livewire\App\Messages;
@@ -59,7 +59,8 @@ Route::middleware('auth')->prefix('app')->group(function () {
         Route::get('opened', Opened::class)->name('complaints.opened');
         Route::get('closed', Closed::class)->name('complaints.closed');
         Route::get('court', Court::class)->name('complaints.court');
-        Route::get('transferred', Transferred::class)->name('complaints.transferred');
+        Route::get('with-warrant', WithWarrant::class)->name('complaints.with-warrant');
+        Route::get('without-warrant', WithoutWarrant::class)->name('complaints.without-warrant');
         Route::get('details/{id}', ComplaintsDetail::class)->name('complaints.detail');
     });
     Route::prefix('suspects')->group(function () {

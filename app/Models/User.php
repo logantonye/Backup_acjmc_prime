@@ -3,9 +3,10 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Support\Str;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
@@ -28,10 +29,6 @@ class User extends Authenticatable
         'location',
         'status',
         'password',
-    ];
-
-    protected $with = [
-        'roleM'
     ];
 
     /**
@@ -72,6 +69,11 @@ class User extends Authenticatable
         return $this->morphMany(Complaint::class, 'complaint');
     }
 
+    public function transferred()
+    {
+        return $this->morphMany(Complaint::class, 'complaint_from');
+    }
+
     public function suspects()
     {
         return $this->hasMany(Suspect::class);
@@ -90,5 +92,13 @@ class User extends Authenticatable
     public function officers()
     {
         return $this->hasMany(Officer::class);
+    }
+
+    public function fullName()
+    {
+        return collect([
+            Str::of($this->fname)->title(),
+            Str::of($this->lname)->title()
+        ])->implode(' ');
     }
 }

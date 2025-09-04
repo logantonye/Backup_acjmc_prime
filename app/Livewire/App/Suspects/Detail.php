@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Suspects;
 
-use App\Models\Suspect;
 use Livewire\Component;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
@@ -13,8 +12,7 @@ class Detail extends Component
 
     public function mount(int $id)
     {
-        $this->suspect = Suspect::query()
-            ->where('user_id', Auth::id())
+        $this->suspect = Auth::user()->suspects()
             ->with([
                 'surety',
                 'complaints',

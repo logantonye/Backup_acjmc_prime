@@ -16,7 +16,7 @@ class History extends Model
 
     public function history()
     {
-        return $this->morphTo(__METHOD__);
+        return $this->morphTo(__FUNCTION__, 'history_type', 'history_id');
     }
 
     public function category()

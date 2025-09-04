@@ -15,7 +15,7 @@ class File extends Model
 
     public function owner()
     {
-        return $this->morphTo(__METHOD__);
+        return $this->morphTo(__FUNCTION__, 'file_type', 'file_id');
     }
 
     public function file()

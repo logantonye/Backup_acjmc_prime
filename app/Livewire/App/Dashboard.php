@@ -23,6 +23,8 @@ class Dashboard extends Component
                     ->orWhere('complaint_status_id', ComplaintStatus::CONCLUDED_INVESTIGATION->value),
                 'complaints as closed_complaints' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::CLOSED->value),
                 'complaints as charged_to_court' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::CHARGED_TO_COURT->value),
+                'transferred as transferred_complaints' => fn($query) => $query->where('complaint_from_id', Auth::id())
+                    ->where('complaint_from_type', User::class),
                 'suspects',
                 'suspects as suspects_detained' => fn($query) => $query->whereNot('detained_at', null),
                 'suspects as arrested_with_warrant' => fn($query) => $query->where('arrest_warrant', true),

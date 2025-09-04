@@ -12,12 +12,17 @@ class Complaint extends Model
     protected $fillable = [
         'complaint_id',
         'complaint_type',
+        'complaint_from_id',
+        'complaint_from_type',
+        'creator_id',
+        'creator_type',
         'complaint_status_id',
         'crime_number',
         'title',
         'location',
         'incident_at',
         'complaint_at',
+        'transferred_at',
         'description',
         'department',
         'court_at',
@@ -29,9 +34,10 @@ class Complaint extends Model
     protected function casts(): array
     {
         return [
-            'incident_at' => 'date',
-            'complaint_at' => 'date',
-            'court_at' => 'date',
+            'incident_at' => 'datetime',
+            'complaint_at' => 'datetime',
+            'court_at' => 'datetime',
+            'transferred_at' => 'datetime',
         ];
     }
 
@@ -52,7 +58,17 @@ class Complaint extends Model
 
     public function owner()
     {
-        return $this->morphTo(__METHOD__);
+        return $this->morphTo(__FUNCTION__, 'complaint_type', 'complaint_id');
+    }
+
+    public function from()
+    {
+        return $this->morphTo(__FUNCTION__, 'complaint_from_type', 'complaint_from_id');
+    }
+
+    public function creator()
+    {
+        return $this->morphTo(__FUNCTION__, 'creator_type', 'creator_id');
     }
 
     public function suspects()

@@ -72,7 +72,7 @@
                             $user->suspects_count) }}</p>
                     </div>
                 </div>
-            </a><a class="no-underline" wire:navigate href="{{ route('complaints.transferred') }}">
+            </a><a class="no-underline" wire:navigate href="{{ route('transferred') }}">
                 <div
                     class="bg-yellow-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -88,10 +88,11 @@
                                 </path>
                             </svg>
                         </div>
-                        <h4 class="text-2xl text-amber-600 md:hidden font-medium">0</h4>
+                        <h4 class="text-2xl text-amber-600 md:hidden font-medium">{{ $user->transferred_complaints }}
+                        </h4>
                     </div>
                     <div class="flex flex-col text-right md:text-start font-semibold h-max">
-                        <h4 class="text-3xl text-amber-600 hidden md:block">0</h4>
+                        <h4 class="text-3xl text-amber-600 hidden md:block">{{ $user->transferred_complaints }}</h4>
                         <p class="md:text-sm text-xs -mt-1 text-amber-400 font-normal">Complaints Transferred</p>
                     </div>
                 </div>
@@ -160,7 +161,7 @@
                             $user->closed_complaints) }} Charged To Court</p>
                     </div>
                 </div>
-            </a><a class="no-underline" href="/dashboard/with-warrant">
+            </a><a class="no-underline" wire:navigate href="{{ route('complaints.with-warrant') }}">
                 <div
                     class="bg-blue-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -181,7 +182,7 @@
                             $user->arrested_with_warrant) }} Made With Warrant</p>
                     </div>
                 </div>
-            </a><a class="no-underline" href="/dashboard/without-warrant">
+            </a><a class="no-underline" wire:navigate href="{{ route('complaints.without-warrant') }}">
                 <div
                     class="bg-green-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -242,15 +243,19 @@
                             <div class="flex-col hidden md:flex">
                                 <h3 class="font-semibold text-xs">Status</h3>
                                 <div class="text-amber-700 text-sm">{{ $complaint->status->name }}</div>
-                            </div><button class="flex gap-2 md:pr-4 items-center cursor-pointer"
-                                id="headlessui-menu-button-:r8:" type="button" aria-haspopup="menu"
-                                aria-expanded="false" data-headlessui-state=""><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    aria-hidden="true" data-slot="icon" class="h-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
-                                    </path>
-                                </svg></button>
+                            </div>
+                            <x-dropdown>
+                                <x-slot name="trigger">
+                                    <x-icon name="ellipsis-vertical" size="10" />
+                                </x-slot>
+                                <x-dropdown.item wire:navigate
+                                    href="{{ route('complaints.detail', ['id' => $complaint->id]) }}" icon="eye"
+                                    label="View" />
+                                <x-dropdown.item
+                                    x-on:click="$dispatch('transfer_initiated', {id: {{ $complaint->id }}})"
+                                    icon="clipboard" label="Transfer" />
+                                <x-dropdown.item icon="pencil-square" label="Edit" />
+                            </x-dropdown>
                         </div>
                     </li>
                     @empty
@@ -309,15 +314,15 @@
                             <div class="flex-col hidden md:flex ">
                                 <h3 class="font-semibold text-xs">Status</h3>
                                 <div class="text-amber-700 text-sm">{{ $suspect->status->name }}</div>
-                            </div><button class="flex gap-2 pr-4 items-center cursor-pointer"
-                                id="headlessui-menu-button-:rk:" type="button" aria-haspopup="menu"
-                                aria-expanded="false" data-headlessui-state=""><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                    aria-hidden="true" data-slot="icon" class="h-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
-                                    </path>
-                                </svg></button>
+                            </div>
+                            <x-dropdown>
+                                <x-slot name="trigger">
+                                    <x-icon name="ellipsis-vertical" size="10" />
+                                </x-slot>
+                                <x-dropdown.item wire:navigate
+                                    href="{{ route('suspects.detail', ['id' => $suspect->id]) }}" icon="eye"
+                                    label="View" />
+                            </x-dropdown>
                         </div>
                     </li>
                     @empty
