@@ -8,11 +8,12 @@ class Suspect extends Model
 {
     protected $fillable = [
         'offence_category_id',
+        'suspect_status_id',
         'user_id',
         'fname',
         'mname',
         'lname',
-        'email',
+        // 'email',
         'phone',
         'state',
         'lga',
@@ -36,12 +37,12 @@ class Suspect extends Model
     protected function casts()
     {
         return [
-            'dob' => 'date',
-            'arrested_at' => 'date',
-            'detailed_at' => 'date',
-            'released_at' => 'date',
-            'search_warrant' => 'bool',
-            'arrest_warrant' => 'bool',
+            'dob' => 'datetime',
+            'arrested_at' => 'datetime',
+            'detailed_at' => 'datetime',
+            'released_at' => 'datetime',
+            'search_warrant' => 'boolean',
+            'arrest_warrant' => 'boolean',
         ];
     }
 
@@ -55,9 +56,9 @@ class Suspect extends Model
         return $this->belongsToMany(Complaint::class);
     }
 
-    public function image()
+    public function images()
     {
-        return $this->morphOne(File::class, 'file');
+        return $this->morphMany(File::class, 'file');
     }
 
     public function offenceCategory()
@@ -68,5 +69,10 @@ class Suspect extends Model
     public function surety()
     {
         return $this->hasOne(Surety::class);
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(SuspectStatus::class, 'suspect_status_id');
     }
 }

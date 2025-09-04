@@ -145,7 +145,26 @@
                         </path>
                     </svg></button>
             </li>
-            <li><button x-on:click="isOpen = ! isOpen" class="flex gap-2 md:pr-4 items-center cursor-pointer"
+            {{-- <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition x-trap="openedWithKeyboard"
+                x-on:click.outside="isOpen = false, openedWithKeyboard = false"
+                x-on:keydown.down.prevent="$focus.wrap().next()" x-on:keydown.up.prevent="$focus.wrap().previous()"
+                class="bg-white z-10 mt-4 p-2 flex flex-col gap-2 border border-gray-300 shadow right-0" tabindex="0"
+                aria-labelledby="headlessui-menu-button-:r12:" role="menu" data-headlessui-state="open" data-open=""
+                style="position: absolute; left: 881px; top: 64px; --button-width: 164.78125px; overflow: auto; max-width: 1115px; max-height: min(var(--anchor-max-height, 100vh), 551px);">
+                <a class="hover:bg-blue-100 flex items-center gap-5 w-52 pl-6 py-2" id="headlessui-menu-item-:r1o:"
+                    role="menuitem" tabindex="-1" data-headlessui-state="" wire:navigate
+                    href="{{ route('profile') }}"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"
+                        class="h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z">
+                        </path>
+                    </svg> Profile</a>
+                <livewire:app.action.logout />
+            </div> --}}
+            <li x-data="{ isOpen: false, openedWithKeyboard: false }" class="relative"
+                x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
+                <button x-on:click="isOpen = ! isOpen" class="flex gap-2 md:pr-4 items-center cursor-pointer"
                     type="button" aria-haspopup="menu" aria-expanded="false">
                     <div
                         class="h-10 aspect-square rounded-full bg-blue-950 text-blue-200 flex justify-center items-center">
@@ -166,24 +185,23 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5">
                         </path>
                     </svg>
-                </button></li>
-            <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition x-trap="openedWithKeyboard"
-                x-on:click.outside="isOpen = false, openedWithKeyboard = false"
-                x-on:keydown.down.prevent="$focus.wrap().next()" x-on:keydown.up.prevent="$focus.wrap().previous()"
-                class="bg-white z-10 mt-4 p-2 flex flex-col gap-2 border border-gray-300 shadow -ml-6" tabindex="0"
-                aria-labelledby="headlessui-menu-button-:r12:" role="menu" data-headlessui-state="open" data-open=""
-                style="position: absolute; left: 881px; top: 64px; --button-width: 164.78125px; overflow: auto; max-width: 1115px; max-height: min(var(--anchor-max-height, 100vh), 551px);">
-                <a class="hover:bg-blue-100 flex items-center gap-5 w-52 pl-6 py-2" id="headlessui-menu-item-:r1o:"
-                    role="menuitem" tabindex="-1" data-headlessui-state="" wire:navigate
-                    href="{{ route('profile') }}"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"
-                        class="h-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z">
-                        </path>
-                    </svg> Profile</a>
-                <livewire:app.action.logout />
-            </div>
+                </button>
+                <!-- Dropdown Menu -->
+                <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition x-trap="openedWithKeyboard"
+                    x-on:click.outside="isOpen = false, openedWithKeyboard = false"
+                    x-on:keydown.down.prevent="$focus.wrap().next()" x-on:keydown.up.prevent="$focus.wrap().previous()"
+                    class="absolute top-16 right-0 flex w-max sm:min-w-52 flex-col overflow-hidden rounded-lg border border-slate-300 bg-white py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                    role="menu">
+                    <button wire:navigate href="{{ route('profile') }}"
+                        class="bg-white flex items-center space-x-3 border-b border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/10 dark:focus-visible:text-white"
+                        role="menuitem">
+                        <x-icon name='user' size="16" />
+                        <span>Profile</span>
+                    </button>
+                    <livewire:app.action.logout />
+
+                </div>
+                </>
         </ul>
     </div>
     <livewire:app.notifications />

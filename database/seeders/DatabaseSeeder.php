@@ -8,6 +8,8 @@ use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\HistoryCategory;
 use App\Models\Offence;
+use App\Models\OffenceCategory;
+use App\Models\SuspectStatus;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -18,6 +20,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (SuspectStatus::count() === 0) {
+            collect(json_decode(file_get_contents(database_path('seeders/json/suspect_statuses.json')), associative: true))
+                ->each(function ($status) {
+                    $status = new SuspectStatus($status);
+                    $status->save();
+                });
+        }
         if (Offence::count() === 0) {
             collect(json_decode(file_get_contents(database_path('seeders/json/offences.json')), associative: true))
                 ->each(function (array $offence) {
@@ -31,6 +40,18 @@ class DatabaseSeeder extends Seeder
                     $status = new ComplaintStatus($status);
                     $status->save();
                 });
+        }
+        if (OffenceCategory::count() === 0) {
+            collect([
+                'Simple Offence',
+                'Misdemeanor',
+                'Felony',
+            ])->each(function ($category) {
+                $category = new OffenceCategory([
+                    'name' => $category,
+                ]);
+                $category->save();
+            });
         }
         if (HistoryCategory::count() === 0) {
             collect([

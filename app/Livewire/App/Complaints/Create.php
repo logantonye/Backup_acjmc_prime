@@ -4,6 +4,9 @@ namespace App\Livewire\App\Complaints;
 
 use App\Models\Complaint;
 use App\Models\ComplaintStatus;
+use App\Models\Officer;
+use App\Models\Suspect;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
@@ -14,6 +17,8 @@ use Livewire\WithFileUploads;
 class Create extends Component
 {
     use WithFileUploads;
+
+    public array $suspects = [];
 
     public string $crime_registration_number = '';
 
@@ -49,9 +54,17 @@ class Create extends Component
 
     public $witnesses;
 
-    public $suspects;
-
     public $files;
+
+    #[On('suspects-selected')]
+    public function handleSelectedSuspects($suspects)
+    {
+        Suspect::query()
+            ->findMany($suspects)
+            ->each(function ($suspect) {
+                $this->suspects[$suspect->id] = $suspect->toArray();
+            });
+    }
 
     #[On('new_victim_added')]
     public function addVictim($victim)
@@ -65,7 +78,7 @@ class Create extends Component
         $this->witnesses[$witness['id']] = $witness;
     }
 
-    #[On(['new_suspect_added', 'suspect_selected'])]
+    #[On(['new_suspect_added'])]
     public function addSuspect($suspect)
     {
         $this->suspects[$suspect['id']] = $suspect;
@@ -101,7 +114,8 @@ class Create extends Component
     {
         $this->validate();
         $complaint = Complaint::query()->create([
-            'user_id' => Auth::id(),
+            'complaint_id' => Auth::id(),
+            'complaint_type' => User::class,
             'complaint_status_id' => $this->case_status,
             'crime_number' => $this->crime_registration_number,
             'title' => $this->title,
@@ -126,7 +140,13 @@ class Create extends Component
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
         if ($this->officers) {
-            $complaint->officers()->attach($this->officers);
+            $officers =  collect($this->officers)->map(function (string $officer) {
+                return Officer::query()->create([
+                    'user_id' => Auth::id(),
+                    'name' => $officer,
+                ]);
+            });
+            $complaint->officers()->attach($officers->pluck('id')->toArray());
         }
         if ($this->files) {
             $complaint->files()->createMany(collect($this->files)->map(fn($file) => [

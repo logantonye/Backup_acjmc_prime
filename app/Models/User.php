@@ -69,7 +69,7 @@ class User extends Authenticatable
 
     public function complaints()
     {
-        return $this->hasMany(Complaint::class);
+        return $this->morphMany(Complaint::class, 'complaint');
     }
 
     public function suspects()

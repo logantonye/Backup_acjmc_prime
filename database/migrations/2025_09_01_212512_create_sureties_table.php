@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->integer('suspect_id');
             $table->string('name');
-            $table->string('gender');
-            $table->string('nationality');
-            $table->string('state');
-            $table->string('lga');
+            $table->string('gender')->nullable();
+            $table->string('nationality')->nullable();
+            $table->string('state')->nullable();
+            $table->string('lga')->nullable();
             $table->date('dob')->nullable();
             $table->string('occupation')->nullable();
             $table->date('bailed_at')->nullable();

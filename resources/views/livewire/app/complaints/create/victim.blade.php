@@ -1,4 +1,4 @@
-<div>
+<div class="max-w-4xl w-full bg-white max-h-[95%] min-h-[40%]">
     <div class="w-full bg-white">
         <div class="flex justify-between border-b-2 border-gray-300 p-4">
             <h3>Victim(s) / Complainant(s) Details</h3>
@@ -34,10 +34,7 @@
                 <x-select wire:model='state' name="stateOfOrigin" placeholder='Select state' :options="$this->states" />
             </div>
             <div class="flex flex-col gap-2"><label for="nationality">Nationality</label>
-                <x-select wire:model='nationality' name="nationality" placeholder="Select nationality">
-                    <x-select.option value="Nigerian">Nigerian</x-select.option>
-                    <x-select.option value="Other">Other</x-select.option>
-                </x-select>
+                <x-forms.nationality-input name="nationality" />
             </div>
             <div class="flex flex-col gap-2"><label>Gender *</label>
                 <x-select wire:model='gender' name="gender" required="" placeholder="Select gender">

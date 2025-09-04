@@ -1,4 +1,4 @@
-<div x-data="{modalIsOpen: false, step: 1, witness: false, suspect: false}">
+<div x-data="{modalIsOpen: false, step: 1, witness: false, suspect: false, suspectSelect: false}">
     <div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
         <div class="bg-white shadow col-spn-2 h-max">
             <div class="border-b-2 border-gray-300 p-4 flex justify-between items-center">
@@ -98,16 +98,9 @@
             <div x-cloak x-show="step == 2" class="p-4 md:grid flex flex-col grid-cols-2 gap-4">
                 <div class="border-r-2 pr-4 flex gap-4 flex-col"><input wire:model='department_assigned' type="text"
                         placeholder="Department Assigned to" class="p-2 border rounded">
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-wrap gap-2"></div>
-                        <x-select wire:model="officers" label="Investigating Police Officer/Teams Name"
-                            placeholder="Select or Add Investigation Officer" :async-data="route('api.officers')"
-                            option-label="name" option-value="id" multiselect>
-                            <x-slot name="afterOptions" class="flex justify-center p-2">
-                                <livewire:app.complaints.create.officer />
-                            </x-slot>
-                        </x-select>
-                    </div>
+                    <x-forms.multi-text-area :name="'officers'" placeholder="Investigating Police Officer/Teams Name"
+                        button="Add Officer/Team" />
+
                     @if ($files)
                     @foreach ($files as $key => $file)
                     <div wire:key='{{ $key }}' class="flex justify-between items-center bg-gray-100 p-2 rounded mb-2">
@@ -186,17 +179,37 @@
             </div>
             {{-- End Step 2 --}}
             {{-- Step 3 --}}
-            <div x-cloak x-show="step == 3" class="p-4 md:grid flex flex-col grid-cols-2 gap-4"
-                enctype="multipart/form-data">
+            <div x-cloak x-show="step == 3" class="p-4 md:grid flex flex-col grid-cols-2 gap-4">
                 <div class="border-r-2 pr-4 flex gap-4 flex-col">
-                    <div class="flex flex-col gap-2 relative">Link Suspect(s) (Optional)<div
-                            class="border-dashed border grid grid-cols-4 gap-4 p-4 text-gray-400 relative">
-                            <div class="col-span-4 text-sm text-gray-500 mb-2">Linked Suspects: 0</div>
+                    <div x-data="{suspects: @js($suspects)}" class="flex flex-col gap-2 relative">Link Suspect(s)
+                        (Optional)<div class="border-dashed border gap-4 p-4 text-gray-400 relative">
+                            <div class="col-span-4 text-sm text-gray-500 mb-2">
+                                Linked Suspects: {{ count($suspects) }}
+                            </div>
+                            <div class="flex flex-col space-y-3 mb-2">
+                                @foreach ($suspects as $key => $susp)
+                                <div
+                                    class="cursor-pointer p-3 rounded-lg border transition-all duration-200 bg-blue-950 text-white border-blue-950">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center justify-between gap-3 w-full">
+                                            <p class="font-medium leading-tight">
+                                                {{ $susp['fname'] }} {{ $susp['mname'] }} {{ $susp['lname'] }}
+                                            </p>
+                                            <button wire:click='removeSuspect({{ $key }})' wire:loading.attr='disabled'
+                                                wire:loading.class='animate-pulse'
+                                                class="w-5 h-5 rounded border cursor-pointer flex items-center justify-center transition-colors border-white bg-white">
+                                                <x-icon name='x-mark' class="h-4 w-4 text-blue-950" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
                             <div x-data="{ isOpen: false, openedWithKeyboard: false }" class="relative"
                                 x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
                                 <!-- Toggle Button -->
                                 <button type="button" x-on:click="isOpen = ! isOpen"
-                                    class="inline-flex w-max sm:min-w-sm items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-slate-100 px-16 py-10 text-sm font-medium tracking-wide transition hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:focus-visible:outline-slate-300"
+                                    class="inline-flex w-max sm:min-w-sm items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-16 py-10 text-sm font-medium tracking-wide transition hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:focus-visible:outline-slate-300"
                                     aria-haspopup="true" x-on:keydown.space.prevent="openedWithKeyboard = true"
                                     x-on:keydown.enter.prevent="openedWithKeyboard = true"
                                     x-on:keydown.down.prevent="openedWithKeyboard = true"
@@ -211,16 +224,16 @@
                                     x-on:click.outside="isOpen = false, openedWithKeyboard = false"
                                     x-on:keydown.down.prevent="$focus.wrap().next()"
                                     x-on:keydown.up.prevent="$focus.wrap().previous()"
-                                    class="absolute top-26 left-0 flex w-max sm:min-w-sm flex-col overflow-hidden rounded-lg border border-slate-300 bg-slate-100 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                                    class="absolute top-26 left-0 flex w-max sm:min-w-sm flex-col overflow-hidden rounded-lg border border-slate-300 bg-white py-1.5 dark:border-slate-700 dark:bg-slate-800"
                                     role="menu">
                                     <button x-on:click="suspect = true"
-                                        class="bg-slate-100 flex items-center space-x-3 border-b border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-100/5 dark:hover:text-white dark:focus-visible:bg-slate-100/10 dark:focus-visible:text-white"
+                                        class="bg-white flex items-center space-x-3 border-b border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/10 dark:focus-visible:text-white"
                                         role="menuitem">
                                         <x-icon name='user-plus' size="16" />
                                         <span>Create new Suspect</span>
                                     </button>
-                                    <button
-                                        class="bg-slate-100 flex items-center space-x-3 border-t border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-100/5 dark:hover:text-white dark:focus-visible:bg-slate-100/10 dark:focus-visible:text-white"
+                                    <button x-on:click="suspectSelect = true"
+                                        class="bg-white flex items-center space-x-3 border-t border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/10 dark:focus-visible:text-white"
                                         role="menuitem">
                                         <x-icon name='link' size="16" />
                                         <span>Link Existing Suspect</span>
@@ -340,6 +353,13 @@
             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
             role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.suspect />
+        </div>
+
+        <div x-cloak x-show="suspectSelect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspectSelect"
+            x-on:keydown.esc.window="suspectSelect = false" x-on:click.self="suspectSelect = false"
+            class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+            role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+            <livewire:app.complaints.create.suspects />
         </div>
 
     </div>

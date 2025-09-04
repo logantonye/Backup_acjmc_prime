@@ -1,0 +1,158 @@
+<div x-data="{
+    selections: [],
+    suspects: [],
+    isSelected(suspectId) {
+        return this.selections.includes(suspectId.toString())
+    },
+    toggleSelection(suspectId) {
+        suspectId = suspectId.toString()
+        const index = this.selections.indexOf(suspectId)
+        if (index === -1) {
+            this.selections.push(suspectId)
+        } else {
+            this.selections.splice(index, 1)
+        }
+        $wire.set('selected', this.selections)
+    },
+    updateSelection(values){
+    this.selections = $wire.get('selected')
+    },
+    updateSuspects(){
+    this.suspects = @js($suspects);
+    }
+}" x-init="updateSuspects()" class="h-full w-full relative bg-white">
+    <div x-on:selection-updated.window="updateSelection($wire.get('selected')), updateSuspects()"
+        class="flex flex-col h-full pb-16 gap-4 border-b-2 p-4">
+        <div class="flex justify-between items-center">
+            <h3 class="text-lg font-semibold">Link Suspect(s) (Optional)</h3>
+            <div class="flex gap-6">
+                <button type="button" x-on:click="suspectSelect = false" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+                        data-slot="icon" class="h-6 w-6">
+                        <path fill-rule="evenodd"
+                            d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="inline-flex rounded-lg border border-gray-200 bg-white p-1">
+            <button wire:click="toggleFilter('all')" type="button"
+                @class([ 'inline-block rounded-md px-4 py-2 text-sm font-medium transition-all'
+                , 'bg-blue-950 text-white shadow'=> $filter === 'all',
+                'text-gray-500 hover:bg-gray-100' => $filter !== 'all',
+                ])
+                >
+                All
+            </button>
+
+            <button wire:click="toggleFilter('with_warrant')" type="button"
+                @class([ 'inline-block rounded-md px-4 py-2 text-sm font-medium transition-all'
+                , 'bg-blue-950 text-white shadow'=> $filter === 'with_warrant',
+                'text-gray-500 hover:bg-gray-100' => $filter !== 'with_warrant',
+                ])
+                >
+                With Warrant
+            </button>
+
+            <button wire:click="toggleFilter('without_warrant')" type="button"
+                @class([ 'inline-block rounded-md px-4 py-2 text-sm font-medium transition-all'
+                , 'bg-blue-950 text-white shadow'=> $filter === 'without_warrant',
+                'text-gray-500 hover:bg-gray-100' => $filter !== 'without_warrant',
+                ])
+                >
+                Without Warrant
+            </button>
+        </div>
+        <div class="relative w-full">
+            <input type="text" wire:model.live.debounce.300ms="search"
+                class="w-full border-2 rounded-md pl-4 pr-10 py-2" placeholder="Search ...">
+            <div class="absolute right-3 top-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+                    data-slot="icon" class="h-5 w-5 text-gray-400">
+                    <path fill-rule="evenodd"
+                        d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z"
+                        clip-rule="evenodd"></path>
+                </svg>
+            </div>
+
+            <div x-data="{ showFilters: window.innerWidth >= 768 }" class="relative">
+                <button type="button" @click="showFilters = !showFilters"
+                    class="w-full flex justify-center md:hidden bg-zinc-200 p-2 mt-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                        :class="{ 'rotate-180': showFilters }" class="h-6 transition-transform">
+                        <path fill-rule="evenodd"
+                            d="M11.47 13.28a.75.75 0 0 0 1.06 0l7.5-7.5a.75.75 0 0 0-1.06-1.06L12 11.69 5.03 4.72a.75.75 0 0 0-1.06 1.06l7.5 7.5Z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+
+                <div x-show="showFilters" x-transition
+                    class="flex flex-col md:flex-row gap-4 mt-2 md:mt-4 md:items-end">
+                    <div class="flex-col">
+                        <label for="startDate" class="text-xs">Start Date</label>
+                        <input type="date" id="startDate" wire:model.live="startDate" class="border-2 p-2">
+                    </div>
+                    <div class="flex-col">
+                        <label for="endDate" class="text-xs">End Date</label>
+                        <input type="date" id="endDate" wire:model.live="endDate" class="border-2 p-2">
+                    </div>
+                    <button type="button" wire:click="resetFilters" class="py-2 px-4 rounded bg-blue-950 text-white">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-4 justify-end">
+            <button type="button" x-on:click="$wire.selectAll()" class="text-xs font-semibold text-blue-950">
+                Select All
+            </button>
+            <button type="button" x-on:click="$wire.unselectAll()" class="text-xs font-semibold text-blue-950">
+                Unselect All
+            </button>
+        </div>
+
+        <div class="h-full overflow-y-auto px-4">
+            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <template x-for="suspect in suspects" :key="suspect.id">
+                    <li x-on:click="toggleSelection(suspect.id)"
+                        class="cursor-pointer p-3 rounded-lg border transition-all duration-200"
+                        :class="isSelected(suspect.id) ? 'bg-blue-950 text-white border-blue-950' : 'bg-white hover:bg-gray-50 border-gray-200'">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded border flex items-center justify-center transition-colors"
+                                    :class="isSelected(suspect.id) ? 'border-white bg-white' : 'border-gray-300'">
+                                    <svg x-show="isSelected(suspect.id)" xmlns="http://www.w3.org/2000/svg"
+                                        class="h-4 w-4 text-blue-950" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-medium leading-tight"
+                                        x-text="suspect.fname + ' ' + (suspect.mname || '') + ' ' + suspect.lname"></p>
+                                </div>
+                            </div>
+                            <div x-show="suspect.arrest_warrant" class="flex-shrink-0">
+                                <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+                                    :class="isSelected(suspect.id) ? 'bg-white text-blue-950' : 'bg-green-100 text-green-700'">
+                                    Warrant
+                                </span>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+        <div class="absolute bottom-4 right-4 w-full flex gap-4 justify-end">
+            <button type="button" wire:click="done" x-on:click="suspectSelect = false" wire:loading.attr="disabled"
+                @class([ 'py-2 px-4 rounded bg-blue-950 text-white md:w-1/3'
+                , 'disabled:bg-zinc-300 disabled:text-zinc-500' , ]) {{ empty($selected) ? 'disabled' : '' }}>
+                <span wire:loading.remove>Done</span>
+                <span wire:loading>Processing...</span>
+            </button>
+        </div>
+    </div>
+</div>

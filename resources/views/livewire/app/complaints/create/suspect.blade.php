@@ -1,5 +1,23 @@
-<div x-data="{levelStep: 1}" class="max-w-4xl w-full bg-white max-h-[95%] min-h-[40%] overflow-y-auto">
-    <div class="grid grid-cols-3 border-b-2 p-4 sticky top-0 bg-white">
+<div x-data="{
+    levelStep: 1,
+    statesData: @js($this->states),
+    states() { return this.statesData.map(state => state.state) },
+    selectedState: '',
+    selectedSuretyState: '',
+    lgas: [],
+    suretyLgas: [],
+    updateLgas() {
+        this.lgas = this.statesData.find(s => s.state === this.selectedState)?.lgas || [];
+        $wire.set('state', this.selectedState);
+        $wire.set('lga', '');
+    },
+    updateSuretyLgas() {
+        this.suretyLgas = this.statesData.find(s => s.state === this.selectedSuretyState)?.lgas || [];
+        $wire.set('surety_state', this.selectedSuretyState);
+        $wire.set('surety_lga', '');
+    }
+}" class="max-w-4xl w-full bg-white max-h-[95%] min-h-[40%] overflow-y-auto">
+    <div class="grid grid-cols-3 z-10 border-b-2 border-gray-300 p-4 sticky top-0 bg-white">
         <h3>Suspect Info</h3>
         <div class="flex justify-center items-center gap-2">
             <template x-for="i in 4" :key="i">
@@ -45,17 +63,27 @@
                 class="text-xs text-red-500">Leave blank if not applicable</span>
         </div>
         <hr class="col-span-2">
-        <div class="flex flex-col gap-2"><label for="">State of Origin</label>
-            <x-select wire:model.live='state' placeholder='Select state' :options="$this->states" />
+        <div class="flex flex-col gap-2">
+            <label for="">State of Origin</label>
+            <select x-model="selectedState" @change="updateLgas()"
+                class="px-3 py-2 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
+                <option value="">Select state</option>
+                <template x-for="state in states()" :key="state">
+                    <option :value="state" x-text="state"></option>
+                </template>
+            </select>
         </div>
-        <div class="flex flex-col gap-2"><label for="">Local Government Area (L.G.A)</label>
-            <x-select wire:model='lga' placeholder='Select Local Government' :options="$local_governments" />
+        <div class="flex flex-col gap-2">
+            <label for="">Local Government Area (L.G.A)</label>
+            <select wire:model="lga" class="px-3 py-2 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
+                <option value="">Select Local Government</option>
+                <template x-for="lga in lgas" :key="lga">
+                    <option :value="lga" x-text="lga"></option>
+                </template>
+            </select>
         </div>
         <div class="flex flex-col gap-2"><label for="nationality">Nationality</label>
-            <x-select wire:model='nationality' name="nationality" placeholder="Select nationality">
-                <x-select.option value="Nigerian">Nigerian</x-select.option>
-                <x-select.option value="Other">Other</x-select.option>
-            </x-select>
+            <x-forms.nationality-input name="nationality" />
         </div>
         <div class="flex flex-col gap-2"><label for="">Gender</label>
             <x-select wire:model='gender' name="gender" required="" placeholder="Select gender">
@@ -65,30 +93,50 @@
             </x-select>
         </div>
         <div class="flex flex-col gap-2"><label>Date of Birth</label>
-            <input type="date" required="" max="{{ now()->toDateString() }}" value="">
+            <input wire:model='date_of_birth' type="date" required="" max="{{ now()->toDateString() }}" value="">
         </div>
         <div class="flex flex-col gap-2"><label>Date of Suspect Creation</label>
-            <input type="date" required="" max="{{ now()->toDateString() }}" value="">
+            <input wire:model='date_of_creation' type="date" required="" max="{{ now()->toDateString() }}" value="">
         </div>
         <div class="flex flex-col gap-2"><label>Occupation</label>
-            <input type="text" value="">
+            <input wire:model='occupation' type="text" value="">
         </div>
         <div class="flex flex-col gap-2"><label>Date of Arrest</label>
-            <input type="date" value="">
+            <input wire:model='date_of_arrest' type="date" value="">
         </div>
         <div class="flex flex-col gap-2"><label>Location of Arrest</label>
-            <input type="text" placeholder="Input Location Of Arrest" value="">
+            <input wire:model='location_of_arrest' type="text" placeholder="Input Location Of Arrest" value="">
         </div>
         <div class="flex flex-col items-center">
-            <div class="file border-dashed flex flex-col justify-center items-center gap-4 text-gray-400 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+            <div class="file border-dashed flex flex-col justify-center items-center gap-4 text-gray-400 relative"><svg
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
                     data-slot="icon" class="h-10">
                     <path fill-rule="evenodd"
                         d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
                         clip-rule="evenodd"></path>
                 </svg>
-                <p class="text-center text-sm">Passport of Suspect</p><input wire:model='passport' type="file"
-                    class="h-full w-full opacity-0 absolute" multiple="" accept="image/*">
+                <p class="text-center text-sm">Passport of Suspect</p>
+                <input wire:model='passports' type="file" class="h-full w-full opacity-0 absolute" multiple=""
+                    accept="image/*">
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 mt-4">
+                @if ($passports)
+                @foreach ($passports as $key => $passport)
+                <div class="relative">
+                    <img src="{{ $passport->temporaryUrl() }}" alt="Uploaded Image 1"
+                        class="w-32 h-32 object-cover border">
+                    <button wire:click='removePassport({{ $key }})'
+                        class="absolute top-0 right-0 p-1 bg-red-500 text-white rounded-full hover:bg-red-700"><svg
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true" data-slot="icon" class="h-4 w-4">
+                            <path fill-rule="evenodd"
+                                d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+                @endforeach
+                @endif
             </div><span class="text-xs text-red-500">Leave blank if not applicable</span>
         </div>
         <button type="button" x-on:click="levelStep = 2"
@@ -101,24 +149,32 @@
     {{-- Level 2 --}}
     <div x-cloak x-show="levelStep == 2">
         <form class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
-            <div class="flex flex-col gap-2"><label>Date of Detention</label><input type="date"
-                    placeholder="Date of Detention" max="2025-09-02" value=""></div>
-            <div class="flex flex-col gap-2"><label>Date of Release</label><input type="date"
-                    placeholder="Date of Release" max="2025-09-02" value=""></div>
-            <div class="flex flex-col gap-2"><label>Duration Of Detention</label><input type="text" readonly=""
-                    class="bg-gray-100" value=""></div><input type="text" placeholder="Religion" class="mt-auto"
-                value=""><input type="text" placeholder="Tribe" class="mt-auto" value="">
+            <div class="flex flex-col gap-2"><label>Date of Detention</label>
+                <input wire:model='date_of_detention' type="date" placeholder="Date of Detention"
+                    max="{{ now()->toDateString() }}" value="">
+            </div>
+            <div class="flex flex-col gap-2"><label>Date of Release</label>
+                <input wire:model='date_of_release' type="date" placeholder="Date of Release"
+                    max="{{ now()->toDateString() }}" value="">
+            </div>
+            <div class="flex flex-col gap-2"><label>Duration Of Detention</label>
+                <input wire:model='duration_of_detention' type="text" readonly="" class="bg-gray-100" value="">
+            </div>
+            <input wire:model='religion' type="text" placeholder="Religion" class="mt-auto" value="">
+            <input wire:model='tribe' type="text" placeholder="Tribe" class="mt-auto" value="">
             <div class="inline-block mr-4">
                 <div class="flex flex-col gap-2"><label for="category" class="font-semibold text-gray-700">Select
                         Offence
                         Categories</label>
-                    <div class="space-y-2 mt-2"><select
-                            class="px-3 py-1 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    <div class="space-y-2 mt-2">
+                        <select wire:model='offence_category'
+                            class="px-3 py-2 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
                             <option value="">Select Category</option>
-                            <option value="Simple Offence">Simple Offence</option>
-                            <option value="Misdemeanour">Misdemeanour</option>
-                            <option value="Felony">Felony</option>
-                        </select></div>
+                            @foreach ($this->offence_categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     <div class="mt-4 flex flex-wrap gap-2"></div>
                 </div>
             </div><button x-on:click="levelStep = 3" type="button" class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2
@@ -130,44 +186,30 @@
 
     {{-- Level 3 --}}
     <div x-cloak x-show="levelStep == 3" class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
-        <div style="margin-bottom: 15px;">
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;"></div>
-            <div class="flex flex-col gap-2">
-                <div class="relative"><input placeholder="List items, weapons, or instruments recovered" value=""
-                        style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgb(206, 212, 218); font-size: 14px; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px;"><button
-                        type="button" class="text-blue-900 font-semibold absolute bottom-2 right-2">Add</button></div>
-                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+        <x-forms.multi-input :name="'items'" placeholder="List items, weapons, or instruments recovered"
+            under="Leave blank if not applicable" />
+        <x-forms.multi-input :name="'exhibits'" placeholder="List exhibits recovered"
+            under="Leave blank if not applicable" />
+        <div class="inline-block">
+            <div class="flex flex-col gap-2"><label for="status">Status of Suspect</label>
+                <select wire:model='status' class="disabled:bg-gray-300">
+                    <option value="">Select Status of Suspect</option>
+                    @foreach ($this->statuses as $st)
+                    <option value="{{ $st->id }}">{{ $st->name }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
-        <div style="margin-bottom: 15px;">
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;"></div>
-            <div class="relative"><input placeholder="List exhibits recovered" value=""
-                    style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgb(206, 212, 218); font-size: 14px; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px;"><button
-                    type="button" class="text-blue-900 font-semibold absolute bottom-2 right-2">Add</button></div><span
-                class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
-        <div class="inline-block">
-            <div class="flex flex-col gap-2"><label for="status">Status of Suspect</label><select
-                    class="disabled:bg-gray-300">
-                    <option value="">Select Status of Suspect</option>
-                    <option value="In Detention">In Detention</option>
-                    <option value="Free">Free</option>
-                    <option value="Released On Bail">Released On Bail</option>
-                    <option value="Transferred to Other Division">Transferred to Other Division</option>
-                    <option value="Charged To Court">Charged To Court</option>
-                    <option value="Arrest Has Been Made">Arrest Has Been Made</option>
-                </select></div>
-        </div><input type="text" placeholder="Name Of Officer Arresting Suspect" class="mt-auto" value="">
+        <input wire:model='arresting_officer' type="text" placeholder="Name Of Officer Arresting Suspect"
+            class="mt-auto" value="">
         <button x-on:click="levelStep = 4" type="button" class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2
                                         ">Next</button>
     </div>
     {{-- End Level 3 --}}
 
-
-
     {{-- Level 4 --}}
     <div x-cloak x-show="levelStep == 4">
-        <form class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
+        <div class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
             <h3 class="text-center text-lg font-semibold mb-4">Bail (Surety Information)</h3>
             <div class="flex flex-col gap-2">
                 <input wire:model="surety_name" type="text" placeholder="Surety Name" class="mt-auto" value="">
@@ -182,17 +224,26 @@
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2"><label for="nationality">Surety Nationality</label>
-                <x-select wire:model='surety_nationality' placeholder="Select surety nationality">
-                    <x-select.option value="Nigerian">Nigerian</x-select.option>
-                    <x-select.option value="Other">Other</x-select.option>
-                </x-select>
+                <x-forms.nationality-input name='surety_nationality' />
             </div>
             <div class="flex flex-col gap-2">
-                <x-select wire:model.live='surety_state' placeholder='Select Surety state' :options="$this->states" />
+                <select x-model="selectedSuretyState" @change="updateSuretyLgas()"
+                    class="px-3 py-1 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    <option value="">Select Surety state</option>
+                    <template x-for="state in states()" :key="state">
+                        <option :value="state" x-text="state"></option>
+                    </template>
+                </select>
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2">
-                <x-select wire:model='surety_lga' placeholder='Select Local Government' :options="$s_local_gs" />
+                <select wire:model="surety_lga"
+                    class="px-3 py-2 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    <option value="">Select Local Government</option>
+                    <template x-for="lga in suretyLgas" :key="lga">
+                        <option :value="lga" x-text="lga"></option>
+                    </template>
+                </select>
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2"><label for="">Surety Date Of Birth</label>
@@ -215,10 +266,13 @@
             </div>
             <div class="flex flex-col gap-2"><input wire:model='surety_address' type="text" placeholder="Surety Address"
                     class="mt-auto" value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
-            </div><button type="button" class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2
-
-                                        ">Submit</button>
-        </form>
+            </div>
+            <button wire:click='submit' type="button" wire:loading.class='animate-pulse'
+                class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2">
+                <span wire:loading.remove>Submit</span>
+                <span wire:loading>Processing...</span>
+            </button>
+        </div>
     </div>
     {{-- End level 4 --}}
 </div>

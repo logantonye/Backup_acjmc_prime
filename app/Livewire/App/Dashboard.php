@@ -16,7 +16,7 @@ class Dashboard extends Component
         $this->user = User::query()
             ->with([
                 'complaints' => fn($query) => $query->with(['status'])->limit(10),
-                'suspects' => fn($query) => $query->limit(10),
+                'suspects' => fn($query) => $query->with(['status'])->limit(10),
             ])
             ->withCount([
                 'complaints as open_complaints' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::UNDER_INVESTIGATION->value)
