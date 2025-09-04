@@ -37,10 +37,10 @@ class Suspect extends Model
     protected function casts()
     {
         return [
-            'dob' => 'date',
-            'arrested_at' => 'date',
-            'detailed_at' => 'date',
-            'released_at' => 'date',
+            'dob' => 'datetime',
+            'arrested_at' => 'datetime',
+            'detailed_at' => 'datetime',
+            'released_at' => 'datetime',
             'search_warrant' => 'boolean',
             'arrest_warrant' => 'boolean',
         ];
@@ -73,6 +73,6 @@ class Suspect extends Model
 
     public function status()
     {
-        return $this->belongsTo(SuspectStatus::class);
+        return $this->belongsTo(SuspectStatus::class, 'suspect_status_id');
     }
 }

@@ -8,6 +8,7 @@ use App\Models\Suspect as ModelsSuspect;
 use App\Models\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Computed;
@@ -185,8 +186,8 @@ class Suspect extends Component
             'offence_category' => ['required'],
             'status' => ['required'],
             'passports' => ['nullable'],
-            'passports.*' => ['nullable', 'mimes:image/jpg,image/png,image/jpeg'],
-            'surety_passport' => ['nullable', 'mimes:image/jpg,image/png,image/jpeg'],
+            'passports.*' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
+            'surety_passport' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
             'surety_gender' => [Rule::requiredIf(fn() => $this->surety_name)],
             'surety_state' => [Rule::requiredIf(fn() => $this->surety_name)],
             'surety_nationality' => [Rule::requiredIf(fn() => $this->surety_name)],

@@ -4,6 +4,7 @@ namespace App\Livewire\App\Complaints\Create;
 
 use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Suspects extends Component
@@ -12,7 +13,7 @@ class Suspects extends Component
     public ?string $startDate = null;
     public ?string $endDate = null;
     public string $filter = 'all';
-    public array $selected = [1];
+    public array $selected = [];
 
     public function mount()
     {
@@ -26,21 +27,25 @@ class Suspects extends Component
         $this->endDate = null;
         $this->filter = 'all';
         $this->selected = [];
+        $this->dispatch('selection-updated');
     }
 
     public function selectAll()
     {
         $this->selected = $this->getSuspects()->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $this->dispatch('selection-updated');
     }
 
     public function unselectAll()
     {
         $this->selected = [];
+        $this->dispatch('selection-updated');
     }
 
     public function toggleFilter($filter)
     {
         $this->filter = $filter;
+        $this->dispatch('selection-updated');
     }
 
     public function done()
@@ -51,12 +56,13 @@ class Suspects extends Component
 
         $selectedSuspects = Suspect::whereIn('id', $this->selected)->get();
         $this->dispatch('suspects-selected', suspects: $selectedSuspects);
+        $this->resetFilters();
     }
 
     protected function getSuspects()
     {
         return Suspect::query()
-        ->where('user_id', Auth::id())
+            ->where('user_id', Auth::id())
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('fname', 'like', "%{$this->search}%")

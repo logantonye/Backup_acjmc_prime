@@ -187,7 +187,7 @@
                                 Linked Suspects: {{ count($suspects) }}
                             </div>
                             <div class="flex flex-col space-y-3 mb-2">
-                                @foreach ($suspects as $susp)
+                                @foreach ($suspects as $key => $susp)
                                 <div
                                     class="cursor-pointer p-3 rounded-lg border transition-all duration-200 bg-blue-950 text-white border-blue-950">
                                     <div class="flex items-center justify-between">
@@ -195,15 +195,11 @@
                                             <p class="font-medium leading-tight">
                                                 {{ $susp['fname'] }} {{ $susp['mname'] }} {{ $susp['lname'] }}
                                             </p>
-                                            <div
-                                                class="w-5 h-5 rounded border flex items-center justify-center transition-colors border-white bg-white">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-950"
-                                                    viewBox="0 0 20 20" fill="currentColor">
-                                                    <path fill-rule="evenodd"
-                                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                        clip-rule="evenodd" />
-                                                </svg>
-                                            </div>
+                                            <button wire:click='removeSuspect({{ $key }})' wire:loading.attr='disabled'
+                                                wire:loading.class='animate-pulse'
+                                                class="w-5 h-5 rounded border cursor-pointer flex items-center justify-center transition-colors border-white bg-white">
+                                                <x-icon name='x-mark' class="h-4 w-4 text-blue-950" />
+                                            </button>
                                         </div>
                                     </div>
                                 </div>

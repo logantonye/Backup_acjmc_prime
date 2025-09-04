@@ -9,6 +9,14 @@ use Livewire\Component;
 
 class Complaints extends Component
 {
+    public function mount()
+    {
+        $complaints = Complaint::query()->where('user_id', Auth::id())
+            ->with(['status', 'offences'])->get();
+
+        dd($complaints);
+    }
+
     #[Computed()]
     public function complaints()
     {

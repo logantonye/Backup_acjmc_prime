@@ -6,6 +6,7 @@ use App\Models\Complaint;
 use App\Models\ComplaintStatus;
 use App\Models\Officer;
 use App\Models\Suspect;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
@@ -81,7 +82,6 @@ class Create extends Component
     public function addSuspect($suspect)
     {
         $this->suspects[$suspect['id']] = $suspect;
-        dd($this->suspects);
     }
 
     #[On('new_officer_added')]
@@ -114,7 +114,8 @@ class Create extends Component
     {
         $this->validate();
         $complaint = Complaint::query()->create([
-            'user_id' => Auth::id(),
+            'complaint_id' => Auth::id(),
+            'complaint_type' => User::class,
             'complaint_status_id' => $this->case_status,
             'crime_number' => $this->crime_registration_number,
             'title' => $this->title,

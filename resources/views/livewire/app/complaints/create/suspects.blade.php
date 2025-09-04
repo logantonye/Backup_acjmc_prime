@@ -1,6 +1,6 @@
 <div x-data="{
     selections: [],
-    suspects: @js($suspects),
+    suspects: [],
     isSelected(suspectId) {
         return this.selections.includes(suspectId.toString())
     },
@@ -13,9 +13,16 @@
             this.selections.splice(index, 1)
         }
         $wire.set('selected', this.selections)
+    },
+    updateSelection(values){
+    this.selections = $wire.get('selected')
+    },
+    updateSuspects(){
+    this.suspects = @js($suspects);
     }
-}" class="h-full w-full relative bg-white">
-    <div class="flex flex-col h-full pb-16 gap-4 border-b-2 p-4">
+}" x-init="updateSuspects()" class="h-full w-full relative bg-white">
+    <div x-on:selection-updated.window="updateSelection($wire.get('selected')), updateSuspects()"
+        class="flex flex-col h-full pb-16 gap-4 border-b-2 p-4">
         <div class="flex justify-between items-center">
             <h3 class="text-lg font-semibold">Link Suspect(s) (Optional)</h3>
             <div class="flex gap-6">
@@ -98,10 +105,10 @@
         </div>
 
         <div class="flex gap-4 justify-end">
-            <button type="button" wire:click="selectAll" class="text-xs font-semibold text-blue-950">
+            <button type="button" x-on:click="$wire.selectAll()" class="text-xs font-semibold text-blue-950">
                 Select All
             </button>
-            <button type="button" wire:click="unselectAll" class="text-xs font-semibold text-blue-950">
+            <button type="button" x-on:click="$wire.unselectAll()" class="text-xs font-semibold text-blue-950">
                 Unselect All
             </button>
         </div>
@@ -126,10 +133,6 @@
                                 <div>
                                     <p class="font-medium leading-tight"
                                         x-text="suspect.fname + ' ' + (suspect.mname || '') + ' ' + suspect.lname"></p>
-                                    {{-- <p class="text-xs"
-                                        :class="isSelected(suspect.id) ? 'text-blue-200' : 'text-gray-500'">
-                                        ID: <span x-text="suspect.id"></span>
-                                    </p> --}}
                                 </div>
                             </div>
                             <div x-show="suspect.arrest_warrant" class="flex-shrink-0">
@@ -143,31 +146,6 @@
                 </template>
             </ul>
         </div>
-        {{-- <div class="h-full overflow-y-auto">
-            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 p-2">
-                @forelse($suspects as $suspect)
-                <li x-on:click="addSelection({{ $suspect['id'] }})"
-                    class="relative flex items-center bg-white border rounded-lg p-2 hover:bg-gray-50 transition-colors">
-                    <div class="ml-8 flex-1 truncate">
-                        <p class="font-medium truncate">
-                            {{ $suspect->fname }} {{ $suspect->mname }} {{ $suspect->lname }}
-                        </p>
-                        <p class="text-xs text-gray-500">ID: {{ $suspect->id }}</p>
-                    </div>
-                    @if($suspect->arrest_warrant)
-                    <span
-                        class="ml-2 inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
-                        Warrant
-                    </span>
-                    @endif
-                </li>
-                @empty
-                <li class="col-span-full p-4 text-center text-gray-500 bg-gray-50 rounded-lg">
-                    No suspects found
-                </li>
-                @endforelse
-            </ul>
-        </div> --}}
         <div class="absolute bottom-4 right-4 w-full flex gap-4 justify-end">
             <button type="button" wire:click="done" x-on:click="suspectSelect = false" wire:loading.attr="disabled"
                 @class([ 'py-2 px-4 rounded bg-blue-950 text-white md:w-1/3'

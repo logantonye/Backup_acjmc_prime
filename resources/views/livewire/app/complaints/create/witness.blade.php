@@ -1,4 +1,4 @@
-<div>
+<div class="max-w-4xl w-full bg-white max-h-[95%] min-h-[40%]">
     <div class="w-full bg-white">
         <div class="flex justify-between border-b-2 border-gray-300 p-4">
             <h3>Witness(es) Details</h3>
