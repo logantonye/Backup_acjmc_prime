@@ -150,8 +150,8 @@
             <button type="button" wire:click="done" x-on:click="suspectSelect = false" wire:loading.attr="disabled"
                 @class([ 'py-2 px-4 rounded bg-blue-950 text-white md:w-1/3'
                 , 'disabled:bg-zinc-300 disabled:text-zinc-500' , ]) {{ empty($selected) ? 'disabled' : '' }}>
-                <span wire:loading.remove>Done</span>
-                <span wire:loading>Processing...</span>
+                <span wire:loading.remove wire:target='done'>Done</span>
+                <span wire:loading wire:target='done'>Processing...</span>
             </button>
         </div>
     </div>
