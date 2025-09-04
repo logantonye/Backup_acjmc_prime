@@ -4,14 +4,21 @@ namespace App\Livewire\App;
 
 use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Suspects extends Component
 {
-    public function mount()
+    // public function mount()
+    // {
+    //     $suspects = Suspect::where('user_id', Auth::id())->with(['status'])->get();
+    //     dd($suspects);
+    // }
+
+    #[Computed()]
+    public function suspects()
     {
-        $suspects = Suspect::where('user_id', Auth::id())->with(['status', 'offences'])->get();
-        dd($suspects);
+        return Suspect::where('user_id', Auth::id())->with(['status', 'images'])->get();
     }
 
     public function render()

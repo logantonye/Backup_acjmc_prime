@@ -201,7 +201,7 @@
                     <livewire:app.action.logout />
 
                 </div>
-                </>
+            </li>
         </ul>
     </div>
     <livewire:app.notifications />

@@ -80,8 +80,9 @@
                                 <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date of
                                     Birth
                                 </th>
-                                <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Offence(s)
-                                </th>
+                                {{-- <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">
+                                    Offence(s)
+                                </th> --}}
                                 <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date of
                                     Arrest
                                 </th>
@@ -91,34 +92,42 @@
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-100">
+                            @forelse ($this->suspects as $suspect)
                             <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-3 whitespace-nowrap text-gray-700">1</td>
+                                <td class="px-4 py-3 whitespace-nowrap text-gray-700">{{ $suspect->id }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap"><a
                                         class="h-10 w-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center"
-                                        href="/dashboard/suspects/219"><img
-                                            src="https://api.riversstateacjmc.org/uploads/68a311839cae6_pfp.jpg"
-                                            class="h-full w-full object-cover object-top rounded-full"></a></td>
-                                <td class="px-4 py-3 whitespace-nowrap">Davi</td>
-                                <td class="px-4 py-3 whitespace-nowrap">Dav</td>
-                                <td class="px-4 py-3 whitespace-nowrap">qbq</td>
-                                <td class="px-4 py-3 whitespace-nowrap">Male</td>
-                                <td class="px-4 py-3 whitespace-nowrap">August 17th, 2025 (0 years)</td>
-                                <td class="px-4 py-3 whitespace-nowrap">N/A</td>
-                                <td class="px-4 py-3 whitespace-nowrap">August 21st, 2025</td>
-                                <td class="px-4 py-3 whitespace-nowrap">Released On Bail</td>
-                                <td class="px-4 py-3 whitespace-nowrap"><button
-                                        class="flex gap-2 pr-4 items-center cursor-pointer"
-                                        id="headlessui-menu-button-:r6o:" type="button" aria-haspopup="menu"
-                                        aria-expanded="false" data-headlessui-state=""><svg
-                                            xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-ellipsis-vertical h-6">
-                                            <circle cx="12" cy="12" r="1"></circle>
-                                            <circle cx="12" cy="5" r="1"></circle>
-                                            <circle cx="12" cy="19" r="1"></circle>
-                                        </svg></button></td>
+                                        wire:navigate href="{{ route('suspects.detail', ['id' => $suspect->id]) }}">
+                                        @if ($suspect->images->isNotEmpty())
+                                        <x-avatar md primary :src="$suspect->images->first()->file()" />
+                                        @else
+                                        <x-avatar md :label="$suspect->initials()" />
+                                        @endif</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->fname }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->lname }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->mname }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->gender }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->dob->format('F jS, Y') }}
+                                </td>
+                                {{-- <td class="px-4 py-3 whitespace-nowrap">N/A</td> --}}
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->arrested_at->format('F jS, Y') }}
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->status->name }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                    <x-dropdown>
+                                        <x-slot name="trigger">
+                                            <x-icon name="ellipsis-vertical" size="10" />
+                                        </x-slot>
+                                        <x-dropdown.item wire:navigate
+                                            href="{{ route('suspects.detail', ['id' => $suspect->id]) }}" icon="eye"
+                                            label="View" />
+                                        <x-dropdown.item icon="pencil-square" label="Edit" />
+                                    </x-dropdown>
+                                </td>
                             </tr>
+                            @empty
+
+                            @endforelse
                         </tbody>
                     </table>
                 </div>

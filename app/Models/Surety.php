@@ -22,8 +22,8 @@ class Surety extends Model
     protected function casts()
     {
         return [
-            'dob' => 'date',
-            'bailed_at' => 'date',
+            'dob' => 'datetime',
+            'bailed_at' => 'datetime',
         ];
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 
 class Suspect extends Model
@@ -39,7 +40,7 @@ class Suspect extends Model
         return [
             'dob' => 'datetime',
             'arrested_at' => 'datetime',
-            'detailed_at' => 'datetime',
+            'detained_at' => 'datetime',
             'released_at' => 'datetime',
             'search_warrant' => 'boolean',
             'arrest_warrant' => 'boolean',
@@ -74,5 +75,19 @@ class Suspect extends Model
     public function status()
     {
         return $this->belongsTo(SuspectStatus::class, 'suspect_status_id');
+    }
+
+    public function initials(): string
+    {
+        return collect([
+            $this->fname,
+            $this->lname
+        ])->map(fn($word) => Str::substr($word, 0, 1))
+            ->implode('');
+    }
+
+    public function fullName()
+    {
+        return "{$this->fname} {$this->mname} {$this->lname}";
     }
 }

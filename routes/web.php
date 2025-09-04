@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
+use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\About;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
 use App\Livewire\App\Complaints\Court;
 use App\Livewire\App\Complaints\Create;
 use App\Livewire\App\Complaints\Create\Suspects as CreateSuspects;
+use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
 use App\Livewire\App\Complaints\Opened;
 use App\Livewire\App\Complaints\Transferred;
 use App\Livewire\App\Dashboard;
@@ -17,6 +19,7 @@ use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
 use App\Livewire\App\Search;
 use App\Livewire\App\Suspects;
+use App\Livewire\App\Suspects\Detail;
 use App\Livewire\App\TransferredCases;
 use App\Livewire\Contact;
 use App\Livewire\Login;
@@ -57,6 +60,10 @@ Route::middleware('auth')->prefix('app')->group(function () {
         Route::get('closed', Closed::class)->name('complaints.closed');
         Route::get('court', Court::class)->name('complaints.court');
         Route::get('transferred', Transferred::class)->name('complaints.transferred');
+        Route::get('details/{id}', ComplaintsDetail::class)->name('complaints.detail');
     });
-    Route::get('test', CreateSuspects::class);
+    Route::prefix('suspects')->group(function () {
+        Route::get('details/{id}', Detail::class)->name('suspects.detail');
+        Route::get('pdf/{id}', SuspectController::class)->name('suspect.pdf');
+    });
 });

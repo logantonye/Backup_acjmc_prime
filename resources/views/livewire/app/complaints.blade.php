@@ -11,9 +11,10 @@
                         </div>
                         <div class="flex gap-4 justify-between">
                             <div class="flex gap-4 items-center">
-                                <div class="relative w-full md:w-max"><input type="text"
+                                <div class="relative w-full md:w-max">
+                                    <input type="text"
                                         class="md:w-80 w-full border-2 border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:border-blue-900"
-                                        placeholder="Search Cases..." value="">
+                                        placeholder="Search Complaints..." value="">
                                     <div class="absolute top-0 right-3 h-full flex items-center"><svg
                                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"
@@ -21,7 +22,8 @@
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z">
                                             </path>
-                                        </svg></div>
+                                        </svg>
+                                    </div>
                                 </div>
                                 <div data-headlessui-state=""><button
                                         class="block text-sm/6 font-semibold p-2 rounded-lg border-2 data-active:border-blue-900 hover:border-blue-900 border-gray-300 text-gray-500 data-active:text-blue-900 hover:text-blue-900"

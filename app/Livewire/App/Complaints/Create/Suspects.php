@@ -4,7 +4,6 @@ namespace App\Livewire\App\Complaints\Create;
 
 use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Suspects extends Component

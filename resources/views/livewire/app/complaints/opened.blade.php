@@ -48,7 +48,8 @@
                             </td>
                             <td class="px-6 py-4 text-sm text-gray-700">{{ $complaint->department }}</td>
                             {{-- <td class="px-6 py-4 text-sm text-gray-700">test@test.com</td> --}}
-                            <td class="px-6 py-4 text-sm"><a href="/dashboard/cases/42de4319"
+                            <td class="px-6 py-4 text-sm"><a wire:navigate
+                                    href="{{ route('complaints.detail', ['id' => $complaint->id]) }}"
                                     class="text-blue-600 hover:text-blue-800 flex items-center"><svg
                                         xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
