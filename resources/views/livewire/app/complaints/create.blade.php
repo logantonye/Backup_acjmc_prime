@@ -101,28 +101,8 @@
                     <x-forms.multi-text-area :name="'officers'" placeholder="Investigating Police Officer/Teams Name"
                         button="Add Officer/Team" />
 
-                    @if ($files)
-                    @foreach ($files as $key => $file)
-                    <div wire:key='{{ $key }}' class="flex justify-between items-center bg-gray-100 p-2 rounded mb-2">
-                        <span>{{
-                            $file->getClientOriginalName() }}</span>
-                        <x-button wire:click="removeFile({{ $key }})" label='Remove' spinner="removeFile({{ $key }})"
-                            flat red />
-                    </div>
-                    @endforeach
-                    @endif
-                    <div
-                        class="file border-2 border-dashed p-8 flex flex-col justify-center items-center gap-4 text-gray-400 relative rounded">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" data-slot="icon" class="h-10">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3">
-                            </path>
-                        </svg>
-                        <p class="text-center text-sm">Upload any relevant files or images relating to the case</p>
-                        <input wire:model='files' type="file" class="h-full w-full opacity-0 absolute cursor-pointer"
-                            aria-label="Upload files" accept="image/*,application/pdf" multiple="">
-                    </div>
+                    <x-forms.file-multi-input wire:model="files" removeMethod="removeFile"
+                        label="Upload any relevant files or images relating to the case" />
                 </div>
                 <div class="flex flex-col gap-4">
                     <div class="border-dashed border grid grid-cols-5 gap-4 p-4 text-gray-400 relative"><label
@@ -318,8 +298,8 @@
                     </button>
                     <button wire:click='submit' wire:loading.class='animate-pulse'
                         class="btn2 md:w-full relative p-4 flex items-center justify-center bg-blue-950 text-white">
-                        <span wire:loading.remove>Create</span>
-                        <span wire:loading>Processing...</span>
+                        <span wire:loading.remove wire:target='submit'>Create</span>
+                        <span wire:loading wire:target='submit'>Processing...</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon"
                             class="h-8 absolute right-4 top-4">
                             <path fill-rule="evenodd"
