@@ -95,9 +95,9 @@
         <div class="flex flex-col gap-2"><label>Date of Birth</label>
             <input wire:model='date_of_birth' type="date" required="" max="{{ now()->toDateString() }}" value="">
         </div>
-        <div class="flex flex-col gap-2"><label>Date of Suspect Creation</label>
+        {{-- <div class="flex flex-col gap-2"><label>Date of Suspect Creation</label>
             <input wire:model='date_of_creation' type="date" required="" max="{{ now()->toDateString() }}" value="">
-        </div>
+        </div> --}}
         <div class="flex flex-col gap-2"><label>Occupation</label>
             <input wire:model='occupation' type="text" value="">
         </div>
@@ -107,38 +107,9 @@
         <div class="flex flex-col gap-2"><label>Location of Arrest</label>
             <input wire:model='location_of_arrest' type="text" placeholder="Input Location Of Arrest" value="">
         </div>
-        <div class="flex flex-col items-center">
-            <div class="file border-dashed flex flex-col justify-center items-center gap-4 text-gray-400 relative"><svg
-                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-                    data-slot="icon" class="h-10">
-                    <path fill-rule="evenodd"
-                        d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
-                        clip-rule="evenodd"></path>
-                </svg>
-                <p class="text-center text-sm">Passport of Suspect</p>
-                <input wire:model='passports' type="file" class="h-full w-full opacity-0 absolute" multiple=""
-                    accept="image/*">
-            </div>
-            <div class="flex flex-wrap justify-center gap-4 mt-4">
-                @if ($passports)
-                @foreach ($passports as $key => $passport)
-                <div class="relative">
-                    <img src="{{ $passport->temporaryUrl() }}" alt="Uploaded Image 1"
-                        class="w-32 h-32 object-cover border">
-                    <button wire:click='removePassport({{ $key }})'
-                        class="absolute top-0 right-0 p-1 bg-red-500 text-white rounded-full hover:bg-red-700"><svg
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true" data-slot="icon" class="h-4 w-4">
-                            <path fill-rule="evenodd"
-                                d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
-                                clip-rule="evenodd"></path>
-                        </svg>
-                    </button>
-                </div>
-                @endforeach
-                @endif
-            </div><span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
+        <x-forms.image-multi-input name="passports" label="Passports of Suspect" multiple>
+            <span class="text-xs text-red-500 mt-2">Leave blank if not applicable</span>
+        </x-forms.image-multi-input>
         <button type="button" x-on:click="levelStep = 2"
             class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2">
             Next
@@ -269,8 +240,8 @@
             </div>
             <button wire:click='submit' type="button" wire:loading.class='animate-pulse'
                 class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2">
-                <span wire:loading.remove>Submit</span>
-                <span wire:loading>Processing...</span>
+                <span wire:loading.remove wire:target='submit'>Submit</span>
+                <span wire:loading wire:target='submit'>Processing...</span>
             </button>
         </div>
     </div>

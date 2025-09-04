@@ -4,8 +4,10 @@ namespace App\Livewire\App\Complaints\Create;
 
 use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
+#[On('new_suspect_added')]
 class Suspects extends Component
 {
     public string $search = '';

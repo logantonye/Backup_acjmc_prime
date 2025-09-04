@@ -26,8 +26,8 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->date('dob')->nullable();
             $table->string('nationality')->nullable();
-            $table->boolean('search_warrant')->default(false);
-            $table->boolean('arrest_warrant')->default(false);
+            $table->string('search_warrant')->nullable();
+            $table->string('arrest_warrant')->nullable();
             $table->string('occupation')->nullable();
             $table->date('arrested_at')->nullable();
             $table->date('detained_at')->nullable();

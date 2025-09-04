@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\HistoryCategory;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
+use App\Models\ReportType;
 use App\Models\SuspectStatus;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -20,6 +21,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        if (ReportType::count() === 0) {
+            collect(json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true))
+                ->each(function ($type) {
+                    $report = new ReportType($type);
+                    $report->save();
+                });
+        }
         if (SuspectStatus::count() === 0) {
             collect(json_decode(file_get_contents(database_path('seeders/json/suspect_statuses.json')), associative: true))
                 ->each(function ($status) {

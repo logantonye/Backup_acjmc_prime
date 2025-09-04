@@ -1,20 +1,24 @@
 @props(['name'])
 
 <div x-data="{
-    inputs: [],
-    inputValue: '',
-    addInput() {
-        if (this.inputValue.trim()) {
-            this.inputs.push(this.inputValue.trim())
-            this.inputValue = ''
-            $wire.set('{{ $name }}', this.inputs)
+        inputs: [],
+        inputValue: '',
+        addInput() {
+            if (this.inputValue.trim()) {
+                this.inputs.push(this.inputValue.trim());
+                this.sync();
+                this.inputValue = '';
+            }
+        },
+        removeInput(index) {
+            this.inputs.splice(index, 1);
+            this.sync();
+        },
+        sync() {
+            this.$refs.hidden.value = JSON.stringify(this.inputs);
+            this.$refs.hidden.dispatchEvent(new Event('input'));
         }
-    },
-    removeInput(index) {
-        this.inputs.splice(index, 1)
-        $wire.set('{{ $name }}', this.inputs)
-    }
-}">
+    }">
     <div style="margin-bottom: 15px;">
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
             <template x-for="(input, index) in inputs" :key="index">
@@ -26,6 +30,7 @@
                 </div>
             </template>
         </div>
+
         <div class="flex flex-col gap-2">
             <div class="relative">
                 <input placeholder="{{ $attributes->get('placeholder') }}" x-model="inputValue"
@@ -39,4 +44,7 @@
             @endif
         </div>
     </div>
+
+    <!-- Hidden input bound to Livewire -->
+    <input type="hidden" x-ref="hidden" wire:model="{{ $name }}">
 </div>

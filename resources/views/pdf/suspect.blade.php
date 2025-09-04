@@ -173,7 +173,7 @@
 
     <!-- Fixed Header -->
     <header>
-        Case Report – Suspect: {{ $suspect->fullname() }}
+        Suspect Information: {{ $suspect->fullname() }}
     </header>
 
     <!-- Fixed Footer -->
@@ -301,11 +301,11 @@
                     </div>
                     <div class="row">
                         <div class="cell label">Items Recovered From Suspect</div>
-                        <div class="cell value">{{ implode(', ', json_decode($suspect->items, true)) }}</div>
+                        <div class="cell value">{{ implode(', ', json_decode($suspect->items, true) ?? []) }}</div>
                     </div>
                     <div class="row">
                         <div class="cell label">Exhibits Recovered</div>
-                        <div class="cell value">{{ implode(', ', json_decode($suspect->exhibits, true)) }}</div>
+                        <div class="cell value">{{ implode(', ', json_decode($suspect->exhibits, true) ?? []) }}</div>
                     </div>
                 </div>
             </div>

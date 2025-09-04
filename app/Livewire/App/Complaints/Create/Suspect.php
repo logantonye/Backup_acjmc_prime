@@ -88,7 +88,6 @@ class Suspect extends Component
 
     public $surety_address = null;
 
-    #[Validate(['nullable', 'mines:image/jpg,image/png,image/jpeg'])]
     public $surety_passport;
 
     public function submit()
@@ -180,7 +179,7 @@ class Suspect extends Component
             'state' => ['required'],
             'nationality' => ['required'],
             'date_of_birth' => ['required'],
-            'date_of_creation' => ['required'],
+            // 'date_of_creation' => ['required'],
             'gender' => ['required'],
             'date_of_arrest' => ['required'],
             'offence_category' => ['required'],
