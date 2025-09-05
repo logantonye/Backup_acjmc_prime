@@ -1,0 +1,124 @@
+[
+    {
+        "name": "police",
+        "permissions": [
+            "see stats",
+            "file complaints"
+        ]
+    },
+    {
+        "name": "commissioner",
+        "permissions": [
+            "see stats",
+            "see divisions"
+        ]
+    },
+    {
+        "name": "pod",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "dss",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "efcc",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "ndlea",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "naptip",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "civil",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "ministry",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "dpp",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "chief-judge",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "chief-registrar",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "high-court",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "high-court-division",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "magistrate-court",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "magistrate-court-division",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "custodial",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "non-custodial",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "admin",
+        "permissions": [
+            "see stats"
+        ]
+    },
+    {
+        "name": "ccrr",
+        "permissions": [
+            "see stats"
+        ]
+    }
+]

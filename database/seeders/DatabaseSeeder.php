@@ -12,8 +12,11 @@ use App\Models\HistoryCategory;
 use App\Models\OffenceCategory;
 use App\Models\Profiles\Police;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Profiles\Commissioner;
+
+use Spatie\Permission\Models\Permission;
 
 class DatabaseSeeder extends Seeder
 {
@@ -22,99 +25,147 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (ReportType::count() === 0) {
-            collect(json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true))
-                ->each(function ($type) {
-                    $report = new ReportType($type);
-                    $report->save();
-                });
-        }
         if (SuspectStatus::count() === 0) {
-            collect(json_decode(file_get_contents(database_path('seeders/json/suspect_statuses.json')), associative: true))
-                ->each(function ($status) {
+            $this->command->info('🌱 Seeding suspect statuses....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/suspect_statuses.json')), associative: true),
+                callback: function ($status) {
                     $status = new SuspectStatus($status);
                     $status->save();
-                });
+                }
+            );
+            $this->command->newLine();
         }
         if (Offence::count() === 0) {
-            collect(json_decode(file_get_contents(database_path('seeders/json/offences.json')), associative: true))
-                ->each(function (array $offence) {
+            $this->command->info('🌱 Seeding offences....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/offences.json')), associative: true),
+                callback: function (array $offence) {
                     $offence = new Offence($offence);
                     $offence->save();
-                });
+                }
+            );
+            $this->command->newLine();
         }
         if (ComplaintStatus::count() === 0) {
-            collect(json_decode(file_get_contents(database_path('seeders/json/complaint_statuses.json')), associative: true))
-                ->each(function (array $status) {
+            $this->command->info('Setting complaint statuses....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/complaint_statuses.json')), associative: true),
+                callback: function (array $status) {
                     $status = new ComplaintStatus($status);
                     $status->save();
-                });
+                }
+            );
+            $this->command->newLine();
         }
         if (OffenceCategory::count() === 0) {
-            collect([
-                'Simple Offence',
-                'Misdemeanor',
-                'Felony',
-            ])->each(function ($category) {
-                $category = new OffenceCategory([
-                    'name' => $category,
-                ]);
-                $category->save();
-            });
+            $this->command->info('🌱 Seeding offence categories....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Simple Offence',
+                    'Misdemeanor',
+                    'Felony',
+                ],
+                callback: function ($category) {
+                    $category = new OffenceCategory([
+                        'name' => $category,
+                    ]);
+                    $category->save();
+                }
+            );
+            $this->command->newLine();
         }
         if (HistoryCategory::count() === 0) {
-            collect([
-                'Case Filing',
-                'Case Transfer',
-                'Case Closure',
-            ])->each(function (string $category) {
-                $category = new HistoryCategory([
-                    'name' => $category,
-                ]);
-                $category->save();
-            });
+            $this->command->info('Setting history categories....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Case Filing',
+                    'Case Transfer',
+                    'Case Closure',
+                ],
+                callback: function (string $category) {
+                    $category = new HistoryCategory([
+                        'name' => $category,
+                    ]);
+                    $category->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (Role::count() == 0) {
+            $this->command->info('🌱 Seeding roles and permissions....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
+                callback: function ($role) {
+                    $role = new Role([
+                        'name' => $role['name']
+                    ]);
+                    $role->save();
+                    $permissions = collect($role['permissions'])->map(function ($permission) {
+                        $permission = new Permission([
+                            'name' => $permission,
+                        ]);
+                        $permission->save();
+                        return $permission;
+                    });
+                    $role->syncPermissions($permissions->pluck('name')->toArray());
+                }
+            );
+            $this->command->newLine();
         }
         if (User::count() === 0) {
             // $courts = collect(json_decode(file_get_contents(database_path('seeders/json/high_courts.json')), associative: true));
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
-            $collection->filter(fn($user) => $user['role'] === 'police')->each(function (array $user) {
-                $profile = new Police([
-                    'fname' => $user['fname'],
-                    'lname' => $user['lname'],
-                    'phone' => $user['phone'],
-                    'id_number' => $user['id_number'],
-                    'location' => $user['location'],
-                ]);
-                $profile->save();
-                $user = new User([
-                    'email' => $user['email'],
-                    'profileable_id' => $profile->id,
-                    'profileable_type' => Police::class,
-                    'status' => 'active',
-                ]);
-                $user->password = Hash::make('1');
-                $user->email_verified_at = now();
-                $user->save();
-            });
-            $collection->filter(fn($user) => $user['role'] == 'commissioner')->each(function (array $user) {
-                $profile = new Commissioner([
-                    'fname' => $user['fname'],
-                    'lname' => $user['lname'],
-                    'phone' => $user['phone'],
-                    'id_number' => $user['id_number'],
-                    'location' => $user['location'],
-                ]);
-                $profile->save();
-                $user = new User([
-                    'email' => $user['email'],
-                    'profileable_id' => $profile->id,
-                    'profileable_type' => Commissioner::class,
-                    'status' => 'active',
-                ]);
-                $user->password = Hash::make('1');
-                $user->email_verified_at = now();
-                $user->save();
-            });
+            $this->command->info('🌱 Seeding police ...');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
+                callback: function (array $user) {
+                    $profile = new Police([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Police::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding commissioner ...');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'commissioner')->toArray(),
+                callback: function (array $user) {
+                    $profile = new Commissioner([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Commissioner::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
         }
     }
 }
