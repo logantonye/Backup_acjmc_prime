@@ -96,17 +96,10 @@ class DatabaseSeeder extends Seeder
             $this->command->info('🌱 Seeding roles and permissions....');
             $this->command->withProgressBar(
                 totalSteps: json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
-                callback: function ($role) {
-                    $role = new Role([
-                        'name' => $role['name']
-                    ]);
-                    $role->save();
-                    $permissions = collect($role['permissions'])->map(function ($permission) {
-                        $permission = new Permission([
-                            'name' => $permission,
-                        ]);
-                        $permission->save();
-                        return $permission;
+                callback: function ($roleData) {
+                    $role = Role::firstOrCreate(['name' => $roleData['name']]);
+                    $permissions = collect($roleData['permissions'])->map(function ($permissionName) {
+                        return Permission::firstOrCreate(['name' => $permissionName]);
                     });
                     $role->syncPermissions($permissions->pluck('name')->toArray());
                 }
