@@ -4,15 +4,18 @@ namespace App\Livewire\App\Complaints;
 
 use Livewire\Component;
 use App\ComplaintStatus;
+use App\Traits\CommissionerAccess;
 use Livewire\Attributes\Computed;
-use Illuminate\Support\Facades\Auth;
 
 class Closed extends Component
 {
+    use CommissionerAccess;
+
     #[Computed()]
     public function complaints()
     {
-        return Auth::user()->profile->complaints()->with(['status', 'offences', 'creator'])
+        return $this->getComplaintsQuery()
+            ->with(['status', 'offences', 'creator'])
             ->where('complaint_status_id', ComplaintStatus::CLOSED->value)
             ->get();
     }

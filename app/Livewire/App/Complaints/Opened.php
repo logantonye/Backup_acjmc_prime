@@ -4,17 +4,23 @@ namespace App\Livewire\App\Complaints;
 
 use Livewire\Component;
 use App\ComplaintStatus;
-use Illuminate\Support\Facades\Auth;
+use App\Traits\CommissionerAccess;
 use Livewire\Attributes\Computed;
 
 class Opened extends Component
 {
+    use CommissionerAccess;
+
     #[Computed()]
     public function complaints()
     {
-        return Auth::user()->profile->complaints()->with(['status', 'offences', 'creator'])
-            ->where('complaint_status_id', ComplaintStatus::UNDER_INVESTIGATION->value)
-            ->orWhere('complaint_status_id', ComplaintStatus::CONCLUDED_INVESTIGATION->value)->get();
+        return $this->getComplaintsQuery()
+            ->with(['status', 'offences', 'creator'])
+            ->whereIn('complaint_status_id', [
+                ComplaintStatus::UNDER_INVESTIGATION->value,
+                ComplaintStatus::CONCLUDED_INVESTIGATION->value
+            ])
+            ->get();
     }
 
     public function render()

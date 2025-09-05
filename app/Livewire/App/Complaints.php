@@ -2,17 +2,20 @@
 
 namespace App\Livewire\App;
 
-use Illuminate\Support\Facades\Auth;
+use App\Traits\CommissionerAccess;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Complaints extends Component
 {
+    use CommissionerAccess;
+
     #[Computed()]
     public function complaints()
     {
-        return Auth::user()->profile->complaints()
-            ->with(['status', 'offences'])->get();
+        return $this->getComplaintsQuery()
+            ->with(['status', 'offences'])
+            ->get();
     }
 
     public function render()

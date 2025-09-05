@@ -2,17 +2,19 @@
 
 namespace App\Livewire\App\Suspects;
 
+use App\Traits\CommissionerAccess;
 use Livewire\Component;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\Auth;
 
 class Detail extends Component
 {
+    use CommissionerAccess;
+
     public $suspect;
 
     public function mount(int $id)
     {
-        $this->suspect = Auth::user()->profile->suspects()
+        $this->suspect = $this->getSuspectsQuery()
             ->with([
                 'surety',
                 'complaints',
