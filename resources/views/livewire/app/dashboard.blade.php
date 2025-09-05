@@ -2,7 +2,7 @@
     <div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
         <div class="flex flex-col md:flex-row justify-between md:items-center gap-2">
             <div>
-                <h3>Welcome {{ auth()->user()->profile->fullName() }}</h3>
+                <h3 class="text-nowrap">Welcome {{ auth()->user()->profile->fullName() }}</h3>
                 <p class="text-gray-400 hidden md:block">Dashboard Reports</p>
             </div>
             <div class="flex gap-4 md:gap-6"><a

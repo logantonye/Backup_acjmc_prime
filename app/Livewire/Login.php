@@ -35,7 +35,7 @@ class Login extends Component
     protected function rules()
     {
         return [
-            'email' => ['required', 'email:rfc', 'exists:users,email'],
+            'email' => ['required'],
             'password' => ['required'],
         ];
     }

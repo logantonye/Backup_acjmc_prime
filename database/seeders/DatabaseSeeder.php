@@ -13,7 +13,7 @@ use App\Models\OffenceCategory;
 use App\Models\Profiles\Police;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Filesystem\Filesystem;
+use App\Models\Profiles\Commissioner;
 
 class DatabaseSeeder extends Seeder
 {
@@ -96,12 +96,25 @@ class DatabaseSeeder extends Seeder
                 $user->email_verified_at = now();
                 $user->save();
             });
-            // $courts->each(function ($court) {
-            //     $user = new User($court);
-            //     $user->password = Hash::make('1');
-            //     $user->email_verified_at = now();
-            //     $user->save();
-            // });
+            $collection->filter(fn($user) => $user['role'] == 'commissioner')->each(function (array $user) {
+                $profile = new Commissioner([
+                    'fname' => $user['fname'],
+                    'lname' => $user['lname'],
+                    'phone' => $user['phone'],
+                    'id_number' => $user['id_number'],
+                    'location' => $user['location'],
+                ]);
+                $profile->save();
+                $user = new User([
+                    'email' => $user['email'],
+                    'profileable_id' => $profile->id,
+                    'profileable_type' => Commissioner::class,
+                    'status' => 'active',
+                ]);
+                $user->password = Hash::make('1');
+                $user->email_verified_at = now();
+                $user->save();
+            });
         }
     }
 }
