@@ -19,13 +19,13 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'agency_id',
         'fname',
         'lname',
         'email',
         'username',
         'phone',
         'id_number',
-        'role',
         'location',
         'status',
         'password',
@@ -54,9 +54,9 @@ class User extends Authenticatable
         ];
     }
 
-    public function roleM()
+    public function agency()
     {
-        return $this->belongsTo(Role::class, 'role', 'role');
+        return $this->belongsTo(Agency::class);
     }
 
     public function history()

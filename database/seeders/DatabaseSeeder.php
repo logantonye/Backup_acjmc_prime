@@ -2,16 +2,19 @@
 
 namespace Database\Seeders;
 
-use App\Models\ComplaintStatus;
 use App\Models\Role;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\HistoryCategory;
+use App\Models\Agency;
 use App\Models\Offence;
-use App\Models\OffenceCategory;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\ReportType;
+use Illuminate\Support\Str;
 use App\Models\SuspectStatus;
+use App\Models\ComplaintStatus;
+use App\Models\HistoryCategory;
+use App\Models\OffenceCategory;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -21,6 +24,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $agencies = collect(json_decode(file_get_contents(database_path('seeders/json/agencies.json')), associative: false))
+            ->map(function ($agency) {
+                $agency->model = Str::of($agency->name)->title()->replace(' ', '')->toString();
+                return $agency;
+            })->each(function ($agency) {
+                Artisan::call("make:model {$agency->model} -m  --force");
+            });
+        dd($agencies);
+
+        if (Agency::count() == 0) {
+            $agencies = collect(json_decode(file_get_contents(database_path('seeders/json/agencies.json')), associative: true))
+                ->map(function ($agency) {
+                    $agency = new Agency($agency);
+                    $agency->save();
+                    return $agency;
+                });
+        } else {
+            $agencies = Agency::all();
+        }
+        dd($agencies);
         if (ReportType::count() === 0) {
             collect(json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true))
                 ->each(function ($type) {
@@ -73,20 +96,19 @@ class DatabaseSeeder extends Seeder
                 $category->save();
             });
         }
-        $courts = collect(json_decode(file_get_contents(database_path('seeders/json/high_courts.json')), associative: true));
-        $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
-        if (Role::count() === 0) {
-            $roles = $collection->pluck('role')
-                ->merge($courts->pluck('role'))
-                ->unique();
-            $roles->each(function (string $role) {
-                $role = new Role([
-                    'role' => $role,
-                ]);
-                $role->save();
-            });
+        if (Agency::count() == 0) {
+            $agencies = collect(json_decode(file_get_contents(database_path('seeders/json/agencies.json')), associative: true))
+                ->map(function ($agency) {
+                    $agency = new Agency($agency);
+                    $agency->save();
+                    return $agency;
+                });
+        } else {
+            $agencies = Agency::all();
         }
         if (User::count() === 0) {
+            $courts = collect(json_decode(file_get_contents(database_path('seeders/json/high_courts.json')), associative: true));
+            $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
             $collection->each(function (array $user) {
                 $user = new User($user);
                 $user->password = Hash::make('1');

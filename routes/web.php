@@ -36,7 +36,7 @@ Route::get('practices', Practices::class)->name('practices');
 Route::get('report', Report::class)->name('report');
 Route::get('members', Members::class)->name('members');
 Route::get('login', Login::class)
-    ->middleware('guest')
+    ->middleware(['guest:web'])
     ->name('login');
 
 Route::prefix('api')->middleware('auth')->group(function () {
@@ -44,7 +44,7 @@ Route::prefix('api')->middleware('auth')->group(function () {
     Route::get('officers', OfficerController::class)->name('api.officers');
 });
 
-Route::middleware('auth')->prefix('app')->group(function () {
+Route::middleware('auth:web')->prefix('police')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
     Route::get('search', Search::class)->name('search');

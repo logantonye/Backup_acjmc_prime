@@ -16,60 +16,11 @@
                             clip-rule="evenodd"></path>
                     </svg> This page is only for official members of staff</p><img src="/assets/logo-12b37dc5.png"
                     class="h-32 w-32 mx-auto rounded-full p-4 bg-blue-50" alt="Logo">
-                {{-- <div><label for="agency" class="block text-sm font-medium text-gray-700">Select Agency</label>
-                    <select wire:model='agency' id="agency" name="agency"
-                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-900 focus:border-blue-900 sm:text-sm"
-                        required="">
-                        <option value="" disabled="">Select Agency</option>
-                        <optgroup label="Nigerian Police">
-                            <option value="police">Police</option>
-                            <option value="Police">Tactical Division</option>
-                            <option value="commissioner">Commissioner</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Police Inspection And Other Places of Detention">
-                            <option value="pod">Places of Detention</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Other Law Enforcement Agencies">
-                            <option value="dss">DSS</option>
-                            <option value="efcc">EFCC</option>
-                            <option value="ndlea">NDLEA</option>
-                            <option value="naptip">NAPTIP</option>
-                            <option value="civil">Civil Defence</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Rivers State Ministry of Justice">
-                            <option value="ministry">Attorney General</option>
-                            <option value="dpp">DPP</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Rivers State Judiciary">
-                            <option value="chief-judge">Chief Judge</option>
-                            <option value="chief-registrar">Chief Registrar</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Courts">
-                            <option value="high-court">High Court</option>
-                            <option value="high-court-division">High Court Division (Family Court)</option>
-                            <option value="magistrate-court">Magistrate Court</option>
-                            <option value="magistrate-court-division">Magistrate Court Division (Family Court)</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Nigerian Correctional Service">
-                            <option value="custodial">Custodial</option>
-                            <option value="non-custodial">Non-Custodial</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Administration Of Criminal Justice Monitoring Council">
-                            <option value="admin">ACJMC</option>
-                        </optgroup>
-                        <option value="" disabled=""></option>
-                        <optgroup label="Other Agencies">
-                            <option value="ccrr">Central Criminal Record Registry</option>
-                        </optgroup>
-                    </select>
-                </div> --}}
+                <div>
+                    {{-- <label for="agency" class="block text-sm font-medium text-gray-700">Select Agency</label> --}}
+                    <x-select wire:model='agency' placeholder="Select agency" :options="$this->agencies"
+                        option-label="label" option-value="value" option-description="agency" required />
+                </div>
                 <input wire:model='email' required="" placeholder="Email" type="text" value="">
                 <input wire:model='password' required="" placeholder="Password" type="password" value="">
                 <div class="w-full">

@@ -4,14 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Role extends Model
+class Agency extends Model
 {
     protected $fillable = [
-        'role',
+        'key',
+        'name',
+        'description',
     ];
 
     public function users()
     {
-        return $this->hasMany(User::class, 'role', 'role');
+        return $this->hasMany(User::class);
     }
 }

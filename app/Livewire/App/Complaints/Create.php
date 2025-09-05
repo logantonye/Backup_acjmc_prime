@@ -112,7 +112,6 @@ class Create extends Component
 
     public function submit()
     {
-        dd($this->files);
         $this->validate();
         $complaint = Complaint::query()->create([
             'complaint_id' => Auth::id(),
