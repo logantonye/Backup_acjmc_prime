@@ -2,123 +2,135 @@
     {
         "name": "police",
         "permissions": [
-            "see stats",
-            "file complaints"
+            "view stats",
+            "file complaints",
+            "transfer complaints",
+            "view suspects",
+            "create suspect",
+            "view complaints",
+            "create report"
         ]
     },
     {
         "name": "commissioner",
         "permissions": [
-            "see stats",
-            "see divisions"
+            "view stats",
+            "view divisions",
+            "view all complaints",
+            "view all suspects",
+            "view suspects",
+            "view complaints",
+            "create report"
         ]
     },
     {
         "name": "pod",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "dss",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "efcc",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "ndlea",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "naptip",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "civil",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "ministry",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "dpp",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "chief-judge",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "chief-registrar",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "high-court",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "high-court-division",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "magistrate-court",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "magistrate-court-division",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "custodial",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "non-custodial",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     },
     {
         "name": "admin",
         "permissions": [
-            "see stats"
+            "view stats",
+            "view all history",
+            "view history"
         ]
     },
     {
         "name": "ccrr",
         "permissions": [
-            "see stats"
+            "view stats"
         ]
     }
 ]

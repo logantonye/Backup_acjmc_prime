@@ -160,5 +160,16 @@ class DatabaseSeeder extends Seeder
             );
             $this->command->newLine();
         }
+        if (ReportType::count() === 0) {
+            $this->command->info('🌱 Seeding report types....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true),
+                callback: function (array $type) {
+                    $type = new ReportType($type);
+                    $type->save();
+                }
+            );
+            $this->command->newLine();
+        }
     }
 }

@@ -56,6 +56,11 @@ class Create extends Component
 
     public $files;
 
+    public function mount()
+    {
+        $this->authorize('file complaints');
+    }
+
     #[On('suspects-selected')]
     public function handleSelectedSuspects($suspects)
     {

@@ -14,6 +14,7 @@ use App\Livewire\App\Reports;
 use App\Livewire\App\Messages;
 use App\Livewire\App\Suspects;
 use App\Livewire\App\Dashboard;
+use App\Livewire\App\Divisions;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Suspects\Detail;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,7 @@ use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
 use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
+use App\Livewire\App\Division\Detail as DivisionDetail;
 
 Route::get('/', Welcome::class)->name('welcome');
 Route::get('about', About::class)->name('about');
@@ -54,6 +56,8 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('reports', Reports::class)->name('reports');
     Route::get('history', History::class)->name('history');
     Route::get('profile', Profile::class)->name('profile');
+    Route::get('divisions', Divisions::class)->name('divisions');
+    Route::get('divisions/{id}', DivisionDetail::class)->name('divisions.detail');
     Route::prefix('complaints')->group(function () {
         Route::get('create', Create::class)->name('complaints.create');
         Route::get('opened', Opened::class)->name('complaints.opened');

@@ -25,26 +25,34 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div data-headlessui-state=""><button
+                                <div data-headlessui-state="">
+                                    <button
                                         class="block text-sm/6 font-semibold p-2 rounded-lg border-2 data-active:border-blue-900 hover:border-blue-900 border-gray-300 text-gray-500 data-active:text-blue-900 hover:text-blue-900"
                                         type="button" aria-expanded="false" data-headlessui-state=""
-                                        id="headlessui-popover-button-:r3o:"><svg xmlns="http://www.w3.org/2000/svg"
-                                            fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                            aria-hidden="true" data-slot="icon" class="h-6">
+                                        id="headlessui-popover-button-:r3o:">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"
+                                            class="h-6">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75">
                                             </path>
-                                        </svg></button></div>
-                            </div><a
-                                class="bg-blue-950 md:pr-8 md:pl-4 pl-2 pr-2 py-2 rounded-full md:rounded-none text-white md:font-semibold flex gap-2 md:gap-3 items-center"
-                                wire:navigate href="{{ route('complaints.create') }}"><svg
-                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            @if (auth()->user()->can('file complaints'))
+                            <a class="bg-blue-950 md:pr-8 md:pl-4 pl-2 pr-2 py-2 rounded-full md:rounded-none text-white md:font-semibold flex gap-2 md:gap-3 items-center"
+                                wire:navigate href="{{ route('complaints.create') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"
                                     class="h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
                                     </path>
-                                </svg><span class="hidden md:inline">Create New Complaint</span></a>
+                                </svg>
+                                <span class="hidden md:inline">Create New Complaint</span>
+                            </a>
+                            @endif
                         </div>
                         <div class="flex gap-4 items-center w-full mt-4 overflow-x-auto">
                             <h4 class="cursor-pointer whitespace-nowrap  text-black font-semibold">All</h4><span
@@ -91,43 +99,7 @@
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-100">
                                 @forelse ($this->complaints as $complaint)
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="px-4 py-3 whitespace-nowrap text-gray-700">{{ $complaint->id }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap"><a
-                                            class="h-10 w-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center"
-                                            href="/dashboard/cases/42de4319"><svg xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-                                                data-slot="icon" class="h-5">
-                                                <path
-                                                    d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z">
-                                                </path>
-                                                <path
-                                                    d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z">
-                                                </path>
-                                            </svg></a>
-                                    </td>
-                                    <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->title }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->description }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->offences->first()->name ?? ''
-                                        }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->created_at->format('F jS, Y
-                                        h:i A') }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">N/A</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->status->name }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">N/A</td>
-                                    <td class="px-4 py-3 whitespace-nowrap">
-                                        <x-dropdown>
-                                            <x-slot name="trigger">
-                                                <x-icon name="ellipsis-vertical" size="10" />
-                                            </x-slot>
-                                            <x-dropdown.item wire:navigate
-                                                href="{{ route('complaints.detail', ['id' => $complaint->id]) }}"
-                                                icon="eye" label="View" />
-                                            <x-dropdown.item icon="clipboard" label="Transfer" />
-                                            <x-dropdown.item icon="pencil-square" label="Edit" />
-                                        </x-dropdown>
-                                    </td>
-                                </tr>
+                                <x-complaint.complaint-list :complaint="$complaint" />
                                 @empty
 
                                 @endforelse

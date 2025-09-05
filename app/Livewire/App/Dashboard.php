@@ -4,6 +4,7 @@ namespace App\Livewire\App;
 
 use App\ComplaintStatus;
 use App\Models\Complaint;
+use App\Models\Profiles\Police;
 use App\Models\Suspect;
 use App\Traits\CommissionerAccess;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,6 @@ class Dashboard extends Component
     public function mount()
     {
         $this->user = Auth::user()->profile;
-
         if ($this->isCommissioner()) {
             $this->loadCommissionerData();
         } else {
@@ -54,6 +54,8 @@ class Dashboard extends Component
             'suspects_detained' => Suspect::whereNotNull('detained_at')->count(),
             'arrested_with_warrant' => Suspect::where('arrest_warrant', true)->count(),
             'arrested_without_warrant' => Suspect::where('arrest_warrant', false)->count(),
+            'total_divisions' => Police::count(),
+
         ];
     }
 
@@ -104,6 +106,7 @@ class Dashboard extends Component
             'arrestsWithoutWarrant' => $this->statsData['arrested_without_warrant'] ?? 0,
             'recentComplaints' => $this->complaints ?? collect(),
             'recentSuspects' => $this->suspects ?? collect(),
+            'totalDivisions' => $this->statsData['total_divisions'] ?? 0,
         ]);
     }
 }

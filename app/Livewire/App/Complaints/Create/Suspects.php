@@ -19,6 +19,7 @@ class Suspects extends Component
     public function mount()
     {
         $this->resetFilters();
+        $this->authorize('view suspects');
     }
 
     public function resetFilters()

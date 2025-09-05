@@ -11,6 +11,11 @@ class Court extends Component
 {
     use CommissionerAccess;
 
+    public function mount()
+    {
+        $this->authorize('view complaints');
+    }
+
     #[Computed()]
     public function complaints()
     {

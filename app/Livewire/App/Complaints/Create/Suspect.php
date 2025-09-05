@@ -88,6 +88,11 @@ class Suspect extends Component
 
     public $surety_passport;
 
+    public function mount()
+    {
+        $this->authorize('create suspect');
+    }
+
     public function submit()
     {
         $this->validate();

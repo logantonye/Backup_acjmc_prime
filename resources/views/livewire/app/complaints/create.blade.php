@@ -206,13 +206,13 @@
                                     x-on:keydown.up.prevent="$focus.wrap().previous()"
                                     class="absolute top-26 left-0 flex w-max sm:min-w-sm flex-col overflow-hidden rounded-lg border border-slate-300 bg-white py-1.5 dark:border-slate-700 dark:bg-slate-800"
                                     role="menu">
-                                    <button x-on:click="suspect = true"
+                                    <button x-on:click="$dispatch('show-create-suspect')"
                                         class="bg-white flex items-center space-x-3 border-b border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/10 dark:focus-visible:text-white"
                                         role="menuitem">
                                         <x-icon name='user-plus' size="16" />
                                         <span>Create new Suspect</span>
                                     </button>
-                                    <button x-on:click="suspectSelect = true"
+                                    <button x-on:click="$dispatch('show-select-suspect')"
                                         class="bg-white flex items-center space-x-3 border-t border-gray-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-800/5 hover:text-black focus-visible:bg-slate-800/10 focus-visible:text-black focus-visible:outline-hidden dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/10 dark:focus-visible:text-white"
                                         role="menuitem">
                                         <x-icon name='link' size="16" />
@@ -327,20 +327,5 @@
             role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.witness />
         </div>
-        <div x-cloak x-show="suspect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspect"
-            x-on:keydown.esc.window="suspect = false" x-on:click.self="suspect = false"
-            x-on:new_suspect_added="suspect = false"
-            class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
-            role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
-            <livewire:app.complaints.create.suspect />
-        </div>
-
-        <div x-cloak x-show="suspectSelect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspectSelect"
-            x-on:keydown.esc.window="suspectSelect = false" x-on:click.self="suspectSelect = false"
-            class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
-            role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
-            <livewire:app.complaints.create.suspects />
-        </div>
-
     </div>
 </div>

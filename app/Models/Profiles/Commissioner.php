@@ -2,6 +2,7 @@
 
 namespace App\Models\Profiles;
 
+use App\Models\Report;
 use App\Models\Victim;
 use App\Models\History;
 use App\Models\Officer;
@@ -56,6 +57,11 @@ class Commissioner extends Model
     public function officers()
     {
         return $this->morphMany(Officer::class, 'officerable');
+    }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
     }
 
     public function fullName()

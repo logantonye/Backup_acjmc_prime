@@ -10,6 +10,11 @@ class Suspects extends Component
 {
     use CommissionerAccess;
 
+    public function mount()
+    {
+        $this->authorize('view suspects');
+    }
+
     #[Computed()]
     public function suspects()
     {

@@ -20,7 +20,7 @@ trait CommissionerAccess
      */
     protected function getComplaintsQuery()
     {
-        if ($this->isCommissioner()) {
+        if (Auth::user()->can('view all complaints') || $this->isCommissioner()) {
             return \App\Models\Complaint::query();
         }
 
@@ -32,7 +32,7 @@ trait CommissionerAccess
      */
     protected function getSuspectsQuery()
     {
-        if ($this->isCommissioner()) {
+        if (Auth::user()->can('view all suspects') || $this->isCommissioner()) {
             return \App\Models\Suspect::query();
         }
 
@@ -44,7 +44,7 @@ trait CommissionerAccess
      */
     protected function getHistoryQuery()
     {
-        if ($this->isCommissioner()) {
+        if (Auth::user()->can('view all history') || $this->isCommissioner()) {
             return \App\Models\History::query();
         }
 

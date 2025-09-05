@@ -31,7 +31,10 @@
             </x-slot>
             <x-dropdown.item wire:navigate href="{{ route('complaints.detail', ['id' => $complaint->id]) }}" icon="eye"
                 label="View" />
-            <x-dropdown.item icon="eye" label="Transfer" />
+            @if (auth()->user()->can('transfer complaints'))
+            <x-dropdown.item x-on:click="$dispatch('transfer_initiated', {id: {{ $complaint->id }} })" icon="eye"
+                label="Transfer" />
+            @endif
         </x-dropdown>
     </div>
 </li>

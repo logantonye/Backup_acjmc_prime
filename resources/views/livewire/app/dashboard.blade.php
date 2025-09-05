@@ -3,6 +3,7 @@
         <!-- Header -->
         <x-dashboard.header :user="auth()->user()->profile" />
 
+        @if (auth()->user()->can('view stats'))
         <!-- Statistics Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             <!-- First Row -->
@@ -30,17 +31,26 @@
 
             <x-dashboard.stat-card title="Arrest(s) Made Without Warrant" :value="$arrestsWithoutWarrant"
                 icon="shield-check" color="green" :route="route('suspects.without-warrant')" />
+            @if (auth()->user()->can('view divisions'))
+            <x-dashboard.stat-card title="Total Divisions" :value="$totalDivisions" icon="building-office-2" color="red"
+                :route="route('divisions')" />
+            @endif
         </div>
+        @endif
 
         <!-- Recent Activity -->
         <div class="flex flex-col w-full gap-4 md:gap-6">
             <!-- Recent Complaints -->
+            @if (auth()->user()->can('view complaints'))
             <x-dashboard.recent-list title="Recent Complaints" :items="$recentComplaints" type="complaints"
                 emptyMessage="No recent complaints" />
+            @endif
 
             <!-- Recent Suspects -->
+            @if (auth()->user()->can('view suspects'))
             <x-dashboard.recent-list title="Recent Suspects" :items="$recentSuspects" type="suspects"
-                emptyMessage="No suspects yet" />
+                emptyMessage="No recent suspects" />
+            @endif
         </div>
     </div>
 </div>

@@ -78,6 +78,11 @@ class Suspect extends Model
         return $this->belongsTo(SuspectStatus::class, 'suspect_status_id');
     }
 
+    public function reports()
+    {
+        return $this->belongsToMany(Report::class);
+    }
+
     public function initials(): string
     {
         return collect([
