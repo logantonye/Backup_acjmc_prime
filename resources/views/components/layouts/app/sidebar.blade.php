@@ -160,7 +160,7 @@
                     </div>
                     <div class="flex-col hidden md:flex">
                         <h4 class="font-semibold text-sm">
-                            {{ auth()->user()->fname }} {{ auth()->user()->lname }}
+                            {{ auth()->user()->profile->fullName() }}
                         </h4>
                         <p class="text-xs">{{ auth()->user()->role }}</p>
                     </div><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"

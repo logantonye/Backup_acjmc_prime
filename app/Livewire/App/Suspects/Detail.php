@@ -12,7 +12,7 @@ class Detail extends Component
 
     public function mount(int $id)
     {
-        $this->suspect = Auth::user()->suspects()
+        $this->suspect = Auth::user()->profile->suspects()
             ->with([
                 'surety',
                 'complaints',

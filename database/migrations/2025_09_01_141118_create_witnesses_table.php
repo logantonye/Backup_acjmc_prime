@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('witnesses', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
+            $table->morphs('witnessable');
             $table->string('fname');
             $table->string('lname');
             $table->string('email')->nullable();

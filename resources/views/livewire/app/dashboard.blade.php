@@ -2,7 +2,7 @@
     <div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
         <div class="flex flex-col md:flex-row justify-between md:items-center gap-2">
             <div>
-                <h3>Welcome {{ auth()->user()->fname }} {{ auth()->user()->lname }}</h3>
+                <h3>Welcome {{ auth()->user()->profile->fullName() }}</h3>
                 <p class="text-gray-400 hidden md:block">Dashboard Reports</p>
             </div>
             <div class="flex gap-4 md:gap-6"><a
@@ -161,7 +161,7 @@
                             $user->closed_complaints) }} Charged To Court</p>
                     </div>
                 </div>
-            </a><a class="no-underline" wire:navigate href="{{ route('complaints.with-warrant') }}">
+            </a><a class="no-underline" wire:navigate href="{{ route('suspects.with-warrant') }}">
                 <div
                     class="bg-blue-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">
@@ -182,7 +182,7 @@
                             $user->arrested_with_warrant) }} Made With Warrant</p>
                     </div>
                 </div>
-            </a><a class="no-underline" wire:navigate href="{{ route('complaints.without-warrant') }}">
+            </a><a class="no-underline" wire:navigate href="{{ route('suspects.without-warrant') }}">
                 <div
                     class="bg-green-50 shadow p-4 flex flex-col md:flex-row md:gap-4 md:items-center cursor-pointer hover:shadow-lg transition duration-200">
                     <div class="flex justify-between items-end">

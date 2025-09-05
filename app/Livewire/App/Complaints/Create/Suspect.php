@@ -4,7 +4,6 @@ namespace App\Livewire\App\Complaints\Create;
 
 use App\Concerns\Concerns\Notification;
 use App\Models\OffenceCategory;
-use App\Models\Suspect as ModelsSuspect;
 use App\Models\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -12,7 +11,6 @@ use Illuminate\Validation\Rules\File;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\Validate;
 
 class Suspect extends Component
 {
@@ -62,9 +60,9 @@ class Suspect extends Component
 
     public $offence_category = '';
 
-    public $items = [];
+    public $items = null;
 
-    public $exhibits = [];
+    public $exhibits = null;
 
     public $status;
 
@@ -93,14 +91,13 @@ class Suspect extends Component
     public function submit()
     {
         $this->validate();
-        $suspect = ModelsSuspect::query()->create([
+        $suspect = Auth::user()->profile->suspects()->create([
             'offence_category_id' => $this->offence_category,
             'suspect_status_id' => $this->status,
-            'user_id' => Auth::id(),
             'fname' => $this->first_name,
             'mname' => $this->middle_name,
             'lname' => $this->last_name,
-            // 'email' => $this->email,
+            'location_of_arrest' => $this->location_of_arrest,
             'phone' => $this->phone_number,
             'state' => $this->state,
             'lga' => $this->lga,
@@ -116,8 +113,8 @@ class Suspect extends Component
             'detention_duration' => $this->duration_of_detention,
             'religion' => $this->religion,
             'tribe' => $this->tribe,
-            'items' => (count($this->items) > 0) ? json_encode($this->items) : null,
-            'exhibits' => (count($this->exhibits) > 0) ? json_encode($this->exhibits) : null,
+            'items' => $this->items,
+            'exhibits' => $this->exhibits,
             'arrest_officer' => $this->arresting_officer,
         ]);
         if ($this->passports) {

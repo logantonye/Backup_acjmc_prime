@@ -10,16 +10,17 @@ class Suspect extends Model
     protected $fillable = [
         'offence_category_id',
         'suspect_status_id',
-        'user_id',
+        'profile_id',
+        'profile_type',
         'fname',
         'mname',
         'lname',
-        // 'email',
         'phone',
         'state',
         'lga',
         'gender',
         'nationality',
+        'location_of_arrest',
         'dob',
         'search_warrant',
         'arrest_warrant',
@@ -47,9 +48,9 @@ class Suspect extends Model
         ];
     }
 
-    public function user()
+    public function profile()
     {
-        return $this->belongsTo(User::class);
+        return $this->morphTo('profile');
     }
 
     public function complaints()

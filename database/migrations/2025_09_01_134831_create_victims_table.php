@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('victims', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
+            $table->morphs('victimable');
             $table->string('fname');
             $table->string('lname');
             $table->string('email')->nullable();

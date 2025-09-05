@@ -19,17 +19,23 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'agency_id',
-        'fname',
-        'lname',
+        'profileable_id',
+        'profileable_type',
         'email',
-        'username',
-        'phone',
-        'id_number',
-        'location',
         'status',
         'password',
     ];
+
+    protected $with = [
+        'profile',
+    ];
+
+    // 'fname',
+    //     'lname',
+    //     'username',
+    //     'phone',
+    //     'id_number',
+    //     'location',
 
     /**
      * The attributes that should be hidden for serialization.
@@ -54,51 +60,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function agency()
+    public function profile()
     {
-        return $this->belongsTo(Agency::class);
-    }
-
-    public function history()
-    {
-        return $this->morphMany(History::class, 'history');
-    }
-
-    public function complaints()
-    {
-        return $this->morphMany(Complaint::class, 'complaint');
-    }
-
-    public function transferred()
-    {
-        return $this->morphMany(Complaint::class, 'complaint_from');
-    }
-
-    public function suspects()
-    {
-        return $this->hasMany(Suspect::class);
-    }
-
-    public function victims()
-    {
-        return $this->hasMany(Victim::class);
-    }
-
-    public function witnesses()
-    {
-        return $this->hasMany(Witness::class);
-    }
-
-    public function officers()
-    {
-        return $this->hasMany(Officer::class);
-    }
-
-    public function fullName()
-    {
-        return collect([
-            Str::of($this->fname)->title(),
-            Str::of($this->lname)->title()
-        ])->implode(' ');
+        return $this->morphTo('profile', 'profileable_type', 'profileable_id');
     }
 }

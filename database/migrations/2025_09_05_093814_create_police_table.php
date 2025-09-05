@@ -11,20 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('commissioners', function (Blueprint $table) {
+        Schema::create('police', function (Blueprint $table) {
             $table->id();
-            $table->integer('agency_id');
-            $table->string('fname')->nullable();
-            $table->string('lname')->nullable();
-            $table->string('email')->unique();
-            $table->string('username')->nullable();
+            $table->string('fname');
+            $table->string('lname');
             $table->string('phone')->nullable();
             $table->string('id_number')->nullable();
             $table->string('location')->nullable();
-            $table->string('status')->nullable();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
             $table->timestamps();
         });
     }
@@ -34,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('commissioners');
+        Schema::dropIfExists('police');
     }
 };

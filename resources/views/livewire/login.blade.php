@@ -16,14 +16,9 @@
                             clip-rule="evenodd"></path>
                     </svg> This page is only for official members of staff</p><img src="/assets/logo-12b37dc5.png"
                     class="h-32 w-32 mx-auto rounded-full p-4 bg-blue-50" alt="Logo">
-                <div>
-                    {{-- <label for="agency" class="block text-sm font-medium text-gray-700">Select Agency</label> --}}
-                    <x-select wire:model='agency' placeholder="Select agency" :options="$this->agencies"
-                        option-label="label" option-value="value" option-description="agency" required />
-                </div>
                 <input wire:model='email' required="" placeholder="Email" type="text" value="">
                 <input wire:model='password' required="" placeholder="Password" type="password" value="">
-                <div class="w-full">
+                {{-- <div class="w-full">
                     <div>
                         <div style="width: 304px; height: 78px;">
                             <div><iframe title="reCAPTCHA" width="304" height="78" role="presentation"
@@ -35,7 +30,8 @@
                                 style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
                         </div><iframe style="display: none;"></iframe>
                     </div>
-                </div><button wire:loading.attr='disabled' class="btn2 md:w-full">
+                </div> --}}
+                <button wire:loading.attr='disabled' class="btn2 md:w-full">
                     <span wire:loading.remove>Sign in</span>
                     <span wire:loading>Processing...</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"

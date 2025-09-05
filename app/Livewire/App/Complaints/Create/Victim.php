@@ -3,7 +3,6 @@
 namespace App\Livewire\App\Complaints\Create;
 
 use App\Concerns\Concerns\Notification;
-use App\Models\Victim as ModelsVictim;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -32,8 +31,7 @@ class Victim extends Component
     public function create()
     {
         $this->validate();
-        $victim = ModelsVictim::query()->create([
-            'user_id' => Auth::id(),
+        $victim = Auth::user()->profile->victims()->create([
             'fname' => $this->first_name,
             'lname' => $this->last_name,
             'email' => $this->email,

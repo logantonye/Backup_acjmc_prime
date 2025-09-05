@@ -4,6 +4,7 @@ namespace App\Livewire\App\Complaints;
 
 use App\Concerns\Concerns\Notification;
 use App\Models\Complaint;
+use App\Models\Profiles\Police;
 use App\Models\User;
 use Livewire\Component;
 use Illuminate\Support\Str;
@@ -22,9 +23,9 @@ class Transfer extends Component
         $complaint = Complaint::query()->findOrFail($complaint);
         $complaint->update([
             'complaint_id' => $this->recipient,
-            'complaint_type' => User::class,
-            'complaint_from_id' => Auth::id(),
-            'complaint_from_type' => User::class,
+            'complaint_type' => Auth::user()->profileable_type,
+            'complaint_from_id' => Auth::user()->profile->id,
+            'complaint_from_type' => Auth::user()->profileable_type,
             'transferred_at' => now(),
         ]);
         $this->reset();
@@ -37,15 +38,10 @@ class Transfer extends Component
     #[Computed()]
     public function users()
     {
-        return User::query()
-            ->whereNot('id', Auth::id())
+        return Auth::user()->profileable_type::others()
             ->get()
             ->map(function ($user) {
                 $user->name = $user->fullName();
-                $user->description = Str::of($user->role)
-                    ->explode('-')
-                    ->map(fn($str) => Str::of($str)->title())
-                    ->implode(' ');
                 return $user;
             });
     }

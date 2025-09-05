@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Witness extends Model
 {
     protected $fillable = [
-        'user_id',
+        'witnessable_id',
+        'witnessable_type',
         'fname',
         'lname',
         'email',
@@ -17,9 +18,9 @@ class Witness extends Model
         'nationality',
     ];
 
-    public function user()
+    public function witnessable()
     {
-        return $this->belongsTo(User::class);
+        return $this->morphTo();
     }
 
     public function complaints()

@@ -62,8 +62,7 @@ class Suspects extends Component
 
     protected function getSuspects()
     {
-        return Suspect::query()
-            ->where('user_id', Auth::id())
+        return Auth::user()->profile->suspects()
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('fname', 'like', "%{$this->search}%")

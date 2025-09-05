@@ -32,8 +32,7 @@ class Witness extends Component
     public function create()
     {
         $this->validate();
-        $witness = ModelsWitness::query()->create([
-            'user_id' => Auth::id(),
+        $witness = Auth::user()->profile->witnesses()->create([
             'fname' => $this->first_name,
             'lname' => $this->last_name,
             'email' => $this->email,

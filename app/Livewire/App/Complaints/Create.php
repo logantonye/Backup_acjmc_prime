@@ -113,11 +113,9 @@ class Create extends Component
     public function submit()
     {
         $this->validate();
-        $complaint = Complaint::query()->create([
-            'complaint_id' => Auth::id(),
-            'complaint_type' => User::class,
-            'creator_id' => Auth::id(),
-            'creator_type' => User::class,
+        $complaint = Auth::user()->profile->complaints()->create([
+            'creator_id' => Auth::user()->profile->id,
+            'creator_type' => Auth::user()->profileable_type,
             'complaint_status_id' => $this->case_status,
             'crime_number' => $this->crime_registration_number,
             'title' => $this->title,
@@ -143,8 +141,7 @@ class Create extends Component
         }
         if ($this->officers) {
             $officers =  collect($this->officers)->map(function (string $officer) {
-                return Officer::query()->create([
-                    'user_id' => Auth::id(),
+                return Auth::user()->profile->officers()->create([
                     'name' => $officer,
                 ]);
             });

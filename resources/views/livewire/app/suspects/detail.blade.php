@@ -205,7 +205,7 @@
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="text-blue-950 font-semibold">Items Recovered From Suspect</h5>
                     @if ($suspect->items)
-                    <p class="text-lg">{{ implode(', ', json_decode($suspect->items, true) ?? []) }}</p>
+                    <p class="text-lg">{{ implode(', ', json_decode($suspect->items, true)) }}</p>
                     @else
                     <p class="text-lg">No Items Recovered.</p>
                     @endif
@@ -213,7 +213,7 @@
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="text-blue-950 font-semibold">Exhibits Recovered</h5>
                     @if ($suspect->exhibits)
-                    <p class="text-lg">{{ implode(', ', json_decode($suspect->exhibits, true) ?? []) }}</p>
+                    <p class="text-lg">{{ implode(', ', json_decode($suspect->exhibits, true)) }}</p>
                     @else
                     <p class="text-lg">No Exhibits Recovered</p>
                     @endif

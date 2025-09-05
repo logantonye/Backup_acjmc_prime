@@ -1,33 +1,33 @@
 <?php
 
+use App\Livewire\About;
+use App\Livewire\Login;
+use App\Livewire\Report;
+use App\Livewire\Contact;
+use App\Livewire\Members;
+use App\Livewire\Welcome;
+use App\Livewire\Practices;
+use App\Livewire\App\Search;
+use App\Livewire\App\History;
+use App\Livewire\App\Profile;
+use App\Livewire\App\Reports;
+use App\Livewire\App\Messages;
+use App\Livewire\App\Suspects;
+use App\Livewire\App\Dashboard;
+use App\Livewire\App\Complaints;
+use App\Livewire\App\Suspects\Detail;
+use Illuminate\Support\Facades\Route;
+use App\Livewire\App\Complaints\Court;
+use App\Livewire\App\TransferredCases;
+use App\Livewire\App\Complaints\Closed;
+use App\Livewire\App\Complaints\Create;
+use App\Livewire\App\Complaints\Opened;
+use App\Livewire\App\Suspects\WithWarrant;
+use App\Livewire\App\Suspects\WithoutWarrant;
 use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
 use App\Http\Controllers\Pdf\SuspectController;
-use App\Livewire\About;
-use App\Livewire\App\Complaints;
-use App\Livewire\App\Complaints\Closed;
-use App\Livewire\App\Complaints\Court;
-use App\Livewire\App\Complaints\Create;
 use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
-use App\Livewire\App\Complaints\Opened;
-use App\Livewire\App\Complaints\WithoutWarrant;
-use App\Livewire\App\Complaints\WithWarrant;
-use App\Livewire\App\Dashboard;
-use App\Livewire\App\History;
-use App\Livewire\App\Messages;
-use App\Livewire\App\Profile;
-use App\Livewire\App\Reports;
-use App\Livewire\App\Search;
-use App\Livewire\App\Suspects;
-use App\Livewire\App\Suspects\Detail;
-use App\Livewire\App\TransferredCases;
-use App\Livewire\Contact;
-use App\Livewire\Login;
-use App\Livewire\Members;
-use App\Livewire\Practices;
-use App\Livewire\Report;
-use App\Livewire\Welcome;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/', Welcome::class)->name('welcome');
 Route::get('about', About::class)->name('about');
@@ -39,12 +39,12 @@ Route::get('login', Login::class)
     ->middleware(['guest:web'])
     ->name('login');
 
-Route::prefix('api')->middleware('auth')->group(function () {
+Route::prefix('api')->middleware('auth:web')->group(function () {
     Route::get('offences', OffenceController::class)->name('api.offences');
     Route::get('officers', OfficerController::class)->name('api.officers');
 });
 
-Route::middleware('auth:web')->prefix('police')->group(function () {
+Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
     Route::get('search', Search::class)->name('search');
@@ -59,12 +59,12 @@ Route::middleware('auth:web')->prefix('police')->group(function () {
         Route::get('opened', Opened::class)->name('complaints.opened');
         Route::get('closed', Closed::class)->name('complaints.closed');
         Route::get('court', Court::class)->name('complaints.court');
-        Route::get('with-warrant', WithWarrant::class)->name('complaints.with-warrant');
-        Route::get('without-warrant', WithoutWarrant::class)->name('complaints.without-warrant');
         Route::get('details/{id}', ComplaintsDetail::class)->name('complaints.detail');
     });
     Route::prefix('suspects')->group(function () {
         Route::get('details/{id}', Detail::class)->name('suspects.detail');
         Route::get('pdf/{id}', SuspectController::class)->name('suspect.pdf');
+        Route::get('with-warrant', WithWarrant::class)->name('suspects.with-warrant');
+        Route::get('without-warrant', WithoutWarrant::class)->name('suspects.without-warrant');
     });
 });

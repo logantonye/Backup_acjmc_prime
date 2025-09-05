@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class Officer extends Model
 {
     protected $fillable = [
-        'user_id',
+        'officerable_id',
+        'officerable_type',
         'name',
     ];
 
-    public function user()
+    public function officerable()
     {
-        return $this->belongsTo(User::class);
+        return $this->morphTo('officerable');
     }
 
     public function complaints()

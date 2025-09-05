@@ -12,7 +12,7 @@ class Closed extends Component
     #[Computed()]
     public function complaints()
     {
-        return Auth::user()->complaints()->with(['status', 'offences', 'creator'])
+        return Auth::user()->profile->complaints()->with(['status', 'offences', 'creator'])
             ->where('complaint_status_id', ComplaintStatus::CLOSED->value)
             ->get();
     }

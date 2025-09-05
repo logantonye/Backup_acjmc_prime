@@ -13,26 +13,26 @@ return new class extends Migration
     {
         Schema::create('suspects', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
+            $table->morphs('profile');
             $table->integer('offence_category_id');
             $table->integer('suspect_status_id');
             $table->string('fname');
             $table->string('mname')->nullable();
             $table->string('lname');
-            // $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('state')->nullable();
             $table->string('lga')->nullable();
             $table->string('gender')->nullable();
-            $table->date('dob')->nullable();
+            $table->timestamp('dob')->nullable();
             $table->string('nationality')->nullable();
             $table->string('search_warrant')->nullable();
             $table->string('arrest_warrant')->nullable();
             $table->string('occupation')->nullable();
-            $table->date('arrested_at')->nullable();
-            $table->date('detained_at')->nullable();
-            $table->date('released_at')->nullable();
+            $table->timestamp('arrested_at')->nullable();
+            $table->timestamp('detained_at')->nullable();
+            $table->timestamp('released_at')->nullable();
             $table->string('detention_duration')->nullable();
+            $table->string('location_of_arrest')->nullable();
             $table->string('religion')->nullable();
             $table->string('tribe')->nullable();
             $table->text('items')->nullable();

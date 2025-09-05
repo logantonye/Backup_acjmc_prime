@@ -11,7 +11,7 @@ class TransferredCases extends Component
     #[Computed()]
     public function complaints()
     {
-        return Auth::user()->transferred()
+        return Auth::user()->profile->transferred()
             ->with(['status', 'offences', 'owner', 'from'])
             ->get();
     }

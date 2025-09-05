@@ -11,7 +11,7 @@ class Complaints extends Component
     #[Computed()]
     public function complaints()
     {
-        return Auth::user()->complaints()
+        return Auth::user()->profile->complaints()
             ->with(['status', 'offences'])->get();
     }
 
