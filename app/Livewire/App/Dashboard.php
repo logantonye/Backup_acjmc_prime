@@ -15,12 +15,16 @@ class Dashboard extends Component
     use CommissionerAccess;
 
     public $user = null;
+
     public $complaints = null;
+
     public $suspects = null;
+
     public $statsData = [];
 
     public function mount()
     {
+        dd(Auth::user()->roles->first()?->permissions->where('name', 'create report')->first());
         $this->user = Auth::user()->profile;
         if ($this->isCommissioner()) {
             $this->loadCommissionerData();
@@ -45,7 +49,7 @@ class Dashboard extends Component
         $this->statsData = [
             'open_complaints' => Complaint::whereIn('complaint_status_id', [
                 ComplaintStatus::UNDER_INVESTIGATION->value,
-                ComplaintStatus::CONCLUDED_INVESTIGATION->value
+                ComplaintStatus::CONCLUDED_INVESTIGATION->value,
             ])->count(),
             'closed_complaints' => Complaint::where('complaint_status_id', ComplaintStatus::CLOSED->value)->count(),
             'charged_to_court' => Complaint::where('complaint_status_id', ComplaintStatus::CHARGED_TO_COURT->value)->count(),
@@ -63,20 +67,20 @@ class Dashboard extends Component
     {
         // For police officers, load only their own data
         $this->user = $this->user->load([
-            'complaints' => fn($query) => $query->with(['status'])->latest()->limit(10),
-            'suspects' => fn($query) => $query->with(['status'])->latest()->limit(10),
+            'complaints' => fn ($query) => $query->with(['status'])->latest()->limit(10),
+            'suspects' => fn ($query) => $query->with(['status'])->latest()->limit(10),
         ])->loadCount([
-            'complaints as open_complaints' => fn($query) => $query->whereIn('complaint_status_id', [
+            'complaints as open_complaints' => fn ($query) => $query->whereIn('complaint_status_id', [
                 ComplaintStatus::UNDER_INVESTIGATION->value,
-                ComplaintStatus::CONCLUDED_INVESTIGATION->value
+                ComplaintStatus::CONCLUDED_INVESTIGATION->value,
             ]),
-            'complaints as closed_complaints' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::CLOSED->value),
-            'complaints as charged_to_court' => fn($query) => $query->where('complaint_status_id', ComplaintStatus::CHARGED_TO_COURT->value),
-            'transferred as transferred_complaints' => fn($query) => $query->whereNotNull('complaint_from_id'),
+            'complaints as closed_complaints' => fn ($query) => $query->where('complaint_status_id', ComplaintStatus::CLOSED->value),
+            'complaints as charged_to_court' => fn ($query) => $query->where('complaint_status_id', ComplaintStatus::CHARGED_TO_COURT->value),
+            'transferred as transferred_complaints' => fn ($query) => $query->whereNotNull('complaint_from_id'),
             'suspects',
-            'suspects as suspects_detained' => fn($query) => $query->whereNotNull('detained_at'),
-            'suspects as arrested_with_warrant' => fn($query) => $query->where('arrest_warrant', true),
-            'suspects as arrested_without_warrant' => fn($query) => $query->where('arrest_warrant', false),
+            'suspects as suspects_detained' => fn ($query) => $query->whereNotNull('detained_at'),
+            'suspects as arrested_with_warrant' => fn ($query) => $query->where('arrest_warrant', true),
+            'suspects as arrested_without_warrant' => fn ($query) => $query->where('arrest_warrant', false),
         ]);
 
         $this->complaints = $this->user->complaints;

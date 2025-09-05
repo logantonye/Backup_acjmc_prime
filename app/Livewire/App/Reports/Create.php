@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Livewire\App\Reports;
+
+use App\Models\ReportType;
+use App\Models\Suspect;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\File;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\Features\SupportFileUploads\WithFileUploads;
+
+class Create extends Component
+{
+    use WithFileUploads;
+
+    public $suspects = [];
+
+    public $title = '';
+
+    public $summary = '';
+
+    public $type = '';
+
+    public $files;
+
+    public $start_date = null;
+
+    public $end_date = null;
+
+    public function mount()
+    {
+        $this->authorize('create report');
+    }
+
+    #[On('suspects-selected')]
+    public function handleSelectedSuspects($suspects)
+    {
+        Suspect::query()
+            ->findMany($suspects)
+            ->each(function ($suspect) {
+                $this->suspects[$suspect->id] = $suspect->toArray();
+            });
+
+        $this->dispatch('suspects-updated', $this->suspects);
+    }
+
+    #[On(['new_suspect_added'])]
+    public function addSuspect($suspect)
+    {
+        $this->suspects[$suspect['id']] = $suspect;
+        $this->dispatch('suspects-updated', $this->suspects);
+    }
+
+    #[On('suspect-removed')]
+    public function handleSuspectRemoved($key)
+    {
+        $this->suspects = collect($this->suspects)->forget($key)->toArray();
+        $this->dispatch('suspects-updated', $this->suspects);
+    }
+
+    #[Computed()]
+    public function types()
+    {
+        return ReportType::all();
+    }
+
+    public function submit()
+    {
+        $this->validate();
+        $report = Auth::user()->profile->reports()->create([
+            'title' => $this->title,
+            'summary' => $this->summary,
+            'type' => $this->type,
+            'start_date' => $this->start_date,
+            'end_date' => $this->end_date,
+        ]);
+        $report->suspects()->attach(collect($this->suspects)->pluck('id'));
+        if ($this->files) {
+            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+                'path' => $file->store('reports/'.Auth::id(), 'public'),
+            ])->toArray());
+        }
+        $this->reset();
+    }
+
+    public function render()
+    {
+        return view('livewire.app.reports.create');
+    }
+
+    protected function rules()
+    {
+        return [
+            'title' => 'required|string|max:255',
+            'summary' => 'required|string',
+            'type' => 'required|string',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+            'files' => 'nullable|array',
+            'files.*' => [File::types(['image/jpeg', 'image/png', 'image/jpg']), 'max:1024'], // 1MB Max
+        ];
+    }
+}

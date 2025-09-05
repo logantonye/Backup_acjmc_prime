@@ -2,135 +2,217 @@
     {
         "name": "police",
         "permissions": [
-            "view stats",
-            "file complaints",
-            "transfer complaints",
-            "view suspects",
-            "create suspect",
-            "view complaints",
-            "create report"
+            {
+                "name": "view stats"
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "transfer complaints"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create report",
+                "models": [
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "view reports"
+            }
         ]
     },
     {
         "name": "commissioner",
         "permissions": [
-            "view stats",
-            "view divisions",
-            "view all complaints",
-            "view all suspects",
-            "view suspects",
-            "view complaints",
-            "create report"
+            {
+                "name": "view stats"
+            },
+            {
+                "name": "view divisions"
+            },
+            {
+                "name": "view all complaints"
+            },
+            {
+                "name": "view all suspects"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create report",
+                "models": [
+                    "App\\Models\\Profiles\\AttorneyGeneral",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "view reports"
+            }
         ]
     },
     {
         "name": "pod",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "dss",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "efcc",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "ndlea",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "naptip",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "civil",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "ministry",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "dpp",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "chief-judge",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "chief-registrar",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "high-court",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "high-court-division",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "magistrate-court",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "magistrate-court-division",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "custodial",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "non-custodial",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     },
     {
         "name": "admin",
         "permissions": [
-            "view stats",
-            "view all history",
-            "view history"
+            {
+                "name": "view stats"
+            },
+            {
+                "name": "view all history"
+            },
+            {
+                "name": "view history"
+            }
         ]
     },
     {
         "name": "ccrr",
         "permissions": [
-            "view stats"
+            {
+                "name": "view stats"
+            }
         ]
     }
 ]

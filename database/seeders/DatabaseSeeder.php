@@ -2,21 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Offence;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\ReportType;
-use App\Models\SuspectStatus;
 use App\Models\ComplaintStatus;
 use App\Models\HistoryCategory;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Offence;
 use App\Models\OffenceCategory;
-use App\Models\Profiles\Police;
-use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
-use Illuminate\Support\Facades\Hash;
+use App\Models\Permission;
 use App\Models\Profiles\Commissioner;
-
-use Spatie\Permission\Models\Permission;
+use App\Models\Profiles\Police;
+use App\Models\ReportType;
+use App\Models\SuspectStatus;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -92,14 +91,21 @@ class DatabaseSeeder extends Seeder
             );
             $this->command->newLine();
         }
-        if (Role::count() == 0) {
+        if (Role::count() == 0 && Permission::count() == 0) {
             $this->command->info('🌱 Seeding roles and permissions....');
             $this->command->withProgressBar(
-                totalSteps: json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
-                callback: function ($roleData) {
+                json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
+                function ($roleData) {
                     $role = Role::firstOrCreate(['name' => $roleData['name']]);
-                    $permissions = collect($roleData['permissions'])->map(function ($permissionName) {
-                        return Permission::firstOrCreate(['name' => $permissionName]);
+                    $permissions = collect($roleData['permissions'])->map(function ($permissionData) {
+                        $permission = Permission::firstOrCreate(['name' => $permissionData['name']]);
+                        if (! empty($permissionData['models'])) {
+                            foreach ($permissionData['models'] as $modelClass) {
+                                $permission->models()->firstOrCreate(['model' => $modelClass]);
+                            }
+                        }
+
+                        return $permission;
                     });
                     $role->syncPermissions($permissions->pluck('name')->toArray());
                 }

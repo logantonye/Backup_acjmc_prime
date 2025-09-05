@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Permission;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('create report', function ($user, $modelClass) {
+            return $user->hasPermissionTo('create report') &&
+                Permission::where('name', 'create report')
+                ->whereHas('models', fn($q) => $q->where('model', $modelClass))
+                ->exists();
+        });
     }
 }

@@ -2,11 +2,8 @@
 
 namespace App\Livewire\App\Complaints;
 
-use App\Models\Complaint;
 use App\Models\ComplaintStatus;
-use App\Models\Officer;
 use App\Models\Suspect;
-use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
@@ -36,7 +33,7 @@ class Create extends Component
 
     public $officers;
 
-    public string|null $date_charged_to_court = null;
+    public ?string $date_charged_to_court = null;
 
     public string $charge_number = '';
 
@@ -69,6 +66,8 @@ class Create extends Component
             ->each(function ($suspect) {
                 $this->suspects[$suspect->id] = $suspect->toArray();
             });
+
+        $this->dispatch('suspects-updated', $this->suspects);
     }
 
     #[On('new_victim_added')]
@@ -87,6 +86,14 @@ class Create extends Component
     public function addSuspect($suspect)
     {
         $this->suspects[$suspect['id']] = $suspect;
+        $this->dispatch('suspects-updated', $this->suspects);
+    }
+
+    #[On('suspect-removed')]
+    public function handleSuspectRemoved($key)
+    {
+        $this->suspects = collect($this->suspects)->forget($key)->toArray();
+        $this->dispatch('suspects-updated', $this->suspects);
     }
 
     #[On('new_officer_added')]
@@ -103,11 +110,6 @@ class Create extends Component
     public function removeWitness(int $id)
     {
         $this->witnesses = collect($this->witnesses)->forget($id)->toArray();
-    }
-
-    public function removeSuspect(int $id)
-    {
-        $this->suspects = collect($this->suspects)->forget($id)->toArray();
     }
 
     public function removeFile(int $key)
@@ -145,7 +147,7 @@ class Create extends Component
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
         if ($this->officers) {
-            $officers =  collect($this->officers)->map(function (string $officer) {
+            $officers = collect($this->officers)->map(function (string $officer) {
                 return Auth::user()->profile->officers()->create([
                     'name' => $officer,
                 ]);
@@ -153,8 +155,8 @@ class Create extends Component
             $complaint->officers()->attach($officers->pluck('id')->toArray());
         }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
-                'path' => $file->store('complaints/' . Auth::id(), 'public'),
+            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
+                'path' => $file->store('complaints/'.Auth::id(), 'public'),
             ])->toArray());
         }
         $this->reset();
@@ -182,7 +184,7 @@ class Create extends Component
             'date_of_incident' => ['required'],
             'location' => ['required'],
             'summary' => ['required'],
-            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
+            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
             'files.*' => ['nullable', File::types([
@@ -190,7 +192,7 @@ class Create extends Component
                 'image/jpeg',
                 'image/png',
                 'image/jpg',
-            ])]
+            ])],
         ];
     }
 }

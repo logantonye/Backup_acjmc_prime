@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Report extends Model
 {
     protected $fillable = [
+        'reportable_id',
+        'reportable_type',
         'report_type_id',
         'title',
         'description',
@@ -27,7 +29,7 @@ class Report extends Model
         return $this->morphTo();
     }
 
-    public function suspect()
+    public function suspects()
     {
         return $this->belongsToMany(Suspect::class);
     }
