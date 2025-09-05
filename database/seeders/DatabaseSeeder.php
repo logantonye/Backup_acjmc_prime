@@ -14,8 +14,9 @@ use App\Models\ComplaintStatus;
 use App\Models\HistoryCategory;
 use App\Models\OffenceCategory;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Artisan;
 
 class DatabaseSeeder extends Seeder
 {
@@ -24,13 +25,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $filesystem = new Filesystem();
         $agencies = collect(json_decode(file_get_contents(database_path('seeders/json/agencies.json')), associative: false))
             ->map(function ($agency) {
                 $agency->model = Str::of($agency->name)->title()->replace(' ', '')->toString();
                 return $agency;
-            })->each(function ($agency) {
-                Artisan::call("make:model {$agency->model} -m  --force");
+            })->each(function ($agency) use ($filesystem) {
+                Artisan::call("make:model {$agency->model} --force");
+                // $path = app_path("Models/{$agency->model}.php");
+
+                // $contents = $filesystem->get($path);
+                // $contents = str_replace(
+                //     'use Illuminate\\Database\\Eloquent\\Model;',
+                //     "use Illuminate\\Foundation\\Auth\\User as Authenticatable;",
+                //     $contents
+                // );
+                // $contents = str_replace('extends Model', 'extends Authenticatable', $contents);
+
+                // $filesystem->put($path, $contents);
             });
+        // file_put_contents(database_path('seeders/json/agency_data.json'), json_encode($agencies->toArray()));
         dd($agencies);
 
         if (Agency::count() == 0) {

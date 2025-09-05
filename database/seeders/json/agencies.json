@@ -5,6 +5,11 @@
         "description": "Nigerian Police"
     },
     {
+        "key": "police",
+        "name": "Tactical Division",
+        "description": "Nigerian Police"
+    },
+    {
         "key": "commissioner",
         "name": "Commissioner",
         "description": "Nigerian Police"

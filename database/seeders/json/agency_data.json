@@ -1,0 +1,128 @@
+[
+    {
+        "key": "police",
+        "name": "Police",
+        "description": "Nigerian Police",
+        "model": "Police"
+    },
+    {
+        "key": "police",
+        "name": "Tactical Division",
+        "description": "Nigerian Police",
+        "model": "TacticalDivision"
+    },
+    {
+        "key": "commissioner",
+        "name": "Commissioner",
+        "description": "Nigerian Police",
+        "model": "Commissioner"
+    },
+    {
+        "key": "pod",
+        "name": "Place Of Detention",
+        "description": "Police Inspection And Other Places of Detention",
+        "model": "PlaceOfDetention"
+    },
+    {
+        "key": "dss",
+        "name": "DSS",
+        "description": "Other Law Enforcement Agencies",
+        "model": "Dss"
+    },
+    {
+        "key": "efcc",
+        "name": "EFCC",
+        "description": "Other Law Enforcement Agencies",
+        "model": "Efcc"
+    },
+    {
+        "key": "ndlea",
+        "name": "NDLEA",
+        "description": "Other Law Enforcement Agencies",
+        "model": "Ndlea"
+    },
+    {
+        "key": "naptip",
+        "name": "NAPTIP",
+        "description": "Other Law Enforcement Agencies",
+        "model": "Naptip"
+    },
+    {
+        "key": "civil",
+        "name": "Civil Defence",
+        "description": "Other Law Enforcement Agencies",
+        "model": "CivilDefence"
+    },
+    {
+        "key": "ministry",
+        "name": "Attorney General",
+        "description": "Rivers State Ministry of Justice",
+        "model": "AttorneyGeneral"
+    },
+    {
+        "key": "dpp",
+        "name": "DPP",
+        "description": "Rivers State Ministry of Justice",
+        "model": "Dpp"
+    },
+    {
+        "key": "chief-judge",
+        "name": "Chief Judge",
+        "description": "Rivers State Judiciary",
+        "model": "ChiefJudge"
+    },
+    {
+        "key": "chief-registrar",
+        "name": "Chief Registrar",
+        "description": "Rivers State Judiciary",
+        "model": "ChiefRegistrar"
+    },
+    {
+        "key": "high-court",
+        "name": "High Court",
+        "description": "Courts",
+        "model": "HighCourt"
+    },
+    {
+        "key": "high-court-division",
+        "name": "High Court Division",
+        "description": "Courts",
+        "model": "HighCourtDivision"
+    },
+    {
+        "key": "magistrate-court",
+        "name": "Magistrate Court",
+        "description": "Courts",
+        "model": "MagistrateCourt"
+    },
+    {
+        "key": "magistrate-court-division",
+        "name": "Magistrate Court Division",
+        "description": "Courts",
+        "model": "MagistrateCourtDivision"
+    },
+    {
+        "key": "custodial",
+        "name": "Custodial",
+        "description": "Nigerian Correctional Service",
+        "model": "Custodial"
+    },
+    {
+        "key": "non-custodial",
+        "name": "Non Custodial",
+        "description": "Nigerian Correctional Service",
+        "model": "NonCustodial"
+    },
+    {
+        "key": "admin",
+        "name": "ACJMC",
+        "description": "Administration Of Criminal Justice Monitoring Council",
+        "model": "Acjmc"
+    },
+    {
+        "key": "ccrr",
+        "name": "Central Criminal Record Registry",
+        "description": "Other Agencies",
+        "model": "CentralCriminalRecordRegistry"
+    }
+]
