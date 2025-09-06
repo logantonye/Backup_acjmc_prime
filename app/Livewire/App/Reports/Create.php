@@ -22,13 +22,15 @@ class Create extends Component
 
     public $summary = '';
 
-    public $type = '';
+    public $type;
 
     public $files;
 
     public $start_date = null;
 
     public $end_date = null;
+
+    public $recipient = null;
 
     public function mount()
     {
@@ -91,8 +93,8 @@ class Create extends Component
         $this->validate();
         $report = Auth::user()->profile->reports()->create([
             'title' => $this->title,
-            'summary' => $this->summary,
-            'type' => $this->type,
+            'description' => $this->summary,
+            'report_type_id' => $this->type,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
         ]);
@@ -102,7 +104,10 @@ class Create extends Component
                 'path' => $file->store('reports/' . Auth::id(), 'public'),
             ])->toArray());
         }
+        $report->recipients()->attach($this->recipient, ['status' => 'pending']);
         $this->reset();
+        $this->dispatch('report-created');
+        sweetalert()->success('The report has been created successfully and is being processed.');
     }
 
     public function render()
@@ -115,10 +120,11 @@ class Create extends Component
         return [
             'title' => 'required|string|max:255',
             'summary' => 'required|string',
-            'type' => 'required|string',
+            'type' => 'required|exists:report_types,id',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'files' => 'nullable|array',
+            'recipient.*' => 'required|exists:users,id',
             'files.*' => [File::types(['image/jpeg', 'image/png', 'image/jpg']), 'max:1024'], // 1MB Max
         ];
     }

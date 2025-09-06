@@ -58,4 +58,10 @@ class User extends Authenticatable
     {
         return $this->morphTo('profile', 'profileable_type', 'profileable_id');
     }
+
+    public function receivedReports()
+    {
+        return $this->belongsToMany(Report::class, 'report_user')
+            ->withPivot('status');
+    }
 }

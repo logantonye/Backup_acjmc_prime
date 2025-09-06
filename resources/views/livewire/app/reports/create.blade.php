@@ -19,6 +19,7 @@
             </button>
         </div>
     </div>
+    <x-layouts.errors />
     {{-- Step 1 --}}
     <div x-cloak x-show="reportStep === 1" class="p-4 grid md:grid-cols-2 gap-4">
         <div class="border-r-2 pr-4 flex gap-4 flex-col">
@@ -26,7 +27,7 @@
             <div class="flex flex-col gap-2">
                 <label for="">Summary of Report</label>
                 <textarea wire:model='summary' name="report_details" placeholder="Summary of Report"
-                    style="width: 100%; height: 400px;"></textarea>
+                    style="width: 100%; height: 300px;"></textarea>
             </div>
         </div>
         <div class="flex flex-col gap-6">
@@ -53,18 +54,15 @@
             <x-forms.image-multi-input name='files' label="Images Relating To Report" multiple />
             <div class=" flex flex-col gap-2">
                 <label for="reportStatus">Receiving Agency</label>
-                {{-- <select id="SendTo" name="send_to" required="">
-                    <option value="">Select Agency</option>
-                    <option value="commissioner">Commissioner Of Police</option>
-                    <option value="ict">ACJMC</option>
-                </select> --}}
                 <x-select wire:model='recipient' :options="$this->recipients" option-label="name" option-value="id"
-                    placeholder="Select Recipient" />
+                    placeholder="Select Recipients" multiselect
+                    description="You can select multiple agencies to receive the report" />
             </div>
             <div class="flex flex-col gap-2">
                 <label for="">Period Of Report (Start and End Date)</label>
-                <input type="date" name="report_start" max="2025-09-05" value="">
-                <input type="date" name="report_end" max="2025-09-05" value="">
+                <input wire:model='start_date' type="date" name="report_start" max="{{ now()->toDateString() }}"
+                    value="">
+                <input wire:model='end_date' type="date" name="report_end" max="{{ now()->toDateString() }}" value="">
             </div>
         </div>
         <div class="flex flex-col gap-6">

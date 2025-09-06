@@ -214,6 +214,7 @@
         @endif
         <div x-cloak x-show="report" x-transition.opacity.duration.200ms x-trap.inert.noscroll="report"
             x-on:keydown.esc.window="report = false" x-on:click.self="report = false"
+            x-on:report-created.window="report = false"
             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
             role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
             <livewire:app.reports.create />

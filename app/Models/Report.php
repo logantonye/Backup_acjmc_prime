@@ -43,4 +43,10 @@ class Report extends Model
     {
         return $this->morphMany(File::class, 'file');
     }
+
+    public function recipients()
+    {
+        return $this->belongsToMany(User::class, 'report_user')
+            ->withPivot('status');
+    }
 }
