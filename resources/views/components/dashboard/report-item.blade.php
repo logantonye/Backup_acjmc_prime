@@ -1,0 +1,48 @@
+@props(['report'])
+
+<li class="flex flex-col gap-2 py-4">
+    <div class="md:grid flex flex-wrap justify-between grid-cols-1 md:grid-cols-7 gap-4">
+        <div class="col-span-1 md:col-span-2 flex items-center gap-4">
+            <a class="h-12 w-12 rounded-full bg-blue-100 text-blue-950 flex justify-center items-center" wire:navigate
+                href="{{ route('reports.detail', ['id' => $report->id]) }}">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
+                    </path>
+                </svg>
+            </a>
+            <a class="flex flex-col" wire:navigate href="{{ route('reports.detail', ['id' => $report->id]) }}">
+                <h3 class="font-semibold text-xs">{{ $report->title }}</h3>
+                <p class="text-xs md:text-sm text-gray-500">{{ substr($report->description, 0, 20) }}{{
+                    strlen($report->description) > 20 ? '...' : '' }}</p>
+            </a>
+        </div>
+        <div class="flex flex-col justify-center items-start col-span-1 md:col-span-2 text-sm mt-2 md:mt-0">
+            <h3 class="font-semibold text-xs">Date</h3>
+            {{ $report->created_at->format('M d, Y') }}
+        </div>
+        <div class="flex items-center justify-between col-span-1 md:col-span-3 gap-6 mt-2 md:mt-0">
+            <div class="flex-col hidden md:flex">
+                <h3 class="font-semibold text-xs">Status</h3>
+                <div class="flex items-center gap-1 text-gray-700">
+                    @if ($report->status === 'pending')
+                    <x-icon name="clock" class="size-5 text-yellow-500" />
+                    @else
+                    <x-icon name="check" class="size-5 text-green-500" />
+                    @endif
+                    <span class="text-sm">{{ Str::of($report->status)->title()->toString() }}</span>
+                </div>
+            </div>
+            <div class="relative" data-headlessui-state="">
+                <x-dropdown>
+                    <x-slot name="trigger">
+                        <x-icon name="ellipsis-vertical" size="10" />
+                    </x-slot>
+                    <x-dropdown.item wire:navigate href="{{ route('reports.detail', ['id' => $report->id]) }}"
+                        icon="eye" label="View" />
+                </x-dropdown>
+            </div>
+        </div>
+    </div>
+</li>

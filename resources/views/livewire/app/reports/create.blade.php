@@ -55,8 +55,7 @@
             <div class=" flex flex-col gap-2">
                 <label for="reportStatus">Receiving Agency</label>
                 <x-select wire:model='recipient' :options="$this->recipients" option-label="name" option-value="id"
-                    placeholder="Select Recipients" multiselect
-                    description="You can select multiple agencies to receive the report" />
+                    placeholder="Select Recipient" />
             </div>
             <div class="flex flex-col gap-2">
                 <label for="">Period Of Report (Start and End Date)</label>

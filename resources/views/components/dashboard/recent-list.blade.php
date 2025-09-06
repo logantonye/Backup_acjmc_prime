@@ -12,6 +12,8 @@
             <x-dashboard.complaint-item :complaint="$item" />
             @elseif($type === 'suspects')
             <x-dashboard.suspect-item :suspect="$item" />
+            @elseif ($type === 'reports')
+            <x-dashboard.report-item :report="$item" />
             @endif
             @endforeach
         </ul>

@@ -2,9 +2,9 @@
 
 namespace App\Livewire\App;
 
-use Livewire\Component;
-use Livewire\Attributes\Computed;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Reports extends Component
 {
@@ -24,7 +24,7 @@ class Reports extends Component
     #[Computed]
     public function sentReports()
     {
-        return Auth::user()->profile->reports()->with(['type', 'recipients'])->get();
+        return Auth::user()->profile->reports()->with(['type', 'recipient'])->get();
     }
 
     public function render()

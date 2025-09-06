@@ -82,7 +82,8 @@ class Create extends Component
         ) {
             $query->orWhere('profileable_type', $item);
         }
-        return $query->get()->map(fn($user) => [
+
+        return $query->get()->map(fn ($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -97,16 +98,18 @@ class Create extends Component
             'report_type_id' => $this->type,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
+            'recipient_id' => $this->recipient,
+            'status' => 'pending',
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn($file) => [
-                'path' => $file->store('reports/' . Auth::id(), 'public'),
+            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+                'path' => $file->store('reports/'.Auth::id(), 'public'),
             ])->toArray());
         }
-        $report->recipients()->attach($this->recipient, ['status' => 'pending']);
         $this->reset();
         $this->dispatch('report-created');
+        $this->redirect(route('dashboard'), navigate: true);
         sweetalert()->success('The report has been created successfully and is being processed.');
     }
 
@@ -124,7 +127,7 @@ class Create extends Component
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'files' => 'nullable|array',
-            'recipient.*' => 'required|exists:users,id',
+            'recipient' => 'required|exists:users,id',
             'files.*' => [File::types(['image/jpeg', 'image/png', 'image/jpg']), 'max:1024'], // 1MB Max
         ];
     }

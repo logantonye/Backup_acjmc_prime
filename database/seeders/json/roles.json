@@ -21,6 +21,9 @@
                 "name": "view complaints"
             },
             {
+                "name": "view transferred complaints"
+            },
+            {
                 "name": "create report",
                 "models": [
                     "App\\Models\\Profiles\\Commissioner",
@@ -54,6 +57,12 @@
                 ]
             },
             {
+                "name": "view transferred complaints",
+                "models": [
+                    "App\\Models\\Profiles\\Police"
+                ]
+            },
+            {
                 "name": "create report",
                 "models": [
                     "App\\Models\\Profiles\\AttorneyGeneral",
@@ -61,7 +70,10 @@
                 ]
             },
             {
-                "name": "view reports"
+                "name": "view reports",
+                "models": [
+                    "App\\Models\\Profiles\\Police"
+                ]
             }
         ]
     },

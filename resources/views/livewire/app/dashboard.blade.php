@@ -7,33 +7,48 @@
         <!-- Statistics Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             <!-- First Row -->
-            <x-dashboard.stat-card title="Complaint(s)" :value="$openComplaints" icon="document-text" color="red"
-                :route="route('complaints.opened')" />
+            @if (auth()->user()->can('view complaints'))
+            <x-dashboard.stat-card title="Complaint(s)" :value="$statsData['open_complaints']" icon="document-text"
+                color="red" :route="route('complaints.opened')" />
+            @endif
 
-            <x-dashboard.stat-card title="Suspect(s)" :value="$totalSuspects" icon="users" color="green"
+            @if (auth()->user()->can('view suspects'))
+            <x-dashboard.stat-card title="Suspect(s)" :value="$statsData['total_suspects']" icon="users" color="green"
                 :route="route('suspects')" />
+            @endif
 
-            <x-dashboard.stat-card title="Complaints Transferred" :value="$caseTransfers" icon="arrow-right"
-                color="orange" :route="route('transferred')" />
+            @if (auth()->user()->can('view transferred complaints'))
+            <x-dashboard.stat-card title="Complaints Transferred" :value="$statsData['transferred_complaints']"
+                icon="arrow-right" color="orange" :route="route('transferred')" />
+            @endif
 
-            <x-dashboard.stat-card title="Complaints Closed" :value="$closedCases" icon="document-check" color="blue"
-                :route="route('complaints.closed')" />
+            <x-dashboard.stat-card title="Complaints Closed" :value="$statsData['closed_complaints']"
+                icon="document-check" color="blue" :route="route('complaints.closed')" />
 
             <!-- Second Row -->
-            <x-dashboard.stat-card title="Suspects In Detention" :value="$suspectsDetained" icon="lock-closed"
-                color="red" :route="route('suspects')" />
+            @if (auth()->user()->can('view suspects'))
+            <x-dashboard.stat-card title="Suspects In Detention" :value="$statsData['suspects_detained']"
+                icon="lock-closed" color="red" :route="route('suspects')" />
+            @endif
 
-            <x-dashboard.stat-card title="Complaints Charged To Court" :value="$chargedToCourt" icon="scale"
-                color="green" :route="route('complaints.court')" />
+            @if (auth()->user()->can('view complaints'))
+            <x-dashboard.stat-card title="Complaints Charged To Court" :value="$statsData['charged_to_court']"
+                icon="scale" color="green" :route="route('complaints.court')" />
+            @endif
 
-            <x-dashboard.stat-card title="Arrest(s) Made With Warrant" :value="$arrestsWithWarrant"
+            @if (auth()->user()->can('view suspects'))
+            <x-dashboard.stat-card title="Arrest(s) Made With Warrant" :value="$statsData['arrests_with_warrant']"
                 icon="exclamation-triangle" color="blue" :route="route('suspects.with-warrant')" />
+            @endif
 
-            <x-dashboard.stat-card title="Arrest(s) Made Without Warrant" :value="$arrestsWithoutWarrant"
+            @if (auth()->user()->can('view suspects'))
+            <x-dashboard.stat-card title="Arrest(s) Made Without Warrant" :value="$statsData['arrests_without_warrant']"
                 icon="shield-check" color="green" :route="route('suspects.without-warrant')" />
+            @endif
+
             @if (auth()->user()->can('view divisions'))
-            <x-dashboard.stat-card title="Total Divisions" :value="$totalDivisions" icon="building-office-2" color="red"
-                :route="route('divisions')" />
+            <x-dashboard.stat-card title="Total Divisions" :value="$statsData['total_divisions']"
+                icon="building-office-2" color="red" :route="route('divisions')" />
             @endif
         </div>
         @endif
@@ -42,13 +57,18 @@
         <div class="flex flex-col w-full gap-4 md:gap-6">
             <!-- Recent Complaints -->
             @if (auth()->user()->can('view complaints'))
-            <x-dashboard.recent-list title="Recent Complaints" :items="$recentComplaints" type="complaints"
+            <x-dashboard.recent-list title="Recent Complaints" :items="$this->complaints" type="complaints"
                 emptyMessage="No recent complaints" />
+            @endif
+
+            @if (auth()->user()->can('create report'))
+            <x-dashboard.recent-list title="Recent Reports" :items="$this->reports" type="reports"
+                emptyMessage="No recent reports" />
             @endif
 
             <!-- Recent Suspects -->
             @if (auth()->user()->can('view suspects'))
-            <x-dashboard.recent-list title="Recent Suspects" :items="$recentSuspects" type="suspects"
+            <x-dashboard.recent-list title="Recent Suspects" :items="$this->suspects" type="suspects"
                 emptyMessage="No recent suspects" />
             @endif
         </div>

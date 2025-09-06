@@ -12,14 +12,14 @@ class TransferredCases extends Component
 
     public function mount()
     {
-        $this->authorize('view complaints');
+        $this->authorize('view transferred complaints');
     }
 
     #[Computed()]
     public function complaints()
     {
         // todo
-        return $this->getComplaintsQuery()
+        return $this->getComplaintTransferredQuery()
             ->with(['status', 'offences', 'owner', 'from'])
             ->whereNotNull('complaint_from_id')
             ->get();

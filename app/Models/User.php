@@ -3,16 +3,15 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Traits\HasRoles;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasRoles;
+    use HasFactory, HasRoles, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -30,7 +29,6 @@ class User extends Authenticatable
     protected $with = [
         'profile',
     ];
-
 
     /**
      * The attributes that should be hidden for serialization.
@@ -62,7 +60,6 @@ class User extends Authenticatable
 
     public function reports()
     {
-        return $this->belongsToMany(Report::class, 'report_user')
-            ->withPivot('status');
+        return $this->hasMany(Report::class, 'recipient_id');
     }
 }

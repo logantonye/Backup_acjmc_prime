@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
+use App\Http\Controllers\Pdf\ReportController;
 use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\About;
 use App\Livewire\App\Complaints;
@@ -74,9 +75,6 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('reports')->group(function () {
         Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');
-        // Route::get('opened', Opened::class)->name('reports.opened');
-        // Route::get('closed', Closed::class)->name('reports.closed');
-        // Route::get('court', Court::class)->name('reports.court');
-        // Route::get('details/{id}', ComplaintsDetail::class)->name('reports.detail');
+        Route::get('pdf/{id}', ReportController::class)->name('report.pdf');
     });
 });

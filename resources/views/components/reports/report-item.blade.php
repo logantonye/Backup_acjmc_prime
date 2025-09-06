@@ -17,17 +17,17 @@
         </a>
     </td>
     <td class="px-4 py-3 whitespace-nowrap">{{ $report->type->name }}</td>
-    <td class="px-4 py-3 whitespace-nowrap">{{ $report->description }}</td>
+    <td class="px-4 py-3 whitespace-nowrap">{{ substr($report->description, 0, 20) }}{{ strlen($report->description) >
+        20 ? '...' : '' }}</td>
     <td class="px-4 py-3 whitespace-nowrap">{{ $report->created_at->format('F jS, Y') }}</td>
     <td class="px-4 py-3 whitespace-nowrap">
         <div class="flex items-center gap-1 text-gray-700">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide lucide-clock h-4 w-4">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span class="text-sm">{{ $report->recipients->first()->pivot->status }}</span>
+            @if ($report->status === 'pending')
+            <x-icon name="clock" class="size-5 text-yellow-500" />
+            @else
+            <x-icon name="check" class="size-5 text-green-500" />
+            @endif
+            <span class="text-sm">{{ Str::of($report->status)->title()->toString() }}</span>
         </div>
     </td>
     @if ($received)
@@ -39,11 +39,10 @@
     @else
     <td class="px-4 py-3 whitespace-nowrap">
         <div class="flex-col hidden md:flex">
-            <div class="text-blue-900 text-sm">{{ $report->recipients->first()->profile->fullName() }}</div>
+            <div class="text-blue-900 text-sm">{{ $report->recipient->profile->fullName() }}</div>
         </div>
     </td>
     @endif
-    <td class="px-4 py-3 whitespace-nowrap">Not Opened</td>
     <td class="px-4 py-3 whitespace-nowrap">
         <a wire:navigate href="{{ route('reports.detail', ['id' => $report->id]) }}"
             class="text-blue-900 hover:text-blue-800">View

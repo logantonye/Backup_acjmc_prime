@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('recipient_id')->constrained('users')->onDelete('cascade');
             $table->morphs('reportable');
             $table->foreignId('report_type_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->text('description');
             $table->timestamp('stated_at')->nullable();
             $table->timestamp('ended_at')->nullable();
+            $table->enum('status', ['pending', 'viewed', 'acknowledged'])->default('pending');
             $table->timestamps();
         });
     }

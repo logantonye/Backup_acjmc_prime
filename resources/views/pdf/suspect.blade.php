@@ -166,6 +166,19 @@
             font-weight: bold;
             color: #9ca3af;
         }
+
+        /* File placeholder for non-image files */
+        .file-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background-color: #f3f4f6;
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+        }
     </style>
 </head>
 
@@ -313,21 +326,25 @@
         </div>
     </div>
 
-    {{--
     <!-- More Images -->
     @if($suspect->images->count() > 1)
     <div class="card images-container">
-        <h5>More Images of Suspect</h5>
+        <h3>Additional Images of Suspect</h3>
         <div class="images-grid">
             @foreach ($suspect->images->skip(1) as $image)
             <div class="image-item">
-                <!-- Added explicit dimensions for better PDF rendering -->
+                @if(Str::contains($image->mime_type ?? 'image', 'image'))
                 <img src="{{ public_path('storage/' . $image->path) }}" alt="Suspect Image" width="150" height="150">
+                @else
+                <div class="file-placeholder">
+                    <span>{{ strtoupper(pathinfo($image->path, PATHINFO_EXTENSION)) }} File</span>
+                </div>
+                @endif
             </div>
             @endforeach
         </div>
     </div>
-    @endif --}}
+    @endif
     </div>
 
 </body>

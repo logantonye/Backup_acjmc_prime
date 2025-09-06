@@ -68,8 +68,6 @@
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date</th>
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Status</th>
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Sent To</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Read Receipt
-                        </th>
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
                     </tr>
                 </thead>
@@ -93,8 +91,6 @@
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date</th>
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Status</th>
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Received From</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Read Receipt
-                        </th>
                         <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
                     </tr>
                 </thead>

@@ -10,10 +10,12 @@ class Report extends Model
         'reportable_id',
         'reportable_type',
         'report_type_id',
+        'recipient_id',
         'title',
         'description',
         'stated_at',
         'ended_at',
+        'status',
     ];
 
     protected function casts()
@@ -44,9 +46,8 @@ class Report extends Model
         return $this->morphMany(File::class, 'file');
     }
 
-    public function recipients()
+    public function recipient()
     {
-        return $this->belongsToMany(User::class, 'report_user')
-            ->withPivot('status');
+        return $this->belongsTo(User::class, 'recipient_id');
     }
 }
