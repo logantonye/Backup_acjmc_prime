@@ -24,7 +24,7 @@ class Reports extends Component
     #[Computed]
     public function sentReports()
     {
-        return Auth::user()->profile->reports()->with(['type', 'recipients'])->latest()->get();
+        return Auth::user()->profile->reports()->with(['type', 'recipients'])->get();
     }
 
     public function render()

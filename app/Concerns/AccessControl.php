@@ -2,8 +2,9 @@
 
 namespace App\Concerns;
 
-use App\Models\Complaint;
+use App\Models\Report;
 use App\Models\Suspect;
+use App\Models\Complaint;
 use Illuminate\Support\Facades\Auth;
 
 trait AccessControl
@@ -13,6 +14,8 @@ trait AccessControl
     private ?array $accessDivisionsQueryModels = null;
 
     private ?array $accessComplaintsQueryModels = null;
+
+    private ?array $accessReportsQueryModels = null;
 
     public function getSuspectsQuery()
     {
@@ -57,5 +60,20 @@ trait AccessControl
             return Auth::user()->profile->complaints();
         }
         return Complaint::query()->whereIn('complaint_type', $this->accessComplaintsQueryModels);
+    }
+
+    public function getReportsQuery()
+    {
+        if (is_null($this->accessReportsQueryModels)) {
+            $this->accessReportsQueryModels = Auth::user()->roles->first()?->permissions
+                ->where('name', 'view reports')->first()
+                ?->getModelsForRole(
+                    Auth::user()->roles->first()->id
+                );
+        }
+        if (empty($this->accessReportsQueryModels)) {
+            return Auth::user()->profile->reports();
+        }
+        return Report::query()->whereIn('report_type', $this->accessReportsQueryModels);
     }
 }

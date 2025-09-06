@@ -120,8 +120,9 @@
         <div class="py-10 px-4 md:px-0 bg-blue-950/50 relative">
             <div class="mw flex md:flex-row flex-col gap-4 justify-between items-center">
                 <h2 class="font-bold text-white">Do you have any questions <br> or enquiries?</h2><a class="btn1"
-                    href="/contact">Contact Us <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                        fill="currentColor" aria-hidden="true" data-slot="icon" class="h-8 absolute right-4 top-4">
+                    wire:navigate href="{{ route('contact') }}">Contact Us <svg xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon"
+                        class="h-8 absolute right-4 top-4">
                         <path fill-rule="evenodd"
                             d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                             clip-rule="evenodd"></path>

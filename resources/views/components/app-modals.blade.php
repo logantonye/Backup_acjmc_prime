@@ -1,0 +1,29 @@
+<div x-data="{ suspect: false, suspectSelect: false, report: false }" x-on:show-create-suspect.window="suspect = true"
+    x-on:show-select-suspect.window="suspectSelect = true" x-on:show-create-report.window="report = true">
+    @if (auth()->user()->can('create suspect'))
+    <div x-cloak x-show="suspect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspect"
+        x-on:keydown.esc.window="suspect = false" x-on:click.self="suspect = false"
+        x-on:new_suspect_added.window="suspect = false"
+        class="fixed inset-0 z-60 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+        role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+        <livewire:app.complaints.create.suspect />
+    </div>
+    @endif
+
+    @if (auth()->user()->can('view suspects'))
+    <div x-cloak x-show="suspectSelect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspectSelect"
+        x-on:keydown.esc.window="suspectSelect = false" x-on:click.self="suspectSelect = false"
+        class="fixed inset-0 z-60 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+        role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+        <livewire:app.complaints.create.suspects />
+    </div>
+    @endif
+
+    <div x-cloak x-show="report" x-transition.opacity.duration.200ms x-trap.inert.noscroll="report"
+        x-on:keydown.esc.window="report = false" x-on:click.self="report = false"
+        x-on:report-created.window="report = false"
+        class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+        role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+        <livewire:app.reports.create />
+    </div>
+</div>
