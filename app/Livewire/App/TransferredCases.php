@@ -2,29 +2,27 @@
 
 namespace App\Livewire\App;
 
-use App\Traits\CommissionerAccess;
+use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class TransferredCases extends Component
 {
-    use CommissionerAccess;
+    use AccessControl;
+
+    public function mount()
+    {
+        $this->authorize('view complaints');
+    }
 
     #[Computed()]
     public function complaints()
     {
-        if ($this->isCommissioner()) {
-            // For commissioners, show all transferred cases from all divisions
-            return $this->getComplaintsQuery()
-                ->with(['status', 'offences', 'owner', 'from'])
-                ->whereNotNull('complaint_from_id')
-                ->get();
-        } else {
-            // For police officers, show only their own transferred cases
-            return \Illuminate\Support\Facades\Auth::user()->profile->transferred()
-                ->with(['status', 'offences', 'owner', 'from'])
-                ->get();
-        }
+        // todo
+        return $this->getComplaintsQuery()
+            ->with(['status', 'offences', 'owner', 'from'])
+            ->whereNotNull('complaint_from_id')
+            ->get();
     }
 
     public function render()

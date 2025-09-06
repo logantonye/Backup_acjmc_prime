@@ -163,7 +163,7 @@
                         <h4 class="font-semibold text-sm">
                             {{ auth()->user()->profile->fullName() }}
                         </h4>
-                        <p class="text-xs">{{ auth()->user()->role }}</p>
+                        {{-- <p class="text-xs">{{ auth()->user()->role }}</p> --}}
                     </div><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-4 ml-2 hidden md:block">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5">
@@ -199,6 +199,7 @@
         @if (auth()->user()->can('create suspect'))
         <div x-cloak x-show="suspect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspect"
             x-on:keydown.esc.window="suspect = false" x-on:click.self="suspect = false"
+            x-on:new_suspect_added.window="suspect = false"
             class="fixed inset-0 z-60 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
             role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.suspect />

@@ -17,6 +17,7 @@ use App\Livewire\App\History;
 use App\Livewire\App\Messages;
 use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
+use App\Livewire\App\Reports\Detail as ReportsDetail;
 use App\Livewire\App\Search;
 use App\Livewire\App\Suspects;
 use App\Livewire\App\Suspects\Detail;
@@ -72,6 +73,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
         Route::get('without-warrant', WithoutWarrant::class)->name('suspects.without-warrant');
     });
     Route::prefix('reports')->group(function () {
+        Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');
         // Route::get('opened', Opened::class)->name('reports.opened');
         // Route::get('closed', Closed::class)->name('reports.closed');
         // Route::get('court', Court::class)->name('reports.court');

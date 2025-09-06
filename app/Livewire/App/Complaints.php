@@ -2,13 +2,13 @@
 
 namespace App\Livewire\App;
 
-use App\Traits\CommissionerAccess;
+use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Complaints extends Component
 {
-    use CommissionerAccess;
+    use AccessControl;
 
     public function mount()
     {

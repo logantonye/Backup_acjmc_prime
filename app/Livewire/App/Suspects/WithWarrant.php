@@ -2,13 +2,18 @@
 
 namespace App\Livewire\App\Suspects;
 
-use App\Traits\CommissionerAccess;
+use App\Concerns\AccessControl;
 use Livewire\Component;
 use Livewire\Attributes\Computed;
 
 class WithWarrant extends Component
 {
-    use CommissionerAccess;
+    use AccessControl;
+
+    public function mount()
+    {
+        $this->authorize('view suspects');
+    }
 
     #[Computed()]
     public function suspects()

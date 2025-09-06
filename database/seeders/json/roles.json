@@ -26,9 +26,6 @@
                     "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\Acjmc"
                 ]
-            },
-            {
-                "name": "view reports"
             }
         ]
     },
@@ -39,19 +36,22 @@
                 "name": "view stats"
             },
             {
-                "name": "view divisions"
+                "name": "view divisions",
+                "models": [
+                    "App\\Models\\Profiles\\Police"
+                ]
             },
             {
-                "name": "view all complaints"
+                "name": "view suspects",
+                "models": [
+                    "App\\Models\\Profiles\\Police"
+                ]
             },
             {
-                "name": "view all suspects"
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "view complaints"
+                "name": "view complaints",
+                "models": [
+                    "App\\Models\\Profiles\\Police"
+                ]
             },
             {
                 "name": "create report",

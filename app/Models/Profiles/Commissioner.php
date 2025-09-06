@@ -3,12 +3,7 @@
 namespace App\Models\Profiles;
 
 use App\Models\Report;
-use App\Models\Victim;
-use App\Models\History;
-use App\Models\Officer;
 use App\Models\Suspect;
-use App\Models\Witness;
-use App\Models\Complaint;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;

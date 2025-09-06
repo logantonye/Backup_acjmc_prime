@@ -107,10 +107,10 @@
                                 <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->lname }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->mname }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->gender }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->dob->format('F jS, Y') }}
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->dob?->format('F jS, Y') }}
                                 </td>
                                 {{-- <td class="px-4 py-3 whitespace-nowrap">N/A</td> --}}
-                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->arrested_at->format('F jS, Y') }}
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->arrested_at?->format('F jS, Y') }}
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">{{ $suspect->status->name }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap">

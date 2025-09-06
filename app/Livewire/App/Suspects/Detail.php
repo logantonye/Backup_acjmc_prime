@@ -2,13 +2,13 @@
 
 namespace App\Livewire\App\Suspects;
 
-use App\Traits\CommissionerAccess;
+use App\Concerns\AccessControl;
 use Livewire\Component;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class Detail extends Component
 {
-    use CommissionerAccess;
+    use AccessControl;
 
     public $suspect;
 

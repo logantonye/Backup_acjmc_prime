@@ -81,7 +81,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="text-blue-950 font-semibold">Date of Birth</h5>
-                        <p class="text-base text-gray-600">{{ $suspect->dob->format('F jS, Y') }}</p>
+                        <p class="text-base text-gray-600">{{ $suspect->dob?->format('F jS, Y') }}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="text-blue-950 font-semibold">Phone Number</h5>
@@ -164,7 +164,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="text-blue-950 font-semibold">Date Of Arrest</h5>
-                    <p class="text-base text-gray-600">{{ $suspect->arrested_at->format('F jS, Y') }}</p>
+                    <p class="text-base text-gray-600">{{ $suspect->arrested_at?->format('F jS, Y') }}</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="text-blue-950 font-semibold">Date Of Creation</h5>

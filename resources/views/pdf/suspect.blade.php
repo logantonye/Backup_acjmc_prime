@@ -229,7 +229,7 @@
                         </div>
                         <div class="row">
                             <div class="cell label">Date of Birth</div>
-                            <div class="cell value">{{ $suspect->dob->format('F jS, Y') }}</div>
+                            <div class="cell value">{{ $suspect->dob?->format('F jS, Y') }}</div>
                         </div>
                         <div class="row">
                             <div class="cell label">Phone Number</div>
@@ -285,7 +285,7 @@
                     </div>
                     <div class="row">
                         <div class="cell label">Date Of Arrest</div>
-                        <div class="cell value">{{ $suspect->arrested_at->format('F jS, Y') }}</div>
+                        <div class="cell value">{{ $suspect->arrested_at?->format('F jS, Y') }}</div>
                     </div>
                     <div class="row">
                         <div class="cell label">Religion</div>

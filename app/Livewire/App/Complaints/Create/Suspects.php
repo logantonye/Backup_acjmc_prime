@@ -2,14 +2,16 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
+use App\Concerns\AccessControl;
 use App\Models\Suspect;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 #[On('new_suspect_added')]
 class Suspects extends Component
 {
+    use AccessControl;
+
     public string $search = '';
     public ?string $startDate = null;
     public ?string $endDate = null;
@@ -63,7 +65,7 @@ class Suspects extends Component
 
     protected function getSuspects()
     {
-        return Auth::user()->profile->suspects()
+        return $this->getSuspectsQuery()
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('fname', 'like', "%{$this->search}%")

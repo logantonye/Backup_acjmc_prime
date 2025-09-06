@@ -4,12 +4,12 @@ namespace App\Livewire\App\Complaints;
 
 use Livewire\Component;
 use App\ComplaintStatus;
-use App\Traits\CommissionerAccess;
+use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
 
 class Opened extends Component
 {
-    use CommissionerAccess;
+    use AccessControl;
 
     public function mount()
     {
