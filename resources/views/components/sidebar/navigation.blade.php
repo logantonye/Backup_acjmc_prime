@@ -5,7 +5,8 @@
 
     <x-sidebar.nav-item icon="bell" label="Notifications" clickHandler="$dispatch('show-notification')" />
 
-    <x-sidebar.nav-item route="search" icon="magnifying-glass" label="Search" />
+    {{--
+    <x-sidebar.nav-item route="search" icon="magnifying-glass" label="Search" /> --}}
 
     @if (auth()->user()->can('view complaints'))
     <x-sidebar.nav-item route="complaints" icon="document-text" label="Complaints" />

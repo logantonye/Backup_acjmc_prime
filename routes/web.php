@@ -52,7 +52,7 @@ Route::prefix('api')->middleware('auth:web')->group(function () {
 Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
-    Route::get('search', Search::class)->name('search');
+    // Route::get('search', Search::class)->name('search');
     Route::get('complaints', Complaints::class)->name('complaints');
     Route::get('transferred', TransferredCases::class)->name('transferred');
     Route::get('suspects', Suspects::class)->name('suspects');
