@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Pdf;
 use App\Concerns\AccessControl;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class SuspectController extends Controller
 {
@@ -14,6 +15,9 @@ class SuspectController extends Controller
      */
     public function __invoke(int $id)
     {
+        if (Auth::user()->cannot('view suspects')) {
+            abort(403);
+        }
         $suspect = $this->getSuspectsQuery()
             ->with([
                 'surety',

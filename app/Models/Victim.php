@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Victim extends Model
 {
+    use ProfileNameTrait;
+
     protected $fillable = [
         'victimable_id',
         'victimable_type',

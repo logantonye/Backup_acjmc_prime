@@ -120,7 +120,7 @@ class DatabaseSeeder extends Seeder
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
             $this->command->info('🌱 Seeding police ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
+                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {
                     $profile = new Police([
                         'fname' => $user['fname'],
@@ -145,7 +145,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding commissioner ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn($user) => $user['role'] == 'commissioner')->toArray(),
+                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'commissioner')->toArray(),
                 callback: function (array $user) {
                     $profile = new Commissioner([
                         'fname' => $user['fname'],

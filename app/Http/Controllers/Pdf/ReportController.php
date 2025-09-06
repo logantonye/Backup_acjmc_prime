@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Pdf;
 
 use App\Concerns\AccessControl;
-use App\Http\Controllers\Controller;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class ReportController extends Controller
 {
@@ -15,6 +16,9 @@ class ReportController extends Controller
      */
     public function __invoke(int $id)
     {
+        if (Auth::user()->cannot('create report') && Auth::user()->cannot('view reports')) {
+            abort(403);
+        }
         $report = $this->getReportsQuery()
             ->with([
                 'suspects',
