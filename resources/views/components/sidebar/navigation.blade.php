@@ -1,5 +1,7 @@
 <ul class="md:p-6 p-4 flex flex-col gap-2 font-medium">
+    @if (auth()->user()->can('view stats'))
     <x-sidebar.nav-item route="dashboard" icon="squares-2x2" label="Overview" />
+    @endif
 
     <x-sidebar.nav-item route="messages" icon="chat-bubble-left-ellipsis" label="Messages" />
 
@@ -16,9 +18,15 @@
     <x-sidebar.nav-item route="transferred" icon="arrow-right" label="Transferred Cases" />
     @endif
 
+    @if (auth()->user()->can('view suspects'))
     <x-sidebar.nav-item route="suspects" icon="users" label="Suspects" />
+    @endif
 
+    @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
     <x-sidebar.nav-item route="reports" icon="clipboard-document-list" label="Reports" />
+    @endif
 
+    @if (auth()->user()->can('view history'))
     <x-sidebar.nav-item route="history" icon="clock" label="History" />
+    @endif
 </ul>

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('magistrate_court_divisions', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
             $table->timestamps();
         });
     }

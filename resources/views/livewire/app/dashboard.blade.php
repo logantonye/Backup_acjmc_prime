@@ -22,8 +22,10 @@
                 icon="arrow-right" color="orange" :route="route('transferred')" />
             @endif
 
+            @if (auth()->user()->can('view complaints'))
             <x-dashboard.stat-card title="Complaints Closed" :value="$statsData['closed_complaints']"
                 icon="document-check" color="blue" :route="route('complaints.closed')" />
+            @endif
 
             <!-- Second Row -->
             @if (auth()->user()->can('view suspects'))

@@ -9,6 +9,8 @@ use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\Permission;
 use App\Models\Profiles\Commissioner;
+use App\Models\Profiles\MagistrateCourt;
+use App\Models\Profiles\MagistrateCourtDivision;
 use App\Models\Profiles\Police;
 use App\Models\ReportType;
 use App\Models\SuspectStatus;
@@ -24,6 +26,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->command->info('🌱 Starting database seeder...');
+        $this->command->newLine(1);
         if (SuspectStatus::count() === 0) {
             $this->command->info('🌱 Seeding suspect statuses....');
             $this->command->withProgressBar(
@@ -115,12 +119,26 @@ class DatabaseSeeder extends Seeder
             );
             $this->command->newLine();
         }
+        if (ReportType::count() === 0) {
+            $this->command->info('🌱 Seeding report types....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true),
+                callback: function (array $type) {
+                    $type = new ReportType($type);
+                    $type->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        $this->command->newLine();
         if (User::count() === 0) {
+            $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
+            $this->command->newLine(1);
             // $courts = collect(json_decode(file_get_contents(database_path('seeders/json/high_courts.json')), associative: true));
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
             $this->command->info('🌱 Seeding police ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'police')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {
                     $profile = new Police([
                         'fname' => $user['fname'],
@@ -145,7 +163,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding commissioner ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'commissioner')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'commissioner')->toArray(),
                 callback: function (array $user) {
                     $profile = new Commissioner([
                         'fname' => $user['fname'],
@@ -168,17 +186,50 @@ class DatabaseSeeder extends Seeder
                 }
             );
             $this->command->newLine();
-        }
-        if (ReportType::count() === 0) {
-            $this->command->info('🌱 Seeding report types....');
+            $magistrates = collect(json_decode(file_get_contents(database_path('seeders/json/magisterial_districts.json')), associative: true));
+            $this->command->info('🌱 Seeding magisterial districts....');
             $this->command->withProgressBar(
-                totalSteps: json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true),
-                callback: function (array $type) {
-                    $type = new ReportType($type);
-                    $type->save();
+                totalSteps: $magistrates->filter(fn($district) => $district['role'] == 'magistrate-court'),
+                callback: function (array $district) {
+                    $profile = new MagistrateCourt([
+                        'name' => $district['name'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $district['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => MagistrateCourt::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($district['role']);
                 }
             );
             $this->command->newLine();
+            $this->command->info('🌱 Seeding magisterial family districts....');
+            $this->command->withProgressBar(
+                totalSteps: $magistrates->filter(fn($district) => $district['role'] == 'magistrate-court-division'),
+                callback: function (array $district) {
+                    $profile = new MagistrateCourtDivision([
+                        'name' => $district['name'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $district['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => MagistrateCourtDivision::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($district['role']);
+                }
+            );
+            $this->command->newLine(2);
+            $this->command->info("✅ Seeder ran successfully, Congratulations the application is ready!");
         }
     }
 }

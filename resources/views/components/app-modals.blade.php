@@ -19,6 +19,7 @@
     </div>
     @endif
 
+    @if (auth()->user()->can('create report'))
     <div x-cloak x-show="report" x-transition.opacity.duration.200ms x-trap.inert.noscroll="report"
         x-on:keydown.esc.window="report = false" x-on:click.self="report = false"
         x-on:report-created.window="report = false"
@@ -26,4 +27,5 @@
         role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
         <livewire:app.reports.create />
     </div>
+    @endif
 </div>
