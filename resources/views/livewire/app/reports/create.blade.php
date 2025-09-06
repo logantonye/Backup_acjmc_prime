@@ -53,11 +53,13 @@
             <x-forms.image-multi-input name='files' label="Images Relating To Report" multiple />
             <div class=" flex flex-col gap-2">
                 <label for="reportStatus">Receiving Agency</label>
-                <select id="SendTo" name="send_to" required="">
+                {{-- <select id="SendTo" name="send_to" required="">
                     <option value="">Select Agency</option>
                     <option value="commissioner">Commissioner Of Police</option>
                     <option value="ict">ACJMC</option>
-                </select>
+                </select> --}}
+                <x-select wire:model='recipient' :options="$this->recipients" option-label="name" option-value="id"
+                    placeholder="Select Recipient" />
             </div>
             <div class="flex flex-col gap-2">
                 <label for="">Period Of Report (Start and End Date)</label>

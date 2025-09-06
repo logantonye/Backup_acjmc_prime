@@ -4,6 +4,7 @@ namespace App\Livewire\App\Reports;
 
 use App\Models\ReportType;
 use App\Models\Suspect;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
@@ -66,6 +67,25 @@ class Create extends Component
         return ReportType::all();
     }
 
+    #[Computed()]
+    public function recipients()
+    {
+        $query = User::query();
+        foreach (
+            Auth::user()->roles->first()?->permissions
+                ->where('name', 'create report')->first()
+                ?->getModelsForRole(
+                    Auth::user()->roles->first()->id
+                ) as $item
+        ) {
+            $query->orWhere('profileable_type', $item);
+        }
+        return $query->get()->map(fn($user) => [
+            'id' => $user->id,
+            'name' => $user->profile->fullName(),
+        ])->toArray();
+    }
+
     public function submit()
     {
         $this->validate();
@@ -78,8 +98,8 @@ class Create extends Component
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
-                'path' => $file->store('reports/'.Auth::id(), 'public'),
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
+                'path' => $file->store('reports/' . Auth::id(), 'public'),
             ])->toArray());
         }
         $this->reset();

@@ -97,11 +97,14 @@ class DatabaseSeeder extends Seeder
                 json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
                 function ($roleData) {
                     $role = Role::firstOrCreate(['name' => $roleData['name']]);
-                    $permissions = collect($roleData['permissions'])->map(function ($permissionData) {
+                    $permissions = collect($roleData['permissions'])->map(function ($permissionData) use ($role) {
                         $permission = Permission::firstOrCreate(['name' => $permissionData['name']]);
                         if (! empty($permissionData['models'])) {
                             foreach ($permissionData['models'] as $modelClass) {
-                                $permission->models()->firstOrCreate(['model' => $modelClass]);
+                                $permission->models()->firstOrCreate([
+                                    'role_id' => $role->id,
+                                    'model' => $modelClass,
+                                ]);
                             }
                         }
 

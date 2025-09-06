@@ -21,11 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('create report', function ($user, $modelClass) {
-            return $user->hasPermissionTo('create report') &&
-                Permission::where('name', 'create report')
-                ->whereHas('models', fn($q) => $q->where('model', $modelClass))
-                ->exists();
+        Gate::define('create-report-for', function ($user, $modelClass) {
+            if (! $user->hasPermissionTo('create report')) {
+                return false;
+            }
+            $permission = Permission::where('name', 'create report')->first();
+            return $permission && $permission->allowsModelForUser($modelClass, $user);
         });
     }
 }
