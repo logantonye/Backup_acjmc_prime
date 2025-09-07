@@ -143,6 +143,7 @@ class Suspect extends Component
         $this->reset();
         $this->dispatch('new_suspect_added', $suspect->toArray());
         $this->success('Suspect added successfully');
+        $this->dispatch('$refresh');
     }
 
     public function removePassport(int $key)
