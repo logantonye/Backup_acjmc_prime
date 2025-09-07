@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
-use App\Concerns\Concerns\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -11,7 +10,7 @@ use Livewire\WithFileUploads;
 
 class Witness extends Component
 {
-    use Notification, WithFileUploads;
+    use WithFileUploads;
 
     public string $first_name = '';
 
@@ -48,7 +47,7 @@ class Witness extends Component
         }
         $this->dispatch('new_witness_added', $witness->toArray());
         $this->reset();
-        $this->success(message: 'Witness added successfully');
+        flash()->success('Witness added successfully');
 
         // Refresh the component after successful creation
         $this->dispatch('$refresh');

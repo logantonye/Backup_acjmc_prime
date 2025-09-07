@@ -22,9 +22,18 @@ class Detail extends Component
                 'suspects',
                 'type',
                 'files',
-                'reportable',
-            ])
-            ->findOrFail($id);
+                'reportable' => ['user'],
+            ])->findOrFail($id);
+        if (
+            $this->report->reportable_type != Auth::user()->profileable_type
+            && Auth::id() != $this->report->reportable->user->id
+        ) {
+            $this->report->reportable->notifications()->create([
+                'title' => 'Report Viewed',
+                'message' => 'Your report titled "' . $this->report->title . '" has been viewed by ' . Auth::user()->profile->fullName(),
+                'link' => route('reports.detail', ['id' => $this->report->id])
+            ]);
+        }
     }
 
     public function render()

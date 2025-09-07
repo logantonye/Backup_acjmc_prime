@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Concerns\Concerns;
+namespace App\Concerns;
 
 use Illuminate\Support\Str;
 use Illuminate\Auth\Events\Lockout;
@@ -9,7 +9,6 @@ use Illuminate\Validation\ValidationException;
 
 trait RateLimited
 {
-    use Notification;
     /**
      * Ensure the authentication request is not rate limited.
      */
@@ -20,7 +19,7 @@ trait RateLimited
         }
         event(new Lockout(request()));
         $seconds = RateLimiter::availableIn($this->throttleKey(monitor: $monitor));
-        $this->warning(title: 'Request Suspended', message: "Too many login attempts. Please try again in {$seconds} seconds.");
+        flash()->warning(title: 'Request Suspended', message: "Too many login attempts. Please try again in {$seconds} seconds.");
         $error = is_null($key) ? [] : [
             $key => __('auth.throttle', [
                 'seconds' => $seconds,

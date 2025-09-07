@@ -19,6 +19,7 @@
             <button x-on:click="$dispatch('show-notification')"
                 class="md:h-10 aspect-square md:border border-gray-200 rounded-full md:hidden flex justify-center items-center relative">
                 <x-icon name="bell" class="h-6 text-rose-500" />
+                {{-- --}}
             </button>
 
             <!-- Desktop notification button -->

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Reports;
 
+use App\Concerns\AccessControl;
 use App\Models\ReportType;
 use App\Models\Suspect;
 use App\Models\User;
@@ -14,7 +15,7 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Create extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, AccessControl;
 
     public $suspects = [];
 
@@ -40,12 +41,11 @@ class Create extends Component
     #[On('suspects-selected')]
     public function handleSelectedSuspects($suspects)
     {
-        Suspect::query()
+        $this->getSuspectsQuery()
             ->findMany($suspects)
             ->each(function ($suspect) {
                 $this->suspects[$suspect->id] = $suspect->toArray();
             });
-
         $this->dispatch('suspects-updated', $this->suspects);
     }
 
@@ -107,9 +107,17 @@ class Create extends Component
                 'path' => $file->store('reports/' . Auth::id(), 'public'),
             ])->toArray());
         }
+        $recipient = User::find($this->recipient);
+        if ($recipient) {
+            $recipient->profile->notifications()->create([
+                'title' => 'New Report Received',
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
+                'link' => route('reports.detail', $report->id),
+            ]);
+        }
         $this->reset();
         $this->dispatch('report-created');
-        $this->redirect(route('dashboard'), navigate: true);
+        $this->redirect(route('reports.detail', ['id' => $report->id]), navigate: true);
         sweetalert()->success('The report has been created successfully and is being processed.');
     }
 

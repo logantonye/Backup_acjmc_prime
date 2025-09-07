@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
-use App\Concerns\Concerns\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -11,7 +10,7 @@ use Livewire\WithFileUploads;
 
 class Victim extends Component
 {
-    use Notification, WithFileUploads;
+    use WithFileUploads;
 
     public string $first_name = '';
 
@@ -48,7 +47,7 @@ class Victim extends Component
         }
         $this->dispatch('new_victim_added', $victim->toArray());
         $this->reset();
-        $this->success(message: 'Victim added successfully');
+        flash()->success('Victim added successfully');
 
         // Refresh the component after successful creation
         $this->dispatch('$refresh');

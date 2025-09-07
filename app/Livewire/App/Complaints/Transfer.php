@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Complaints;
 
-use App\Concerns\Concerns\Notification;
 use App\Models\Complaint;
 use Livewire\Component;
 use Livewire\Attributes\Computed;
@@ -10,8 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class Transfer extends Component
 {
-    use Notification;
-
     public $recipient;
 
     public function transfer(int $complaint)
@@ -31,9 +28,19 @@ class Transfer extends Component
             $new->profile_type = Auth::user()->profileable_type;
             $new->save();
         });
+        Auth::user()->profile->notifications()->create([
+            'title' => 'Complaint Transferred',
+            'message' => 'You have successfully transferred a complaint.',
+            'link' => null,
+        ]);
+        $this->users->firstWhere('id', $this->recipient)?->notifications()->create([
+            'title' => 'Complaint Transferred to You',
+            'message' => 'A new complaint has been transferred to you.',
+            'link' => route('complaints.detail', ['id' => $complaint->id])
+        ]);
         $this->reset();
         $this->dispatch('complaint_transferred');
-        $this->choke()->success('Complaint was successfully transferred');
+        flash()->success('Complaint was successfully transferred');
         sweetalert()->success('Complaint successfully transferred');
         $this->redirect(route('dashboard'), navigate: true);
     }

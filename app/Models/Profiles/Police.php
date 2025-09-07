@@ -2,6 +2,7 @@
 
 namespace App\Models\Profiles;
 
+use App\Concerns\Models\SharedRelations;
 use App\Models\Report;
 use App\Models\Victim;
 use App\Models\History;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Police extends Model
 {
+    use SharedRelations;
+
     protected $fillable = [
         'fname',
         'lname',
@@ -22,11 +25,6 @@ class Police extends Model
         'id_number',
         'location',
     ];
-
-    public function history()
-    {
-        return $this->morphMany(History::class, 'history');
-    }
 
     public function complaints()
     {
@@ -83,6 +81,6 @@ class Police extends Model
 
     public function scopeOthers($query)
     {
-        return $query->where('id', '!=', Auth::user()->profile->id);
+        return $query->whereNot('id', Auth::user()->profile->id);
     }
 }

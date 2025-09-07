@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Report extends Model
 {
@@ -49,5 +50,15 @@ class Report extends Model
     public function recipient()
     {
         return $this->belongsTo(User::class, 'recipient_id');
+    }
+
+    public function sent($query)
+    {
+        return $query->where('reportable_id', Auth::user()->profile->id);
+    }
+
+    public function received($query)
+    {
+        return $query->whereNot('reportable_id', Auth::user()->profile->id);
     }
 }

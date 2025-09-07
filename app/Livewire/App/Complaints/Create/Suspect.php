@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
-use App\Concerns\Concerns\Notification;
 use App\Models\OffenceCategory;
 use App\Models\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +13,7 @@ use Livewire\WithFileUploads;
 
 class Suspect extends Component
 {
-    use Notification, WithFileUploads;
+    use WithFileUploads;
 
     public string $first_name = '';
 
@@ -142,7 +141,7 @@ class Suspect extends Component
         }
         $this->reset();
         $this->dispatch('new_suspect_added', $suspect->toArray());
-        $this->success('Suspect added successfully');
+        flash()->success('Suspect added successfully');
         $this->dispatch('$refresh');
     }
 

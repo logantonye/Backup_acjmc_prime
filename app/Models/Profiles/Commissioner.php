@@ -2,14 +2,15 @@
 
 namespace App\Models\Profiles;
 
+use App\Concerns\Models\SharedRelations;
 use App\Models\Report;
-use App\Models\Suspect;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
 
 class Commissioner extends Model
 {
+    use SharedRelations;
 
     protected $fillable = [
         'fname',

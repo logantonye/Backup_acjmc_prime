@@ -5,10 +5,11 @@
 'isActive' => false,
 'href' => null,
 'wireNavigate' => true,
-'clickHandler' => null
+'clickHandler' => null,
+'batch' => null,
 ])
 
 <li class="flex flex-col gap-2">
     <x-sidebar.nav-link :route="$route" :icon="$icon" :label="$label" :isActive="$isActive" :href="$href"
-        :wireNavigate="$wireNavigate" :clickHandler="$clickHandler" {{ $attributes }} />
+        :wireNavigate="$wireNavigate" :clickHandler="$clickHandler" :batch="$batch" {{ $attributes }} />
 </li>

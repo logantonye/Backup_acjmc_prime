@@ -2,14 +2,12 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
-use App\Concerns\Concerns\Notification;
+
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Officer extends Component
 {
-    use Notification;
-
     public string $name = '';
 
     public function submit()
@@ -20,7 +18,7 @@ class Officer extends Component
         ]);
         $this->dispatch('new_officer_added', $officer->toArray());
         $this->reset();
-        $this->success(message: 'Officer added successfully');
+        flash()->success('Officer added successfully');
     }
 
     public function render()

@@ -5,7 +5,8 @@
 'isActive' => false,
 'href' => null,
 'wireNavigate' => true,
-'clickHandler' => null
+'clickHandler' => null,
+'batch' => null,
 ])
 
 @php
@@ -31,4 +32,7 @@ $classes = $baseClasses . ' ' . ($isCurrentRoute ? $activeClasses : $inactiveCla
     @endif
     {{ $label }}
 </a>
+@endif
+@if($batch)
+<x-mini-badge negative label="{{ $batch }}" />
 @endif
