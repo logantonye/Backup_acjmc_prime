@@ -223,7 +223,8 @@
 
         {{-- Surety --}}
         @if ($suspect->surety)
-        <div class="bg-white shadow md:col-span-2 h-max print:break-after-page">
+        <div x-cloak x-show="selectedTab == 'surety'"
+            class="bg-white shadow md:col-span-2 h-max print:break-after-page">
             <div class=" flex justify-between items-center border-b-2 p-4">
                 <div class="">
                     <h3>Surety Information</h3>
@@ -273,16 +274,6 @@
                         {{ $suspect->surety->bailed_at->format('F jS, Y') }}
                         @endif
                     </p>
-                </div>
-                <div class="grid grid-cols-2 gap-2 pt-3">
-                    <h5 class="text-blue-950 font-semibold">Surety Method Of Identification</h5>
-                    <p class="text-base text-gray-600">N/A</p>
-                </div>
-                <div class="grid grid-cols-2 gap-2 pt-3">
-                    <h5 class="text-blue-950 font-semibold">Method of Identification File</h5>
-                    <div class="grid grid-cols-3 gap-4 w-full">
-                        <div class="border aspect-square flex justify-center items-center text-zinc-500">N/A</div>
-                    </div>
                 </div>
             </ul>
         </div>

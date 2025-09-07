@@ -17,7 +17,8 @@
         </a>
     </td>
     <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->title }}</td>
-    <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->description }}</td>
+    <td class="px-4 py-3 whitespace-nowrap">{{ substr($complaint->description, 0, 20) }}{{
+        strlen($complaint->description) > 20 ? '...' : '' }}</td>
     <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->offences->first()->name ?? ''}}</td>
     <td class="px-4 py-3 whitespace-nowrap">{{ $complaint->created_at->format('F jS, Yh:i A') }}</td>
     <td class="px-4 py-3 whitespace-nowrap">N/A</td>
