@@ -2,6 +2,7 @@
 
 namespace App\Concerns;
 
+use App\Models\User;
 use App\Models\Report;
 use App\Models\History;
 use App\Models\Suspect;
@@ -21,6 +22,17 @@ trait AccessControl
     private ?array $accessComplaintsTransferredQueryModels = null;
 
     private ?array $accessHistoriesQueryModels = null;
+
+    private ?array $accessMessageProfileQueryModels = null;
+
+    public function getMessageProfilesQuery()
+    {
+        if (is_null($this->accessMessageProfileQueryModels)) {
+            $this->accessMessageProfileQueryModels = $this->getAccessControlModels('message');
+        }
+        abort_if(empty($this->accessMessageProfileQueryModels), 403, 'You do not have access to any profiles for messaging.');
+        return User::query()->whereIn('profileable_type', $this->accessMessageProfileQueryModels)->others();
+    }
 
     public function getSuspectsQuery()
     {
