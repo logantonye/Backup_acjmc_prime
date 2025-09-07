@@ -1,7 +1,7 @@
-@props(['complaint'])
+@props(['complaint', 'index'])
 
 <tr class="hover:bg-gray-50 transition-colors">
-    <td class="px-4 py-3 whitespace-nowrap text-gray-700">{{ $complaint->id }}</td>
+    <td class="px-4 py-3 whitespace-nowrap text-gray-700">{{ $index }}</td>
     <td class="px-4 py-3 whitespace-nowrap">
         <a class="h-10 w-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center" wire:navigate
             href="{{ route('complaints.detail', ['id' => $complaint->id]) }}">

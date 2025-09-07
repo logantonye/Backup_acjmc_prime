@@ -155,8 +155,8 @@ class Create extends Component
             $complaint->officers()->attach($officers->pluck('id')->toArray());
         }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
-                'path' => $file->store('complaints/'.Auth::id(), 'public'),
+            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
+                'path' => $file->store('complaints/' . Auth::id(), 'public'),
             ])->toArray());
         }
         $this->reset();
@@ -181,11 +181,11 @@ class Create extends Component
             'crime_registration_number' => ['required'],
             'title' => ['required'],
             'offences' => ['required'],
-            'date_of_complaint' => ['nullable'],
+            'date_of_complaint' => ['required'],
             'date_of_incident' => ['required'],
             'location' => ['required'],
             'summary' => ['required'],
-            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
+            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
             'files.*' => ['nullable', File::types([

@@ -7,21 +7,43 @@ use App\Models\Suspect;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
-#[On('new_suspect_added')]
 class Suspects extends Component
 {
     use AccessControl;
 
     public string $search = '';
+
     public ?string $startDate = null;
+
     public ?string $endDate = null;
+
     public string $filter = 'all';
+
     public array $selected = [];
 
     public function mount()
     {
         $this->resetFilters();
         $this->authorize('view suspects');
+    }
+
+    #[On('new_suspect_added')]
+    public function refreshSuspectsList($suspectData = null)
+    {
+        // Clear any existing selections since we're refreshing
+        $this->selected = [];
+
+        // Reset to 'all' filter to ensure new suspect is visible
+        $this->filter = 'all';
+
+        // Clear search to make sure new suspect appears in list
+        $this->search = '';
+
+        // Refresh the component to show the updated list
+        $this->dispatch('$refresh');
+
+        // Dispatch event to update parent components about selection changes
+        $this->dispatch('selection-updated');
     }
 
     public function resetFilters()
@@ -59,7 +81,7 @@ class Suspects extends Component
         }
 
         $selectedSuspects = Suspect::whereIn('id', $this->selected)->get();
-        $this->dispatch('suspects-selected', suspects: $selectedSuspects);
+        $this->dispatch('suspects-selected', $selectedSuspects);
         $this->resetFilters();
     }
 
@@ -89,7 +111,7 @@ class Suspects extends Component
     public function render()
     {
         return view('livewire.app.complaints.create.suspects', [
-            'suspects' => $this->getSuspects()
+            'suspects' => $this->getSuspects(),
         ]);
     }
 }

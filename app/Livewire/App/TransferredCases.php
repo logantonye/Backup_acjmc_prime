@@ -22,6 +22,7 @@ class TransferredCases extends Component
         return $this->getComplaintTransferredQuery()
             ->with(['status', 'offences', 'owner', 'from'])
             ->whereNotNull('complaint_from_id')
+            ->orderBy('created_at', 'asc')
             ->get();
     }
 

@@ -130,7 +130,7 @@
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-100">
                                 @forelse ($this->complaints as $index => $complaint)
-                                <x-complaint.complaint-list :complaint="$complaint" />
+                                <x-complaint.complaint-list :complaint="$complaint" :index="$index + 1" />
                                 @empty
                                 <tr>
                                     <td colspan="10" class="px-4 py-8 text-center text-gray-500">
