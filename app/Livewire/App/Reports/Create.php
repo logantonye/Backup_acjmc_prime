@@ -83,7 +83,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -103,8 +103,8 @@ class Create extends Component
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
-                'path' => $file->store('reports/'.Auth::id(), 'public'),
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
+                'path' => $file->store('reports/' . Auth::id(), 'public'),
             ])->toArray());
         }
         $this->reset();

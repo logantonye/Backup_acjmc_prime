@@ -8,16 +8,33 @@
 <div x-data="{
         files: [],
         handleFileChange(e) {
-            this.files = Array.from(e.target.files).map(file => ({
+            // Add new files to existing selection instead of replacing
+            const newFiles = Array.from(e.target.files).map(file => ({
                 file,
                 url: URL.createObjectURL(file)
             }));
+
+            // Append new files to existing files array
+            this.files = [...this.files, ...newFiles];
+
+            // Clear the input so the same files can be selected again if needed
+            e.target.value = null;
         },
         removeFile(index) {
+            // Clean up the URL object to prevent memory leaks
+            URL.revokeObjectURL(this.files[index].url);
+
             this.files.splice(index, 1);
             if (this.files.length === 0) {
                 $refs.fileInput.value = null;
             }
+        },
+        clearAllFiles() {
+            // Clean up all URL objects to prevent memory leaks
+            this.files.forEach(f => URL.revokeObjectURL(f.url));
+
+            this.files = [];
+            $refs.fileInput.value = null;
         }
     }" class="flex flex-col items-center w-full">
     @isset($attributes['wire:model'])
@@ -44,10 +61,23 @@
         </p>
         @endif
 
+        <!-- Show count of selected files -->
+        <p x-show="files.length > 0" class="text-xs text-blue-600 font-medium">
+            <span x-text="files.length"></span> file<span x-show="files.length !== 1">s</span> selected
+        </p>
+
         <!-- Input -->
         <input x-ref="fileInput" type="file" class="hidden" wire:model="{{ $wireModel }}"
             name="{{ $wireModel }}{{ $multiple ? '[]' : '' }}" {{ $multiple ? 'multiple' : '' }} accept="{{ $accept }}"
             x-on:change="handleFileChange($event)">
+    </div>
+
+    <!-- Clear All Button -->
+    <div x-show="files.length > 0" class="mt-4 w-full flex justify-center">
+        <button type="button" x-on:click="clearAllFiles()"
+            class="px-4 py-2 bg-red-500 text-white text-sm rounded-md hover:bg-red-600 transition-colors">
+            Clear All Files
+        </button>
     </div>
 
     <!-- Previews -->
