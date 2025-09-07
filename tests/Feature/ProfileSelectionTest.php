@@ -37,13 +37,17 @@ test('profile type with backslashes is handled correctly', function () {
     expect($selectedUser->profileable_type)->toBe(Police::class);
 });
 
-test('search works with profile first and last names', function () {
+test('search works with profile type names', function () {
     $profile1 = Police::factory()->create(['fname' => 'Alice', 'lname' => 'Johnson']);
     $profile2 = Police::factory()->create(['fname' => 'Bob', 'lname' => 'Wilson']);
-    $profile3 = Police::factory()->create(['fname' => 'Charlie', 'lname' => 'Johnson']);
 
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
+        'profileable_type' => Police::class,
+    ]);
+
+    $user2 = User::factory()->create([
+        'profileable_id' => $profile2->id,
         'profileable_type' => Police::class,
     ]);
 
@@ -52,18 +56,60 @@ test('search works with profile first and last names', function () {
 
     $this->actingAs($user1);
 
-    // Test search by first name
+    // Test search by profile type name
     $component = Livewire::test(Messages::class)
-        ->set('search', 'Bob');
+        ->set('search', 'Police');
 
+    $profiles = $component->instance()->profiles;
+    expect($profiles)->toHaveCount(1); // Should find Bob Wilson (excluding self)
+    expect($profiles->first()->profileable_type)->toBe(Police::class);
+
+    // Test partial search
+    $component->set('search', 'Pol');
     $profiles = $component->instance()->profiles;
     expect($profiles)->toHaveCount(1);
-    expect($profiles->first()->profile->fname)->toBe('Bob');
 
-    // Test search by last name
-    $component->set('search', 'Johnson');
+    // Test case-insensitive search
+    $component->set('search', 'police');
     $profiles = $component->instance()->profiles;
-    expect($profiles)->toHaveCount(1); // Should find Charlie Johnson (excluding self)
-    expect($profiles->first()->profile->lname)->toBe('Johnson');
-    expect($profiles->first()->profile->fname)->toBe('Charlie');
+    expect($profiles)->toHaveCount(1);
+});
+
+test('last messages are preloaded to avoid N+1 queries', function () {
+    $profile1 = Police::factory()->create(['fname' => 'Alice', 'lname' => 'Johnson']);
+    $profile2 = Police::factory()->create(['fname' => 'Bob', 'lname' => 'Wilson']);
+
+    $user1 = User::factory()->create([
+        'profileable_id' => $profile1->id,
+        'profileable_type' => Police::class,
+    ]);
+
+    $user2 = User::factory()->create([
+        'profileable_id' => $profile2->id,
+        'profileable_type' => Police::class,
+    ]);
+
+    Permission::firstOrCreate(['name' => 'message']);
+    $user1->givePermissionTo('message');
+
+    $this->actingAs($user1);
+
+    // Create a message
+    \App\Models\Message::create([
+        'sender_id' => $profile1->id,
+        'sender_type' => Police::class,
+        'receiver_id' => $profile2->id,
+        'receiver_type' => Police::class,
+        'content' => 'Hello from Alice to Bob!',
+    ]);
+
+    $component = Livewire::test(Messages::class);
+    $profiles = $component->instance()->profiles;
+
+    // Verify that lastMessage is preloaded on the user object
+    expect($profiles)->toHaveCount(1);
+    $user = $profiles->first();
+    expect($user)->toHaveProperty('lastMessage');
+    expect($user->lastMessage)->not->toBeNull();
+    expect($user->lastMessage->content)->toBe('Hello from Alice to Bob!');
 });

@@ -50,7 +50,7 @@
                     <div class="h-full overflow-y-auto">
                         @forelse ($this->profiles as $user)
                         @php
-                        $lastMessage = $this->getLastMessage($user);
+                        $lastMessage = $user->lastMessage;
                         $isSelected = $selectedProfileId === $user->profileable_id && $selectedProfileType ===
                         $user->profileable_type;
                         @endphp
