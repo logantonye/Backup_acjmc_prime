@@ -40,7 +40,7 @@
                         <tr class="border-b border-gray-300 hover:bg-gray-100 transition-all duration-200">
                             <td class="px-6 py-4 text-sm text-gray-900">{{ $suspect->fname }}</td>
                             <td class="px-6 py-4 text-sm text-gray-900">{{ $suspect->lname }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $suspect->arrested_at->format('F jS, Y') }}
+                            <td class="px-6 py-4 text-sm text-gray-700">{{ $suspect->arrested_at?->format('F jS, Y') }}
                             </td>
                             <td class="px-6 py-4 text-sm text-gray-700">{{ $suspect->status->name }}</td>
                             <td class="px-6 py-4 text-sm"><a wire:navigate
