@@ -2,8 +2,9 @@
 
 namespace App\Livewire\App\Complaints;
 
-use App\Models\Complaint;
 use Livewire\Component;
+use App\HistoryCategory;
+use App\Models\Complaint;
 use Livewire\Attributes\Computed;
 use Illuminate\Support\Facades\Auth;
 
@@ -33,10 +34,19 @@ class Transfer extends Component
             'message' => 'You have successfully transferred a complaint.',
             'link' => null,
         ]);
-        $this->users->firstWhere('id', $this->recipient)?->notifications()->create([
+        $recipient = $this->users->firstWhere('id', $this->recipient);
+        $recipient?->notifications()->create([
             'title' => 'Complaint Transferred to You',
             'message' => 'A new complaint has been transferred to you.',
             'link' => route('complaints.detail', ['id' => $complaint->id])
+        ]);
+        Auth::user()->profile->histories()->create([
+            'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
+            'description' => "Transferred a complaint with the title '{$complaint->title}' to " . $recipient?->fullName() . ".",
+        ]);
+        $recipient?->histories()->create([
+            'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
+            'description' => "Received a transferred complaint with the title '{$complaint->title}' from " . Auth::user()->profile->fullName() . ".",
         ]);
         $this->reset();
         $this->dispatch('complaint_transferred');

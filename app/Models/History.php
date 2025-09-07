@@ -7,25 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 class History extends Model
 {
     protected $fillable = [
-        'user_id',
-        'history_type',
-        'history_id',
+        'historyable_type',
+        'historyable_id',
         'description',
         'history_category_id'
     ];
 
-    public function history()
+    public function historyable()
     {
-        return $this->morphTo(__FUNCTION__, 'history_type', 'history_id');
+        return $this->morphTo(__FUNCTION__, 'historyable_type', 'historyable_id');
     }
 
     public function category()
     {
-        return $this->belongsTo(HistoryCategory::class);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(HistoryCategory::class, 'history_category_id');
     }
 }

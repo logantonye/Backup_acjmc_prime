@@ -4,9 +4,9 @@ namespace App;
 
 enum HistoryCategory: int
 {
-    case CASE_CREATED = 1;
-
-    case CASE_TRANSFER = 2;
-
-    case CASE_CLOSED = 3;
+    case COMPLAINT_MANAGEMENT = 1;
+    case CASE_MANAGEMENT = 2;
+    case USER_MANAGEMENT = 3;
+    case REPORT_MANAGEMENT = 4;
+    case NOTIFICATION = 5;
 }

@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\HistoryCategory;
 use App\Models\Notification;
 
 class NotificationObserver
@@ -11,7 +12,10 @@ class NotificationObserver
      */
     public function created(Notification $notification): void
     {
-        //
+        $notification->notifiable()->histories()->create([
+            'history_category_id' => HistoryCategory::NOTIFICATION->value,
+            'description' => $notification->message,
+        ]);
     }
 
     /**

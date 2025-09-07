@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Observers\ReportObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
+#[ObservedBy(ReportObserver::class)]
 class Report extends Model
 {
     protected $fillable = [

@@ -2,9 +2,10 @@
 
 namespace App\Concerns;
 
-use App\Models\Complaint;
 use App\Models\Report;
+use App\Models\History;
 use App\Models\Suspect;
+use App\Models\Complaint;
 use Illuminate\Support\Facades\Auth;
 
 trait AccessControl
@@ -18,6 +19,8 @@ trait AccessControl
     private ?array $accessReportsQueryModels = null;
 
     private ?array $accessComplaintsTransferredQueryModels = null;
+
+    private ?array $accessHistoriesQueryModels = null;
 
     public function getSuspectsQuery()
     {
@@ -77,6 +80,18 @@ trait AccessControl
         }
 
         return Report::query()->whereIn('reportable_type', $this->accessReportsQueryModels);
+    }
+
+    public function getHistoriesQuery()
+    {
+        if (is_null($this->accessHistoriesQueryModels)) {
+            $this->accessHistoriesQueryModels = $this->getAccessControlModels('view histories');
+        }
+        if (empty($this->accessHistoriesQueryModels)) {
+            return Auth::user()->profile->histories();
+        }
+
+        return History::query()->whereIn('historyable_type', $this->accessHistoriesQueryModels);
     }
 
     private function getAccessControlModels(string $permissionName): array

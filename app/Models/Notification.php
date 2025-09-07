@@ -13,7 +13,7 @@ class Notification extends Model
         'notifiable_id',
         'notifiable_type',
         'message',
-        'type',
+        'title',
         'is_read',
         'link',
     ];

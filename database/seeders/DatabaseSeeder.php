@@ -82,9 +82,11 @@ class DatabaseSeeder extends Seeder
             $this->command->info('Setting history categories....');
             $this->command->withProgressBar(
                 totalSteps: [
-                    'Case Filing',
-                    'Case Transfer',
-                    'Case Closure',
+                    'Complaint Management',
+                    'Case Management',
+                    'User Management',
+                    'Report Management',
+                    'Notification',
                 ],
                 callback: function (string $category) {
                     $category = new HistoryCategory([

@@ -4,7 +4,6 @@ namespace App\Observers;
 
 use App\HistoryCategory;
 use App\Models\Complaint;
-use App\Models\History;
 use Illuminate\Support\Facades\Auth;
 
 class ComplaintsObserver
@@ -14,12 +13,10 @@ class ComplaintsObserver
      */
     public function created(Complaint $complaint): void
     {
-        // History::create([
-        //     'user_id' => Auth::id(),
-        //     'history_id' => $complaint::class,
-        //     'history_type' => $complaint->id,
-        //     'history_category_id' => HistoryCategory::CASE_CREATED->value,
-        // ]);
+        Auth::user()->profile->histories()->create([
+            'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
+            'description' => "Filed a complaint with the title '{$complaint->title}'.",
+        ]);
     }
 
     /**

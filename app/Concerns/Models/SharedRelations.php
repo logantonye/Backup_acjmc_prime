@@ -23,8 +23,8 @@ trait SharedRelations
         return $this->morphMany(Message::class, 'receiver');
     }
 
-    public function history()
+    public function histories()
     {
-        return $this->morphMany(History::class, 'history');
+        return $this->morphMany(History::class, 'historyable');
     }
 }
