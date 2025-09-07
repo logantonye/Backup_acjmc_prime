@@ -46,7 +46,7 @@
             <div class="flex h-full">
                 <!-- Users List - Full width on mobile, sidebar on desktop -->
                 <div
-                    class="w-full md:w-1/3 lg:w-1/4 border-r border-gray-200 {{ $selectedProfileId ? 'hidden md:block' : 'block' }}">
+                    class="w-full md:w-1/3 lg:w-1/4 border-r border-gray-200 max-h-screen overflow-y-scroll {{ $selectedProfileId ? 'hidden md:block' : 'block' }}">
                     <div class="h-full overflow-y-auto">
                         @forelse ($this->profiles as $user)
                         @php
@@ -154,13 +154,13 @@
 
                         <!-- Chat actions -->
                         <div class="flex items-center space-x-2">
-                            <button class="p-2 rounded-full hover:bg-gray-200 text-gray-600">
+                            {{-- <button class="p-2 rounded-full hover:bg-gray-200 text-gray-600">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
                                 </svg>
-                            </button>
+                            </button> --}}
                             <button class="p-2 rounded-full hover:bg-gray-200 text-gray-600">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -182,24 +182,24 @@
                     <!-- Message Input -->
                     <div class="border-t border-gray-200 p-4 bg-white">
                         <div class="flex items-center space-x-3">
-                            <button class="p-2 rounded-full hover:bg-gray-100 text-gray-600">
+                            {{-- <button class="p-2 rounded-full hover:bg-gray-100 text-gray-600">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13" />
                                 </svg>
-                            </button>
+                            </button> --}}
                             <div class="flex-1 relative">
                                 <input type="text" placeholder="Type a message..."
                                     class="w-full border border-gray-300 rounded-full px-4 py-2 pr-12 focus:outline-none focus:border-blue-500">
-                                <button
+                                {{-- <button
                                     class="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 rounded-full hover:bg-gray-100">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-gray-600">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
                                     </svg>
-                                </button>
+                                </button> --}}
                             </div>
                             <button class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
