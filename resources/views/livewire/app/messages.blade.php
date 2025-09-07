@@ -1,53 +1,42 @@
 <div>
     <div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
-        <!-- Header -->
-        <div class="bg-white shadow rounded-lg">
-            <div class="border-b-2 p-4">
-                <div class="flex flex-wrap gap-4 items-center justify-between mb-4">
-                    <div class="flex justify-between items-center w-full md:w-max">
-                        <h3 class="text-xl font-semibold text-gray-800">Messages</h3>
-                        <button class="bg-blue-950 md:hidden p-2 rounded-full text-white">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="h-6 w-6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Search Bar -->
-                <div class="relative w-full">
-                    <input type="text" wire:model.live.debounce.300ms="search"
-                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:border-blue-900"
-                        placeholder="Search users..." value="">
-                    <div class="absolute top-0 right-3 h-full flex items-center">
-                        <div wire:loading wire:target="search" class="animate-spin">
-                            <svg class="h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                    stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor"
-                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                </path>
-                            </svg>
-                        </div>
-                        <svg wire:loading.remove wire:target="search" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 text-gray-400">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- Chat Layout -->
         <div class="flex-1 bg-white shadow rounded-lg overflow-hidden">
             <div class="flex h-full">
                 <!-- Users List - Full width on mobile, sidebar on desktop -->
-                <div
-                    class="w-full md:w-1/3 lg:w-1/4 border-r border-gray-200 max-h-screen overflow-y-scroll {{ $selectedProfileId ? 'hidden md:block' : 'block' }}">
-                    <div class="h-full overflow-y-auto">
+                <div class="w-full md:w-1/3 lg:w-1/4 border-r border-gray-200 flex flex-col {{ $selectedProfileId ? 'hidden md:flex' : 'flex' }}"
+                    style="height: calc(100vh - 50px);">
+
+                    <!-- Fixed Search Bar at top of users list -->
+                    <div class="p-4 border-b border-gray-200 bg-white">
+                        <div class="relative w-full">
+                            <input type="text" wire:model.live.debounce.300ms="search"
+                                class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:border-blue-900"
+                                placeholder="Search users..." value="">
+                            <div class="absolute top-0 right-3 h-full flex items-center">
+                                <div wire:loading wire:target="search" class="animate-spin">
+                                    <svg class="h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                            stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <svg wire:loading.remove wire:target="search" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="h-5 w-5 text-gray-400">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Users List -->
+                    <div class="flex-1 overflow-y-auto">
                         @forelse ($this->profiles as $user)
                         @php
                         $lastMessage = $user->lastMessage;
@@ -128,7 +117,7 @@
                 <div class="flex-1 {{ $selectedProfileId ? 'block' : 'hidden md:block' }}">
                     @if($selectedProfileId && $this->selectedUser)
                     <!-- Chat Header -->
-                    <div class="flex items-center justify-between p-4 border-b border-gray-200 bg-gray-50">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-200 bg-white">
                         <div class="flex items-center space-x-3">
                             <!-- Back button for mobile -->
                             <button wire:click="selectProfile(null, null)"
@@ -172,7 +161,7 @@
                     </div>
 
                     <!-- Messages Area -->
-                    <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50" style="height: calc(100vh - 300px);">
+                    <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50" style="height: calc(100vh - 220px);">
                         <!-- Message bubbles will go here -->
                         <div class="text-center text-gray-500 text-sm">
                             Start your conversation with {{ $this->selectedUser->profile->fullName() ?? 'this user' }}
