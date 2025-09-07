@@ -2,12 +2,12 @@
 
 namespace App\Livewire\App;
 
-use Livewire\Component;
-use Livewire\Attributes\On;
-use Livewire\Attributes\Url;
-use Livewire\WithPagination;
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Attributes\Url;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class Suspects extends Component
 {
@@ -41,10 +41,11 @@ class Suspects extends Component
     }
 
     #[On('new_suspect_added')]
-    public function updateSuspects($suspect)
+    public function updateSuspects()
     {
-        dd($suspect);
+        dd('suspects updated');
         unset($this->suspects);
+        $this->resetPage();
     }
 
     #[Computed()]
