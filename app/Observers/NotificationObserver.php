@@ -12,7 +12,7 @@ class NotificationObserver
      */
     public function created(Notification $notification): void
     {
-        $notification->notifiable()->histories()->create([
+        $notification->notifiable->histories()->create([
             'history_category_id' => HistoryCategory::NOTIFICATION->value,
             'description' => $notification->message,
         ]);

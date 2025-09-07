@@ -29,15 +29,15 @@ class Transfer extends Component
             $new->profile_type = Auth::user()->profileable_type;
             $new->save();
         });
+        $recipient = $this->users->firstWhere('id', $this->recipient);
         Auth::user()->profile->notifications()->create([
             'title' => 'Complaint Transferred',
-            'message' => 'You have successfully transferred a complaint.',
+            'message' => 'You have successfully transferred a complaint to ' . $recipient?->fullName() . '.',
             'link' => null,
         ]);
-        $recipient = $this->users->firstWhere('id', $this->recipient);
         $recipient?->notifications()->create([
             'title' => 'Complaint Transferred to You',
-            'message' => 'A new complaint has been transferred to you.',
+            'message' => 'A new complaint has been transferred to you from ' . Auth::user()->profile->fullName() . '.',
             'link' => route('complaints.detail', ['id' => $complaint->id])
         ]);
         Auth::user()->profile->histories()->create([
@@ -50,7 +50,6 @@ class Transfer extends Component
         ]);
         $this->reset();
         $this->dispatch('complaint_transferred');
-        flash()->success('Complaint was successfully transferred');
         sweetalert()->success('Complaint successfully transferred');
         $this->redirect(route('dashboard'), navigate: true);
     }
