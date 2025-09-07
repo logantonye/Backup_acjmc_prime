@@ -270,7 +270,7 @@
                     <h5 class="text-blue-950 font-semibold">Surety Date Of Bail</h5>
                     <p class="text-base text-gray-600">
                         @if ($suspect->surety->bailed_at)
-                        {{ $suspect->surety->bailed_at>format('F jS, Y') }}
+                        {{ $suspect->surety->bailed_at->format('F jS, Y') }}
                         @endif
                     </p>
                 </div>

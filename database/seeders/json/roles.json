@@ -29,6 +29,9 @@
                     "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\Acjmc"
                 ]
+            },
+            {
+                "name": "view history"
             }
         ]
     },
@@ -71,6 +74,12 @@
             },
             {
                 "name": "view reports",
+                "models": [
+                    "App\\Models\\Profiles\\Police"
+                ]
+            },
+            {
+                "name": "view history",
                 "models": [
                     "App\\Models\\Profiles\\Police"
                 ]
