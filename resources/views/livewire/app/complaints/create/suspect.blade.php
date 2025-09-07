@@ -88,7 +88,7 @@
             <input wire:model='occupation' type="text" value="">
         </div>
         <div class="flex flex-col gap-2"><label>Date of Arrest</label>
-            <input wire:model='date_of_arrest' type="date" value="">
+            <input wire:model='date_of_arrest' type="date" value="" max="{{ now()->toDateString() }}">
         </div>
         <div class="flex flex-col gap-2"><label>Location of Arrest</label>
             <input wire:model='location_of_arrest' type="text" placeholder="Input Location Of Arrest" value="">

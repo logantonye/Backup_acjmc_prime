@@ -2,11 +2,12 @@
 
 namespace App\Livewire\App;
 
+use Livewire\Component;
+use Livewire\Attributes\On;
+use Livewire\Attributes\Url;
+use Livewire\WithPagination;
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\Url;
-use Livewire\Component;
-use Livewire\WithPagination;
 
 class Suspects extends Component
 {
@@ -39,6 +40,13 @@ class Suspects extends Component
         $this->resetPage();
     }
 
+    #[On('new_suspect_added')]
+    public function updateSuspects($suspect)
+    {
+        dd($suspect);
+        unset($this->suspects);
+    }
+
     #[Computed()]
     public function suspects()
     {
@@ -46,7 +54,7 @@ class Suspects extends Component
             ->with(['status', 'images'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('fname', 'like', $searchTerm)
                         ->orWhere('lname', 'like', $searchTerm)
                         ->orWhere('mname', 'like', $searchTerm)

@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
@@ -65,7 +66,6 @@ class User extends Authenticatable
 
     public function scopeOthers($query)
     {
-        return $query->whereNot('profileable_type', $this->profileable_type)
-            ->orWhereNot('profileable_id', $this->profileable_id);
+        return $query->where('id', '!=', Auth::id());
     }
 }

@@ -18,6 +18,12 @@ class Messages extends Component
 
     public $selectedProfileType = null;
 
+    public $newMessage = '';
+
+    public $messages = [];
+
+    public $lastPolled = null;
+
     public function mount()
     {
         $this->authorize('message');
@@ -81,6 +87,114 @@ class Messages extends Component
     {
         $this->selectedProfileId = $profileId;
         $this->selectedProfileType = $profileType;
+        $this->loadMessages();
+
+        // Dispatch event for JavaScript to handle scrolling
+        $this->dispatch('profile-selected');
+    }
+
+    public function sendMessage()
+    {
+        $this->validate([
+            'newMessage' => 'required|string|min:1|max:1000',
+        ]);
+
+        if (! $this->selectedProfileId || ! $this->selectedProfileType) {
+            return;
+        }
+
+        $message = Message::create([
+            'content' => trim($this->newMessage),
+            'sender_id' => Auth::user()->profileable_id,
+            'sender_type' => Auth::user()->profileable_type,
+            'receiver_id' => $this->selectedProfileId,
+            'receiver_type' => $this->selectedProfileType,
+        ]);
+
+        $this->newMessage = '';
+
+        // Add the new message to the messages array
+        $this->messages[] = $message->toArray();
+
+        // Update lastPolled to this message's timestamp string to prevent re-fetching it
+        $this->lastPolled = $message->created_at->toDateTimeString();
+
+        // Refresh the profiles list to update last message
+        $this->resetProfiles();
+
+        // Dispatch event for JavaScript to handle scrolling
+        $this->dispatch('message-sent');
+    }
+
+    public function loadMessages()
+    {
+        if (! $this->selectedProfileId || ! $this->selectedProfileType) {
+            $this->messages = [];
+            $this->lastPolled = null;
+
+            return;
+        }
+
+        $messages = Message::where(function ($query) {
+            $query->where(function ($q) {
+                $q->where('sender_id', Auth::user()->profileable_id)
+                    ->where('sender_type', Auth::user()->profileable_type)
+                    ->where('receiver_id', $this->selectedProfileId)
+                    ->where('receiver_type', $this->selectedProfileType);
+            })->orWhere(function ($q) {
+                $q->where('sender_id', $this->selectedProfileId)
+                    ->where('sender_type', $this->selectedProfileType)
+                    ->where('receiver_id', Auth::user()->profileable_id)
+                    ->where('receiver_type', Auth::user()->profileable_type);
+            });
+        })->orderBy('created_at', 'asc')->get();
+
+        $this->messages = $messages->toArray();
+
+        // Set lastPolled to the timestamp string of the most recent message
+        $this->lastPolled = $messages->isNotEmpty()
+            ? $messages->last()->created_at->toDateTimeString()
+            : now()->toDateTimeString();
+        $this->dispatch('message-sent');
+    }
+
+    public function pollMessages()
+    {
+        if (! $this->selectedProfileId || ! $this->selectedProfileType || ! $this->lastPolled) {
+            return;
+        }
+
+        $newMessages = Message::where(function ($query) {
+            $query->where(function ($q) {
+                $q->where('sender_id', Auth::user()->profileable_id)
+                    ->where('sender_type', Auth::user()->profileable_type)
+                    ->where('receiver_id', $this->selectedProfileId)
+                    ->where('receiver_type', $this->selectedProfileType);
+            })->orWhere(function ($q) {
+                $q->where('sender_id', $this->selectedProfileId)
+                    ->where('sender_type', $this->selectedProfileType)
+                    ->where('receiver_id', Auth::user()->profileable_id)
+                    ->where('receiver_type', Auth::user()->profileable_type);
+            });
+        })->where('created_at', '>', $this->lastPolled)
+            ->orderBy('created_at', 'asc')->get();
+
+        if ($newMessages->count() > 0) {
+            $this->messages = array_merge($this->messages, $newMessages->toArray());
+
+            // Update lastPolled to the timestamp string of the most recent new message
+            $this->lastPolled = $newMessages->last()->created_at->toDateTimeString();
+
+            // Refresh the profiles list to update last message
+            $this->resetProfiles();
+            $this->dispatch('message-sent');
+        }
+    }
+
+    private function resetProfiles()
+    {
+        // Reset the computed property to force refresh in Livewire 3
+        unset($this->profiles);
     }
 
     #[Computed]

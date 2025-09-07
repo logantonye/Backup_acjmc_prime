@@ -143,13 +143,6 @@
 
                         <!-- Chat actions -->
                         <div class="flex items-center space-x-2">
-                            {{-- <button class="p-2 rounded-full hover:bg-gray-200 text-gray-600">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                                </svg>
-                            </button> --}}
                             <button class="p-2 rounded-full hover:bg-gray-200 text-gray-600">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -161,44 +154,60 @@
                     </div>
 
                     <!-- Messages Area -->
-                    <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50" style="height: calc(100vh - 220px);">
-                        <!-- Message bubbles will go here -->
+                    <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50" style="height: calc(100vh - 220px);"
+                        id="messages-container" wire:poll.5s="pollMessages">
+                        @forelse ($messages as $message)
+                        @php
+                        $message = (object) $message; // Convert array to object for easier access
+                        $isSentByCurrentUser = $message->sender_id == Auth::user()->profileable_id &&
+                        $message->sender_type == Auth::user()->profileable_type;
+                        @endphp
+
+                        <div class="flex {{ $isSentByCurrentUser ? 'justify-end' : 'justify-start' }}">
+                            <div
+                                class="max-w-xs lg:max-w-md px-4 py-2 rounded-lg {{ $isSentByCurrentUser ? 'bg-blue-500 text-white' : 'bg-white text-gray-800' }} shadow">
+                                <p class="text-sm">{{ $message->content }}</p>
+                                <p class="text-xs mt-1 {{ $isSentByCurrentUser ? 'text-blue-100' : 'text-gray-500' }}">
+                                    {{ \Carbon\Carbon::parse($message->created_at)->format('g:i A') }}
+                                </p>
+                            </div>
+                        </div>
+                        @empty
                         <div class="text-center text-gray-500 text-sm">
                             Start your conversation with {{ $this->selectedUser->profile->fullName() ?? 'this user' }}
                         </div>
+                        @endforelse
                     </div>
 
                     <!-- Message Input -->
-                    <div class="border-t border-gray-200 p-4 bg-white">
+                    <form wire:submit="sendMessage" class="border-t border-gray-200 p-4 bg-white">
                         <div class="flex items-center space-x-3">
-                            {{-- <button class="p-2 rounded-full hover:bg-gray-100 text-gray-600">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13" />
-                                </svg>
-                            </button> --}}
                             <div class="flex-1 relative">
-                                <input type="text" placeholder="Type a message..."
-                                    class="w-full border border-gray-300 rounded-full px-4 py-2 pr-12 focus:outline-none focus:border-blue-500">
-                                {{-- <button
-                                    class="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 rounded-full hover:bg-gray-100">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-gray-600">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
-                                    </svg>
-                                </button> --}}
+                                <input type="text" wire:model="newMessage" placeholder="Type a message..."
+                                    class="w-full border border-gray-300 rounded-full px-4 py-2 pr-12 focus:outline-none focus:border-blue-500"
+                                    maxlength="1000">
                             </div>
-                            <button class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <button type="submit" {{ empty(trim($newMessage)) ? 'disabled' : '' }}
+                                class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                <div wire:loading wire:target="sendMessage" class="animate-spin">
+                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                            stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <svg wire:loading.remove wire:target="sendMessage" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                    class="w-5 h-5">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
                                 </svg>
                             </button>
                         </div>
-                    </div>
+                    </form>
                     @elseif($selectedProfileId)
                     <!-- Profile selected but not found (maybe filtered out) -->
                     <div class="flex-1 items-center justify-center bg-gray-50 flex">
@@ -237,3 +246,44 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('livewire:init', () => {
+    // Auto-scroll to bottom when messages are loaded or updated
+    function scrollToBottom() {
+        const container = document.getElementById('messages-container');
+        if (container) {
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight;
+            }, 100);
+        }
+    }
+
+    // Scroll to bottom when component loads or messages update
+    Livewire.hook('message.processed', (message, component) => {
+        if (component.name === 'app.messages') {
+            scrollToBottom();
+        }
+    });
+
+    // Also scroll when profile is selected
+    window.addEventListener('profile-selected', () => {
+        scrollToBottom();
+    });
+
+    // Clear input on successful send
+    window.addEventListener('message-sent', () => {
+        scrollToBottom();
+    });
+});
+
+// Handle Enter key to send message
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && e.target.matches('input[wire\\:model="newMessage"]')) {
+        e.preventDefault();
+        if (e.target.value.trim()) {
+            @this.sendMessage();
+        }
+    }
+});
+</script>
