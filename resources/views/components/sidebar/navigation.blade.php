@@ -29,4 +29,8 @@
     @if (auth()->user()->can('view history'))
     <x-sidebar.nav-item route="history" icon="clock" label="History" />
     @endif
+
+    @if (auth()->user()->can('view divisions'))
+    <x-sidebar.nav-item route="divisions" icon="building-office-2" label="Divisions" />
+    @endif
 </ul>

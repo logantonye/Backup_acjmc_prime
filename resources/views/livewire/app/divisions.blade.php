@@ -4,8 +4,7 @@
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex justify-between items-center">
                     <div class="flex gap-4 items-center text-gray-500">
-                        <h3 class="cursor-pointer">Police Divisions</h3>|<h3 class="cursor-pointer text-gray-500">
-                            Tactical Units</h3>
+                        <h3 class="cursor-pointer">Police Divisions</h3>
                     </div>
                     <div class="text-sm text-gray-500">
                         @if($search || $roleFilter)
@@ -59,7 +58,7 @@
                     </div>
                 </div>
             </div>
-            <div class="p-4 flex flex-col w-full divide-y dive-gray-300">
+            <div class="p-4 flex flex-col w-full divide-y divide-gray-300">
                 @forelse ($this->divisions as $division)
                 <x-division.division-list :division="$division" />
                 @empty
