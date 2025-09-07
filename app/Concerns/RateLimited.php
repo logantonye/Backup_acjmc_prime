@@ -2,9 +2,9 @@
 
 namespace App\Concerns;
 
-use Illuminate\Support\Str;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 trait RateLimited
@@ -12,7 +12,7 @@ trait RateLimited
     /**
      * Ensure the authentication request is not rate limited.
      */
-    protected function ensureIsNotRateLimited(string $monitor, string|null $key = null, int $attempts = 3): void
+    protected function ensureIsNotRateLimited(string $monitor, ?string $key = null, int $attempts = 3): void
     {
         if (! RateLimiter::tooManyAttempts($this->throttleKey(monitor: $monitor), maxAttempts: $attempts)) {
             return;
@@ -34,12 +34,12 @@ trait RateLimited
      */
     protected function throttleKey(string $monitor): string
     {
-        return Str::transliterate(Str::lower($monitor) . '|' . request()->ip());
+        return Str::transliterate(Str::lower($monitor).'|'.request()->ip());
     }
 
     protected function limiterClear(string $monitor)
     {
-        return  RateLimiter::clear($this->throttleKey(monitor: $monitor));
+        return RateLimiter::clear($this->throttleKey(monitor: $monitor));
     }
 
     protected function limiterHit(string $monitor)

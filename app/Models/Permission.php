@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-
 class Permission extends \Spatie\Permission\Models\Permission
 {
     protected $with = ['models'];
@@ -39,6 +38,7 @@ class Permission extends \Spatie\Permission\Models\Permission
         if (! $userRole) {
             return false;
         }
+
         return $this->allowsModelForRole($modelClass, $userRole->id);
     }
 }

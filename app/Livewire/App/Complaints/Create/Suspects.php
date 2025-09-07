@@ -58,7 +58,7 @@ class Suspects extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->getSuspects()->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $this->selected = $this->getSuspects()->pluck('id')->map(fn ($id) => (string) $id)->toArray();
         $this->dispatch('selection-updated');
     }
 
@@ -95,8 +95,8 @@ class Suspects extends Component
                         ->orWhere('lname', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_warrant') {
                     $query->where('arrest_warrant', true);

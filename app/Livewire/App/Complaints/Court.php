@@ -2,10 +2,10 @@
 
 namespace App\Livewire\App\Complaints;
 
-use Livewire\Component;
 use App\ComplaintStatus;
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Court extends Component
 {

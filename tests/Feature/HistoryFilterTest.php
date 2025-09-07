@@ -15,12 +15,12 @@ it('can filter history by category', function () {
     // Create some history records
     \App\Models\History::factory()->create([
         'history_category_id' => $category1->id,
-        'description' => 'Test action 1'
+        'description' => 'Test action 1',
     ]);
 
     \App\Models\History::factory()->create([
         'history_category_id' => $category2->id,
-        'description' => 'Test action 2'
+        'description' => 'Test action 2',
     ]);
 
     Livewire::test(History::class)
@@ -37,12 +37,12 @@ it('can search history by description', function () {
 
     \App\Models\History::factory()->create([
         'history_category_id' => $category->id,
-        'description' => 'User login action'
+        'description' => 'User login action',
     ]);
 
     \App\Models\History::factory()->create([
         'history_category_id' => $category->id,
-        'description' => 'Report created'
+        'description' => 'Report created',
     ]);
 
     Livewire::test(History::class)

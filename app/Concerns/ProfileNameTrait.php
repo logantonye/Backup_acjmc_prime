@@ -10,7 +10,7 @@ trait ProfileNameTrait
     {
         return collect([
             Str::of($this->fname)->title(),
-            Str::of($this->lname)->title()
+            Str::of($this->lname)->title(),
         ])->implode(' ');
     }
 }

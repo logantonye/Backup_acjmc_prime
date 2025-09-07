@@ -42,7 +42,7 @@ class Victim extends Component
         ]);
         if ($this->image) {
             $victim->image()->create([
-                'path' => $this->image->store('victims/' . Auth::id(), 'public'),
+                'path' => $this->image->store('victims/'.Auth::id(), 'public'),
             ]);
         }
         $this->dispatch('new_victim_added', $victim->toArray());
@@ -79,7 +79,7 @@ class Victim extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

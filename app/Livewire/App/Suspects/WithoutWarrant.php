@@ -3,8 +3,8 @@
 namespace App\Livewire\App\Suspects;
 
 use App\Concerns\AccessControl;
-use Livewire\Component;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class WithoutWarrant extends Component
 {

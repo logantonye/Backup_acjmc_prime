@@ -3,8 +3,8 @@
 namespace App\Livewire\App\Suspects;
 
 use App\Concerns\AccessControl;
-use Livewire\Component;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Livewire\Component;
 
 class Detail extends Component
 {
@@ -18,7 +18,7 @@ class Detail extends Component
             ->with([
                 'surety',
                 'complaints',
-                'offenceCategory'
+                'offenceCategory',
             ])
             ->findOrFail($id);
     }
@@ -28,6 +28,7 @@ class Detail extends Component
         $suspect = $this->suspect;
         $pdf = Pdf::loadView('pdf.suspect', compact('suspect'))
             ->setPaper('a4');
+
         return $pdf->download("suspect-{$suspect->id}.pdf");
     }
 

@@ -4,9 +4,9 @@ namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
 use App\Models\Report;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class Commissioner extends Model
 {
@@ -29,7 +29,7 @@ class Commissioner extends Model
     {
         return collect([
             Str::of($this->fname)->title(),
-            Str::of($this->lname)->title()
+            Str::of($this->lname)->title(),
         ])->implode(' ');
     }
 

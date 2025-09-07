@@ -10,7 +10,7 @@ class History extends Model
         'historyable_type',
         'historyable_id',
         'description',
-        'history_category_id'
+        'history_category_id',
     ];
 
     public function historyable()

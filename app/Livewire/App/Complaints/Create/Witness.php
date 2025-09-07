@@ -42,7 +42,7 @@ class Witness extends Component
         ]);
         if ($this->image) {
             $witness->image()->create([
-                'path' => $this->image->store('witnesses/' . Auth::id(), 'public'),
+                'path' => $this->image->store('witnesses/'.Auth::id(), 'public'),
             ]);
         }
         $this->dispatch('new_witness_added', $witness->toArray());
@@ -79,7 +79,7 @@ class Witness extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

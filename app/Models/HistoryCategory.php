@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class HistoryCategory extends Model
 {
     protected $fillable = [
-        'name'
+        'name',
     ];
 
     public function histories()

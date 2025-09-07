@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Pdf;
 
 use App\Concerns\AccessControl;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
 
 class ComplaintController extends Controller
@@ -32,6 +32,7 @@ class ComplaintController extends Controller
             ])
             ->findOrFail($id);
         $pdf = Pdf::loadView('pdf.complaint', compact('complaint'));
+
         return $pdf->stream();
     }
 }

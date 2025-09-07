@@ -17,7 +17,7 @@ class Notifications extends Component
     public function markAsRead(int $id)
     {
         $notification = Auth::user()->profile->notifications()->findOrFail($id);
-        if (!$notification->is_read) {
+        if (! $notification->is_read) {
             $notification->update(['is_read' => true]);
         }
         if ($notification->link) {

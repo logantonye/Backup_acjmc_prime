@@ -2,8 +2,8 @@
 
 namespace App\Observers;
 
-use App\Models\Report;
 use App\HistoryCategory;
+use App\Models\Report;
 use Illuminate\Support\Facades\Auth;
 
 class ReportObserver

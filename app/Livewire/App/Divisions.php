@@ -11,6 +11,7 @@ class Divisions extends Component
     use WithPagination;
 
     public $search = '';
+
     public $roleFilter = '';
 
     protected $queryString = [
@@ -40,8 +41,8 @@ class Divisions extends Component
             ->with(['user' => ['roles']])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('fname', 'like', '%' . $this->search . '%')
-                        ->orWhere('lname', 'like', '%' . $this->search . '%');
+                    $q->where('fname', 'like', '%'.$this->search.'%')
+                        ->orWhere('lname', 'like', '%'.$this->search.'%');
                 });
             })
             ->when($this->roleFilter, function ($query) {

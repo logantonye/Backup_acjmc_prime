@@ -10,6 +10,7 @@ class Detail extends Component
     {
         $this->authorize('view divisions');
     }
+
     public function render()
     {
         return view('livewire.app.division.detail');

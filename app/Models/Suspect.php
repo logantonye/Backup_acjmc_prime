@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Suspect extends Model
 {
@@ -86,8 +86,8 @@ class Suspect extends Model
     {
         return collect([
             $this->fname,
-            $this->lname
-        ])->map(fn($word) => Str::substr($word, 0, 1))
+            $this->lname,
+        ])->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 

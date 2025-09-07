@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
-
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 

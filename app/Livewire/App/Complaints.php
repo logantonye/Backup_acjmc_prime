@@ -46,7 +46,7 @@ class Complaints extends Component
             ->with(['status', 'offences', 'creator'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('crime_number', 'like', $searchTerm)

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\Offence;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Offence;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 
 class OffenceController extends Controller
 {
@@ -18,14 +18,14 @@ class OffenceController extends Controller
             ->select('id', 'name', 'section')
             ->when(
                 $request->search,
-                fn(Builder $query) => $query
+                fn (Builder $query) => $query
                     ->where('name', 'like', "%{$request->search}%")
                     ->orWhere('section', 'like', "%{$request->search}%")
             )
             ->when(
                 $request->exists('selected'),
-                fn(Builder $query) => $query->whereIn('id', $request->input('selected', [])),
-                fn(Builder $query) => $query->limit(25)
+                fn (Builder $query) => $query->whereIn('id', $request->input('selected', [])),
+                fn (Builder $query) => $query->limit(25)
             )
             ->orderBy('name')
             ->get();

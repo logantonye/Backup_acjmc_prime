@@ -30,8 +30,8 @@ class Detail extends Component
         ) {
             $this->report->reportable->notifications()->create([
                 'title' => 'Report Viewed',
-                'message' => 'Your report titled "' . $this->report->title . '" has been viewed by ' . Auth::user()->profile->fullName(),
-                'link' => route('reports.detail', ['id' => $this->report->id])
+                'message' => 'Your report titled "'.$this->report->title.'" has been viewed by '.Auth::user()->profile->fullName(),
+                'link' => route('reports.detail', ['id' => $this->report->id]),
             ]);
         }
     }

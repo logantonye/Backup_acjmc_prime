@@ -2,11 +2,11 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Concerns\RateLimited;
-use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Livewire\Attributes\Layout;
+use Livewire\Component;
 
 #[Layout('components.layouts.dist')]
 class Login extends Component
@@ -25,6 +25,7 @@ class Login extends Component
             $this->limiterClear($this->email);
             Session::regenerate();
             flash()->success(message: 'You have logged in successfully.', title: 'Welcome Back');
+
             return $this->redirect(route('dashboard'), navigate: true);
         }
         $this->limiterHit($this->email);
