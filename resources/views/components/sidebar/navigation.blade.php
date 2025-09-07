@@ -3,7 +3,9 @@
     <x-sidebar.nav-item route="dashboard" icon="squares-2x2" label="Overview" />
     @endif
 
+    @if (auth()->user()->can('message'))
     <x-sidebar.nav-item route="messages" icon="chat-bubble-left-ellipsis" label="Messages" />
+    @endif
 
     <x-sidebar.nav-item icon="bell" label="Notifications" clickHandler="$dispatch('show-notification')" />
 

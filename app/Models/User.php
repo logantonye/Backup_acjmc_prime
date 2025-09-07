@@ -62,4 +62,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Report::class, 'recipient_id');
     }
+
+    public function scopeOthers($query)
+    {
+        return $query->whereNot('profileable_type', $this->profileable_type)
+            ->orWhereNot('profileable_id', $this->profileable_id);
+    }
 }

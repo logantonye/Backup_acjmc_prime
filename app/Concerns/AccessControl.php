@@ -85,7 +85,7 @@ trait AccessControl
     public function getHistoriesQuery()
     {
         if (is_null($this->accessHistoriesQueryModels)) {
-            $this->accessHistoriesQueryModels = $this->getAccessControlModels('view histories');
+            $this->accessHistoriesQueryModels = $this->getAccessControlModels('view history');
         }
         if (empty($this->accessHistoriesQueryModels)) {
             return Auth::user()->profile->histories();
