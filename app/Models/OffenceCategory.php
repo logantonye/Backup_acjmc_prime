@@ -12,6 +12,6 @@ class OffenceCategory extends Model
 
     public function suspects()
     {
-        return $this->hasMany(Suspect::class);
+        return $this->belongsToMany(Suspect::class, 'offence_category_suspect');
     }
 }

@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('suspects', function (Blueprint $table) {
             $table->id();
             $table->morphs('profile');
-            $table->integer('offence_category_id');
             $table->integer('suspect_status_id');
             $table->string('fname');
             $table->string('mname')->nullable();

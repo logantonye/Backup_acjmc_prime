@@ -4,13 +4,14 @@ namespace App\Livewire\App\Complaints\Create;
 
 use App\Concerns\Concerns\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
 class Victim extends Component
 {
-    use WithFileUploads, Notification;
+    use Notification, WithFileUploads;
 
     public string $first_name = '';
 
@@ -42,12 +43,20 @@ class Victim extends Component
         ]);
         if ($this->image) {
             $victim->image()->create([
-                'path' => $this->image->store('victims/' . Auth::id(), 'public'),
+                'path' => $this->image->store('victims/'.Auth::id(), 'public'),
             ]);
         }
         $this->dispatch('new_victim_added', $victim->toArray());
         $this->reset();
         $this->success(message: 'Victim added successfully');
+    }
+
+    public function updatedNationality(): void
+    {
+        // Reset state when nationality changes to non-Nigerian
+        if ($this->nationality !== 'Nigerian') {
+            $this->state = '';
+        }
     }
 
     #[Computed()]
@@ -68,10 +77,10 @@ class Victim extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => ['required'],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
-            'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120']
+            'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],
         ];
     }
 }

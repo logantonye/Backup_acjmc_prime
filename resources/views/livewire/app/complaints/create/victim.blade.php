@@ -8,7 +8,6 @@
                 <x-forms.image-input name="image" />
             </div>
 
-            {{-- fini --}}
             <x-input wire:model='first_name' placeholder="First name *" required />
             <x-input wire:model='last_name' placeholder="Last name *" required />
             <x-input wire:model='email' type="email" placeholder="Email Address (optional)" />
@@ -19,12 +18,15 @@
                     not applicable</span>
             </div>
             <hr class="col-span-2">
+            @if($nationality === 'Nigerian')
             <div class="flex flex-col gap-2">
                 <label>State of Origin</label>
                 <x-select wire:model='state' name="stateOfOrigin" placeholder='Select state' :options="$this->states" />
             </div>
-            <div class="flex flex-col gap-2"><label for="nationality">Nationality</label>
-                <x-forms.nationality-input name="nationality" />
+            @endif
+            <div class="flex flex-col gap-2 {{ $nationality === 'Nigerian' ? '' : 'col-span-2' }}"><label
+                    for="nationality">Nationality</label>
+                <x-forms.nationality-input wire:model.live="nationality" name="nationality" />
             </div>
             <div class="flex flex-col gap-2"><label>Gender *</label>
                 <x-select wire:model='gender' name="gender" required="" placeholder="Select gender">

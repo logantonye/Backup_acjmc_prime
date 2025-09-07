@@ -20,6 +20,11 @@
             }
         }
     }" class="flex flex-col items-center w-full">
+    @isset($attributes['wire:model'])
+    @php $wireModel = $attributes['wire:model']; @endphp
+    @else
+    @php $wireModel = $name; @endphp
+    @endisset
 
     <!-- Upload area -->
     <div class="file border-2 border-dashed border-gray-300 rounded-md flex flex-col justify-center items-center gap-2 text-gray-400 relative p-6 w-full cursor-pointer"
@@ -40,8 +45,8 @@
         @endif
 
         <!-- Input -->
-        <input x-ref="fileInput" type="file" class="hidden" wire:model='{{ $name }}'
-            name="{{ $name }}{{ $multiple ? '[]' : '' }}" {{ $multiple ? 'multiple' : '' }} accept="{{ $accept }}"
+        <input x-ref="fileInput" type="file" class="hidden" wire:model="{{ $wireModel }}"
+            name="{{ $wireModel }}{{ $multiple ? '[]' : '' }}" {{ $multiple ? 'multiple' : '' }} accept="{{ $accept }}"
             x-on:change="handleFileChange($event)">
     </div>
 

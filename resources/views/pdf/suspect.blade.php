@@ -294,7 +294,8 @@
                     </div>
                     <div class="row">
                         <div class="cell label">Offence Category</div>
-                        <div class="cell value">{{ $suspect->offenceCategory->name }}</div>
+                        <div class="cell value">{{ collect($suspect->offenceCategory)->pluck('name')->implode(', ') }}
+                        </div>
                     </div>
                     <div class="row">
                         <div class="cell label">Date Of Arrest</div>

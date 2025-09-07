@@ -8,13 +8,13 @@ use App\Models\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Livewire\Attributes\Computed;
 
 class Suspect extends Component
 {
-    use WithFileUploads, Notification;
+    use Notification, WithFileUploads;
 
     public string $first_name = '';
 
@@ -22,9 +22,9 @@ class Suspect extends Component
 
     public string $last_name = '';
 
-    public $arrest_warrant = false;
+    public $arrest_warrant = null;
 
-    public $search_warrant = false;
+    public $search_warrant = null;
 
     public $phone_number = '';
 
@@ -58,7 +58,7 @@ class Suspect extends Component
 
     public $tribe = '';
 
-    public $offence_category = '';
+    public $offence_category;
 
     public $items = null;
 
@@ -97,7 +97,6 @@ class Suspect extends Component
     {
         $this->validate();
         $suspect = Auth::user()->profile->suspects()->create([
-            'offence_category_id' => $this->offence_category,
             'suspect_status_id' => $this->status,
             'fname' => $this->first_name,
             'mname' => $this->middle_name,
@@ -127,6 +126,7 @@ class Suspect extends Component
                 'path' => $passport->store('passports/' . Auth::id(), 'public'),
             ])->toArray());
         }
+        $suspect->offenceCategory()->attach($this->offence_category);
         if ($this->surety_name) {
             $suspect->surety()->create([
                 'name' => $this->surety_name,
@@ -186,6 +186,8 @@ class Suspect extends Component
             'offence_category' => ['required'],
             'status' => ['required'],
             'passports' => ['nullable'],
+            'arrest_warrant' => ['required'],
+            'search_warrant' => ['required'],
             'passports.*' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
             'surety_passport' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
             'surety_gender' => [Rule::requiredIf(fn() => $this->surety_name)],

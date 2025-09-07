@@ -90,7 +90,7 @@
             <div class="h-full flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
                 <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold">Crime Registration Number</h5>
-                    <p class="text-base text-gray-600">{{ $complaint->crime_registration_number }}</p>
+                    <p class="text-base text-gray-600">{{ $complaint->crime_number }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold">Alleged Offence</h5>
@@ -107,7 +107,7 @@
                 </div>
                 <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold">Date Of Incident</h5>
-                    <p class="text-base text-gray-600">{{ $complaint->date_of_incident?->format('F jS, Y') }}</p>
+                    <p class="text-base text-gray-600">{{ $complaint->complaint_at?->format('F jS, Y') }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold">Scene Of Crime</h5>

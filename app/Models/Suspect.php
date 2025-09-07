@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Suspect extends Model
 {
     protected $fillable = [
-        'offence_category_id',
         'suspect_status_id',
         'profile_id',
         'profile_type',
@@ -65,7 +64,7 @@ class Suspect extends Model
 
     public function offenceCategory()
     {
-        return $this->belongsTo(OffenceCategory::class);
+        return $this->belongsToMany(OffenceCategory::class, 'offence_category_suspect');
     }
 
     public function surety()

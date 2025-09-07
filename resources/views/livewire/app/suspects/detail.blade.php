@@ -159,7 +159,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="text-blue-950 font-semibold">Offence Category</h5>
-                    <p class="text-lg">{{ $suspect->offenceCategory->name }}</p>
+                    <p class="text-lg">{{ collect($suspect->offenceCategory)->pluck('name')->implode(', ') }}</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="text-blue-950 font-semibold">Date Of Arrest</h5>

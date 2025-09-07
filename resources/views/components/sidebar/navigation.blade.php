@@ -15,7 +15,7 @@
     @endif
 
     @if (auth()->user()->can('view transferred complaints'))
-    <x-sidebar.nav-item route="transferred" icon="arrow-right" label="Transferred Cases" />
+    <x-sidebar.nav-item route="transferred" icon="arrow-right" label="Transferred Complaints" />
     @endif
 
     @if (auth()->user()->can('view suspects'))

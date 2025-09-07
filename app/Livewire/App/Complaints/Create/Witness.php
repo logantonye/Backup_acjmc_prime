@@ -2,16 +2,16 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
+use App\Concerns\Concerns\Notification;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Livewire\Attributes\Computed;
-use Illuminate\Support\Facades\Auth;
-use App\Concerns\Concerns\Notification;
-use App\Models\Witness as ModelsWitness;
 
 class Witness extends Component
 {
-    use WithFileUploads, Notification;
+    use Notification, WithFileUploads;
 
     public string $first_name = '';
 
@@ -43,12 +43,20 @@ class Witness extends Component
         ]);
         if ($this->image) {
             $witness->image()->create([
-                'path' => $this->image->store('witnesses/' . Auth::id(), 'public'),
+                'path' => $this->image->store('witnesses/'.Auth::id(), 'public'),
             ]);
         }
         $this->dispatch('new_witness_added', $witness->toArray());
         $this->reset();
         $this->success(message: 'Witness added successfully');
+    }
+
+    public function updatedNationality(): void
+    {
+        // Reset state when nationality changes to non-Nigerian
+        if ($this->nationality !== 'Nigerian') {
+            $this->state = '';
+        }
     }
 
     #[Computed()]
@@ -70,9 +78,9 @@ class Witness extends Component
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
             'state' => ['required'],
-            'nationality' => ['required'],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'gender' => ['required'],
-            'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120']
+            'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],
         ];
     }
 }

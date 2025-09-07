@@ -101,8 +101,8 @@
                     <x-forms.multi-text-area :name="'officers'" placeholder="Investigating Police Officer/Teams Name"
                         button="Add Officer/Team" />
 
-                    <x-forms.file-multi-input wire:model="files" removeMethod="removeFile"
-                        label="Upload any relevant files or images relating to the case" />
+                    <x-forms.image-multi-input wire:model="files" removeMethod="removeFile"
+                        label="Upload any relevant files or images relating to the case" multiple />
                 </div>
                 <div class="flex flex-col gap-4">
                     <div class="border-dashed border grid grid-cols-5 gap-4 p-4 text-gray-400 relative"><label

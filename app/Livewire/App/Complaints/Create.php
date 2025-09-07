@@ -160,6 +160,7 @@ class Create extends Component
             ])->toArray());
         }
         $this->reset();
+        $this->redirect(route('complaints.detail', ['id' => $complaint->id]), navigate: true);
         sweetalert()->success('Complaint Created Successfully');
     }
 
@@ -188,7 +189,7 @@ class Create extends Component
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
             'files.*' => ['nullable', File::types([
-                'application/pdf',
+                // 'application/pdf',
                 'image/jpeg',
                 'image/png',
                 'image/jpg',

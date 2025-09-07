@@ -1,22 +1,8 @@
-<div x-data="{
-    levelStep: 1,
-    statesData: @js($this->states),
-    states() { return this.statesData.map(state => state.state) },
-    selectedState: '',
-    selectedSuretyState: '',
-    lgas: [],
-    suretyLgas: [],
-    updateLgas() {
-        this.lgas = this.statesData.find(s => s.state === this.selectedState)?.lgas || [];
-        $wire.set('state', this.selectedState);
-        $wire.set('lga', '');
-    },
-    updateSuretyLgas() {
-        this.suretyLgas = this.statesData.find(s => s.state === this.selectedSuretyState)?.lgas || [];
-        $wire.set('surety_state', this.selectedSuretyState);
-        $wire.set('surety_lga', '');
-    }
-}" class="max-w-4xl w-full bg-white max-h-[95%] min-h-[40%] overflow-y-auto">
+<div x-data="suspectForm(@js($this->states))" x-init="
+        detentionDate = @entangle('date_of_detention');
+        releaseDate = @entangle('date_of_release');
+        detentionDuration = @entangle('duration_of_detention');
+     " class="max-w-4xl w-full bg-white max-h-[95%] min-h-[40%] overflow-y-auto">
     <div class="grid grid-cols-3 z-10 border-b-2 border-gray-300 p-4 sticky top-0 bg-white">
         <h3>Suspect Info</h3>
         <div class="flex justify-center items-center gap-2">
@@ -121,15 +107,29 @@
     <div x-cloak x-show="levelStep == 2">
         <form class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
             <div class="flex flex-col gap-2"><label>Date of Detention</label>
-                <input wire:model='date_of_detention' type="date" placeholder="Date of Detention"
-                    max="{{ now()->toDateString() }}" value="">
+                <input x-model="detentionDate" type="date" placeholder="Date of Detention"
+                    max="{{ now()->toDateString() }}">
             </div>
             <div class="flex flex-col gap-2"><label>Date of Release</label>
-                <input wire:model='date_of_release' type="date" placeholder="Date of Release"
-                    max="{{ now()->toDateString() }}" value="">
+                <input x-model="releaseDate" type="date" placeholder="Date of Release" max="{{ now()->toDateString() }}"
+                    :min="detentionDate">
+                <span class="text-xs text-gray-500" x-show="detentionDate">Must be on or after detention date</span>
             </div>
             <div class="flex flex-col gap-2"><label>Duration Of Detention</label>
-                <input wire:model='duration_of_detention' type="text" readonly="" class="bg-gray-100" value="">
+                <input x-model="detentionDuration" type="text" readonly
+                    :class="(detentionDuration && detentionDuration.includes && detentionDuration.includes('Error')) ? 'bg-red-50 border-red-300 text-red-700' : 'bg-gray-100 cursor-not-allowed'"
+                    class="cursor-not-allowed" placeholder="Calculated automatically">
+                <span class="text-xs"
+                    :class="(detentionDuration && detentionDuration.includes && detentionDuration.includes('Error')) ? 'text-red-500' : 'text-gray-500'">
+                    <span
+                        x-show="!(detentionDuration && detentionDuration.includes && detentionDuration.includes('Error'))">Calculated
+                        from detention and release
+                        dates</span>
+                    <span
+                        x-show="detentionDuration && detentionDuration.includes && detentionDuration.includes('Error')">Please
+                        ensure release date is on or after
+                        detention date</span>
+                </span>
             </div>
             <input wire:model='religion' type="text" placeholder="Religion" class="mt-auto" value="">
             <input wire:model='tribe' type="text" placeholder="Tribe" class="mt-auto" value="">
@@ -138,13 +138,13 @@
                         Offence
                         Categories</label>
                     <div class="space-y-2 mt-2">
-                        <select wire:model='offence_category'
-                            class="px-3 py-2 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
-                            <option value="">Select Category</option>
+                        <x-select multiselect wire:model='offence_category' placeholder="Select Category"
+                            class="bg-gray-200 text-gray-700 hover:bg-gray-300">
                             @foreach ($this->offence_categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            <x-select.option value="{{ $category->id }}" label="{{ $category->name }}">
+                            </x-select.option>
                             @endforeach
-                        </select>
+                        </x-select>
                     </div>
                     <div class="mt-4 flex flex-wrap gap-2"></div>
                 </div>

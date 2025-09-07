@@ -60,18 +60,18 @@
             <!-- Recent Complaints -->
             @if (auth()->user()->can('view complaints'))
             <x-dashboard.recent-list title="Recent Complaints" :items="$this->complaints" type="complaints"
-                emptyMessage="No recent complaints" />
+                emptyMessage="No recent complaints" route="{{ route('complaints') }}" />
             @endif
 
             @if (auth()->user()->can('create report'))
             <x-dashboard.recent-list title="Recent Reports" :items="$this->reports" type="reports"
-                emptyMessage="No recent reports" />
+                emptyMessage="No recent reports" route="{{ route('reports') }}" />
             @endif
 
             <!-- Recent Suspects -->
             @if (auth()->user()->can('view suspects'))
             <x-dashboard.recent-list title="Recent Suspects" :items="$this->suspects" type="suspects"
-                emptyMessage="No recent suspects" />
+                emptyMessage="No recent suspects" route="{{ route('suspects') }}" />
             @endif
         </div>
     </div>

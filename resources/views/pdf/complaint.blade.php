@@ -315,7 +315,7 @@
                     <div class="grid">
                         <div class="row">
                             <div class="cell label">Crime Registration Number</div>
-                            <div class="cell value">{{ $complaint->crime_registration_number ?? 'Not assigned' }}</div>
+                            <div class="cell value">{{ $complaint->crime_number ?? 'Not assigned' }}</div>
                         </div>
                         <div class="row">
                             <div class="cell label">Alleged Offence</div>
@@ -332,7 +332,7 @@
                         </div>
                         <div class="row">
                             <div class="cell label">Date of Incident</div>
-                            <div class="cell value">{{ $complaint->date_of_incident?->format('F jS, Y') ?? 'Not
+                            <div class="cell value">{{ $complaint->complaint_at?->format('F jS, Y') ?? 'Not
                                 specified' }}</div>
                         </div>
                     </div>

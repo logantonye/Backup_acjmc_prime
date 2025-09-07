@@ -19,8 +19,10 @@
                             value="{{ auth()->user()->fname }}"><input type="text" placeholder="Last Name" readonly=""
                             value="{{ auth()->user()->lname }}"><input type="text" placeholder="Email" readonly=""
                             value="{{ auth()->user()->email }}"><input type="text" placeholder="Phone" readonly=""
-                            value="{{ auth()->user()->phone }}"><button
+                            value="{{ auth()->user()->phone }}">
+                        {{-- <button
                             class="bg-blue-950 text-white font-semibold text-lg py-2 w-full col-span-2 md:col-span-1">Save</button>
+                        --}}
                     </div>
                 </div>
             </div>
