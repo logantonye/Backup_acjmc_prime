@@ -5,6 +5,7 @@ namespace App\Concerns;
 use App\Models\Cases;
 use App\Models\Complaint;
 use App\Models\History;
+use App\Models\Party;
 use App\Models\Report;
 use App\Models\Suspect;
 use App\Models\User;
@@ -27,6 +28,20 @@ trait AccessControl
     private ?array $accessMessageProfileQueryModels = null;
 
     private ?array $accessCasesQueryModels = null;
+
+    private ?array $accessPartiesQueryModels = null;
+
+    public function getPartiesQuery()
+    {
+        if (is_null($this->accessPartiesQueryModels)) {
+            $this->accessPartiesQueryModels = $this->getAccessControlModels('view parties');
+        }
+        if (empty($this->accessPartiesQueryModels)) {
+            return Auth::user()->profile->parties();
+        }
+
+        return Party::query()->whereIn('partyable_type', $this->accessPartiesQueryModels);
+    }
 
     public function getCasesQuery()
     {

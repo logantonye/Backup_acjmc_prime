@@ -7,9 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Party extends Model
 {
     protected $fillable = [
-        'complaint_id',
-        'profile_type',
-        'profile_id',
+        'partyable_type',
+        'partyable_id',
         'status_id',
         'fname',
         'mname',
