@@ -6,21 +6,28 @@ use App\Http\Controllers\Pdf\ComplaintController;
 use App\Http\Controllers\Pdf\ReportController;
 use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\About;
+use App\Livewire\App\Case\Create as CaseCreate;
+use App\Livewire\App\Case\Detail as CaseDetail;
+use App\Livewire\App\CaseFiles;
+use App\Livewire\App\Cases;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
 use App\Livewire\App\Complaints\Court;
 use App\Livewire\App\Complaints\Create;
 use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
 use App\Livewire\App\Complaints\Opened;
+use App\Livewire\App\Convicts;
 use App\Livewire\App\Dashboard;
 use App\Livewire\App\Division\Detail as DivisionDetail;
 use App\Livewire\App\Divisions;
 use App\Livewire\App\History;
+use App\Livewire\App\LegalAdvice;
 use App\Livewire\App\Messages;
+use App\Livewire\App\Parties;
 use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
 use App\Livewire\App\Reports\Detail as ReportsDetail;
-use App\Livewire\App\Search;
+use App\Livewire\App\Returns;
 use App\Livewire\App\Suspects;
 use App\Livewire\App\Suspects\Detail;
 use App\Livewire\App\Suspects\WithoutWarrant;
@@ -52,7 +59,6 @@ Route::prefix('api')->middleware('auth:web')->group(function () {
 Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
-    // Route::get('search', Search::class)->name('search');
     Route::get('complaints', Complaints::class)->name('complaints');
     Route::get('transferred', TransferredCases::class)->name('transferred');
     Route::get('suspects', Suspects::class)->name('suspects');
@@ -60,7 +66,15 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('history', History::class)->name('history');
     Route::get('profile', Profile::class)->name('profile');
     Route::get('divisions', Divisions::class)->name('divisions');
-    Route::get('divisions/{id}', DivisionDetail::class)->name('divisions.detail');
+    Route::get('cases', Cases::class)->name('cases');
+    Route::get('returns', Returns::class)->name('returns');
+    Route::get('convicts', Convicts::class)->name('convicts');
+    Route::get('parties', Parties::class)->name('parties');
+    Route::get('legal-advice', LegalAdvice::class)->name('legal-advice');
+    Route::get('case-files', CaseFiles::class)->name('case-files');
+    Route::prefix('divisions')->group(function () {
+        Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');
+    });
     Route::prefix('complaints')->group(function () {
         Route::get('create', Create::class)->name('complaints.create');
         Route::get('opened', Opened::class)->name('complaints.opened');
@@ -78,5 +92,10 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::prefix('reports')->group(function () {
         Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');
         Route::get('pdf/{id}', ReportController::class)->name('report.pdf');
+    });
+    Route::prefix('case')->group(function () {
+        Route::get('create', CaseCreate::class)->name('cases.create');
+        Route::get('details/{id}', CaseDetail::class)->name('case.detail');
+        // Route::get('pdf/{id}', CaseController::class)->name('case.pdf');
     });
 });

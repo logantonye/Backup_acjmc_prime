@@ -2,6 +2,7 @@
 
 namespace App\Concerns;
 
+use App\Models\Cases;
 use App\Models\Complaint;
 use App\Models\History;
 use App\Models\Report;
@@ -24,6 +25,20 @@ trait AccessControl
     private ?array $accessHistoriesQueryModels = null;
 
     private ?array $accessMessageProfileQueryModels = null;
+
+    private ?array $accessCasesQueryModels = null;
+
+    public function getCasesQuery()
+    {
+        if (is_null($this->accessCasesQueryModels)) {
+            $this->accessCasesQueryModels = $this->getAccessControlModels('view cases');
+        }
+        if (empty($this->accessCasesQueryModels)) {
+            return Auth::user()->profile->cases();
+        }
+
+        return Cases::query()->whereIn('caseable_type', $this->accessCasesQueryModels);
+    }
 
     public function getMessageProfilesQuery()
     {

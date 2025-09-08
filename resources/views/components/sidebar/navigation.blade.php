@@ -13,8 +13,24 @@
     <x-sidebar.nav-item route="complaints" icon="document-text" label="Complaints" />
     @endif
 
+    @if (auth()->user()->can('view cases'))
+    <x-sidebar.nav-item icon="clipboard-document-list" label="Cases" route="cases" />
+    @endif
+
+    @if (auth()->user()->can('view returns'))
+        <x-sidebar.nav-item icon="document" label="Returns" route="returns" />
+    @endif
+
     @if (auth()->user()->can('view transferred complaints'))
     <x-sidebar.nav-item route="transferred" icon="arrow-right" label="Transferred Complaints" />
+    @endif
+
+    @if (auth()->user()->can('view convicts'))
+        <x-sidebar.nav-item icon="shield-exclamation" label="Record of Convicts" route="convicts" />
+    @endif
+
+    @if (auth()->user()->can('view parties'))
+        <x-sidebar.nav-item icon="users" label="Parties" route="parties" />
     @endif
 
     @if (auth()->user()->can('view suspects'))
@@ -23,6 +39,14 @@
 
     @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
     <x-sidebar.nav-item route="reports" icon="clipboard-document-list" label="Reports" />
+    @endif
+
+    @if (auth()->user()->can('send case files'))
+        <x-sidebar.nav-item icon="folder" label="Send DPP Case Files" route="case-files" />
+    @endif
+
+    @if (auth()->user()->can('view legal advice'))
+        <x-sidebar.nav-item icon="light-bulb" label="Legal Advice" route="legal-advice" />
     @endif
 
     @if (auth()->user()->can('view history'))

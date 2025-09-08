@@ -35,7 +35,7 @@ class Messages extends Component
         $query = $this->getMessageProfilesQuery();
 
         if ($this->search) {
-            $query->where('profileable_type', 'like', '%' . $this->search . '%');
+            $query->where('profileable_type', 'like', '%'.$this->search.'%');
         }
 
         $users = $query->with('profile')->get();

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use App\CaseCategory;
 use App\ComplaintStatus;
 use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
@@ -40,6 +41,12 @@ class Dashboard extends Component
         if (Auth::user()->can('view transferred complaints')) {
             $this->statsData['transferred_complaints'] = $this->getComplaintTransferredQuery()->whereNotNull('complaint_from_id')->count();
         }
+        if (Auth::user()->can('view cases')) {
+            $this->statsData['criminal_cases'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::CRIMINAL_CASE->value)->count();
+            $this->statsData['private_complaints'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::PRIVATE_COMPLAINTS->value)->count();
+            $this->statsData['remand_applications'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::REMAND_APPLICATION->value)->count();
+            $this->statsData['old_dpp_cases'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::OLD_DPP_CASE->value)->count();
+        }
     }
 
     #[Computed]
@@ -67,6 +74,12 @@ class Dashboard extends Component
             ->latest()
             ->limit(10)
             ->get();
+    }
+
+    #[Computed()]
+    public function returns()
+    {
+        return collect();
     }
 
     public function render()

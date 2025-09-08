@@ -20,7 +20,10 @@
         }
     }">
     <div style="margin-bottom: 15px;">
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+        @if ($attributes->has('label'))
+        <label style="display: block; font-weight: 500;">{{ $attributes->get('label') }}</label>
+        @endif
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <template x-for="(input, index) in inputs" :key="index">
                 <div
                     style="display: flex; align-items: center; background-color: rgb(248, 249, 250); padding: 8px 15px; border-radius: 20px; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px;">

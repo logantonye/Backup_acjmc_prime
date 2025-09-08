@@ -16,11 +16,11 @@ return new class extends Migration
             $table->morphs('caseable');
             $table->integer('bail_status_id');
             $table->integer('case_category_id');
-            $table->integer('pod_id');
+            $table->integer('case_status_id');
             $table->integer('detention_center_id');
             $table->integer('quarter_id');
-            $table->integer('case_status_id');
             $table->string('magistrate_name');
+            $table->string('magisterial_district');
             $table->string('court_name');
             $table->string('court_number');
             $table->string('quarter');

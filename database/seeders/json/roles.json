@@ -51,27 +51,19 @@
             },
             {
                 "name": "view divisions",
-                "models": [
-                    "App\\Models\\Profiles\\Police"
-                ]
+                "models": ["App\\Models\\Profiles\\Police"]
             },
             {
                 "name": "view suspects",
-                "models": [
-                    "App\\Models\\Profiles\\Police"
-                ]
+                "models": ["App\\Models\\Profiles\\Police"]
             },
             {
                 "name": "view complaints",
-                "models": [
-                    "App\\Models\\Profiles\\Police"
-                ]
+                "models": ["App\\Models\\Profiles\\Police"]
             },
             {
                 "name": "view transferred complaints",
-                "models": [
-                    "App\\Models\\Profiles\\Police"
-                ]
+                "models": ["App\\Models\\Profiles\\Police"]
             },
             {
                 "name": "create report",
@@ -82,15 +74,11 @@
             },
             {
                 "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\Police"
-                ]
+                "models": ["App\\Models\\Profiles\\Police"]
             },
             {
                 "name": "view history",
-                "models": [
-                    "App\\Models\\Profiles\\Police"
-                ]
+                "models": ["App\\Models\\Profiles\\Police"]
             },
             {
                 "name": "message",
@@ -230,6 +218,25 @@
             },
             {
                 "name": "create party"
+            },
+            {
+                "name": "view returns"
+            },
+            {
+                "name": "create return"
+            },
+            {
+                "name": "view convicts"
+            },
+            {
+                "name": "create convict"
+            },
+            {
+                "name": "view legal advice"
+            },
+            {
+                "name": "send case files",
+                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             }
         ]
     },

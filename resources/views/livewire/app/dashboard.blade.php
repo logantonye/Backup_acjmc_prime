@@ -52,6 +52,20 @@
             <x-dashboard.stat-card title="Total Divisions" :value="$statsData['total_divisions']"
                 icon="building-office-2" color="red" :route="route('divisions')" />
             @endif
+
+            @if (auth()->user()->can('view cases'))
+                <x-dashboard.stat-card title="Criminal Cases" :value="$statsData['criminal_cases']"
+                    icon="briefcase" color="blue" :route="route('cases')" />
+
+                <x-dashboard.stat-card title="Private Complaints" :value="$statsData['private_complaints']"
+                    icon="clipboard-document-list" color="orange" :route="route('cases')" />
+
+                <x-dashboard.stat-card title="Remand Applications" :value="$statsData['remand_applications']"
+                    icon="document-duplicate" color="green" :route="route('cases')" />
+
+                <x-dashboard.stat-card title="Old DPP Cases" :value="$statsData['old_dpp_cases']"
+                    icon="archive-box" color="red" :route="route('cases')" />
+            @endif
         </div>
         @endif
 
@@ -66,6 +80,11 @@
             @if (auth()->user()->can('create report'))
             <x-dashboard.recent-list title="Recent Reports" :items="$this->reports" type="reports"
                 emptyMessage="No recent reports" route="{{ route('reports') }}" />
+            @endif
+
+            @if (auth()->user()->can('view returns'))
+                <x-dashboard.recent-list title="Recent Returns" :items="$this->returns" type="returns"
+                    emptyMessage="No recent returns" route="{{ route('returns') }}" />
             @endif
 
             <!-- Recent Suspects -->

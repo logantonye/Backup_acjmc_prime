@@ -3,6 +3,7 @@
         <div class="flex justify-between border-b-2 border-gray-300 p-4">
             <h3>Victim(s) / Complainant(s) Details</h3>
         </div>
+        <x-layouts.errors />
         <div class="p-4 grid grid-cols-2 gap-2">
             <div class="col-span-2 flex justify-center mb-4">
                 <x-forms.image-input name="image" />
