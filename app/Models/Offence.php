@@ -16,4 +16,9 @@ class Offence extends Model
     {
         return $this->belongsToMany(Complaint::class);
     }
+
+    public function parties()
+    {
+        return $this->belongsToMany(Party::class);
+    }
 }

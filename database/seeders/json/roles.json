@@ -206,6 +206,30 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
+                ]
+            },
+            {
+                "name": "view cases"
+            },
+            {
+                "name": "create case"
+            },
+            {
+                "name": "view parties"
+            },
+            {
+                "name": "create party"
             }
         ]
     },
@@ -214,6 +238,17 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
             }
         ]
     },
@@ -238,9 +273,6 @@
         "permissions": [
             {
                 "name": "view stats"
-            },
-            {
-                "name": "view all history"
             },
             {
                 "name": "view history"

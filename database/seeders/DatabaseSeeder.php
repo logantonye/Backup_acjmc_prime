@@ -2,7 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\BailStatus;
+use App\Models\CaseCategory;
 use App\Models\ComplaintStatus;
+use App\Models\DetentionCenter;
 use App\Models\HistoryCategory;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Offence;
@@ -12,6 +15,7 @@ use App\Models\Profiles\Commissioner;
 use App\Models\Profiles\MagistrateCourt;
 use App\Models\Profiles\MagistrateCourtDivision;
 use App\Models\Profiles\Police;
+use App\Models\Quarter;
 use App\Models\ReportType;
 use App\Models\SuspectStatus;
 use App\Models\User;
@@ -97,11 +101,70 @@ class DatabaseSeeder extends Seeder
             );
             $this->command->newLine();
         }
+        if (Quarter::count() === 0) {
+            $this->command->info('🌱 Seeding quarters....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'First Quarter',
+                    'Second Quarter',
+                    'Third Quarter',
+                    'Fourth Quarter',
+                ],
+                callback: function (string $quarter) {
+                    $quarter = new Quarter(['name' => $quarter]);
+                    $quarter->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (DetentionCenter::count() === 0) {
+            $this->command->info('🌱 Seeding detention centers....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/detention_centers.json')), associative: true),
+                callback: function (array $center) {
+                    $center = new DetentionCenter($center);
+                    $center->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (BailStatus::count() === 0) {
+            $this->command->info('🌱 Seeding bail statuses....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Bail not Granted',
+                    'Bail Granted not Perfected',
+                    'Bail Granted and Perfected',
+                ],
+                callback: function (string $status) {
+                    $status = new BailStatus(['name' => $status]);
+                    $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (CaseCategory::count() === 0) {
+            $this->command->info('🌱 Seeding case categories....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Old DPP Case',
+                    'Remand Application',
+                    'Continued Detention',
+                    'Private Complaints',
+                    'Criminal Case',
+                ],
+                callback: function (string $category) {
+                    $category = new CaseCategory(['name' => $category]);
+                    $category->save();
+                }
+            );
+            $this->command->newLine();
+        }
         if (Role::count() == 0 && Permission::count() == 0) {
             $this->command->info('🌱 Seeding roles and permissions....');
             $this->command->withProgressBar(
-                json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
-                function ($roleData) {
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/roles.json')), associative: true),
+                callback: function ($roleData) {
                     $role = Role::firstOrCreate(['name' => $roleData['name']]);
                     $permissions = collect($roleData['permissions'])->map(function ($permissionData) use ($role) {
                         $permission = Permission::firstOrCreate(['name' => $permissionData['name']]);
@@ -140,7 +203,7 @@ class DatabaseSeeder extends Seeder
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
             $this->command->info('🌱 Seeding police ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'police')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {
                     $profile = new Police([
                         'fname' => $user['fname'],
@@ -165,7 +228,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding commissioner ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'commissioner')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'commissioner')->toArray(),
                 callback: function (array $user) {
                     $profile = new Commissioner([
                         'fname' => $user['fname'],
@@ -191,7 +254,7 @@ class DatabaseSeeder extends Seeder
             $magistrates = collect(json_decode(file_get_contents(database_path('seeders/json/magisterial_districts.json')), associative: true));
             $this->command->info('🌱 Seeding magisterial districts....');
             $this->command->withProgressBar(
-                totalSteps: $magistrates->filter(fn ($district) => $district['role'] == 'magistrate-court'),
+                totalSteps: $magistrates->filter(fn($district) => $district['role'] == 'magistrate-court'),
                 callback: function (array $district) {
                     $profile = new MagistrateCourt([
                         'name' => $district['name'],
@@ -212,7 +275,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding magisterial family districts....');
             $this->command->withProgressBar(
-                totalSteps: $magistrates->filter(fn ($district) => $district['role'] == 'magistrate-court-division'),
+                totalSteps: $magistrates->filter(fn($district) => $district['role'] == 'magistrate-court-division'),
                 callback: function (array $district) {
                     $profile = new MagistrateCourtDivision([
                         'name' => $district['name'],

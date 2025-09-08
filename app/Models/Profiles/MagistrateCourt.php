@@ -2,10 +2,13 @@
 
 namespace App\Models\Profiles;
 
+use App\Concerns\Models\SharedRelations;
 use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourt extends Model
 {
+    use SharedRelations;
+
     protected $fillable = [
         'name',
     ];
@@ -18,5 +21,15 @@ class MagistrateCourt extends Model
     public function fullName()
     {
         return $this->name;
+    }
+
+    public function cases()
+    {
+        return $this->morphMany(\App\Models\Cases::class, 'caseable');
+    }
+
+    public function parties()
+    {
+        return $this->morphMany(\App\Models\Party::class, 'partyable');
     }
 }
