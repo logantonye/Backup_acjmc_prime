@@ -78,62 +78,7 @@
                         value=""
                     />
                 </div>
-                <div class="flex flex-col gap-2 relative">
-                    Link Parties (Optional)
-                    <div
-                        class="border-dashed border grid grid-cols-4 gap-4 p-4 text-gray-400 relative"
-                    >
-                        <div class="col-span-4 text-sm text-gray-500 mb-2">
-                            Linked Parties: 0
-                        </div>
-                        <button
-                            class="border cursor-pointer h-20 w-80 flex justify-center items-center"
-                            id="headlessui-menu-button-:r28:"
-                            type="button"
-                            aria-haspopup="menu"
-                            aria-expanded="false"
-                            data-headlessui-state=""
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                aria-hidden="true"
-                                data-slot="icon"
-                                class="h-6"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-                                    clip-rule="evenodd"
-                                ></path>
-                            </svg>
-                        </button>
-                    </div>
-                    <div
-                        class="p-4 border-4 text-amber-500 bg-amber-100 border-amber-500 text-sm"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            aria-hidden="true"
-                            data-slot="icon"
-                            class="h-4 inline"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
-                            ></path>
-                        </svg>
-                        You can link Parties from cases instead of trying to
-                        create them again. You can also create entirely new
-                        Parties
-                    </div>
-                </div>
+                <livewire:components.party-linker :parties="$parties" />
             </div>
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-2">

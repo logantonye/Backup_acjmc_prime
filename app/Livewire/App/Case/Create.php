@@ -6,9 +6,11 @@ use App\Models\BailStatus;
 use App\Models\CaseCategory;
 use App\Models\CaseStatus;
 use App\Models\DetentionCenter;
+use App\Models\Party;
 use App\Models\Quarter;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Create extends Component
@@ -25,7 +27,7 @@ class Create extends Component
 
     public $charge_number;
 
-    public $parties;
+    public array $parties = [];
 
     public $alleged_offence;
 
@@ -54,6 +56,32 @@ class Create extends Component
         $this->authorize('create case');
     }
 
+    #[On('parties-selected')]
+    public function handleSelectedParties($parties)
+    {
+        Party::query()
+            ->findMany($parties)
+            ->each(function ($party) {
+                $this->parties[$party->id] = $party->toArray();
+            });
+
+        $this->dispatch('parties-updated', $this->parties);
+    }
+
+    #[On('new_party_added')]
+    public function addParty($party)
+    {
+        $this->parties[$party['id']] = $party;
+        $this->dispatch('parties-updated', $this->parties);
+    }
+
+    #[On('party-removed')]
+    public function handlePartyRemoved($key)
+    {
+        $this->parties = collect($this->parties)->forget($key)->toArray();
+        $this->dispatch('parties-updated', $this->parties);
+    }
+
     public function create()
     {
         $this->validate();
@@ -77,6 +105,11 @@ class Create extends Component
             'next_adjourned_at' => $this->next_adjourn_date,
             'disposed_at' => $this->date_disposed,
         ]);
+
+        if (isset($this->parties) && count($this->parties) > 0) {
+            $case->parties()->attach(collect($this->parties)->pluck('id'));
+        }
+
         sweetalert()->success('Case created successfully');
         $this->redirect(route('case.detail', ['id' => $case->id]), navigate: true);
     }

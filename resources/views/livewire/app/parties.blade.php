@@ -78,8 +78,10 @@
                             </button>
                         </div>
                     </div>
+                   @if (auth()->user()->can('create party'))
                     <button
-                        class="bg-blue-950 pr-8 pl-4 text-white font-semibold md:flex gap-3 items-center hidden rounded-full"
+                        x-on:click="$dispatch('show-create-party')"
+                        class="bg-blue-950 md:pr-8 md:pl-4 pl-2 pr-2 py-2 rounded-full md:rounded-none text-white md:font-semibold flex gap-2 md:gap-3 items-center hidden md:flex"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -94,10 +96,12 @@
                             <path
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
-                                d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
-                            ></path></svg
-                        >Add New Party
+                                d="M12 4.5v15m7.5-7.5h-15"
+                            ></path>
+                        </svg>
+                        Add New Party
                     </button>
+                   @endif
                 </div>
             </div>
             <ul class="">
