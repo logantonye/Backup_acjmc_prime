@@ -256,6 +256,30 @@
                     "App\\Models\\Profiles\\Acjmc",
                     "App\\Models\\Profiles\\MagistrateCourtDivision"
                 ]
+            },
+            {
+                "name": "view cases"
+            },
+            {
+                "name": "create case"
+            },
+            {
+                "name": "view parties"
+            },
+            {
+                "name": "create party"
+            },
+            {
+                "name": "view returns"
+            },
+            {
+                "name": "create return"
+            },
+            {
+                "name": "view convicts"
+            },
+            {
+                "name": "create convict"
             }
         ]
     },

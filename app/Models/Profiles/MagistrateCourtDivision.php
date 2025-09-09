@@ -2,8 +2,10 @@
 
 namespace App\Models\Profiles;
 
-use App\Concerns\Models\SharedRelations;
+use App\Models\Convict;
+use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
+use App\Concerns\Models\SharedRelations;
 
 class MagistrateCourtDivision extends Model
 {
@@ -21,5 +23,25 @@ class MagistrateCourtDivision extends Model
     public function fullName()
     {
         return $this->name;
+    }
+
+    public function cases()
+    {
+        return $this->morphMany(\App\Models\Cases::class, 'caseable');
+    }
+
+    public function parties()
+    {
+        return $this->morphMany(\App\Models\Party::class, 'partyable');
+    }
+
+    public function convicts()
+    {
+        return $this->morphMany(Convict::class, 'convictable');
+    }
+
+    public function returns()
+    {
+        return $this->morphMany(Returns::class, 'returnable');
     }
 }
