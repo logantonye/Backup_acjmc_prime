@@ -6,6 +6,7 @@
     partySelect: false,
     convict: false,
     returns: false,
+    caseSelect: false
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="suspectSelect = true"
@@ -13,7 +14,8 @@
      x-on:show-create-party.window="party = true"
      x-on:show-select-party.window="partySelect = true"
      x-on:show-create-convict.window="convict = true"
-     x-on:show-create-return.window="returns = true">
+     x-on:show-create-return.window="returns = true"
+     x-on:show-select-case.window="caseSelect = true">
     @if (auth()->user()->can('create suspect'))
         <div x-cloak
              x-show="suspect"
@@ -121,6 +123,21 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.returns.create />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('view cases'))
+        <div x-cloak
+             x-show="caseSelect"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelect"
+             x-on:keydown.esc.window="caseSelect = false"
+             x-on:click.self="caseSelect = false"
+             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.case.cases />
         </div>
     @endif
 </div>
