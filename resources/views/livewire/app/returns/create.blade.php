@@ -1,6 +1,6 @@
 <div class="max-h-[95%] w-full max-w-6xl overflow-y-auto bg-white">
     <div class="grid grid-cols-3 items-center justify-between border-b-2 border-gray-300 p-4">
-        <h3>Create Report</h3>
+        <h3>Create Return</h3>
         <div class="flex justify-center gap-2">
             <button class="h-4 w-4 rounded-full bg-blue-950"></button>
         </div>
@@ -44,49 +44,14 @@
                 </select>
             </div>
             <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
-                <div class="relative flex flex-col gap-2">
-                    Criminal Case(s) Brought Over from Previous Quater
-                    (Optional)
-                    <div class="relative grid grid-cols-4 gap-4 border border-dashed p-4 text-gray-400">
-                        <div class="col-span-4 mb-2 text-sm text-gray-500">
-                            Linked cases: 0
-                        </div>
-                        <button class="flex h-20 w-80 cursor-pointer items-center justify-center border">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 viewBox="0 0 24 24"
-                                 fill="currentColor"
-                                 aria-hidden="true"
-                                 data-slot="icon"
-                                 class="h-6">
-                                <path fill-rule="evenodd"
-                                      d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-                                      clip-rule="evenodd"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                <livewire:components.case-linker :cases="$broughtOver"
+                                                 label="Criminal Case(s) Brought Over from Previous Quarter"
+                                                 event-prefix="broughtover" />
             </div>
             <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
-                <div class="relative flex flex-col gap-2">
-                    Criminal Case(s) from Current Quater (Optional)
-                    <div class="relative grid grid-cols-4 gap-4 border border-dashed p-4 text-gray-400">
-                        <div class="col-span-4 mb-2 text-sm text-gray-500">
-                            Linked cases: 0
-                        </div>
-                        <button class="flex h-20 w-80 cursor-pointer items-center justify-center border">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 viewBox="0 0 24 24"
-                                 fill="currentColor"
-                                 aria-hidden="true"
-                                 data-slot="icon"
-                                 class="h-6">
-                                <path fill-rule="evenodd"
-                                      d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-                                      clip-rule="evenodd"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                <livewire:components.case-linker :cases="$currentQuarter"
+                                                 label="Criminal Case(s) from Current Quarter"
+                                                 event-prefix="currentquarter" />
             </div>
         </div>
         <div class="flex flex-col gap-6">

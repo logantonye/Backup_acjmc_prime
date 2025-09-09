@@ -6,7 +6,9 @@
     partySelect: false,
     convict: false,
     returns: false,
-    caseSelect: false
+    caseSelect: false,
+    caseSelectBroughtover: false,
+    caseSelectCurrentquarter: false
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="suspectSelect = true"
@@ -15,7 +17,9 @@
      x-on:show-select-party.window="partySelect = true"
      x-on:show-create-convict.window="convict = true"
      x-on:show-create-return.window="returns = true"
-     x-on:show-select-case.window="caseSelect = true">
+     x-on:show-select-case.window="caseSelect = true"
+     x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
+     x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true">
     @if (auth()->user()->can('create suspect'))
         <div x-cloak
              x-show="suspect"
@@ -127,17 +131,38 @@
     @endif
 
     @if (auth()->user()->can('view cases'))
+        <!-- Brought Over Cases Selection Modal -->
         <div x-cloak
-             x-show="caseSelect"
+             x-show="caseSelectBroughtover"
              x-transition.opacity.duration.200ms
-             x-trap.inert.noscroll="caseSelect"
-             x-on:keydown.esc.window="caseSelect = false"
-             x-on:click.self="caseSelect = false"
+             x-trap.inert.noscroll="caseSelectBroughtover"
+             x-on:keydown.esc.window="caseSelectBroughtover = false"
+             x-on:click.self="caseSelectBroughtover = false"
              class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
-            <livewire:app.case.cases />
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="broughtover" />
+            </div>
+        </div>
+    @endif
+
+    @if (auth()->user()->can('view cases'))
+        <!-- Current Quarter Cases Selection Modal -->
+        <div x-cloak
+             x-show="caseSelectCurrentquarter"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectCurrentquarter"
+             x-on:keydown.esc.window="caseSelectCurrentquarter = false"
+             x-on:click.self="caseSelectCurrentquarter = false"
+             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="currentquarter" />
+            </div>
         </div>
     @endif
 </div>

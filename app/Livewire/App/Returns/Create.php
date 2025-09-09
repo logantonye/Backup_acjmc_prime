@@ -5,6 +5,7 @@ namespace App\Livewire\App\Returns;
 use App\Models\ReturnType;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -16,9 +17,9 @@ class Create extends Component
 
     public $type;
 
-    public $broughtOver;
+    public $broughtOver = [];
 
-    public $currentQuarter;
+    public $currentQuarter = [];
 
     public $files;
 
@@ -35,6 +36,36 @@ class Create extends Component
     public function mount()
     {
         $this->authorize('create return');
+        $this->broughtOver = [];
+        $this->currentQuarter = [];
+    }
+
+    #[On('broughtover-selected')]
+    public function broughtOverSelected($selectedCases)
+    {
+        $this->broughtOver = collect($selectedCases)->toArray();
+        $this->dispatch('cases-updated', $this->broughtOver, 'broughtover');
+    }
+
+    #[On('broughtover-removed')]
+    public function broughtOverRemoved($key)
+    {
+        $this->broughtOver = collect($this->broughtOver)->forget($key)->values()->toArray();
+        $this->dispatch('cases-updated', $this->broughtOver, 'broughtover');
+    }
+
+    #[On('currentquarter-selected')]
+    public function currentQuarterSelected($selectedCases)
+    {
+        $this->currentQuarter = collect($selectedCases)->toArray();
+        $this->dispatch('cases-updated', $this->currentQuarter, 'currentquarter');
+    }
+
+    #[On('currentquarter-removed')]
+    public function currentQuarterRemoved($key)
+    {
+        $this->currentQuarter = collect($this->currentQuarter)->forget($key)->values()->toArray();
+        $this->dispatch('cases-updated', $this->currentQuarter, 'currentquarter');
     }
 
     public function submit()
@@ -49,7 +80,12 @@ class Create extends Component
             'cases_disposed' => $this->cases_disposed,
             'bail_applications' => $this->bail_applications,
         ]);
-
+        if (!empty($this->broughtOver)) {
+            # code...
+        }
+        if (!empty($this->currentQuarter)) {
+            //
+        }
         $this->reset();
         $this->dispatch('new_return_added', $return->toArray());
         sweetalert()->success('Return created successfully');
