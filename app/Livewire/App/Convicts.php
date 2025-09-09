@@ -6,27 +6,138 @@ use App\Concerns\AccessControl;
 use App\Models\ConvictCategory;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Convicts extends Component
 {
-    use AccessControl;
+    use AccessControl, WithPagination;
+
+    public string $search = '';
+
+    public string $selectedCategory = 'all';
+
+    public string $selectedGender = 'all';
+
+    public string $sortBy = 'created_at';
+
+    public string $sortDirection = 'desc';
+
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
 
     public function mount()
     {
         $this->authorize('view convicts');
     }
 
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedSelectedCategory()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedSelectedGender()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate()
+    {
+        $this->resetPage();
+    }
+
+    public function setCategory($category)
+    {
+        $this->selectedCategory = $category;
+        $this->resetPage();
+    }
+
+    public function setGender($gender)
+    {
+        $this->selectedGender = $gender;
+        $this->resetPage();
+    }
+
+    public function sortBy($column)
+    {
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
+        $this->resetPage();
+    }
+
+    public function clearFilters()
+    {
+        $this->search = '';
+        $this->selectedCategory = 'all';
+        $this->selectedGender = 'all';
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->sortBy = 'created_at';
+        $this->sortDirection = 'desc';
+        $this->resetPage();
+    }
+
     #[Computed()]
     public function convicts()
     {
         return $this->getConvictsQuery()
-            ->with(['offences', 'category'])->get();
+            ->with(['offences', 'category'])
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('fname', 'like', '%'.$this->search.'%')
+                        ->orWhere('lname', 'like', '%'.$this->search.'%')
+                        ->orWhere('mname', 'like', '%'.$this->search.'%')
+                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%'.$this->search.'%'])
+                        ->orWhereHas('offences', function ($offenceQuery) {
+                            $offenceQuery->where('name', 'like', '%'.$this->search.'%');
+                        });
+                });
+            })
+            ->when($this->selectedCategory !== 'all', function ($query) {
+                $query->whereHas('category', function ($q) {
+                    $q->where('name', $this->selectedCategory);
+                });
+            })
+            ->when($this->selectedGender !== 'all', function ($query) {
+                $query->where('gender', $this->selectedGender);
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('created_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('created_at', '<=', $this->endDate);
+            })
+            ->orderBy($this->sortBy, $this->sortDirection)
+            ->paginate(15);
     }
 
     #[Computed()]
     public function categories()
     {
-        return ConvictCategory::all(['name']);
+        return ConvictCategory::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function genders()
+    {
+        return [
+            ['value' => 'male', 'label' => 'Male'],
+            ['value' => 'female', 'label' => 'Female'],
+        ];
     }
 
     public function render()

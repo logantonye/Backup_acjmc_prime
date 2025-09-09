@@ -1,101 +1,147 @@
-<div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
+<div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="flex flex-col gap-6">
-        <div class="bg-white shadow md:col-span-2 h-max">
+        <div class="h-max bg-white shadow md:col-span-2">
             <div class="border-b-2 border-gray-300 p-4">
-                <div class="flex justify-between items-center">
+                <div class="flex items-center justify-between">
                     <h3>All Convicts</h3>
                     <button
-                        class="bg-blue-950 md:pr-8 md:pl-4 pl-2 pr-2 py-2 rounded-full md:rounded-none text-white md:font-semibold flex gap-2 md:gap-3 items-center md:hidden"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            aria-hidden="true"
-                            data-slot="icon"
-                            class="h-6"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
-                            ></path>
+                            class="flex items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-white md:hidden md:gap-3 md:rounded-none md:pl-4 md:pr-8 md:font-semibold">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke-width="1.5"
+                             stroke="currentColor"
+                             aria-hidden="true"
+                             data-slot="icon"
+                             class="h-6">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z">
+                            </path>
                         </svg>
                     </button>
                 </div>
-                <div class="flex justify-between mt-4">
+                <div class="mt-4 flex justify-between">
                     <div class="flex gap-4">
                         <div class="relative w-full md:w-max">
-                            <input
-                                type="text"
-                                class="md:w-80 w-full border-2 pr-10 p-2 rounded"
-                                placeholder="Search by name or case number..."
-                                value=""
-                            />
-                            <div
-                                class="absolute top-0 right-0 h-full flex items-center pr-3"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke-width="1.5"
-                                    stroke="currentColor"
-                                    aria-hidden="true"
-                                    data-slot="icon"
-                                    class="h-6 text-gray-400"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-                                    ></path>
+                            <input type="text"
+                                   wire:model.live.debounce.300ms="search"
+                                   class="w-full rounded border-2 p-2 pr-10 md:w-80"
+                                   placeholder="Search by name or offence..."
+                                   value="" />
+                            <div class="absolute right-0 top-0 flex h-full items-center pr-3">
+                                <div wire:loading
+                                     wire:target="search"
+                                     class="animate-spin">
+                                    <svg class="h-5 w-5 text-blue-500"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         fill="none"
+                                         viewBox="0 0 24 24">
+                                        <circle class="opacity-25"
+                                                cx="12"
+                                                cy="12"
+                                                r="10"
+                                                stroke="currentColor"
+                                                stroke-width="4"></circle>
+                                        <path class="opacity-75"
+                                              fill="currentColor"
+                                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <svg wire:loading.remove
+                                     wire:target="search"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke-width="1.5"
+                                     stroke="currentColor"
+                                     aria-hidden="true"
+                                     data-slot="icon"
+                                     class="h-6 text-gray-400">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z">
+                                    </path>
                                 </svg>
                             </div>
                         </div>
                     </div>
                     @if (auth()->user()->can('create convict'))
                         <button x-on:click="$dispatch('show-create-convict')"
-                        class="bg-blue-950 pr-8 pl-4 text-white font-semibold md:flex gap-3 items-center hidden rounded-full"
-                        >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            aria-hidden="true"
-                            data-slot="icon"
-                            class="h-6"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
-                            ></path></svg
-                        >Add New Convict
-                    </button>
+                                class="hidden items-center gap-3 rounded-full bg-blue-950 pl-4 pr-8 font-semibold text-white md:flex">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.5"
+                                 stroke="currentColor"
+                                 aria-hidden="true"
+                                 data-slot="icon"
+                                 class="h-6">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z">
+                                </path>
+                            </svg>Add New Convict
+                        </button>
                     @endif
                 </div>
-                <div class="flex gap-4 items-center overflow-x-auto mt-4">
-                    <div class="flex items-center">
-                        <h4 class="cursor-pointer whitespace-nowrap text-black">
-                            All
-                        </h4>
-                        <span class="mx-2 text-gray-400">|</span>
+                <div class="mt-4 flex flex-col gap-4">
+                    <!-- Filter Controls -->
+                    <div class="flex flex-wrap items-center gap-4">
+                        <!-- Category Filter -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">Category:</label>
+                            <select wire:model.live="selectedCategory"
+                                    class="rounded border border-gray-300 px-3 py-1 text-sm">
+                                <option value="all">All Categories</option>
+                                @foreach ($this->categories as $category)
+                                    <option value="{{ $category->name }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Gender Filter -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">Gender:</label>
+                            <select wire:model.live="selectedGender"
+                                    class="rounded border border-gray-300 px-3 py-1 text-sm">
+                                <option value="all">All Genders</option>
+                                @foreach ($this->genders as $gender)
+                                    <option value="{{ $gender['value'] }}">{{ $gender['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Date Range Filters -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">From:</label>
+                            <input type="date"
+                                   wire:model.live="startDate"
+                                   class="rounded border border-gray-300 px-3 py-1 text-sm">
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">To:</label>
+                            <input type="date"
+                                   wire:model.live="endDate"
+                                   class="rounded border border-gray-300 px-3 py-1 text-sm">
+                        </div>
+
+                        <!-- Clear Filters Button -->
+                        <button wire:click="clearFilters"
+                                class="rounded bg-gray-500 px-3 py-1 text-sm text-white hover:bg-gray-600">
+                            Clear Filters
+                        </button>
                     </div>
-                    @foreach ($this->categories as $category)
-                        <div class="flex items-center">
-                        <h4
-                            class="cursor-pointer whitespace-nowrap text-gray-400"
-                        >
-                            {{ $category->name }}
-                        </h4>
-                        <span class="mx-2 text-gray-400">|</span>
+
+                    <!-- Results Summary -->
+                    <div class="text-sm text-gray-600">
+                        Showing {{ $this->convicts->count() }} of {{ $this->convicts->total() }} convicts
+                        @if ($this->search)
+                            (filtered by: "{{ $this->search }}")
+                        @endif
                     </div>
-                    @endforeach
                 </div>
             </div>
             <ul class="">
@@ -108,42 +154,71 @@
                                 >
                                     ID
                                 </th> --}}
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                ></th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
-                                    First Name
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                                    <button wire:click="sortBy('fname')"
+                                            class="flex items-center gap-1 hover:text-blue-600">
+                                        First Name
+                                        @if ($sortBy === 'fname')
+                                            <svg class="h-4 w-4"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                                </path>
+                                            </svg>
+                                        @endif
+                                    </button>
                                 </th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
-                                    Last Name
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                                    <button wire:click="sortBy('lname')"
+                                            class="flex items-center gap-1 hover:text-blue-600">
+                                        Last Name
+                                        @if ($sortBy === 'lname')
+                                            <svg class="h-4 w-4"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                                </path>
+                                            </svg>
+                                        @endif
+                                    </button>
                                 </th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
                                     Other Name(s)
                                 </th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
                                     Gender
                                 </th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
-                                    Date of Birth
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                                    <button wire:click="sortBy('dob')"
+                                            class="flex items-center gap-1 hover:text-blue-600">
+                                        Date of Birth
+                                        @if ($sortBy === 'dob')
+                                            <svg class="h-4 w-4"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                                </path>
+                                            </svg>
+                                        @endif
+                                    </button>
                                 </th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
                                     Category
                                 </th>
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                >
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
                                     Offence(s)
                                 </th>
                                 {{-- <th
@@ -151,77 +226,87 @@
                                 >
                                     Created By
                                 </th> --}}
-                                <th
-                                    class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
-                                ></th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-100">
+                        <tbody class="divide-y divide-gray-100 bg-white">
                             @foreach ($this->convicts as $convict)
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                {{-- <td
+                                <tr class="transition-colors hover:bg-gray-50">
+                                    {{-- <td
                                     class="px-4 py-3 whitespace-nowrap text-gray-700"
                                 >
                                     {{ $convict->id }}
                                 </td> --}}
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    <a
-                                        class="h-10 w-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center"
-                                       wire:navigate href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
-                                        ><svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                            aria-hidden="true"
-                                            data-slot="icon"
-                                            class="h-5"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
-                                                clip-rule="evenodd"
-                                            ></path></svg
-                                    ></a>
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ $convict->fname }}
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ $convict->lname }}
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ $convict->mname }}
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ $convict->gender }}
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ $convict->dob?->format('F jS, Y') }}
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ $convict->category->name }}
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    {{ substr($convict->offences->pluck('name')->implode(' ,'),0, 20) }}...
-                                </td>
-                                {{-- <td class="px-4 py-3 whitespace-nowrap">
-                                    magistrate-court
-                                </td> --}}
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    <x-dropdown>
-                                        <x-slot name="trigger">
-                                            <x-icon name="ellipsis-vertical" size="10" />
-                                        </x-slot>
-                                        <x-dropdown.item wire:navigate
-                                            href="{{ route('convicts.detail', ['id' => $convict->id]) }}" icon="eye"
-                                            label="View" />
-                                    </x-dropdown>
-                                </td>
-                            </tr>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                           wire:navigate
+                                           href="{{ route('convicts.detail', ['id' => $convict->id]) }}"><svg
+                                                 xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 aria-hidden="true"
+                                                 data-slot="icon"
+                                                 class="h-5">
+                                                <path fill-rule="evenodd"
+                                                      d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                                                      clip-rule="evenodd"></path>
+                                            </svg></a>
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $convict->fname }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $convict->lname }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $convict->mname }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $convict->gender }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $convict->dob?->format('F jS, Y') }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $convict->category->name }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        @if ($convict->offences->count() > 0)
+                                            {{ substr($convict->offences->pluck('name')->implode(', '), 0, 30) }}
+                                            @if (strlen($convict->offences->pluck('name')->implode(', ')) > 30)
+                                                ...
+                                            @endif
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                    {{-- <td class="px-4 py-3 whitespace-nowrap">
+                    magistrate-court
+                </td> --}}
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        <x-dropdown>
+                                            <x-slot name="trigger">
+                                                <x-icon name="ellipsis-vertical"
+                                                        size="10" />
+                                            </x-slot>
+                                            <x-dropdown.item wire:navigate
+                                                             href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
+                                                             icon="eye"
+                                                             label="View" />
+                                        </x-dropdown>
+                                    </td>
+                                </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
+
+                <!-- Pagination -->
+                @if ($this->convicts->hasPages())
+                    <div class="border-t border-gray-200 px-4 py-3">
+                        {{ $this->convicts->links() }}
+                    </div>
+                @endif
             </ul>
         </div>
     </div>
