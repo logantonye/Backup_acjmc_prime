@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Models;
+
+use App\Observers\ReturnsObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Model;
+
+#[ObservedBy(ReturnsObserver::class)]
+class Returns extends Model
+{
+    protected $fillable = [
+        'returnable_id',
+        'returnable_type',
+        'title',
+        'return_type_id',
+        'started_at',
+        'ended_at',
+        'cases_forwarded',
+        'cases_disposed',
+        'bail_applications',
+    ];
+
+    protected function casts()
+    {
+        return [
+            'started_at' => 'datetime',
+            'ended_at' => 'datetime',
+        ];
+    }
+
+    public function returnable()
+    {
+        return $this->morphTo();
+    }
+
+    public function type()
+    {
+        return $this->belongsTo(ReturnType::class);
+    }
+
+    public function files()
+    {
+        return $this->morphMany(File::class, 'file');
+    }
+
+    public function cases()
+    {
+        return $this->belongsToMany(Cases::class);
+    }
+}

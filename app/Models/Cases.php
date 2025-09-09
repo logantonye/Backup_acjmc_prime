@@ -76,4 +76,9 @@ class Cases extends Model
     {
         return $this->belongsTo(CaseStatus::class, 'case_status_id');
     }
+
+    public function returns()
+    {
+        return $this->belongsToMany(Returns::class);
+    }
 }

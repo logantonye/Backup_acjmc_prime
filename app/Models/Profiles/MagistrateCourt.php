@@ -4,6 +4,7 @@ namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
 use App\Models\Convict;
+use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourt extends Model
@@ -37,5 +38,10 @@ class MagistrateCourt extends Model
     public function convicts()
     {
         return $this->morphMany(Convict::class, 'convictable');
+    }
+
+    public function returns()
+    {
+        return $this->morphMany(Returns::class, 'returnable');
     }
 }

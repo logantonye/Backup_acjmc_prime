@@ -1,0 +1,163 @@
+<div class="max-h-[95%] w-full max-w-6xl overflow-y-auto bg-white">
+    <div class="grid grid-cols-3 items-center justify-between border-b-2 border-gray-300 p-4">
+        <h3>Create Report</h3>
+        <div class="flex justify-center gap-2">
+            <button class="h-4 w-4 rounded-full bg-blue-950"></button>
+        </div>
+        <div class="flex flex-row-reverse">
+            <button x-on:click="returns = false">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke-width="1.5"
+                     stroke="currentColor"
+                     aria-hidden="true"
+                     data-slot="icon"
+                     class="h-6">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M6 18 18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <x-layouts.errors />
+    <form wire:submit.prevent='submit'
+          class="grid gap-4 p-4 md:grid-cols-2">
+        <div class="flex flex-col gap-4 border-r-2 border-gray-300 pr-4">
+            <h3>Part A</h3>
+            <input wire:model='title'
+                   type="text"
+                   name="report_title"
+                   placeholder="Title of Report"
+                   value=""
+                   required />
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Return Type</label>
+                <select wire:model='type'
+                        required="">
+                    <option value="">Select Return Type</option>
+                    @foreach ($this->types as $t)
+                        <option value="{{ $t->id }}">{{ $t->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
+                <div class="relative flex flex-col gap-2">
+                    Criminal Case(s) Brought Over from Previous Quater
+                    (Optional)
+                    <div class="relative grid grid-cols-4 gap-4 border border-dashed p-4 text-gray-400">
+                        <div class="col-span-4 mb-2 text-sm text-gray-500">
+                            Linked cases: 0
+                        </div>
+                        <button class="flex h-20 w-80 cursor-pointer items-center justify-center border">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 24 24"
+                                 fill="currentColor"
+                                 aria-hidden="true"
+                                 data-slot="icon"
+                                 class="h-6">
+                                <path fill-rule="evenodd"
+                                      d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
+                                      clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
+                <div class="relative flex flex-col gap-2">
+                    Criminal Case(s) from Current Quater (Optional)
+                    <div class="relative grid grid-cols-4 gap-4 border border-dashed p-4 text-gray-400">
+                        <div class="col-span-4 mb-2 text-sm text-gray-500">
+                            Linked cases: 0
+                        </div>
+                        <button class="flex h-20 w-80 cursor-pointer items-center justify-center border">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 24 24"
+                                 fill="currentColor"
+                                 aria-hidden="true"
+                                 data-slot="icon"
+                                 class="h-6">
+                                <path fill-rule="evenodd"
+                                      d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
+                                      clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col gap-6">
+            <h3>Part B</h3>
+            <div class="flex flex-col gap-2">
+                <x-forms.image-multi-input wire:model='files'
+                                           :multiple="true"
+                                           label='Upload files (Optional)' />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="">Period Of Report (Start and End Date)</label>
+                <input wire:model='start_date'
+                       type="date"
+                       name="report_start"
+                       max="{{ now()->toDateString() }}"
+                       required
+                       value="" />
+                <input wire:model='end_date'
+                       type="date"
+                       required
+                       name="report_end"
+                       max="{{ now()->toDateString() }}"
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Cases/Applications Brought Forward</label>
+                <input wire:model='cases_brought_forward'
+                       type="number"
+                       name="brought_forward_number"
+                       placeholder="Enter Number"
+                       value=""
+                       required />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Cases Disposed During Quater</label>
+                <input wire:model='cases_disposed'
+                       type="number"
+                       name="cases_disposed"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Bail Application Disposed During
+                    Quater</label>
+                <input wire:model='bail_applications'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <button wire:loading.class='animate-pulse'
+                    wire:target='submit'
+                    type="submit"
+                    class="btn2 md:w-full">
+                <span wire:loading.remove
+                      wire:target='submit'>Create</span>
+                <span wire:loading
+                      wire:target='submit'>Creating...</span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="currentColor"
+                     aria-hidden="true"
+                     data-slot="icon"
+                     class="absolute right-4 top-4 h-8">
+                    <path fill-rule="evenodd"
+                          d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
+                          clip-rule="evenodd"></path>
+                </svg>
+            </button>
+        </div>
+    </form>
+</div>

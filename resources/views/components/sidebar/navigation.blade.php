@@ -1,59 +1,90 @@
-<ul x-data class="md:p-6 p-4 flex flex-col gap-2 font-medium">
+<ul x-data
+    class="flex flex-col gap-2 p-4 font-medium md:p-6">
     @if (auth()->user()->can('view stats'))
-    <x-sidebar.nav-item route="dashboard" icon="squares-2x2" label="Overview" />
+        <x-sidebar.nav-item route="dashboard"
+                            icon="squares-2x2"
+                            label="Overview" />
     @endif
 
     @if (auth()->user()->can('message'))
-    <x-sidebar.nav-item route="messages" icon="chat-bubble-left-ellipsis" label="Messages" />
+        <x-sidebar.nav-item route="messages"
+                            icon="chat-bubble-left-ellipsis"
+                            label="Messages" />
     @endif
 
-    <x-sidebar.nav-item icon="bell" label="Notifications" clickHandler="$dispatch('show-notification')" />
+    <x-sidebar.nav-item icon="bell"
+                        label="Notifications"
+                        clickHandler="$dispatch('show-notification')" />
 
     @if (auth()->user()->can('view complaints'))
-    <x-sidebar.nav-item route="complaints" icon="document-text" label="Complaints" />
+        <x-sidebar.nav-item route="complaints"
+                            icon="document-text"
+                            label="Complaints" />
     @endif
 
     @if (auth()->user()->can('view cases'))
-    <x-sidebar.nav-item icon="clipboard-document-list" label="Cases" route="cases" />
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Cases"
+                            route="cases" />
     @endif
 
     @if (auth()->user()->can('view returns'))
-        <x-sidebar.nav-item icon="document" label="Returns" route="returns" />
+        <x-sidebar.nav-item icon="document"
+                            label="Returns"
+                            route="returns" />
     @endif
 
     @if (auth()->user()->can('view transferred complaints'))
-    <x-sidebar.nav-item route="transferred" icon="arrow-right" label="Transferred Complaints" />
+        <x-sidebar.nav-item route="transferred"
+                            icon="arrow-right"
+                            label="Transferred Complaints" />
     @endif
 
     @if (auth()->user()->can('view convicts'))
-        <x-sidebar.nav-item icon="shield-exclamation" label="Convicts" route="convicts" />
+        <x-sidebar.nav-item icon="shield-exclamation"
+                            label="Convicts"
+                            route="convicts" />
     @endif
 
     @if (auth()->user()->can('view parties'))
-        <x-sidebar.nav-item icon="users" label="Parties" route="parties" />
+        <x-sidebar.nav-item icon="users"
+                            label="Parties"
+                            route="parties" />
     @endif
 
     @if (auth()->user()->can('view suspects'))
-    <x-sidebar.nav-item route="suspects" icon="users" label="Suspects" />
+        <x-sidebar.nav-item route="suspects"
+                            icon="users"
+                            label="Suspects" />
     @endif
 
     @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
-    <x-sidebar.nav-item route="reports" icon="clipboard-document-list" label="Reports" />
+        <x-sidebar.nav-item route="reports"
+                            icon="clipboard-document-list"
+                            label="Reports" />
     @endif
 
     @if (auth()->user()->can('send case files'))
-        <x-sidebar.nav-item icon="folder" label="Send DPP Case Files" route="case-files" />
+        <x-sidebar.nav-item icon="folder"
+                            label="Send DPP Case Files"
+                            route="case-files" />
     @endif
 
     @if (auth()->user()->can('view legal advice'))
-        <x-sidebar.nav-item icon="light-bulb" label="Legal Advice" route="legal-advice" />
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Legal Advice"
+                            route="legal-advice" />
     @endif
 
     @if (auth()->user()->can('view history'))
-    <x-sidebar.nav-item route="history" icon="clock" label="History" />
+        <x-sidebar.nav-item route="history"
+                            icon="clock"
+                            label="History" />
     @endif
 
     @if (auth()->user()->can('view divisions'))
-    <x-sidebar.nav-item route="divisions" icon="building-office-2" label="Divisions" />
+        <x-sidebar.nav-item route="divisions"
+                            icon="building-office-2"
+                            label="Divisions" />
     @endif
 </ul>
