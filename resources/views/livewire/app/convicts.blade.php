@@ -78,9 +78,10 @@
                             </button>
                         </div>
                     </div>
-                    <button
+                    @if (auth()->user()->can('create convict'))
+                        <button x-on:click="$dispatch('show-create-convict')"
                         class="bg-blue-950 pr-8 pl-4 text-white font-semibold md:flex gap-3 items-center hidden rounded-full"
-                    >
+                        >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -98,6 +99,7 @@
                             ></path></svg
                         >Add New Convict
                     </button>
+                    @endif
                 </div>
                 <div class="flex gap-4 items-center overflow-x-auto mt-4">
                     <div class="flex items-center">

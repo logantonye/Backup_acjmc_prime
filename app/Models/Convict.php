@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Convict extends Model
+{
+    protected $fillable = [
+        'convictable_id',
+        'convictable_type',
+        'status_id',
+        'category_id',
+        'fname',
+        'mname',
+        'lname',
+        'phone_number',
+        'state',
+        'lga',
+        'nationality',
+        'dob',
+        'religion',
+        'tribe',
+    ];
+
+    public function status()
+    {
+        return $this->belongsTo(ConvictStatus::class, 'status_id');
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(ConvictCategory::class, 'category_id');
+    }
+
+    public function offences()
+    {
+        return $this->belongsToMany(Offence::class);
+    }
+
+    public function image()
+    {
+        return $this->morphOne(File::class, 'file');
+    }
+}

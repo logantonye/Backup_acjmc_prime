@@ -17,6 +17,7 @@ use App\Livewire\App\Complaints\Create;
 use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
 use App\Livewire\App\Complaints\Opened;
 use App\Livewire\App\Convicts;
+use App\Livewire\App\Convicts\Detail as ConvictsDetail;
 use App\Livewire\App\Dashboard;
 use App\Livewire\App\Division\Detail as DivisionDetail;
 use App\Livewire\App\Divisions;
@@ -97,5 +98,8 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
         Route::get('create', CaseCreate::class)->name('cases.create');
         Route::get('details/{id}', CaseDetail::class)->name('case.detail');
         // Route::get('pdf/{id}', CaseController::class)->name('case.pdf');
+    });
+    Route::prefix('convicts')->group(function () {
+        Route::get('details/{id}', ConvictsDetail::class)->name('convicts.detail');
     });
 });

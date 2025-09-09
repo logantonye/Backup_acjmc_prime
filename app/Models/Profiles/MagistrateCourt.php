@@ -3,6 +3,7 @@
 namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
+use App\Models\Convict;
 use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourt extends Model
@@ -31,5 +32,10 @@ class MagistrateCourt extends Model
     public function parties()
     {
         return $this->morphMany(\App\Models\Party::class, 'partyable');
+    }
+
+    public function convicts()
+    {
+        return $this->morphMany(Convict::class, 'convictable');
     }
 }

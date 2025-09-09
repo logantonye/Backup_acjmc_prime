@@ -26,7 +26,7 @@
     @endif
 
     @if (auth()->user()->can('view convicts'))
-        <x-sidebar.nav-item icon="shield-exclamation" label="Record of Convicts" route="convicts" />
+        <x-sidebar.nav-item icon="shield-exclamation" label="Convicts" route="convicts" />
     @endif
 
     @if (auth()->user()->can('view parties'))

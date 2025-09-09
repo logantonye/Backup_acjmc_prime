@@ -3,13 +3,15 @@
             suspectSelect: false,
             report: false,
             party: false,
-            partySelect: false
+            partySelect: false,
+            convict: false,
             }"
             x-on:show-create-suspect.window="suspect = true"
             x-on:show-select-suspect.window="suspectSelect = true"
             x-on:show-create-report.window="report = true"
             x-on:show-create-party.window="party = true"
             x-on:show-select-party.window="partySelect = true"
+            x-on:show-create-convict.window="convict = true"
             >
     @if (auth()->user()->can('create suspect'))
     <div x-cloak x-show="suspect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="suspect"
@@ -50,12 +52,22 @@
     </div>
     @endif
 
-     @if (auth()->user()->can('view parties'))
+    @if (auth()->user()->can('view parties'))
     <div x-cloak x-show="partySelect" x-transition.opacity.duration.200ms x-trap.inert.noscroll="partySelect"
         x-on:keydown.esc.window="partySelect = false" x-on:click.self="partySelect = false"
         class="fixed inset-0 z-60 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
         role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
         <livewire:app.case.create.parties />
+    </div>
+    @endif
+
+    @if (auth()->user()->can('create convict'))
+        <div x-cloak x-show="convict" x-transition.opacity.duration.200ms x-trap.inert.noscroll="convict"
+        x-on:keydown.esc.window="convict = false" x-on:click.self="convict = false"
+        x-on:new_convict_added.window="convict = false"
+        class="fixed inset-0 z-60 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+        role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
+        <livewire:app.convicts.create />
     </div>
     @endif
 </div>

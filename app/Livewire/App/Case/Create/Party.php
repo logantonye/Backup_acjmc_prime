@@ -108,7 +108,7 @@ class Party extends Component
             'email' => ['nullable', 'email'],
             'offences' => ['required'],
             'lga' => ['required'],
-            'status' => ['required']
+            'status' => ['required'],
         ];
     }
 }
