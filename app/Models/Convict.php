@@ -23,6 +23,13 @@ class Convict extends Model
         'tribe',
     ];
 
+    protected function casts()
+    {
+        return [
+            'dob' => 'datetime'
+        ];
+    }
+
     public function status()
     {
         return $this->belongsTo(ConvictStatus::class, 'status_id');
@@ -41,5 +48,10 @@ class Convict extends Model
     public function image()
     {
         return $this->morphOne(File::class, 'file');
+    }
+
+    public function fullName()
+    {
+        return "{$this->fname} {$this->mname} {$this->lname}";
     }
 }

@@ -95,7 +95,6 @@ class Create extends Component
             'magisterial_district' => $this->magisterial_district,
             'court_name' => $this->court_name,
             'court_number' => $this->court_number,
-            'quarter' => $this->quarter,
             'charge_number' => $this->charge_number,
             'offences' => $this->alleged_offence,
             'sections_of_law' => $this->section_of_law,

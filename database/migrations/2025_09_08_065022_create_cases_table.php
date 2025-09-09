@@ -23,7 +23,6 @@ return new class extends Migration
             $table->string('magisterial_district');
             $table->string('court_name');
             $table->string('court_number');
-            $table->string('quarter');
             $table->string('charge_number');
             $table->text('offences');
             $table->text('sections_of_law');

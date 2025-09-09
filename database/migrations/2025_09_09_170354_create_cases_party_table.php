@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('case_party', function (Blueprint $table) {
+        Schema::create('cases_party', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('case_id')->constrained('cases')->onDelete('cascade');
-            $table->foreignId('party_id')->constrained('parties')->onDelete('cascade');
+            $table->integer('cases_id');
+            $table->integer('party_id');
             $table->timestamps();
         });
     }
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('case_party');
+        Schema::dropIfExists('cases_party');
     }
 };

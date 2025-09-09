@@ -9,9 +9,20 @@ class Detail extends Component
 {
     use AccessControl;
 
-    public function mount()
+    public $case;
+
+    public function mount(int $id)
     {
         $this->authorize('view cases');
+        $this->case = $this->getCasesQuery()
+            ->with([
+                'parties',
+                'status',
+                'category',
+                'quarter',
+                'detentionCenter',
+            ])
+            ->findOrFail($id);
     }
 
     public function render()

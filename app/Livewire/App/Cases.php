@@ -3,6 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Models\CaseCategory;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -21,6 +22,12 @@ class Cases extends Component
         return $this->getCasesQuery()
             ->with(['category', 'status', 'bailStatus'])
             ->get();
+    }
+
+    #[Computed()]
+    public function categories()
+    {
+        return CaseCategory::all(['name']);
     }
 
     public function render()

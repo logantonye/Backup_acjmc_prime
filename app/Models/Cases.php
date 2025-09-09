@@ -21,7 +21,6 @@ class Cases extends Model
         'magisterial_district',
         'court_name',
         'court_number',
-        'quarter',
         'charge_number',
         'offences',
         'sections_of_law',
@@ -50,7 +49,7 @@ class Cases extends Model
 
     public function parties()
     {
-        return $this->belongsToMany(Party::class, 'case_party');
+        return $this->belongsToMany(Party::class);
     }
 
     public function bailStatus()

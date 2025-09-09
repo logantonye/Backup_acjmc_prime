@@ -2,7 +2,7 @@
     <div class="flex lex-col gap-6">
         <div class="flex flox-col gap-6 w-full">
             <div class="bg-white shadow h-max w-full ">
-                <div class="border-b-2 p-4">
+                <div class="border-b-2 border-gray-300 p-4">
                     <div class="flex flex-wrap gap-4 items-center justify-between mb-4">
                         <div class="flex justify-between items-center">
                             <h3 class="text-xl">All Cases</h3>
@@ -27,7 +27,7 @@
 
                         </div>
                         @if (auth()->user()->can('create case'))
-                        <a class="bg-blue-950 md:pr-8 md:pl-4 pl-2 pr-2 py-2 rounded-full md:rounded-none text-white md:font-semibold flex gap-2 md:gap-3 items-center"
+                        <a class="bg-blue-950 md:pr-8 md:pl-4 pl-2 pr-2 py-2 rounded-full md:rounded-lg text-white md:font-semibold flex gap-2 md:gap-3 items-center"
                             wire:navigate href="{{ route('cases.create') }}">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-6">
@@ -40,46 +40,23 @@
                         @endif
                     </div>
                     <div class="flex gap-4 items-center w-full mt-4 overflow-x-auto">
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">All</h4><span
+                        <h4 class="cursor-pointer whitespace-nowrap  text-black font-semibold">All</h4><span
                             class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Old DPP</h4>
-                        <span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Remand
-                            Application</h4><span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Continued
-                            Detention</h4><span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Private
-                            Complaints</h4><span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Criminal Case
-                        </h4><span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Plea</h4><span
+                        @foreach ($this->categories as $category)
+                            <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">{{ $category->name }}</h4>
+                            <span
                             class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-black font-semibold">Hearing</h4><span
-                            class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Defence</h4>
-                        <span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Preliminary
-                            Objections</h4><span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">No Case
-                            Submission</h4><span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Motion</h4><span
-                            class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Addresses</h4>
-                        <span class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Ruling</h4><span
-                            class="text-gray-400">|</span>
-                        <h4 class="cursor-pointer whitespace-nowrap  text-gray-400 hover:text-gray-600">Judgemnet /
-                            Sentence</h4>
+                        @endforeach
                     </div>
                 </div>
                 <div class="overflow-x-auto relative">
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="">
                             <tr>
-                                <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap w-12">S/N
-                                </th>
+                                {{-- <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap w-12">S/N
+                                </th> --}}
                                 <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
-                                <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Title</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Magistrate Name</th>
                                 <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Alleged
                                     Offence(s)</th>
                                 <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date of
@@ -94,11 +71,13 @@
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-100">
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-3 whitespace-nowrap text-gray-700">1</td>
+                           @foreach ($this->cases as $case)
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                {{-- <td class="px-4 py-3 whitespace-nowrap text-gray-700">1</td> --}}
                                 <td class="px-4 py-3 whitespace-nowrap">
                                     <a class="h-10 w-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center"
-                                        href="/dashboard/court-cases/689e309f96fdb"><svg
+                                      wire:navigate  href="{{ route('case.detail', ['id' => $case->id]) }}">
+                                      <svg
                                             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                                             aria-hidden="true" data-slot="icon" class="h-5">
                                             <path
@@ -110,25 +89,24 @@
                                         </svg>
                                     </a>
                                 </td>
-                                <td class="px-4 py-3 whitespace-nowrap">dsdv, sdvds</td>
-                                <td class="px-4 py-3 whitespace-nowrap">dsd, dsdsssd</td>
-                                <td class="px-4 py-3 whitespace-nowrap">August 14th, 2025, 6:53 PM</td>
-                                <td class="px-4 py-3 whitespace-nowrap">Hearing (PW1 = trghhyrh), (PW2 = rhtrhrh)</td>
-                                <td class="px-4 py-3 whitespace-nowrap">Hearing</td>
-                                <td class="px-4 py-3 whitespace-nowrap">Bail not Granted</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $case->magistrate_name }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ implode(' ,', json_decode($case->offences, true)) }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $case->created_at?->format('F jS, Y') }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $case->category->name }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $case->status->name }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $case->bailStatus->name }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    <button class="flex gap-2 pr-4 items-center cursor-pointer"
-                                        id="headlessui-menu-button-:r1m:" type="button" aria-haspopup="menu"
-                                        aria-expanded="false" data-headlessui-state=""><svg
-                                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                            aria-hidden="true" data-slot="icon" class="h-6">
-                                            <path fill-rule="evenodd"
-                                                d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                    </button>
+                                     <x-dropdown>
+                                        <x-slot name="trigger">
+                                            <x-icon name="ellipsis-vertical" size="10" />
+                                        </x-slot>
+                                        <x-dropdown.item wire:navigate
+                                            href="{{ route('case.detail', ['id' => $case->id]) }}" icon="eye"
+                                            label="View" />
+                                    </x-dropdown>
                                 </td>
                             </tr>
+                           @endforeach
                         </tbody>
                     </table>
                 </div>

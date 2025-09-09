@@ -25,6 +25,7 @@ use App\Livewire\App\History;
 use App\Livewire\App\LegalAdvice;
 use App\Livewire\App\Messages;
 use App\Livewire\App\Parties;
+use App\Livewire\App\Parties\Detail as PartiesDetail;
 use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
 use App\Livewire\App\Reports\Detail as ReportsDetail;
@@ -101,5 +102,8 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('convicts')->group(function () {
         Route::get('details/{id}', ConvictsDetail::class)->name('convicts.detail');
+    });
+    Route::prefix('parties')->group(function () {
+        Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
     });
 });

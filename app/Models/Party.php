@@ -39,7 +39,7 @@ class Party extends Model
 
     public function cases()
     {
-        return $this->belongsToMany(Cases::class, 'case_party');
+        return $this->belongsToMany(Cases::class);
     }
 
     public function status()
@@ -55,5 +55,10 @@ class Party extends Model
     public function partyable()
     {
         return $this->morphTo();
+    }
+
+    public function fullName()
+    {
+        return "{$this->fname} {$this->mname} {$this->lname}";
     }
 }

@@ -55,28 +55,6 @@
                                 </svg>
                             </div>
                         </div>
-                        <div data-headlessui-state="">
-                            <button
-                                class="block text-sm/6 font-semibold p-2 rounded-lg border-2 data-active:border-blue-900 hover:border-blue-900 border-gray-300 text-gray-500 data-active:text-blue-900 hover:text-blue-900"
-                                type="button"
-                                aria-expanded="false"
-                                data-headlessui-state=""
-                                id="headlessui-popover-button-:r8:"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                    data-slot="icon"
-                                    class="h-6"
-                                >
-                                    <path
-                                        d="M18.75 12.75h1.5a.75.75 0 0 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM12 6a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 6ZM12 18a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 18ZM3.75 6.75h1.5a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM5.25 18.75h-1.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5ZM3 12a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 12ZM9 3.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12.75 12a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM9 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"
-                                    ></path>
-                                </svg>
-                            </button>
-                        </div>
                     </div>
                     @if (auth()->user()->can('create convict'))
                         <button x-on:click="$dispatch('show-create-convict')"
@@ -108,29 +86,16 @@
                         </h4>
                         <span class="mx-2 text-gray-400">|</span>
                     </div>
-                    <div class="flex items-center">
+                    @foreach ($this->categories as $category)
+                        <div class="flex items-center">
                         <h4
                             class="cursor-pointer whitespace-nowrap text-gray-400"
                         >
-                            Sex Offender
+                            {{ $category->name }}
                         </h4>
                         <span class="mx-2 text-gray-400">|</span>
                     </div>
-                    <div class="flex items-center">
-                        <h4
-                            class="cursor-pointer whitespace-nowrap text-gray-400"
-                        >
-                            Juvenile
-                        </h4>
-                        <span class="mx-2 text-gray-400">|</span>
-                    </div>
-                    <div class="flex items-center">
-                        <h4
-                            class="cursor-pointer whitespace-nowrap text-gray-400"
-                        >
-                            Convict
-                        </h4>
-                    </div>
+                    @endforeach
                 </div>
             </div>
             <ul class="">
@@ -138,11 +103,11 @@
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="">
                             <tr>
-                                <th
+                                {{-- <th
                                     class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap w-12"
                                 >
-                                    S/N
-                                </th>
+                                    ID
+                                </th> --}}
                                 <th
                                     class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
                                 ></th>
@@ -181,27 +146,28 @@
                                 >
                                     Offence(s)
                                 </th>
-                                <th
+                                {{-- <th
                                     class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
                                 >
                                     Created By
-                                </th>
+                                </th> --}}
                                 <th
                                     class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"
                                 ></th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-100">
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td
+                            @foreach ($this->convicts as $convict)
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                {{-- <td
                                     class="px-4 py-3 whitespace-nowrap text-gray-700"
                                 >
-                                    1
-                                </td>
+                                    {{ $convict->id }}
+                                </td> --}}
                                 <td class="px-4 py-3 whitespace-nowrap">
                                     <a
                                         class="h-10 w-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center"
-                                        href="/dashboard/suspects/1"
+                                       wire:navigate href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
                                         ><svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             viewBox="0 0 24 24"
@@ -218,53 +184,41 @@
                                     ></a>
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    esgkjrw
+                                    {{ $convict->fname }}
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    fsjvfv
-                                </td>
-                                <td class="px-4 py-3 whitespace-nowrap">N/A</td>
-                                <td class="px-4 py-3 whitespace-nowrap">
-                                    Male
+                                    {{ $convict->lname }}
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    August 14th, 2025 (0 years)
+                                    {{ $convict->mname }}
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    Sex Offender
+                                    {{ $convict->gender }}
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    Tampering with telegrams or postal matte...
+                                    {{ $convict->dob?->format('F jS, Y') }}
                                 </td>
                                 <td class="px-4 py-3 whitespace-nowrap">
+                                    {{ $convict->category->name }}
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                    {{ substr($convict->offences->pluck('name')->implode(' ,'),0, 20) }}...
+                                </td>
+                                {{-- <td class="px-4 py-3 whitespace-nowrap">
                                     magistrate-court
-                                </td>
+                                </td> --}}
                                 <td class="px-4 py-3 whitespace-nowrap">
-                                    <button
-                                        class="flex gap-2 pr-4 items-center cursor-pointer"
-                                        id="headlessui-menu-button-:rq:"
-                                        type="button"
-                                        aria-haspopup="menu"
-                                        aria-expanded="false"
-                                        data-headlessui-state=""
-                                    >
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                            aria-hidden="true"
-                                            data-slot="icon"
-                                            class="h-6"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                    </button>
+                                    <x-dropdown>
+                                        <x-slot name="trigger">
+                                            <x-icon name="ellipsis-vertical" size="10" />
+                                        </x-slot>
+                                        <x-dropdown.item wire:navigate
+                                            href="{{ route('convicts.detail', ['id' => $convict->id]) }}" icon="eye"
+                                            label="View" />
+                                    </x-dropdown>
                                 </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
