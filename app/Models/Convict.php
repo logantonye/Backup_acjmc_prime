@@ -26,7 +26,7 @@ class Convict extends Model
     protected function casts()
     {
         return [
-            'dob' => 'datetime'
+            'dob' => 'datetime',
         ];
     }
 

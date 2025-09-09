@@ -2,10 +2,10 @@
 
 namespace App\Models\Profiles;
 
+use App\Concerns\Models\SharedRelations;
 use App\Models\Convict;
 use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
-use App\Concerns\Models\SharedRelations;
 
 class MagistrateCourtDivision extends Model
 {

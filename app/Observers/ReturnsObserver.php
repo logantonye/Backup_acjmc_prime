@@ -2,8 +2,8 @@
 
 namespace App\Observers;
 
-use App\Models\Returns;
 use App\HistoryCategory;
+use App\Models\Returns;
 use Illuminate\Support\Facades\Auth;
 
 class ReturnsObserver

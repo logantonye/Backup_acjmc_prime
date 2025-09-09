@@ -178,6 +178,41 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\HighCourt"
+                ]
+            },
+            {
+                "name": "view cases"
+            },
+            {
+                "name": "create case"
+            },
+            {
+                "name": "view parties"
+            },
+            {
+                "name": "create party"
+            },
+            {
+                "name": "view returns"
+            },
+            {
+                "name": "create return"
+            },
+            {
+                "name": "view convicts"
+            },
+            {
+                "name": "create convict"
             }
         ]
     },
@@ -186,6 +221,41 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\HighCourt"
+                ]
+            },
+            {
+                "name": "view cases"
+            },
+            {
+                "name": "create case"
+            },
+            {
+                "name": "view parties"
+            },
+            {
+                "name": "create party"
+            },
+            {
+                "name": "view returns"
+            },
+            {
+                "name": "create return"
+            },
+            {
+                "name": "view convicts"
+            },
+            {
+                "name": "create convict"
             }
         ]
     },

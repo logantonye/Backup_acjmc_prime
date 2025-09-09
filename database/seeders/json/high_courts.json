@@ -1,21 +1,21 @@
 [
     {
-        "fname": "Ahoada Judicial Division",
+        "name": "Ahoada Judicial Division",
         "email": "ahoada-judicial@riversstateacjmc.org",
         "role": "high-court"
     },
     {
-        "fname": "Bori Judicial Division",
+        "name": "Bori Judicial Division",
         "email": "bori-judicial@riversstateacjmc.org",
         "role": "high-court"
     },
     {
-        "fname": "Andoni Judicial Division",
+        "name": "Andoni Judicial Division",
         "email": "andoni-judicial@riversstateacjmc.org",
         "role": "high-court-division"
     },
     {
-        "fname": "Kogi Judicial Division",
+        "name": "Kogi Judicial Division",
         "email": "kogi-judicial@riversstateacjmc.org",
         "role": "high-court-division"
     }

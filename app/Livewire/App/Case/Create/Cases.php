@@ -61,7 +61,7 @@ class Cases extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->getCases()->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $this->selected = $this->getCases()->pluck('id')->map(fn ($id) => (string) $id)->toArray();
         $this->dispatch('selection-updated');
     }
 
@@ -84,7 +84,7 @@ class Cases extends Component
         }
 
         $selectedCases = CasesModel::whereIn('id', $this->selected)->get();
-        $this->dispatch($this->eventPrefix . '-selected', $selectedCases);
+        $this->dispatch($this->eventPrefix.'-selected', $selectedCases);
         $this->resetFilters();
     }
 
@@ -100,8 +100,8 @@ class Cases extends Component
                         ->orWhere('magistrate_name', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_court_number') {
                     $query->whereNotNull('court_number');

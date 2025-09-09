@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->integer('cases_id');
             $table->integer('returns_id');
+            $table->string('additional')->nullable();
             $table->timestamps();
         });
     }

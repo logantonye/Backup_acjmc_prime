@@ -80,11 +80,15 @@ class Create extends Component
             'cases_disposed' => $this->cases_disposed,
             'bail_applications' => $this->bail_applications,
         ]);
-        if (!empty($this->broughtOver)) {
-            # code...
+        if (! empty($this->broughtOver)) {
+            $return->cases()->attach(collect($this->broughtOver)->pluck('id'), attributes: [
+                'additional' => 'broughtOver',
+            ]);
         }
-        if (!empty($this->currentQuarter)) {
-            //
+        if (! empty($this->currentQuarter)) {
+            $return->cases()->attach(collect($this->currentQuarter)->pluck('id'), attributes: [
+                'additional' => 'currentQuarter',
+            ]);
         }
         $this->reset();
         $this->dispatch('new_return_added', $return->toArray());
