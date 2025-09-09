@@ -43,7 +43,7 @@
     @if (auth()->user()->can('create party'))
         <div x-cloak x-show="party" x-transition.opacity.duration.200ms x-trap.inert.noscroll="party"
         x-on:keydown.esc.window="party = false" x-on:click.self="party = false"
-        x-on:party-created.window="party = false"
+        x-on:new_party_added.window="party = false"
         class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
         role="dialog" aria-modal="true" aria-labelledby="defaultModalTitle">
         <livewire:app.case.create.party />

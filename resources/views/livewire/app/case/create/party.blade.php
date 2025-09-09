@@ -28,10 +28,12 @@
         </div>
     </div>
 
+    <x-layouts.errors/>
+
     <div x-cloak x-show="levelStep === 1" class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
-        <input type="text" placeholder="First Name" required="" value="" />
+        <input wire:model='first_name' type="text" placeholder="First Name" required="" value="" />
         <div class="flex flex-col gap-2">
-            <input
+            <input wire:model='middle_name'
                 type="text"
                 placeholder="Other Names"
                 required=""
@@ -40,9 +42,9 @@
                 >Leave blank if not applicable</span
             >
         </div>
-        <input type="text" placeholder="Last Name" value="" />
+        <input wire:model='last_name' type="text" placeholder="Last Name" value="" />
         <div class="flex flex-col gap-2">
-            <input type="text" placeholder="Phone Number" value="" /><span
+            <input wire:model='phone_number' type="text" placeholder="Phone Number" value="" /><span
                 class="text-xs text-red-500"
                 >Leave blank if not applicable</span
             >
@@ -50,7 +52,7 @@
         <hr class="col-span-2" />
          <div class="flex flex-col gap-2">
             <label for="">State of Origin</label>
-            <select x-model="selectedState" @change="updateLgas()"
+            <select wire:model='state' x-model="selectedState" @change="updateLgas()"
                 class="px-3 py-2 border rounded bg-gray-200 text-gray-700 hover:bg-gray-300">
                 <option value="">Select state</option>
                 <template x-for="state in states()" :key="state">
@@ -67,16 +69,10 @@
                 </template>
             </select>
         </div>
-        <div class="flex flex-col gap-2">
-            <label for="nationality">Nationality</label
-            ><select name="nationality" required="">
-                <option value="Nigerian">Nigerian</option>
-                <option value="Other">Other</option>
-            </select>
-        </div>
+        <x-forms.nationality-input label="Nationality" name="nationality" />
         <div class="flex flex-col gap-2">
             <label for="">Gender</label
-            ><select required="">
+            ><select wire:model='gender' required="">
                 <option value="">Select</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -84,75 +80,49 @@
         </div>
         <div class="flex flex-col gap-2">
             <label>Date of Birth</label
-            ><input type="date" required="" max="2025-09-08" value="" />
+            ><input wire:model='date_of_birth' type="date" required="" max="{{ now()->toDateString() }}" value="" />
         </div>
         <div class="flex flex-col gap-2">
             <label>Date of Party Creation</label
-            ><input type="date" required="" max="2025-09-08" value="" />
+            ><input type="date" required="" max="{{ now()->toDateString() }}" value="" />
         </div>
         <div class="flex flex-col gap-2">
-            <label>Occupation</label><input type="text" value="" />
+            <label>Occupation</label>
+            <input wire:model='occupation' type="text" value="" />
         </div>
-        <div class="flex flex-col items-center">
-            <div
-                class="file border-dashed flex flex-col justify-center items-center gap-4 text-gray-400 relative"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    data-slot="icon"
-                    class="h-10"
-                >
-                    <path
-                        fill-rule="evenodd"
-                        d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
-                        clip-rule="evenodd"
-                    ></path>
-                </svg>
-                <p class="text-center text-sm">Passport of Party</p>
-                <input
-                    type="file"
-                    class="h-full w-full opacity-0 absolute"
-                    multiple=""
-                    accept="image/*"
-                />
-            </div>
-            <span class="text-xs text-red-500"
-                >Leave blank if not applicable</span
-            >
-        </div>
+        <div class="flex flex-col gap-2">
+        <label for="alleged_offence">Alleged Offence(s)</label>
+        <div class="relative z-10">
+         <x-select wire:model='offences' placeholder="Search or Select offence(s)"
+             :async-data="route('api.offences')" option-label="name" option-value="id"
+             option-description="section" multiselect />
+     </div>
+    </div>
         <button
-            type="button"
-            class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2 opacity-50"
-        >
-            Complete all fields to continue
-        </button>
+        type="button" x-on:click="levelStep = 2"
+        class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2"
+    >
+        Next
+    </button>
     </div>
 
     <div x-cloak x-show="levelStep === 2" class="p-4 grid md:grid-cols-2 gap-4" novalidate="">
-    <div class="flex flex-col col-span-2 gap-2">
-        <label for="reasonForArrest">Alleged Offence</label>
-        <div class="relative">
-            <input
-                type="text"
-                placeholder="Search or select an offence"
-                class="p-2 border rounded w-full mb-2 z-10 relative"
-                autocomplete="off"
-                required=""
-                value=""
-            />
-        </div>
-        <div class="flex flex-wrap gap-2 mt-2"></div>
-    </div>
-    <input type="text" placeholder="Religion" class="mt-auto" value="" /><input
+
+    <input wire:model='religion' type="text" placeholder="Religion" class="mt-auto" value="" />
+    <input wire:model='tribe'
         type="text"
         placeholder="Tribe"
         class="mt-auto"
         value=""
-    /><button
-        type="button"
+    />
+    <x-forms.image-multi-input
+        label="Passport (Optional)"
+        name="passport"
+        class="col-span-2"
+        accept="image/*"
+    />
+    <button
+        type="button" x-on:click="levelStep = 3"
         class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2"
     >
         Next
@@ -163,19 +133,20 @@
     <div class="inline-block">
         <div class="flex flex-col gap-2">
             <label for="status">Status of Party</label
-            ><select class="disabled:bg-gray-300">
+            ><select wire:model='status' class="disabled:bg-gray-300">
                 <option value="">Select Status of Party</option>
-                <option value="Free">Free</option>
-                <option value="In Detention">In Detention</option>
-                <option value="Release on Bail">Release on Bail</option>
+                @foreach ($this->statuses as $s)
+                    <option value="{{ $s->id }}">{{ $s->name }}</option>
+                @endforeach
             </select>
         </div>
     </div>
-    <button
-        type="button"
-        class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2 opacity-50"
+     <button
+        type="button" wire:click='submit' wire:loading.class='animate-pulse' wire:target='submit'
+        class="bg-blue-950 text-white font-semibold text-lg py-2 w-full h-max mt-auto col-start-2"
     >
-        Complete all fields to continue
+        <span wire:loading.remove wire:target='submit'>Create Party</span>
+        <span wire:loading wire:target='submit'>Creating...</span>
     </button>
 </div>
 

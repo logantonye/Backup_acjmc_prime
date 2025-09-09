@@ -2,12 +2,16 @@
 
 namespace App\Livewire\App\Case\Create;
 
+use App\Models\PartyStatus;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Party extends Component
 {
+    use WithFileUploads;
+
     public string $first_name = '';
 
     public string $middle_name = '';
@@ -34,6 +38,12 @@ class Party extends Component
 
     public string $tribe = '';
 
+    public $offences;
+
+    public $passport;
+
+    public $status;
+
     public function mount()
     {
         $this->authorize('create party');
@@ -56,11 +66,16 @@ class Party extends Component
             'occupation' => $this->occupation,
             'religion' => $this->religion,
             'tribe' => $this->tribe,
+            'status_id' => $this->status,
         ]);
-
+        if ($this->passport) {
+            $party->image()->create([
+                'path' => $this->passport->store('parties', 'public'),
+            ]);
+        }
+        $party->offences()->attach($this->offences);
         $this->reset();
         $this->dispatch('new_party_added', $party->toArray());
-        // $this->js('Livewire.dispatch("new_party_added", ' . json_encode($party->toArray()) . ')');
         flash()->success('Party added successfully');
     }
 
@@ -68,6 +83,12 @@ class Party extends Component
     public function states()
     {
         return json_decode(file_get_contents(database_path('seeders/json/states.json')), associative: true);
+    }
+
+    #[Computed()]
+    public function statuses()
+    {
+        return PartyStatus::all(['id', 'name']);
     }
 
     public function render()
@@ -85,6 +106,9 @@ class Party extends Component
             'date_of_birth' => ['nullable'],
             'gender' => ['required'],
             'email' => ['nullable', 'email'],
+            'offences' => ['required'],
+            'lga' => ['required'],
+            'status' => ['required']
         ];
     }
 }

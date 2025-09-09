@@ -109,7 +109,6 @@ class Create extends Component
         if (isset($this->parties) && count($this->parties) > 0) {
             $case->parties()->attach(collect($this->parties)->pluck('id'));
         }
-
         sweetalert()->success('Case created successfully');
         $this->redirect(route('case.detail', ['id' => $case->id]), navigate: true);
     }

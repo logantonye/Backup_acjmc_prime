@@ -42,6 +42,16 @@ class Party extends Model
         return $this->belongsToMany(Cases::class, 'case_party');
     }
 
+    public function status()
+    {
+        return $this->belongsTo(PartyStatus::class, 'status_id');
+    }
+
+    public function image()
+    {
+        return $this->morphOne(File::class, 'file');
+    }
+
     public function partyable()
     {
         return $this->morphTo();

@@ -4,6 +4,9 @@
         selected: '',
         showOther: false
     }" class="flex flex-col gap-2">
+    @if ($attributes->has('label'))
+        <span>{{ $attributes->get('label') }}</span>
+    @endif
     <select x-model="selected" x-on:change="
             showOther = (selected === 'Other');
             if (!showOther) $wire.set('{{ $name }}', selected);
