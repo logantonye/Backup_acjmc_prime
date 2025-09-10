@@ -4,6 +4,8 @@ namespace App\Livewire\App\Case\Create;
 
 use App\Concerns\AccessControl;
 use App\Models\Cases as CasesModel;
+use App\Models\CourtCase;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -23,11 +25,14 @@ class Cases extends Component
 
     public string $eventPrefix = 'cases';
 
+    public $role = null;
+
     public function mount(string $eventPrefix = 'cases')
     {
         $this->eventPrefix = $eventPrefix;
         $this->resetFilters();
-        $this->authorize('view cases');
+        abort_if(Auth::user()->cannot('view cases') && Auth::user()->cannot('view court cases'), 403);
+        $this->role = Auth::user()->roles->first()->name;
     }
 
     #[On('new_case_added')]
@@ -61,7 +66,7 @@ class Cases extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->getCases()->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+        $this->selected = $this->getCases()->pluck('id')->map(fn($id) => (string) $id)->toArray();
         $this->dispatch('selection-updated');
     }
 
@@ -83,25 +88,32 @@ class Cases extends Component
             return;
         }
 
-        $selectedCases = CasesModel::whereIn('id', $this->selected)->get();
-        $this->dispatch($this->eventPrefix.'-selected', $selectedCases);
+        if (str_contains($this->role, 'high-court')) {
+            $selectedCases = CourtCase::whereIn('id', $this->selected)->get();
+        } else {
+            $selectedCases = CasesModel::whereIn('id', $this->selected)->get();
+        }
+        $this->dispatch($this->eventPrefix . '-selected', $selectedCases);
         $this->resetFilters();
     }
 
     protected function getCases()
     {
-        return $this->getCasesQuery()
-            ->with(['category', 'status'])
+        if (str_contains($this->role, 'high-court')) {
+            $query =  $this->getCourtCasesQuery();
+        } else {
+            $query =  $this->getCasesQuery();
+        }
+        return $query->with(['status'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('court_number', 'like', "%{$this->search}%")
                         ->orWhere('charge_number', 'like', "%{$this->search}%")
-                        ->orWhere('court_name', 'like', "%{$this->search}%")
-                        ->orWhere('magistrate_name', 'like', "%{$this->search}%");
+                        ->orWhere('court_name', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_court_number') {
                     $query->whereNotNull('court_number');

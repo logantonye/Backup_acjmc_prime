@@ -130,7 +130,7 @@
         </div>
     @endif
 
-    @if (auth()->user()->can('view cases'))
+    @if (auth()->user()->can('view cases') || auth()->user()->can('view court cases'))
         <!-- Brought Over Cases Selection Modal -->
         <div x-cloak
              x-show="caseSelectBroughtover"
@@ -148,7 +148,7 @@
         </div>
     @endif
 
-    @if (auth()->user()->can('view cases'))
+    @if (auth()->user()->can('view cases') || auth()->user()->can('view court cases'))
         <!-- Current Quarter Cases Selection Modal -->
         <div x-cloak
              x-show="caseSelectCurrentquarter"
