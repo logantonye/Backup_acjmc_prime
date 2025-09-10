@@ -6,6 +6,7 @@ use App\Models\Report;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
+use App\Models\Inmate;
 
 class Custodial extends Model
 {
@@ -36,5 +37,10 @@ class Custodial extends Model
     public function user()
     {
         return $this->morphOne(\App\Models\User::class, 'profileable');
+    }
+
+    public function inmates()
+    {
+        return $this->morphMany(Inmate::class, 'inmateable');
     }
 }

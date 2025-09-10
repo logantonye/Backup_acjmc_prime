@@ -7,6 +7,7 @@ use App\Models\Complaint;
 use App\Models\Convict;
 use App\Models\CourtCase;
 use App\Models\History;
+use App\Models\Inmate;
 use App\Models\Party;
 use App\Models\Report;
 use App\Models\Suspect;
@@ -36,6 +37,19 @@ trait AccessControl
     private ?array $accessConvictsQueryModels = null;
 
     private ?array $accessCourtCasesQueryModels = null;
+
+    private ?array $accessInmatesQueryModels = null;
+
+    public function getInmatesQuery()
+    {
+        if (is_null($this->accessInmatesQueryModels)) {
+            $this->accessInmatesQueryModels = $this->getAccessControlModels('view inmates');
+        }
+        if (empty($this->accessInmatesQueryModels)) {
+            return Auth::user()->profile->inmates();
+        }
+        return Inmate::query()->whereIn('inmateable_type', $this->accessInmatesQueryModels);
+    }
 
     public function getCourtCasesQuery()
     {

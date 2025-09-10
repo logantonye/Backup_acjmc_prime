@@ -7,6 +7,7 @@
     convict: false,
     returns: false,
     caseSelect: false,
+    inmate: false,
     caseSelectBroughtover: false,
     caseSelectCurrentquarter: false
 }"
@@ -18,6 +19,7 @@
      x-on:show-create-convict.window="convict = true"
      x-on:show-create-return.window="returns = true"
      x-on:show-select-case.window="caseSelect = true"
+     x-on:show-create-inmate.window="inmate = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
      x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true">
     @if (auth()->user()->can('create suspect'))
@@ -80,6 +82,22 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.case.create.party />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('create inmate'))
+        <div x-cloak
+             x-show="inmate"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="inmate"
+             x-on:keydown.esc.window="inmate = false"
+             x-on:click.self="inmate = false"
+             x-on:inmate-created.window="inmate = false"
+             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.inmates.create />
         </div>
     @endif
 

@@ -11,6 +11,8 @@ use App\Models\ConvictStatus;
 use App\Models\CourtCaseCategory;
 use App\Models\DetentionCenter;
 use App\Models\HistoryCategory;
+use App\Models\InmateCategory;
+use App\Models\InmateStatus;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
@@ -250,6 +252,43 @@ class DatabaseSeeder extends Seeder
             );
             $this->command->newLine();
         }
+        if (InmateCategory::count() === 0) {
+            $this->command->info('🌱 Seeding inmates categories....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Remand Application',
+                    'Awaiting Trial',
+                    'Convicted',
+                ],
+                callback: function (string $status) {
+                    $status = new InmateCategory(['name' => $status]);
+                    $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (InmateStatus::count() === 0) {
+            $this->command->info('🌱 Seeding inmates statuses....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Released on Bail',
+                    'Discharged and Acquitted',
+                    'Sentence Term Completed',
+                    'Convicted',
+                    'Released on Goal Delivery',
+                    'Released on Magistrate Decongestion Exercise',
+                    'Death',
+                    'State Pardon',
+                    'Parole',
+                    'Others',
+                ],
+                callback: function (string $status) {
+                    $status = new InmateStatus(['name' => $status]);
+                    $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
         if (ReturnType::count() === 0) {
             $this->command->info('🌱 Seeding return types....');
             $this->command->withProgressBar(
@@ -259,6 +298,17 @@ class DatabaseSeeder extends Seeder
                 callback: function (string $status) {
                     $status = new ReturnType(['name' => $status]);
                     $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (ReportType::count() === 0) {
+            $this->command->info('🌱 Seeding report types....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true),
+                callback: function (array $type) {
+                    $type = new ReportType($type);
+                    $type->save();
                 }
             );
             $this->command->newLine();
@@ -283,17 +333,6 @@ class DatabaseSeeder extends Seeder
                         return $permission;
                     });
                     $role->syncPermissions($permissions->pluck('name')->toArray());
-                }
-            );
-            $this->command->newLine();
-        }
-        if (ReportType::count() === 0) {
-            $this->command->info('🌱 Seeding report types....');
-            $this->command->withProgressBar(
-                totalSteps: json_decode(file_get_contents(database_path('seeders/json/report_types.json')), associative: true),
-                callback: function (array $type) {
-                    $type = new ReportType($type);
-                    $type->save();
                 }
             );
             $this->command->newLine();

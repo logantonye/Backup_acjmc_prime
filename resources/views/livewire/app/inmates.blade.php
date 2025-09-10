@@ -43,7 +43,7 @@
                         </div>
                     </div>
                     @if (auth()->user()->can('create inmate'))
-                        <button
+                        <button x-on:click="$dispatch('show-create-inmate')"
                                 class="hidden items-center gap-3 rounded-full bg-blue-950 pl-4 pr-8 font-semibold text-white md:flex"><svg
                                  xmlns="http://www.w3.org/2000/svg"
                                  fill="none"

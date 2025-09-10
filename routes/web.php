@@ -35,6 +35,7 @@ use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
 use App\Livewire\App\Reports\Detail as ReportsDetail;
 use App\Livewire\App\Returns;
+use App\Livewire\App\Returns\Detail as ReturnsDetail;
 use App\Livewire\App\Suspects;
 use App\Livewire\App\Suspects\Detail;
 use App\Livewire\App\Suspects\WithoutWarrant;
@@ -119,7 +120,10 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
         Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
     });
     Route::prefix('inmates')->group(function () {
-        Route::get('detail/{id}', InmatesDetail::class)->name('inmates.create');
+        Route::get('detail/{id}', InmatesDetail::class)->name('inmates.detail');
+    });
+    Route::prefix('returns')->group(function () {
+        Route::get('detail/{id}', ReturnsDetail::class)->name('returns.detail');
     });
 
     // File upload routes

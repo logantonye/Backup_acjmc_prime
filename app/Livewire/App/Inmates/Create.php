@@ -2,12 +2,175 @@
 
 namespace App\Livewire\App\Inmates;
 
+use App\Concerns\WithTempUploadedFiles;
+use App\Models\User;
 use Livewire\Component;
+use Illuminate\Support\Str;
+use App\Models\InmateStatus;
+use App\Models\InmateCategory;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 
 class Create extends Component
 {
+    use WithTempUploadedFiles;
+
+    public $custody_number;
+
+    public $name;
+
+    public $date_of_admission;
+
+    public $gender;
+
+    public $marital_status;
+
+    public $contact_address;
+
+    public $permanent_address;
+
+    public $residential_lga;
+
+    public $phone_email;
+
+    public $image;
+
+    public $next_of_kin_name;
+
+    public $next_of_kin_address;
+
+    public $next_of_kin_phone_email;
+
+    public $next_of_kin_relationship;
+
+    public $court_name;
+
+    public $charge_number;
+
+    public $judge_magistrate_name;
+
+    public $judicial_division;
+
+    public $section_of_law;
+
+    public $category;
+
+    public $status;
+
+    public $sentence;
+
+    public $remark;
+
+    public $date_of_release;
+
+    public $prosecuting_agency;
+
+    public $offences;
+
+    public function mount()
+    {
+        $this->authorize('create inmate');
+    }
+
+    public function create()
+    {
+        $this->validate();
+        $inmate = Auth::user()->profile->inmates()->create([
+            'inmate_status_id' => $this->status,
+            'inmate_category_id' => $this->category,
+            'custody_number' => $this->custody_number,
+            'name' => $this->name,
+            'admitted_at' => $this->date_of_admission,
+            'gender' => $this->gender,
+            'marital_status' => $this->marital_status,
+            'contact_address' => $this->contact_address,
+            'residential_address' => $this->permanent_address,
+            'residential_lga' => $this->residential_lga,
+            'phone_email' => $this->phone_email,
+            'kin_name' => $this->next_of_kin_name,
+            'kin_address' => $this->next_of_kin_address,
+            'kin_phone_email' => $this->next_of_kin_phone_email,
+            'kin_relationship' => $this->next_of_kin_relationship,
+            'court_id' => $this->court_name,
+            'charge_number' => $this->charge_number,
+            'judge_magistrate' => $this->judge_magistrate_name,
+            'section_of_law' => $this->section_of_law,
+            'sentence' => $this->sentence,
+            'released_at' => $this->date_of_release,
+            'prosecuting_agency' => $this->prosecuting_agency,
+            'remark' => $this->remark,
+            'judicial_division' => $this->judicial_division,
+        ]);
+        if ($this->offences) {
+            $inmate->offences()->attach($this->offences);
+        }
+        if ($this->image) {
+            $inmate->image()->create([
+                'path' => $this->temporaryUploadedFile($this->image, true)
+            ]);
+        }
+        $this->reset();
+        $this->dispatch('inmate-created');
+        sweetalert()->success('Inmate created successfully');
+        $this->redirect(route('inmates.detail', ['id' => $inmate->id]));
+    }
+
+    #[Computed()]
+    public function statuses()
+    {
+        return InmateStatus::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function categories()
+    {
+        return InmateCategory::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function courts()
+    {
+        return User::query()->where('profileable_type', 'like', "%court%")
+            ->get()->map(fn($user) => [
+                'id' => $user->id,
+                'name' => $user->profile->fullName(),
+                'description' => Str::of($user->profileable_type)->explode("\\")->last(),
+            ])->toArray();
+    }
+
     public function render()
     {
         return view('livewire.app.inmates.create');
+    }
+
+    protected function rules(): array
+    {
+        return [
+            'custody_number' => 'required',
+            'name' => 'required',
+            'date_of_admission' => 'required|date',
+            'gender' => 'required',
+            'marital_status' => 'required',
+            'contact_address' => 'required',
+            'permanent_address' => 'required',
+            'residential_lga' => 'required',
+            'phone_email' => 'nullable',
+            'image' => 'nullable',
+            'next_of_kin_name' => 'nullable',
+            'next_of_kin_address' => 'nullable',
+            'next_of_kin_phone_email' => 'nullable',
+            'next_of_kin_relationship' => 'nullable',
+            'court_name' => 'required',
+            'charge_number' => 'required',
+            'judge_magistrate_name' => 'required',
+            'judicial_division' => 'required',
+            'section_of_law' => 'required',
+            'category' => 'required',
+            'status' => 'required',
+            'sentence' => 'required',
+            'remark' => 'nullable',
+            'date_of_release' => 'nullable|date',
+            'prosecuting_agency' => 'nullable',
+        ];
     }
 }

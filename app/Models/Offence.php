@@ -26,4 +26,9 @@ class Offence extends Model
     {
         return $this->belongsToMany(Convict::class);
     }
+
+    public function inmates()
+    {
+        return $this->belongsToMany(Inmate::class);
+    }
 }

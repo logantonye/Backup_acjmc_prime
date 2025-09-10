@@ -115,6 +115,14 @@ class Create extends Component
                     ->map(fn($file) => ['path' => $file])
             );
         }
+        $recipient = User::find($this->recipient);
+        if ($recipient) {
+            $recipient->profile->notifications()->create([
+                'title' => 'New Report Received',
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
+                'link' => route('returns.detail', ['id' => $return->id]),
+            ]);
+        }
         $this->reset();
         $this->dispatch('new_return_added', $return->toArray());
         sweetalert()->success('Return created successfully');
