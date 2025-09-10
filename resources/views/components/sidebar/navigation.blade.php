@@ -28,6 +28,13 @@
                             route="cases" />
     @endif
 
+
+    @if (auth()->user()->can('view court cases'))
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Court Cases"
+                            route="cases.court" />
+    @endif
+
     @if (auth()->user()->can('view returns'))
         <x-sidebar.nav-item icon="document"
                             label="Returns"
@@ -42,7 +49,7 @@
 
     @if (auth()->user()->can('view convicts'))
         <x-sidebar.nav-item icon="shield-exclamation"
-                            label="Convicts"
+                            label="Record of Convicts"
                             route="convicts" />
     @endif
 

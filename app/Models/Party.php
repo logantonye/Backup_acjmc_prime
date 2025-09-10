@@ -42,6 +42,11 @@ class Party extends Model
         return $this->belongsToMany(Cases::class);
     }
 
+    public function courtCases()
+    {
+        return $this->belongsToMany(CourtCase::class);
+    }
+
     public function status()
     {
         return $this->belongsTo(PartyStatus::class, 'status_id');

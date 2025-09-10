@@ -1,0 +1,126 @@
+<?php
+
+namespace App\Livewire\App;
+
+use Livewire\Component;
+use Livewire\WithPagination;
+use App\Concerns\AccessControl;
+use Livewire\Attributes\Computed;
+
+class CourtCases extends Component
+{
+    use AccessControl, WithPagination;
+
+    public string $search = '';
+
+    public string $selectedStatus = 'all';
+
+    public string $selectedBailStatus = 'all';
+
+    public string $sortBy = 'created_at';
+
+    public string $sortDirection = 'desc';
+
+    public function mount()
+    {
+        $this->authorize('view court cases');
+    }
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedSelectedCategory()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedSelectedStatus()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedSelectedBailStatus()
+    {
+        $this->resetPage();
+    }
+
+    public function setStatus($status)
+    {
+        $this->selectedStatus = $status;
+        $this->resetPage();
+    }
+
+    public function setBailStatus($bailStatus)
+    {
+        $this->selectedBailStatus = $bailStatus;
+        $this->resetPage();
+    }
+
+    public function sortBy($column)
+    {
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
+        $this->resetPage();
+    }
+
+    public function clearFilters()
+    {
+        $this->search = '';
+        $this->selectedStatus = 'all';
+        $this->selectedBailStatus = 'all';
+        $this->sortBy = 'created_at';
+        $this->sortDirection = 'desc';
+        $this->resetPage();
+    }
+
+    #[Computed()]
+    public function cases()
+    {
+        return $this->getCourtCasesQuery()
+            ->with(['status', 'bailStatus'])
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('judge_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
+                        ->orWhere('charge_number', 'like', '%' . $this->search . '%')
+                        ->orWhereJsonContains('offences', $this->search);
+                });
+            })
+            ->when($this->selectedStatus !== 'all', function ($query) {
+                $query->whereHas('status', function ($q) {
+                    $q->where('name', $this->selectedStatus);
+                });
+            })
+            ->when($this->selectedBailStatus !== 'all', function ($query) {
+                $query->whereHas('bailStatus', function ($q) {
+                    $q->where('name', $this->selectedBailStatus);
+                });
+            })
+            ->orderBy($this->sortBy, $this->sortDirection)
+            ->paginate(15);
+    }
+
+    #[Computed()]
+    public function statuses()
+    {
+        return \App\Models\CaseStatus::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function bailStatuses()
+    {
+        return \App\Models\BailStatus::all(['id', 'name']);
+    }
+
+    public function render()
+    {
+        return view('livewire.app.court-cases');
+    }
+}

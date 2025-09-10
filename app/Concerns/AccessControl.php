@@ -5,6 +5,7 @@ namespace App\Concerns;
 use App\Models\Cases;
 use App\Models\Complaint;
 use App\Models\Convict;
+use App\Models\CourtCase;
 use App\Models\History;
 use App\Models\Party;
 use App\Models\Report;
@@ -33,6 +34,20 @@ trait AccessControl
     private ?array $accessPartiesQueryModels = null;
 
     private ?array $accessConvictsQueryModels = null;
+
+    private ?array $accessCourtCasesQueryModels = null;
+
+    public function getCourtCasesQuery()
+    {
+        if (is_null($this->accessCourtCasesQueryModels)) {
+            $this->accessCourtCasesQueryModels = $this->getAccessControlModels('view court cases');
+        }
+        if (empty($this->accessCourtCasesQueryModels)) {
+            return Auth::user()->profile->courtCases();
+        }
+
+        return CourtCase::query()->whereIn('caseable_type', $this->accessCourtCasesQueryModels);
+    }
 
     public function getConvictsQuery()
     {

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Case\Create;
 
+use App\Concerns\WithTempUploadedFiles;
 use App\Models\PartyStatus;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -10,7 +11,7 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Party extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public string $first_name = '';
 
@@ -51,6 +52,7 @@ class Party extends Component
 
     public function submit()
     {
+        dd(collect($this->passport)->pluck('url')->map(fn($url) => $this->temporaryUploadedFile($url)));
         $this->validate();
         $party = Auth::user()->profile->parties()->create([
             'fname' => $this->first_name,
@@ -70,7 +72,7 @@ class Party extends Component
         ]);
         if ($this->passport) {
             $party->image()->create([
-                'path' => $this->passport->store('parties', 'public'),
+                'path' => collect($this->passport)->first()->store('parties', 'public'),
             ]);
         }
         $party->offences()->attach($this->offences);

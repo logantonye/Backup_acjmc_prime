@@ -4,6 +4,7 @@ namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
 use App\Models\Convict;
+use App\Models\CourtCase;
 use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,9 +26,9 @@ class HighCourtDivision extends Model
         return $this->name;
     }
 
-    public function cases()
+    public function courtCases()
     {
-        return $this->morphMany(\App\Models\Cases::class, 'caseable');
+        return $this->morphMany(CourtCase::class, 'caseable');
     }
 
     public function parties()

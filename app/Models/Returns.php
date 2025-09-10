@@ -48,4 +48,9 @@ class Returns extends Model
     {
         return $this->belongsToMany(Cases::class);
     }
+
+    public function courtCases()
+    {
+        return $this->belongsToMany(CourtCase::class);
+    }
 }

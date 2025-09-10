@@ -191,10 +191,10 @@
                 ]
             },
             {
-                "name": "view cases"
+                "name": "view court cases"
             },
             {
-                "name": "create case"
+                "name": "create court case"
             },
             {
                 "name": "view parties"
@@ -234,10 +234,10 @@
                 ]
             },
             {
-                "name": "view cases"
+                "name": "view court cases"
             },
             {
-                "name": "create case"
+                "name": "create court case"
             },
             {
                 "name": "view parties"

@@ -1,0 +1,153 @@
+<div x-data="{ selectedTab: 'detail' }"
+     class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+    <div class="flex flex-col gap-6 pb-6">
+        <div class="bg-white p-4 shadow">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4 overflow-x-auto">
+                    <h4 x-on:click="selectedTab = 'detail'"
+                        :class="selectedTab == 'detail' ? 'text-blue-950' : 'text-gray-400'"
+                        class="cursor-pointer whitespace-nowrap">
+                        General Details</h4><span class="text-gray-400">|</span>
+                    <h4 x-on:click="selectedTab = 'info'"
+                        :class="selectedTab == 'info' ? 'text-blue-950' : 'text-gray-400'"
+                        class="cursor-pointer whitespace-nowrap">
+                        Case Info</h4><span class="text-gray-400">|</span>
+                    <h4 x-on:click="selectedTab = 'parties'"
+                        :class="selectedTab == 'parties' ? 'text-blue-950' : 'text-gray-400'"
+                        class="cursor-pointer whitespace-nowrap">
+                        Parties Involved</h4>
+                </div>
+                <a class="ml-auto mt-auto flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:py-3 md:pl-4 md:pr-8"
+                   wire:navigate
+                   href="{{ route('cases.court') }}"><svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true"
+                         data-slot="icon"
+                         class="h-5 w-5">
+                        <path fill-rule="evenodd"
+                              d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
+                              clip-rule="evenodd"></path>
+                    </svg><span class="hidden whitespace-nowrap md:block">Back to Cases</span></a>
+            </div>
+        </div>
+        <div x-cloak
+             x-show="selectedTab == 'detail'"
+             class="h-max bg-white shadow md:col-span-2">
+            <div class="flex justify-between border-b-2 border-gray-300 p-4">
+                <div>
+                    <h3>General Details</h3>
+                </div>
+            </div>
+            <ul class="flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Court Number</h5>
+                    <p class="text-base text-gray-600">{{ $case->court_number }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Judge Name</h5>
+                    <p class="text-base text-gray-600">{{ $case->judge_name }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Court Name</h5>
+                    <p class="text-base text-gray-600">{{ $case->court_name }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">
+                        Judicial Division
+                    </h5>
+                    <p class="text-base text-gray-600">{{ $case->judicial_division }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Quarter Covered</h5>
+                    <p class="text-base text-gray-600">{{ $case->quarter->name }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Alleged Offence</h5>
+                    <p class="text-base text-gray-600">{{ implode(' ,', json_decode($case->offences, true)) }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Section of Law</h5>
+                    <p class="text-base text-gray-600">{{ implode(' ,', json_decode($case->sections_of_law, true)) }}
+                    </p>
+                </div>
+            </ul>
+        </div>
+
+
+        <div x-cloak
+             x-show="selectedTab == 'info'"
+             class="flex h-max flex-col bg-white shadow">
+            <div class="border-b-2 border-gray-300 p-4">
+                <h3>Case Information</h3>
+            </div>
+            <div class="flex h-full flex-col gap-3 divide-y-2 divide-gray-300 p-4">
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Status of Matter</h5>
+                    <p class="text-base text-gray-600">{{ $case->status->name }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Bail Status</h5>
+                    <p class="text-base text-gray-600">{{ $case->bailStatus->name }}</p>
+                </div>
+                {{-- <div class="grid grid-cols-2 pt-3">
+            <h5 class="text-blue-950 font-semibold">Process</h5>
+            <p class="text-base text-gray-600"></p>
+        </div> --}}
+                {{-- <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Case Category</h5>
+                    <p class="text-base text-gray-600">{{ $case->category->name }}</p>
+                </div> --}}
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Place of Detention</h5>
+                    <p class="text-base text-gray-600">
+                        {{ $case->detentionCenter->name }}
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Date Assigned To Court</h5>
+                    <p class="text-base text-gray-600">{{ $case->assigned_at?->format('F jS, Y') }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Date of Filing</h5>
+                    <p class="text-base text-gray-600">{{ $case->filled_at?->format('F jS, Y') }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">
+                        Date of Arraignment / First Appearance
+                    </h5>
+                    <p class="text-base text-gray-600">{{ $case->arraigned_at?->format('F jS, Y') }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Date Created</h5>
+                    <p class="text-base text-gray-600">{{ $case->created_at?->format('F jS, Y') }}8</p>
+                </div>
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="selectedTab == 'parties'"
+             class="h-max bg-white shadow md:col-span-2 print:break-after-page">
+            <div class="flex justify-between border-b-2 p-4">
+                <div>
+                    <h3>Parties Involved</h3>
+                </div>
+            </div>
+            <ul class="flex flex-col gap-3 divide-y-2 p-4">
+                <div class="relative grid grid-cols-5 gap-4 border border-dashed border-gray-300 p-4 text-gray-400">
+                    <label class="col-span-5 text-gray-700">Parties</label>
+
+                    @forelse ($case->parties as $party)
+                        <div class="flex cursor-pointer flex-col items-center gap-1">
+                            <button type="button"
+                                    class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950"></button><small
+                                   class="text-xs">{{ $party->fullName() }}</small>
+                        </div>
+                    @empty
+                        <div class="col-span-5 text-center">No parties found.</div>
+                    @endforelse
+                </div>
+            </ul>
+        </div>
+    </div>
+</div>
