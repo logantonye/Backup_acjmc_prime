@@ -9,13 +9,13 @@ use Illuminate\Database\Eloquent\Model;
 #[ObservedBy(CourtCaseObserver::class)]
 class CourtCase extends Model
 {
-
     protected $fillable = [
         'caseable_id',
         'caseable_type',
         'bail_status_id',
         'case_status_id',
         'detention_center_id',
+        'court_case_category_id',
         'quarter_id',
         'judicial_division',
         'judge_name',
@@ -55,6 +55,11 @@ class CourtCase extends Model
     public function bailStatus()
     {
         return $this->belongsTo(BailStatus::class, 'bail_status_id');
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(CourtCaseCategory::class, 'court_case_category_id');
     }
 
     public function quarter()

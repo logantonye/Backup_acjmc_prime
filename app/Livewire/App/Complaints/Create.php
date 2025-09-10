@@ -2,16 +2,15 @@
 
 namespace App\Livewire\App\Complaints;
 
-use App\Models\Suspect;
-use Livewire\Component;
-use Livewire\Attributes\On;
-use Livewire\WithFileUploads;
+use App\Concerns\WithTempUploadedFiles;
 use App\Models\ComplaintStatus;
-use Livewire\Attributes\Computed;
+use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
-use App\Concerns\WithTempUploadedFiles;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Create extends Component
 {
@@ -157,7 +156,7 @@ class Create extends Component
             $complaint->officers()->attach($officers->pluck('id')->toArray());
         }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
+            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -187,7 +186,7 @@ class Create extends Component
             'date_of_incident' => ['required'],
             'location' => ['required'],
             'summary' => ['required'],
-            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
+            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
             // 'files.*' => ['nullable', File::types([

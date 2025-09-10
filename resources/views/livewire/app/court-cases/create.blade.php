@@ -109,15 +109,15 @@
                               option-value="id"
                               wire:model='bail_status' />
                 </div>
-                {{-- <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-2">
                     <x-select required
                               label="Case Category"
                               placeholder="Select category"
                               :options="$this->categories"
                               option-label="name"
                               option-value="id"
-                              wire:model='case_category' />
-                </div> --}}
+                              wire:model='category' />
+                </div>
                 <div class="relative flex flex-col gap-2">
                     <x-select required
                               label="Place of Detention"

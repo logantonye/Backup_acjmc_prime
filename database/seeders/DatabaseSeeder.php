@@ -8,6 +8,7 @@ use App\Models\CaseStatus;
 use App\Models\ComplaintStatus;
 use App\Models\ConvictCategory;
 use App\Models\ConvictStatus;
+use App\Models\CourtCaseCategory;
 use App\Models\DetentionCenter;
 use App\Models\HistoryCategory;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -162,6 +163,21 @@ class DatabaseSeeder extends Seeder
                 ],
                 callback: function (string $category) {
                     $category = new CaseCategory(['name' => $category]);
+                    $category->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (CourtCaseCategory::count() === 0) {
+            $this->command->info('🌱 Seeding court case categories....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Bail Application',
+                    'Appeal',
+                    'Criminal Case',
+                ],
+                callback: function (string $category) {
+                    $category = new CourtCaseCategory(['name' => $category]);
                     $category->save();
                 }
             );

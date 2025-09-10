@@ -2,8 +2,8 @@
 
 namespace App\Livewire\App\CourtCases;
 
-use Livewire\Component;
 use App\Concerns\AccessControl;
+use Livewire\Component;
 
 class Detail extends Component
 {
@@ -20,6 +20,7 @@ class Detail extends Component
                 'status',
                 'quarter',
                 'detentionCenter',
+                'category',
             ])
             ->findOrFail($id);
     }

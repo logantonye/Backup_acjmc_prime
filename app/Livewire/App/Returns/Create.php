@@ -94,7 +94,7 @@ class Create extends Component
         if ($this->files) {
             $return->files()->createMany(
                 collect($this->temporaryUploadedFile($this->files, false))
-                    ->map(fn($file) => ['path' => $file])
+                    ->map(fn ($file) => ['path' => $file])
             );
         }
         $this->reset();

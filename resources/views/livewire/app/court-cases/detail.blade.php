@@ -94,10 +94,10 @@
             <h5 class="text-blue-950 font-semibold">Process</h5>
             <p class="text-base text-gray-600"></p>
         </div> --}}
-                {{-- <div class="grid grid-cols-2 pt-3">
+                <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Case Category</h5>
                     <p class="text-base text-gray-600">{{ $case->category->name }}</p>
-                </div> --}}
+                </div>
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Place of Detention</h5>
                     <p class="text-base text-gray-600">

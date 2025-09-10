@@ -2,10 +2,10 @@
 
 namespace App\Livewire\App;
 
-use Livewire\Component;
-use Livewire\WithPagination;
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class CourtCases extends Component
 {
@@ -83,13 +83,13 @@ class CourtCases extends Component
     public function cases()
     {
         return $this->getCourtCasesQuery()
-            ->with(['status', 'bailStatus'])
+            ->with(['status', 'bailStatus', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('judge_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('charge_number', 'like', '%' . $this->search . '%')
+                    $q->where('judge_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%')
                         ->orWhereJsonContains('offences', $this->search);
                 });
             })

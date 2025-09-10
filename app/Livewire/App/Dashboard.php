@@ -5,6 +5,7 @@ namespace App\Livewire\App;
 use App\CaseCategory;
 use App\ComplaintStatus;
 use App\Concerns\AccessControl;
+use App\CourtCaseCategory;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -12,8 +13,6 @@ use Livewire\Component;
 class Dashboard extends Component
 {
     use AccessControl;
-
-    public $user = null;
 
     public $statsData = [];
 
@@ -46,6 +45,12 @@ class Dashboard extends Component
             $this->statsData['private_complaints'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::PRIVATE_COMPLAINTS->value)->count();
             $this->statsData['remand_applications'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::REMAND_APPLICATION->value)->count();
             $this->statsData['old_dpp_cases'] = $this->getCasesQuery()->where('case_category_id', CaseCategory::OLD_DPP_CASE->value)->count();
+        }
+
+        if (Auth::user()->can('view court cases')) {
+            $this->statsData['criminal_cases'] = $this->getCourtCasesQuery()->where('court_case_category_id', CourtCaseCategory::CRIMINAL_CASE->value)->count();
+            $this->statsData['appeals'] = $this->getCourtCasesQuery()->where('court_case_category_id', CourtCaseCategory::APPEAL->value)->count();
+            $this->statsData['bail_applications'] = $this->getCourtCasesQuery()->where('court_case_category_id', CourtCaseCategory::BAIL_APPLICATION->value)->count();
         }
     }
 

@@ -96,10 +96,10 @@ class Cases extends Component
             ->with(['category', 'status', 'bailStatus'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('magistrate_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('charge_number', 'like', '%' . $this->search . '%')
+                    $q->where('magistrate_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%')
                         ->orWhereJsonContains('offences', $this->search);
                 });
             })

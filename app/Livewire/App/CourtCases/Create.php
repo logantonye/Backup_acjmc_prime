@@ -2,15 +2,16 @@
 
 namespace App\Livewire\App\CourtCases;
 
-use App\Models\Party;
-use App\Models\Quarter;
-use Livewire\Component;
 use App\Models\BailStatus;
 use App\Models\CaseStatus;
-use Livewire\Attributes\On;
+use App\Models\CourtCaseCategory;
 use App\Models\DetentionCenter;
-use Livewire\Attributes\Computed;
+use App\Models\Party;
+use App\Models\Quarter;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class Create extends Component
 {
@@ -47,6 +48,8 @@ class Create extends Component
     public $date_disposed;
 
     public $next_adjourn_date;
+
+    public $category;
 
     public function mount()
     {
@@ -87,6 +90,7 @@ class Create extends Component
             'quarter_id' => $this->quarter,
             'bail_status_id' => $this->bail_status,
             'case_status_id' => $this->status,
+            'court_case_category_id' => $this->category,
             'judge_name' => $this->judge_name,
             'judicial_division' => $this->judicial_division,
             'court_name' => $this->court_name,
@@ -132,6 +136,11 @@ class Create extends Component
         return Quarter::all(['id', 'name']);
     }
 
+    #[Computed()]
+    public function categories()
+    {
+        return CourtCaseCategory::all(['id', 'name']);
+    }
 
     public function render()
     {
@@ -147,6 +156,7 @@ class Create extends Component
             'judicial_division' => ['required'],
             'quarter' => ['required'],
             'charge_number' => ['required'],
+            'category' => ['required'],
             'alleged_offence' => ['required'],
             'section_of_law' => ['required'],
             'date_of_filling' => ['required', 'date'],

@@ -66,7 +66,7 @@ class Cases extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->getCases()->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $this->selected = $this->getCases()->pluck('id')->map(fn ($id) => (string) $id)->toArray();
         $this->dispatch('selection-updated');
     }
 
@@ -93,18 +93,19 @@ class Cases extends Component
         } else {
             $selectedCases = CasesModel::whereIn('id', $this->selected)->get();
         }
-        $this->dispatch($this->eventPrefix . '-selected', $selectedCases);
+        $this->dispatch($this->eventPrefix.'-selected', $selectedCases);
         $this->resetFilters();
     }
 
     protected function getCases()
     {
         if (str_contains($this->role, 'high-court')) {
-            $query =  $this->getCourtCasesQuery();
+            $query = $this->getCourtCasesQuery();
         } else {
-            $query =  $this->getCasesQuery();
+            $query = $this->getCasesQuery();
         }
-        return $query->with(['status'])
+
+        return $query->with(['status', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('court_number', 'like', "%{$this->search}%")
@@ -112,8 +113,8 @@ class Cases extends Component
                         ->orWhere('court_name', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_court_number') {
                     $query->whereNotNull('court_number');
