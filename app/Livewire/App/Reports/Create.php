@@ -3,6 +3,7 @@
 namespace App\Livewire\App\Reports;
 
 use App\Concerns\AccessControl;
+use App\Concerns\WithTempUploadedFiles;
 use App\Models\ReportType;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +15,7 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Create extends Component
 {
-    use AccessControl, WithFileUploads;
+    use AccessControl, WithFileUploads, WithTempUploadedFiles;
 
     public $suspects = [];
 
@@ -82,7 +83,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -102,15 +103,15 @@ class Create extends Component
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
-                'path' => $file->store('reports/'.Auth::id(), 'public'),
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
+                'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
         $recipient = User::find($this->recipient);
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
                 'link' => route('reports.detail', $report->id),
             ]);
         }
@@ -135,7 +136,7 @@ class Create extends Component
             'end_date' => 'required|date|after_or_equal:start_date',
             'files' => 'nullable|array',
             'recipient' => 'required|exists:users,id',
-            'files.*' => [File::types(['image/jpeg', 'image/png', 'image/jpg']), 'max:1024'], // 1MB Max
+            // 'files.*' => [File::types(['image/jpeg', 'image/png', 'image/jpg']), 'max:1024'], // 1MB Max
         ];
     }
 }

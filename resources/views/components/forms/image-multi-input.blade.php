@@ -4,41 +4,7 @@
 @else
     @php $wireModel = $name; @endphp
 @endisset
-<div x-data="{
-    files: [],
-    handleFileChange(e) {
-        // Add new files to existing selection instead of replacing
-        const newFiles = Array.from(e.target.files).map(file => ({
-            file,
-            url: URL.createObjectURL(file)
-        }));
-
-        // Append new files to existing files array
-        this.files = [...this.files, ...newFiles];
-        $wire.set('{{ $wireModel }}', this.files);
-
-        // Clear the input so the same files can be selected again if needed
-        e.target.value = null;
-    },
-    removeFile(index) {
-        // Clean up the URL object to prevent memory leaks
-        URL.revokeObjectURL(this.files[index].url);
-
-        this.files.splice(index, 1);
-        if (this.files.length === 0) {
-            $refs.fileInput.value = null;
-        }
-        $wire.set('{{ $wireModel }}', this.files);
-    },
-    clearAllFiles() {
-        // Clean up all URL objects to prevent memory leaks
-        this.files.forEach(f => URL.revokeObjectURL(f.url));
-
-        this.files = [];
-        $wire.set('{{ $wireModel }}', this.files);
-        $refs.fileInput.value = null;
-    }
-}"
+<div x-data="imageMultiInput('{{ $wireModel }}', '{{ route('file.upload') }}', '{{ route('file.delete') }}')"
      class="flex w-full flex-col items-center">
     <!-- Upload area -->
     <div class="file relative flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-gray-300 p-6 text-gray-400"
@@ -67,14 +33,24 @@
             <span x-text="files.length"></span> file<span x-show="files.length !== 1">s</span> selected
         </p>
 
+        <!-- Upload Progress -->
+        <div x-show="uploading"
+             class="mt-2 w-full">
+            <div class="h-2 rounded-full bg-gray-200">
+                <div class="h-2 rounded-full bg-blue-600 transition-all duration-300"
+                     :style="`width: ${uploadProgress}%`"></div>
+            </div>
+            <p class="mt-1 text-center text-xs">Uploading... <span x-text="uploadProgress"></span>%</p>
+        </div>
+
         <!-- Input -->
         <input x-ref="fileInput"
                type="file"
                class="hidden"
-               name="{{ $wireModel }}{{ $multiple ? '[]' : '' }}"
                {{ $multiple ? 'multiple' : '' }}
                accept="{{ $accept }}"
-               x-on:change="handleFileChange($event)">
+               x-on:change="handleFileChange($event)"
+               :disabled="uploading">
     </div>
 
     <!-- Clear All Button -->
@@ -82,24 +58,36 @@
          class="mt-4 flex w-full justify-center">
         <button type="button"
                 x-on:click="clearAllFiles()"
-                class="rounded-md bg-red-500 px-4 py-2 text-sm text-white transition-colors hover:bg-red-600">
+                :disabled="uploading"
+                class="rounded-md bg-red-500 px-4 py-2 text-sm text-white transition-colors hover:bg-red-600 disabled:bg-gray-400">
             Clear All Files
         </button>
     </div>
 
     <!-- Previews -->
     <div class="mt-4 flex w-full flex-wrap justify-center gap-4">
-        <template x-for="(f, index) in files"
+        <template x-for="(file, index) in files"
                   :key="index">
             <div class="relative">
-                <img :src="f.url"
-                     alt="Preview"
+                <img :src="file.url"
+                     :alt="file.name"
                      class="h-32 w-32 rounded-md border object-cover">
+
+                <!-- File name -->
+                <div class="absolute bottom-0 left-0 right-0 truncate bg-black bg-opacity-75 p-1 text-xs text-white">
+                    <span x-text="file.name"></span>
+                </div>
+
+                <!-- File size -->
+                <div class="absolute left-0 top-0 rounded-br bg-blue-600 bg-opacity-75 px-1 py-0.5 text-xs text-white">
+                    <span x-text="Math.round(file.size / 1024) + 'KB'"></span>
+                </div>
 
                 <!-- Remove -->
                 <button type="button"
                         x-on:click.stop="removeFile(index)"
-                        class="absolute right-0 top-0 rounded-full bg-red-500 p-1 text-white hover:bg-red-700">
+                        :disabled="uploading"
+                        class="absolute right-0 top-0 rounded-full bg-red-500 p-1 text-white hover:bg-red-700 disabled:bg-gray-400">
                     <svg xmlns="http://www.w3.org/2000/svg"
                          viewBox="0 0 24 24"
                          fill="currentColor"

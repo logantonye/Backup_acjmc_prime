@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Returns;
 
+use App\Concerns\WithTempUploadedFiles;
 use App\Models\ReturnType;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -11,7 +12,7 @@ use Livewire\WithFileUploads;
 
 class Create extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public $title;
 
@@ -89,6 +90,12 @@ class Create extends Component
             $return->cases()->attach(collect($this->currentQuarter)->pluck('id'), attributes: [
                 'additional' => 'currentQuarter',
             ]);
+        }
+        if ($this->files) {
+            $return->files()->createMany(
+                collect($this->temporaryUploadedFile($this->files, false))
+                    ->map(fn($file) => ['path' => $file])
+            );
         }
         $this->reset();
         $this->dispatch('new_return_added', $return->toArray());

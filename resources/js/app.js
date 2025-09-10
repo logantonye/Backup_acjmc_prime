@@ -147,4 +147,126 @@ document.addEventListener("alpine:init", () => {
             this.$wire.set("duration_of_detention", this.detentionDuration);
         },
     }));
+
+    Alpine.data("imageMultiInput", (wireModel, uploadRoute, deleteRoute) => ({
+        files: [],
+        uploading: false,
+        uploadProgress: 0,
+
+        init() {
+            // Initialize with existing files from Livewire
+            const existing = this.$wire.get(wireModel) || [];
+            this.files = [...existing];
+        },
+
+        async handleFileChange(e) {
+            const newFiles = Array.from(e.target.files);
+            this.uploading = true;
+            this.uploadProgress = 0;
+
+            for (let i = 0; i < newFiles.length; i++) {
+                const file = newFiles[i];
+                
+                try {
+                    // Create FormData for upload
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
+
+                    // Upload file
+                    const response = await fetch(uploadRoute, {
+                        method: 'POST',
+                        body: formData,
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Add uploaded file to our collection
+                        this.files.push({
+                            url: result.url,
+                            path: result.path,
+                            name: result.original_name,
+                            size: result.size,
+                            mime_type: result.mime_type
+                        });
+                    } else {
+                        console.error('Upload failed:', result.error);
+                        alert('Upload failed: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Upload error:', error);
+                    alert('Upload failed: ' + error.message);
+                }
+
+                // Update progress
+                this.uploadProgress = Math.round(((i + 1) / newFiles.length) * 100);
+            }
+
+            // Update Livewire model with file URLs/paths
+            this.$wire.set(wireModel, this.files);
+            
+            // Clear input and reset state
+            e.target.value = null;
+            this.uploading = false;
+            this.uploadProgress = 0;
+        },
+
+        async removeFile(index) {
+            const file = this.files[index];
+            
+            try {
+                // Delete file from server
+                await fetch(deleteRoute, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        path: file.path
+                    })
+                });
+            } catch (error) {
+                console.error('Delete error:', error);
+            }
+
+            // Remove from array
+            this.files.splice(index, 1);
+            
+            // Update Livewire model
+            this.$wire.set(wireModel, this.files);
+            
+            if (this.files.length === 0) {
+                this.$refs.fileInput.value = null;
+            }
+        },
+
+        async clearAllFiles() {
+            // Delete all files from server
+            for (const file of this.files) {
+                try {
+                    await fetch(deleteRoute, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            path: file.path
+                        })
+                    });
+                } catch (error) {
+                    console.error('Delete error:', error);
+                }
+            }
+
+            // Clear arrays
+            this.files = [];
+            
+            // Update Livewire model
+            this.$wire.set(wireModel, this.files);
+            this.$refs.fileInput.value = null;
+        }
+    }));
 });

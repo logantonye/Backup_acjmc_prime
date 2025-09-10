@@ -151,8 +151,7 @@
         <x-forms.image-multi-input label="Passport (Optional)"
                                    name="passport"
                                    class="col-span-2"
-                                   accept="image/*"
-                                   multiple />
+                                   accept="image/*" />
         <button type="button"
                 x-on:click="levelStep = 3"
                 class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">

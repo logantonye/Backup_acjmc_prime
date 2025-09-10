@@ -2,18 +2,20 @@
 
 namespace App\Livewire\App\Complaints;
 
-use App\Models\ComplaintStatus;
 use App\Models\Suspect;
+use Livewire\Component;
+use Livewire\Attributes\On;
+use Livewire\WithFileUploads;
+use App\Models\ComplaintStatus;
+use Livewire\Attributes\Computed;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\File;
-use Livewire\Attributes\Computed;
-use Livewire\Attributes\On;
-use Livewire\Component;
-use Livewire\WithFileUploads;
+use App\Concerns\WithTempUploadedFiles;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class Create extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public array $suspects = [];
 
@@ -155,8 +157,8 @@ class Create extends Component
             $complaint->officers()->attach($officers->pluck('id')->toArray());
         }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
-                'path' => $file->store('complaints/'.Auth::id(), 'public'),
+            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
+                'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
         $this->reset();
@@ -185,15 +187,15 @@ class Create extends Component
             'date_of_incident' => ['required'],
             'location' => ['required'],
             'summary' => ['required'],
-            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
+            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
-            'files.*' => ['nullable', File::types([
-                // 'application/pdf',
-                'image/jpeg',
-                'image/png',
-                'image/jpg',
-            ])],
+            // 'files.*' => ['nullable', File::types([
+            //     // 'application/pdf',
+            //     'image/jpeg',
+            //     'image/png',
+            //     'image/jpg',
+            // ])],
         ];
     }
 }

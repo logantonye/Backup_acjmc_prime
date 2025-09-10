@@ -115,4 +115,8 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::prefix('parties')->group(function () {
         Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
     });
+
+    // File upload routes
+    Route::post('upload-file', [App\Http\Controllers\FileUploadController::class, 'upload'])->name('file.upload');
+    Route::delete('delete-file', [App\Http\Controllers\FileUploadController::class, 'delete'])->name('file.delete');
 });

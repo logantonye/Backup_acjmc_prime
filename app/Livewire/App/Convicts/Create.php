@@ -2,16 +2,18 @@
 
 namespace App\Livewire\App\Convicts;
 
+use App\Concerns\WithTempUploadedFiles;
 use App\Models\ConvictCategory;
 use App\Models\ConvictStatus;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 
 class Create extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public string $first_name = '';
 
@@ -74,7 +76,7 @@ class Create extends Component
         ]);
         if ($this->passport) {
             $convict->image()->create([
-                'path' => $this->passport->store('convicts', 'public'),
+                'path' => $this->temporaryUploadedFile($this->passport, true),
             ]);
         }
         $convict->offences()->attach($this->offences);

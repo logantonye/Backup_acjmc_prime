@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
+use App\Concerns\WithTempUploadedFiles;
 use App\Models\OffenceCategory;
 use App\Models\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
@@ -13,7 +14,7 @@ use Livewire\WithFileUploads;
 
 class Suspect extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public string $first_name = '';
 
@@ -121,13 +122,13 @@ class Suspect extends Component
             'arrest_officer' => $this->arresting_officer,
         ]);
         if ($this->passports) {
-            $suspect->images()->createMany(collect($this->passports)->map(fn ($passport) => [
-                'path' => $passport->store('passports/'.Auth::id(), 'public'),
+            $suspect->images()->createMany(collect($this->passports)->map(fn($passport) => [
+                'path' => $this->temporaryUploadedFile($passport, true),
             ])->toArray());
         }
         $suspect->offenceCategory()->attach($this->offence_category);
         if ($this->surety_name) {
-            $suspect->surety()->create([
+            $surety = $suspect->surety()->create([
                 'name' => $this->surety_name,
                 'gender' => $this->surety_gender,
                 'nationality' => $this->surety_nationality,
@@ -138,6 +139,11 @@ class Suspect extends Component
                 'bailed_at' => $this->date_of_bail,
                 'address' => $this->surety_address,
             ]);
+            if ($this->surety_passport) {
+                $surety->image()->create([
+                    'path' => $this->temporaryUploadedFile($this->surety_passport, true),
+                ]);
+            }
         }
         $this->reset();
         $this->dispatch('new_suspect_added', $suspect->toArray());
@@ -187,11 +193,11 @@ class Suspect extends Component
             'passports' => ['nullable'],
             'arrest_warrant' => ['required'],
             'search_warrant' => ['required'],
-            'passports.*' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
-            'surety_passport' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
-            'surety_gender' => [Rule::requiredIf(fn () => $this->surety_name)],
-            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name)],
-            'surety_nationality' => [Rule::requiredIf(fn () => $this->surety_name)],
+            // 'passports.*' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
+            // 'surety_passport' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
+            'surety_gender' => [Rule::requiredIf(fn() => $this->surety_name)],
+            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name)],
+            'surety_nationality' => [Rule::requiredIf(fn() => $this->surety_name)],
         ];
     }
 }

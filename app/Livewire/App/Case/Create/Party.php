@@ -52,7 +52,6 @@ class Party extends Component
 
     public function submit()
     {
-        dd(collect($this->passport)->pluck('url')->map(fn($url) => $this->temporaryUploadedFile($url)));
         $this->validate();
         $party = Auth::user()->profile->parties()->create([
             'fname' => $this->first_name,
@@ -72,7 +71,7 @@ class Party extends Component
         ]);
         if ($this->passport) {
             $party->image()->create([
-                'path' => collect($this->passport)->first()->store('parties', 'public'),
+                'path' => $this->temporaryUploadedFile($this->passport, true),
             ]);
         }
         $party->offences()->attach($this->offences);
