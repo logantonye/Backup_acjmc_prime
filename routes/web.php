@@ -25,6 +25,8 @@ use App\Livewire\App\Dashboard;
 use App\Livewire\App\Division\Detail as DivisionDetail;
 use App\Livewire\App\Divisions;
 use App\Livewire\App\History;
+use App\Livewire\App\Inmates;
+use App\Livewire\App\Inmates\Detail as InmatesDetail;
 use App\Livewire\App\LegalAdvice;
 use App\Livewire\App\Messages;
 use App\Livewire\App\Parties;
@@ -76,6 +78,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('returns', Returns::class)->name('returns');
     Route::get('convicts', Convicts::class)->name('convicts');
     Route::get('parties', Parties::class)->name('parties');
+    Route::get('inmates', Inmates::class)->name('inmates');
     Route::get('legal-advice', LegalAdvice::class)->name('legal-advice');
     Route::get('case-files', CaseFiles::class)->name('case-files');
     Route::prefix('divisions')->group(function () {
@@ -114,6 +117,9 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('parties')->group(function () {
         Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
+    });
+    Route::prefix('inmates')->group(function () {
+        Route::get('detail/{id}', InmatesDetail::class)->name('inmates.create');
     });
 
     // File upload routes

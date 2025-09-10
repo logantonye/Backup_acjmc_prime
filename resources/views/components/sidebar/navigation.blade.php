@@ -53,6 +53,12 @@
                             route="convicts" />
     @endif
 
+    @if (auth()->user()->can('view inmates'))
+        <x-sidebar.nav-item icon="users"
+                            label="Inmates"
+                            route="inmates" />
+    @endif
+
     @if (auth()->user()->can('view parties'))
         <x-sidebar.nav-item icon="users"
                             label="Parties"

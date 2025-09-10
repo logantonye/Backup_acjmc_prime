@@ -62,6 +62,14 @@
                                            label='Upload files (Optional)' />
             </div>
             <div class="flex flex-col gap-2">
+                <label for="reportStatus">Receiving Agency</label>
+                <x-select wire:model='recipient'
+                          :options="$this->recipients"
+                          option-label="name"
+                          option-value="id"
+                          placeholder="Select Recipient" />
+            </div>
+            <div class="flex flex-col gap-2">
                 <label for="">Period Of Report (Start and End Date)</label>
                 <input wire:model='start_date'
                        type="date"

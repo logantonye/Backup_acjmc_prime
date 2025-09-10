@@ -2,17 +2,19 @@
 
 namespace App\Livewire\App\Returns;
 
-use App\Concerns\WithTempUploadedFiles;
-use App\Models\ReturnType;
-use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Computed;
-use Livewire\Attributes\On;
+use App\Concerns\AccessControl;
+use App\Models\User;
 use Livewire\Component;
+use App\Models\ReturnType;
+use Livewire\Attributes\On;
 use Livewire\WithFileUploads;
+use Livewire\Attributes\Computed;
+use Illuminate\Support\Facades\Auth;
+use App\Concerns\WithTempUploadedFiles;
 
 class Create extends Component
 {
-    use WithFileUploads, WithTempUploadedFiles;
+    use WithFileUploads, WithTempUploadedFiles, AccessControl;
 
     public $title;
 
@@ -33,6 +35,8 @@ class Create extends Component
     public $cases_disposed;
 
     public $bail_applications;
+
+    public $recipient;
 
     public function mount()
     {
@@ -69,12 +73,26 @@ class Create extends Component
         $this->dispatch('cases-updated', $this->currentQuarter, 'currentquarter');
     }
 
+    #[Computed()]
+    public function recipients()
+    {
+        $query = User::query();
+        foreach ($this->getAccessControlModels('create return') as $item) {
+            $query->orWhere('profileable_type', $item);
+        }
+        return $query->get()->map(fn($user) => [
+            'id' => $user->id,
+            'name' => $user->profile->fullName(),
+        ])->toArray();
+    }
+
     public function submit()
     {
         $this->validate();
         $return = Auth::user()->profile->returns()->create([
             'title' => $this->title,
             'return_type_id' => $this->type,
+            'recipient_id' => $this->recipient,
             'started_at' => $this->start_date,
             'ended_at' => $this->end_date,
             'cases_forwarded' => $this->cases_brought_forward,
@@ -94,7 +112,7 @@ class Create extends Component
         if ($this->files) {
             $return->files()->createMany(
                 collect($this->temporaryUploadedFile($this->files, false))
-                    ->map(fn ($file) => ['path' => $file])
+                    ->map(fn($file) => ['path' => $file])
             );
         }
         $this->reset();
@@ -123,6 +141,7 @@ class Create extends Component
             'cases_brought_forward' => ['required'],
             'cases_disposed' => ['required'],
             'bail_applications' => ['required'],
+            'recipient' => ['required'],
         ];
     }
 }

@@ -206,7 +206,8 @@
                 "name": "view returns"
             },
             {
-                "name": "create return"
+                "name": "create return",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             },
             {
                 "name": "view convicts"
@@ -249,7 +250,8 @@
                 "name": "view returns"
             },
             {
-                "name": "create return"
+                "name": "create return",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             },
             {
                 "name": "view convicts"
@@ -293,7 +295,8 @@
                 "name": "view returns"
             },
             {
-                "name": "create return"
+                "name": "create return",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             },
             {
                 "name": "view convicts"
@@ -343,7 +346,8 @@
                 "name": "view returns"
             },
             {
-                "name": "create return"
+                "name": "create return",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             },
             {
                 "name": "view convicts"
@@ -358,6 +362,26 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Custodial",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "create inmate"
+            },
+            {
+                "name": "view inmates"
             }
         ]
     },
@@ -376,7 +400,44 @@
                 "name": "view stats"
             },
             {
-                "name": "view history"
+                "name": "view history",
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\AttorneyGeneral",
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision",
+                    "App\\Models\\Profiles\\Custodial",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\AttorneyGeneral",
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\ChiefRegistrar",
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision",
+                    "App\\Models\\Profiles\\Custodial",
+                    "App\\Models\\Profiles\\NonCustodial"
+                ]
+            },
+            {
+                "name": "manage users"
+            },
+            {
+                "name": "manage roles"
+            },
+            {
+                "name": "manage permissions"
             }
         ]
     },

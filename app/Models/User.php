@@ -64,6 +64,11 @@ class User extends Authenticatable
         return $this->hasMany(Report::class, 'recipient_id');
     }
 
+    public function returns()
+    {
+        return $this->hasMany(Returns::class, 'recipient_id');
+    }
+
     public function scopeOthers($query)
     {
         return $query->where('id', '!=', Auth::id());

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('returns', function (Blueprint $table) {
             $table->id();
+            $table->integer('recipient_id');
             $table->morphs('returnable');
             $table->string('title');
             $table->integer('return_type_id');
