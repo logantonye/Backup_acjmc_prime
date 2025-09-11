@@ -45,12 +45,12 @@ class Inmate extends Model
 
     public function status()
     {
-        return $this->belongsTo(InmateStatus::class);
+        return $this->belongsTo(InmateStatus::class, 'inmate_status_id');
     }
 
     public function category()
     {
-        return $this->belongsTo(InmateCategory::class);
+        return $this->belongsTo(InmateCategory::class, 'inmate_category_id');
     }
 
     public function inmateable()

@@ -63,7 +63,72 @@
                 </div>
             </div>
             <ul class="">
-                <div class="px-4 py-8 text-center text-gray-500">No inmates found</div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 text-sm">
+                        <thead class="">
+                            <tr>
+                                {{-- <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N
+                                </th> --}}
+                                {{-- <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th> --}}
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Full Name
+                                </th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Gender
+                                </th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of
+                                    Admission</th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Offence(s)
+                                </th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of
+                                    Release</th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Category
+                                </th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status
+                                </th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 bg-white">
+                            @forelse ($this->inmates as $inmate)
+                                <tr class="transition-colors hover:bg-gray-50">
+                                    {{-- <td class="whitespace-nowrap px-4 py-3 text-gray-700">1</td> --}}
+                                    {{-- <td class="whitespace-nowrap px-4 py-3">
+                                        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                           wire:navigate
+                                           href="{{ route('inmates.detail', ['id' => $inmate->id]) }}">
+                                            <img src="https://api.riversstateacjmc.org/uploads/inmates/68b449ceb7289_1756645838_feca744e9be25c997a361c29ac8d0af3.jpg"
+                                                 class="h-full w-full rounded-full object-cover object-top">
+                                        </a>
+                                    </td> --}}
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->gender }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $inmate->admitted_at?->format('F jS, Y') }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ substr(collect($inmate->offences)->pluck('name')->implode(' ,'), 0, 30) }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $inmate->released_at?->format('F jS, Y') }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->category->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->status->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        <x-dropdown>
+                                            <x-slot name="trigger">
+                                                <x-icon name="ellipsis-vertical"
+                                                        size="10" />
+                                            </x-slot>
+                                            <x-dropdown.item wire:navigate
+                                                             href="{{ route('inmates.detail', ['id' => $inmate->id]) }}"
+                                                             icon="eye"
+                                                             label="View" />
+                                        </x-dropdown>
+                                    </td>
+                                </tr>
+                            @empty
+                                <div class="px-4 py-8 text-center text-gray-500">No inmates found</div>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </ul>
         </div>
     </div>
