@@ -1,6 +1,6 @@
 <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="flex flex-col gap-6">
-        <div class="h-max bg-white shadow md:col-span-2">
+        <div class="relative h-max bg-white shadow md:col-span-2">
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex items-center justify-between">
                     <h3>All Inmates</h3>
@@ -22,11 +22,22 @@
                 </div>
                 <div class="mt-4 flex justify-between">
                     <div class="flex gap-4">
-                        <div class="relative w-full md:w-max"><input type="text"
+                        <div class="relative w-full md:w-max">
+                            <input type="text"
+                                   wire:model.live="search"
                                    class="w-full rounded border-2 p-2 pr-10 md:w-80"
-                                   placeholder="Search by name or case number..."
-                                   value="">
-                            <div class="absolute right-0 top-0 flex h-full items-center pr-3"><svg
+                                   wire:loading.class="border-blue-300"
+                                   wire:target="search"
+                                   placeholder="Search by name, custody number, or charge number...">
+                            <div class="absolute right-0 top-0 flex h-full items-center pr-3">
+                                <!-- Loading spinner for search -->
+                                <div wire:loading
+                                     wire:target="search"
+                                     class="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent">
+                                </div>
+                                <!-- Search icon -->
+                                <svg wire:loading.remove
+                                     wire:target="search"
                                      xmlns="http://www.w3.org/2000/svg"
                                      fill="none"
                                      viewBox="0 0 24 24"
@@ -39,7 +50,8 @@
                                           stroke-linejoin="round"
                                           d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z">
                                     </path>
-                                </svg></div>
+                                </svg>
+                            </div>
                         </div>
                     </div>
                     @if (auth()->user()->can('create inmate'))
@@ -61,6 +73,87 @@
                         </button>
                     @endif
                 </div>
+
+                <!-- Results Counter -->
+                @if ($this->inmates->total() > 0)
+                    <div class="border-t border-gray-200 px-4 py-2">
+                        <p class="text-sm text-gray-600">
+                            Showing {{ $this->inmates->firstItem() }} to {{ $this->inmates->lastItem() }}
+                            of {{ $this->inmates->total() }} inmates
+                        </p>
+                    </div>
+                @endif
+
+                <!-- Filters -->
+                <div class="border-t border-gray-200 px-4 py-3">
+                    <div class="flex flex-wrap gap-3">
+                        <!-- Status Filter -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">Status:</label>
+                            <select wire:model.live="statusFilter"
+                                    class="rounded border-2 px-3 py-1 text-sm"
+                                    wire:loading.class="border-blue-300"
+                                    wire:target="statusFilter">
+                                <option value="all">All Statuses</option>
+                                @foreach ($this->statuses as $status)
+                                    <option value="{{ $status->id }}">{{ $status->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">Category:</label>
+                            <select wire:model.live="categoryFilter"
+                                    class="rounded border-2 px-3 py-1 text-sm"
+                                    wire:loading.class="border-blue-300"
+                                    wire:target="categoryFilter">
+                                <option value="all">All Categories</option>
+                                @foreach ($this->categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Gender Filter -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">Gender:</label>
+                            <select wire:model.live="genderFilter"
+                                    class="rounded border-2 px-3 py-1 text-sm"
+                                    wire:loading.class="border-blue-300"
+                                    wire:target="genderFilter">
+                                <option value="all">All Genders</option>
+                                @foreach ($this->genders as $gender)
+                                    <option value="{{ $gender }}">{{ ucfirst($gender) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Date Filter -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">Period:</label>
+                            <select wire:model.live="dateFilter"
+                                    class="rounded border-2 px-3 py-1 text-sm"
+                                    wire:loading.class="border-blue-300"
+                                    wire:target="dateFilter">
+                                <option value="all">All Time</option>
+                                <option value="this_week">This Week</option>
+                                <option value="this_month">This Month</option>
+                                <option value="this_year">This Year</option>
+                                <option value="released">Released</option>
+                                <option value="not_released">Still Incarcerated</option>
+                            </select>
+                        </div>
+
+                        <!-- Clear Filters -->
+                        @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                            <button wire:click="$set('search', ''); $set('statusFilter', 'all'); $set('categoryFilter', 'all'); $set('genderFilter', 'all'); $set('dateFilter', 'all')"
+                                    class="rounded bg-gray-100 px-3 py-1 text-sm text-gray-600 hover:bg-gray-200">
+                                Clear All Filters
+                            </button>
+                        @endif
+                    </div>
+                </div>
             </div>
             <ul class="">
                 <div class="overflow-x-auto">
@@ -76,7 +169,8 @@
                                 </th>
                                 <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of
                                     Admission</th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Offence(s)
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                                    Offence(s)
                                 </th>
                                 <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of
                                     Release</th>
@@ -87,29 +181,58 @@
                                 <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100 bg-white">
+                        <tbody class="divide-y divide-gray-100 bg-white"
+                               wire:loading.class="opacity-50"
+                               wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter">
                             @forelse ($this->inmates as $inmate)
                                 <tr class="transition-colors hover:bg-gray-50">
-                                    {{-- <td class="whitespace-nowrap px-4 py-3 text-gray-700">1</td> --}}
-                                    {{-- <td class="whitespace-nowrap px-4 py-3">
-                                        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
-                                           wire:navigate
-                                           href="{{ route('inmates.detail', ['id' => $inmate->id]) }}">
-                                            <img src="https://api.riversstateacjmc.org/uploads/inmates/68b449ceb7289_1756645838_feca744e9be25c997a361c29ac8d0af3.jpg"
-                                                 class="h-full w-full rounded-full object-cover object-top">
-                                        </a>
-                                    </td> --}}
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->gender }}</td>
                                     <td class="whitespace-nowrap px-4 py-3">
-                                        {{ $inmate->admitted_at?->format('F jS, Y') }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        {{ substr(collect($inmate->offences)->pluck('name')->implode(' ,'), 0, 30) }}
+                                        <div class="font-medium">{{ $inmate->name }}</div>
+                                        <div class="text-xs text-gray-500">{{ $inmate->custody_number }}</div>
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ ucfirst($inmate->gender ?? 'N/A') }}
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-3">
-                                        {{ $inmate->released_at?->format('F jS, Y') }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->category->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $inmate->status->name }}</td>
+                                        {{ $inmate->admitted_at?->format('M j, Y') ?? 'N/A' }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        @if ($inmate->offences->count() > 0)
+                                            <div class="max-w-xs truncate"
+                                                 title="{{ $inmate->offences->pluck('name')->implode(', ') }}">
+                                                {{ substr($inmate->offences->pluck('name')->implode(', '), 0, 30) }}
+                                                @if (strlen($inmate->offences->pluck('name')->implode(', ')) > 30)
+                                                    ...
+                                                @endif
+                                            </div>
+                                        @else
+                                            <span class="text-gray-500">No offences</span>
+                                        @endif
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        @if ($inmate->released_at)
+                                            <span
+                                                  class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
+                                                {{ $inmate->released_at->format('M j, Y') }}
+                                            </span>
+                                        @else
+                                            <span
+                                                  class="inline-flex rounded-full bg-orange-100 px-2 py-1 text-xs font-medium text-orange-800">
+                                                Still Incarcerated
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        <span
+                                              class="inline-flex rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">
+                                            {{ $inmate->category->name }}
+                                        </span>
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        <span
+                                              class="inline-flex rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800">
+                                            {{ $inmate->status->name }}
+                                        </span>
+                                    </td>
                                     <td class="whitespace-nowrap px-4 py-3">
                                         <x-dropdown>
                                             <x-slot name="trigger">
@@ -119,17 +242,43 @@
                                             <x-dropdown.item wire:navigate
                                                              href="{{ route('inmates.detail', ['id' => $inmate->id]) }}"
                                                              icon="eye"
-                                                             label="View" />
+                                                             label="View Details" />
                                         </x-dropdown>
                                     </td>
                                 </tr>
                             @empty
-                                <div class="px-4 py-8 text-center text-gray-500">No inmates found</div>
+                                <tr>
+                                    <td colspan="8"
+                                        class="px-4 py-8 text-center text-gray-500">
+                                        @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                                            No inmates found matching your filters.
+                                        @else
+                                            No inmates found.
+                                        @endif
+                                    </td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
             </ul>
+
+            <!-- Pagination -->
+            @if ($this->inmates->hasPages())
+                <div class="border-t border-gray-200 px-4 py-3">
+                    {{ $this->inmates->links() }}
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div wire:loading
+         wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter"
+         class="absolute inset-x-0 top-0 z-10 flex items-center justify-center bg-blue-50 bg-opacity-90 py-2">
+        <div class="flex items-center space-x-2 rounded-md bg-white px-3 py-2 shadow-sm">
+            <div class="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent"></div>
+            <span class="text-sm font-medium text-blue-600">Filtering inmates...</span>
         </div>
     </div>
 </div>
