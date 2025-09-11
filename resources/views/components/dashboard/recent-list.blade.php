@@ -11,7 +11,7 @@
                     class="h-4" />
         </div>
     </div>
-    <div class="p-4">
+    <div class="px-4">
         @if ($items->count() > 0)
             <ul class="divide-y divide-gray-300">
                 @foreach ($items as $item)
@@ -25,6 +25,8 @@
                         <x-dashboard.return-item :return="$item" />
                     @elseif ($type === 'inmates')
                         <x-dashboard.inmate-item :inmate="$item" />
+                    @elseif ($type === 'non_custodial_convicts')
+                        <x-dashboard.non-custodial-convict-item :convict="$item" />
                     @endif
                 @endforeach
             </ul>

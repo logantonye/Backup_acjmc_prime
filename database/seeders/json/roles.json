@@ -406,10 +406,10 @@
                 ]
             },
             {
-                "name": "create convict"
+                "name": "create non custodial convict"
             },
             {
-                "name": "view convicts"
+                "name": "view non custodial convicts"
             }
         ]
     },

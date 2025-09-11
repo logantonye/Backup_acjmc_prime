@@ -1,35 +1,6 @@
 import "./bootstrap";
 
 document.addEventListener("alpine:init", () => {
-    Alpine.data("notification", () => ({
-        notifications: [],
-        displayDuration: 3000,
-
-        addNotification({
-            variant = "info",
-            sender = null,
-            title = null,
-            message = null,
-        }) {
-            const id = Date.now();
-            const notification = { id, variant, sender, title, message };
-
-            // Keep only the most recent 20 notifications
-            if (this.notifications.length >= 20) {
-                this.notifications.splice(0, this.notifications.length - 19);
-            }
-            // Add the new notification to the notifications stack
-            this.notifications.push(notification);
-        },
-        removeNotification(id) {
-            setTimeout(() => {
-                this.notifications = this.notifications.filter(
-                    (notification) => notification.id !== id
-                );
-            }, 400);
-        },
-    }));
-
     Alpine.data("partyForm", (statesData) => ({
         levelStep: 1,
         statesData: statesData,
@@ -44,6 +15,24 @@ document.addEventListener("alpine:init", () => {
                     ?.lgas || [];
             this.$wire.set("state", this.selectedState);
             this.$wire.set("lga", "");
+        },
+    }));
+
+    Alpine.data("convictForm", (statesData) => ({
+        convictStep: 1,
+        statesData: statesData,
+        selectedSuretyState: "",
+        suretyLgas: [],
+        states() {
+            return this.statesData.map((state) => state.state);
+        },
+        updateSuretyLgas() {
+            this.suretyLgas =
+                this.statesData.find(
+                    (s) => s.state === this.selectedSuretyState
+                )?.lgas || [];
+            this.$wire.set("surety_state", this.selectedSuretyState);
+            this.$wire.set("surety_lga", "");
         },
     }));
 
@@ -166,16 +155,21 @@ document.addEventListener("alpine:init", () => {
 
             for (let i = 0; i < newFiles.length; i++) {
                 const file = newFiles[i];
-                
+
                 try {
                     // Create FormData for upload
                     const formData = new FormData();
-                    formData.append('file', file);
-                    formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
+                    formData.append("file", file);
+                    formData.append(
+                        "_token",
+                        document
+                            .querySelector('meta[name="csrf-token"]')
+                            .getAttribute("content")
+                    );
 
                     // Upload file
                     const response = await fetch(uploadRoute, {
-                        method: 'POST',
+                        method: "POST",
                         body: formData,
                     });
 
@@ -188,24 +182,26 @@ document.addEventListener("alpine:init", () => {
                             path: result.path,
                             name: result.original_name,
                             size: result.size,
-                            mime_type: result.mime_type
+                            mime_type: result.mime_type,
                         });
                     } else {
-                        console.error('Upload failed:', result.error);
-                        alert('Upload failed: ' + result.error);
+                        console.error("Upload failed:", result.error);
+                        alert("Upload failed: " + result.error);
                     }
                 } catch (error) {
-                    console.error('Upload error:', error);
-                    alert('Upload failed: ' + error.message);
+                    console.error("Upload error:", error);
+                    alert("Upload failed: " + error.message);
                 }
 
                 // Update progress
-                this.uploadProgress = Math.round(((i + 1) / newFiles.length) * 100);
+                this.uploadProgress = Math.round(
+                    ((i + 1) / newFiles.length) * 100
+                );
             }
 
             // Update Livewire model with file URLs/paths
             this.$wire.set(wireModel, this.files);
-            
+
             // Clear input and reset state
             e.target.value = null;
             this.uploading = false;
@@ -214,29 +210,31 @@ document.addEventListener("alpine:init", () => {
 
         async removeFile(index) {
             const file = this.files[index];
-            
+
             try {
                 // Delete file from server
                 await fetch(deleteRoute, {
-                    method: 'DELETE',
+                    method: "DELETE",
                     headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": document
+                            .querySelector('meta[name="csrf-token"]')
+                            .getAttribute("content"),
                     },
                     body: JSON.stringify({
-                        path: file.path
-                    })
+                        path: file.path,
+                    }),
                 });
             } catch (error) {
-                console.error('Delete error:', error);
+                console.error("Delete error:", error);
             }
 
             // Remove from array
             this.files.splice(index, 1);
-            
+
             // Update Livewire model
             this.$wire.set(wireModel, this.files);
-            
+
             if (this.files.length === 0) {
                 this.$refs.fileInput.value = null;
             }
@@ -247,26 +245,28 @@ document.addEventListener("alpine:init", () => {
             for (const file of this.files) {
                 try {
                     await fetch(deleteRoute, {
-                        method: 'DELETE',
+                        method: "DELETE",
                         headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document
+                                .querySelector('meta[name="csrf-token"]')
+                                .getAttribute("content"),
                         },
                         body: JSON.stringify({
-                            path: file.path
-                        })
+                            path: file.path,
+                        }),
                     });
                 } catch (error) {
-                    console.error('Delete error:', error);
+                    console.error("Delete error:", error);
                 }
             }
 
             // Clear arrays
             this.files = [];
-            
+
             // Update Livewire model
             this.$wire.set(wireModel, this.files);
             this.$refs.fileInput.value = null;
-        }
+        },
     }));
 });

@@ -21,7 +21,6 @@
     </head>
 
     <body>
-        <x-layouts.notifications />
         <div class="grid bg-white lg:grid-cols-5">
             <x-layouts.app.sidebar :title="$title ?? ''">
                 {{ $slot }}

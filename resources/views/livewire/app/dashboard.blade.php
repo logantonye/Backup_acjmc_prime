@@ -153,6 +153,26 @@
                                            color="red"
                                            :route="route('inmates')" />
                 @endif
+
+                @if (auth()->user()->can('view non custodial convicts'))
+                    <x-dashboard.stat-card title=" Non Custodial Remand Applications"
+                                           :value="$statsData['non_custodial_convicts_remand_applications']"
+                                           icon="users"
+                                           color="blue"
+                                           :route="route('non-custodial-convicts')" />
+
+                    <x-dashboard.stat-card title=" Non Custodial Convicts Awaiting Trial"
+                                           :value="$statsData['non_custodial_convicts_awaiting_trial']"
+                                           icon="exclamation-circle"
+                                           color="green"
+                                           :route="route('non-custodial-convicts')" />
+
+                    <x-dashboard.stat-card title=" Non Custodial Convicts Convicted"
+                                           :value="$statsData['non_custodial_convicts_convicted']"
+                                           icon="archive-box"
+                                           color="red"
+                                           :route="route('non-custodial-convicts')" />
+                @endif
             </div>
         @endif
 
@@ -198,6 +218,14 @@
                                          type="inmates"
                                          emptyMessage="No recent inmates"
                                          route="{{ route('inmates') }}" />
+            @endif
+
+            @if (auth()->user()->can('view non custodial convicts'))
+                <x-dashboard.recent-list title="Recent Convicts"
+                                         :items="$this->non_custodial_convicts"
+                                         type="non_custodial_convicts"
+                                         emptyMessage="No recent Convicts"
+                                         route="{{ route('non-custodial-convicts') }}" />
             @endif
         </div>
     </div>

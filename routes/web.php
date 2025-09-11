@@ -29,6 +29,8 @@ use App\Livewire\App\Inmates;
 use App\Livewire\App\Inmates\Detail as InmatesDetail;
 use App\Livewire\App\LegalAdvice;
 use App\Livewire\App\Messages;
+use App\Livewire\App\NonCustodialConvicts;
+use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
 use App\Livewire\App\Parties;
 use App\Livewire\App\Parties\Detail as PartiesDetail;
 use App\Livewire\App\Profile;
@@ -82,6 +84,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('inmates', Inmates::class)->name('inmates');
     Route::get('legal-advice', LegalAdvice::class)->name('legal-advice');
     Route::get('case-files', CaseFiles::class)->name('case-files');
+    Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
     Route::prefix('divisions')->group(function () {
         Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');
     });
@@ -124,6 +127,9 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('returns')->group(function () {
         Route::get('detail/{id}', ReturnsDetail::class)->name('returns.detail');
+    });
+    Route::prefix('non-custodial-convicts')->group(function () {
+        Route::get('detail/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
     });
 
     // File upload routes

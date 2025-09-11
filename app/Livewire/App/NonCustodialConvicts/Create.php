@@ -1,0 +1,229 @@
+<?php
+
+namespace App\Livewire\App\NonCustodialConvicts;
+
+use App\Models\User;
+use Livewire\Component;
+use Illuminate\Support\Str;
+use App\Models\InmateCategory;
+use Livewire\Attributes\Computed;
+use Illuminate\Support\Facades\Auth;
+use App\Concerns\WithTempUploadedFiles;
+use App\Models\NonCustodialConvictStatus;
+
+class Create extends Component
+{
+    use WithTempUploadedFiles;
+
+    public $custody_number;
+
+    public $name;
+
+    public $date_of_admission;
+
+    public $gender;
+
+    public $marital_status;
+
+    public $contact_address;
+
+    public $permanent_address;
+
+    public $residential_lga;
+
+    public $phone_email;
+
+    public $image;
+
+    public $next_of_kin_name;
+
+    public $next_of_kin_address;
+
+    public $next_of_kin_phone_email;
+
+    public $next_of_kin_relationship;
+
+    public $court_name;
+
+    public $charge_number;
+
+    public $judge_magistrate_name;
+
+    public $judicial_division;
+
+    public $section_of_law;
+
+    public $category;
+
+    public $status;
+
+    public $sentence;
+
+    public $remark;
+
+    public $date_of_release;
+
+    public $prosecuting_agency;
+
+    public $offences;
+
+    public $surety_name;
+
+    public $surety_gender;
+
+    public $surety_state;
+
+    public $surety_lga;
+
+    public $surety_nationality;
+
+    public $surety_dob;
+
+    public $surety_occupation;
+
+    public $surety_date_of_bail;
+
+    public $surety_address;
+
+    public $surety_image;
+
+    public function mount()
+    {
+        $this->authorize('create non custodial convict');
+    }
+
+    public function create()
+    {
+        $this->validate();
+        $convict = Auth::user()->profile->convicts()->create([
+            'convict_status_id' => $this->status,
+            'convict_category_id' => $this->category,
+            'custody_number' => $this->custody_number,
+            'name' => $this->name,
+            'admitted_at' => $this->date_of_admission,
+            'gender' => $this->gender,
+            'marital_status' => $this->marital_status,
+            'contact_address' => $this->contact_address,
+            'residential_address' => $this->permanent_address,
+            'residential_lga' => $this->residential_lga,
+            'phone_email' => $this->phone_email,
+            'kin_name' => $this->next_of_kin_name,
+            'kin_address' => $this->next_of_kin_address,
+            'kin_phone_email' => $this->next_of_kin_phone_email,
+            'kin_relationship' => $this->next_of_kin_relationship,
+            'court_id' => $this->court_name,
+            'charge_number' => $this->charge_number,
+            'judge_magistrate' => $this->judge_magistrate_name,
+            'section_of_law' => $this->section_of_law,
+            'sentence' => $this->sentence,
+            'released_at' => $this->date_of_release,
+            'prosecuting_agency' => $this->prosecuting_agency,
+            'remark' => $this->remark,
+            'judicial_division' => $this->judicial_division,
+        ]);
+        if ($this->offences) {
+            $convict->offences()->attach($this->offences);
+        }
+        if ($this->image) {
+            $convict->image()->create([
+                'path' => $this->temporaryUploadedFile($this->image, true)
+            ]);
+        }
+        if ($this->surety_name) {
+            $surety = $convict->surety()->create([
+                'name' => $this->surety_name,
+                'gender' => $this->surety_gender,
+                'nationality' => $this->surety_nationality,
+                'state' => $this->surety_state,
+                'lga' => $this->surety_lga,
+                'dob' => $this->surety_dob,
+                'occupation' => $this->surety_occupation,
+                'bailed_at' => $this->surety_date_of_bail,
+                'address' => $this->surety_address,
+            ]);
+            if ($this->surety_image) {
+                $surety->image()->create([
+                    'path' => $this->temporaryUploadedFile($this->surety_image, true)
+                ]);
+            }
+        }
+        $this->reset();
+        $this->dispatch('non-custodial-convict-created');
+        sweetalert()->success('Convict created successfully');
+        $this->redirect(route('non-custodial-convicts.detail', ['id' => $convict->id]));
+    }
+
+    #[Computed()]
+    public function states()
+    {
+        return json_decode(file_get_contents(database_path('seeders/json/states.json')), associative: true);
+    }
+
+    #[Computed()]
+    public function statuses()
+    {
+        return NonCustodialConvictStatus::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function categories()
+    {
+        return InmateCategory::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function courts()
+    {
+        return User::query()->where('profileable_type', 'like', "%court%")
+            ->get()->map(fn($user) => [
+                'id' => $user->id,
+                'name' => $user->profile->fullName(),
+                'description' => Str::of($user->profileable_type)->explode("\\")->last(),
+            ])->toArray();
+    }
+
+    public function render()
+    {
+        return view('livewire.app.non-custodial-convicts.create');
+    }
+
+    protected function rules()
+    {
+        return [
+            'custody_number' => 'required',
+            'name' => 'required',
+            'date_of_admission' => 'required|date',
+            'gender' => 'required',
+            'marital_status' => 'required',
+            'contact_address' => 'required',
+            'permanent_address' => 'required',
+            'residential_lga' => 'required',
+            'phone_email' => 'nullable',
+            'image' => 'nullable',
+            'next_of_kin_name' => 'nullable',
+            'next_of_kin_address' => 'nullable',
+            'next_of_kin_phone_email' => 'nullable',
+            'next_of_kin_relationship' => 'nullable',
+            'court_name' => 'required',
+            'charge_number' => 'required',
+            'judge_magistrate_name' => 'required',
+            'judicial_division' => 'required',
+            'section_of_law' => 'required',
+            'category' => 'required',
+            'status' => 'required',
+            'sentence' => 'required',
+            'remark' => 'nullable',
+            'date_of_release' => 'nullable|date',
+            'prosecuting_agency' => 'nullable',
+            'surety_name' => 'nullable|string',
+            'surety_gender' => 'nullable|string|required_with:surety_name',
+            // 'surety_state' => 'nullable|string|required_with:surety_name',
+            // 'surety_lga' => 'nullable|string|required_with:surety_name',
+            'surety_nationality' => 'nullable|string|required_with:surety_name',
+            'surety_dob' => 'nullable|date|required_with:surety_name',
+            'surety_occupation' => 'nullable|string|required_with:surety_name',
+            'surety_date_of_bail' => 'nullable|date|required_with:surety_name',
+            'surety_address' => 'nullable|string|required_with:surety_name',
+        ];
+    }
+}

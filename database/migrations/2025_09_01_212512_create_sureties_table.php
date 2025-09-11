@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sureties', function (Blueprint $table) {
             $table->id();
-            $table->integer('suspect_id');
+            $table->morphs('suretyable');
             $table->string('name');
             $table->string('gender')->nullable();
             $table->string('nationality')->nullable();

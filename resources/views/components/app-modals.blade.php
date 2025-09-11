@@ -8,6 +8,7 @@
     returns: false,
     caseSelect: false,
     inmate: false,
+    nonCustodialConvict: false,
     caseSelectBroughtover: false,
     caseSelectCurrentquarter: false
 }"
@@ -20,6 +21,7 @@
      x-on:show-create-return.window="returns = true"
      x-on:show-select-case.window="caseSelect = true"
      x-on:show-create-inmate.window="inmate = true"
+     x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
      x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true">
     @if (auth()->user()->can('create suspect'))
@@ -129,6 +131,22 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.convicts.create />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('create non custodial convict'))
+        <div x-cloak
+             x-show="nonCustodialConvict"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="nonCustodialConvict"
+             x-on:keydown.esc.window="nonCustodialConvict = false"
+             x-on:click.self="nonCustodialConvict = false"
+             x-on:non-custodial-convict-created.window="nonCustodialConvict = false"
+             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-convicts.create />
         </div>
     @endif
 

@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
 use App\Models\Convict;
+use App\Models\NonCustodialConvict;
 
 class NonCustodial extends Model
 {
@@ -36,7 +37,7 @@ class NonCustodial extends Model
 
     public function convicts()
     {
-        return $this->morphMany(Convict::class, 'convictable');
+        return $this->morphMany(NonCustodialConvict::class, 'convictable');
     }
 
 

@@ -37,11 +37,11 @@
                 <div class="col-span-2 flex flex-col gap-2">
                     <h5 class="text-zinc-500">Offences</h5>
                     <div class="flex flex-wrap gap-2">
-                        <div class="flex flex-col items-center rounded-full bg-gray-100 px-3 py-1 text-sm">
-                            @foreach ($inmate->offences as $offence)
+                        @foreach ($inmate->offences as $offence)
+                            <div class="flex flex-col items-center rounded-full bg-gray-100 px-3 py-1 text-sm">
                                 <span class="mr-2">{{ $offence->name }}</span>
-                            @endforeach
-                        </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-span-2 flex flex-col gap-2">

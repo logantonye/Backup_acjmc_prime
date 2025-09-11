@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Surety extends Model
 {
     protected $fillable = [
-        'suspect_id',
+        'suretyable_id',
+        'suretyable_type',
         'name',
         'gender',
         'nationality',
@@ -27,9 +28,9 @@ class Surety extends Model
         ];
     }
 
-    public function suspect()
+    public function suretyable()
     {
-        return $this->belongsTo(Suspect::class);
+        return $this->morphTo();
     }
 
     public function image()

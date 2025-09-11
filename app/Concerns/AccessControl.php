@@ -8,6 +8,7 @@ use App\Models\Convict;
 use App\Models\CourtCase;
 use App\Models\History;
 use App\Models\Inmate;
+use App\Models\NonCustodialConvict;
 use App\Models\Party;
 use App\Models\Report;
 use App\Models\Returns;
@@ -42,6 +43,19 @@ trait AccessControl
     private ?array $accessInmatesQueryModels = null;
 
     private ?array $accessReturnsQueryModels = null;
+
+    private ?array $accessNonCustodialConvictsQueryModels = null;
+
+    public function getNonCustodialConvictsQuery()
+    {
+        if (is_null($this->accessNonCustodialConvictsQueryModels)) {
+            $this->accessNonCustodialConvictsQueryModels = $this->getAccessControlModels('view non custodial convicts');
+        }
+        if (empty($this->accessNonCustodialConvictsQueryModels)) {
+            return Auth::user()->profile->convicts();
+        }
+        return NonCustodialConvict::query()->whereIn('convictable', $this->accessNonCustodialConvictsQueryModels);
+    }
 
     public function getReturnsQuery()
     {

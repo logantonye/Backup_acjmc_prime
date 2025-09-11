@@ -13,6 +13,7 @@ use App\Models\DetentionCenter;
 use App\Models\HistoryCategory;
 use App\Models\InmateCategory;
 use App\Models\InmateStatus;
+use App\Models\NonCustodialConvictStatus;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
@@ -290,6 +291,22 @@ class DatabaseSeeder extends Seeder
             );
             $this->command->newLine();
         }
+        if (NonCustodialConvictStatus::count() === 0) {
+            $this->command->info('🌱 Seeding non custodial convicts statuses....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Converted Sentence',
+                    'Sentence Term Completed',
+                    'Still Serving',
+                    'Absconded',
+                ],
+                callback: function (string $status) {
+                    $status = new NonCustodialConvictStatus(['name' => $status]);
+                    $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
         if (ReturnType::count() === 0) {
             $this->command->info('🌱 Seeding return types....');
             $this->command->withProgressBar(
@@ -343,7 +360,7 @@ class DatabaseSeeder extends Seeder
             $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
             $this->command->newLine(1);
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
-            $this->command->info('🌱 Seeding police ...');
+            $this->command->info('🌱 Seeding police and tactical divisions...');
             $this->command->withProgressBar(
                 totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {

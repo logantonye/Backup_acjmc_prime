@@ -63,6 +63,12 @@ class Dashboard extends Component
         if (Auth::user()->can('view convicts')) {
             $this->statsData['total_convicts'] = $this->getConvictsQuery()->count();
         }
+
+        if (Auth::user()->can('view non custodial convicts')) {
+            $this->statsData['non_custodial_convicts_convicted'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::CONVICTED->value)->count();
+            $this->statsData['non_custodial_convicts_awaiting_trial'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::AWAITING_TRIAL->value)->count();
+            $this->statsData['non_custodial_convicts_remand_applications'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::REMAND_APPLICATION->value)->count();
+        }
     }
 
     #[Computed]
@@ -105,6 +111,15 @@ class Dashboard extends Component
     public function returns()
     {
         return $this->getReturnsQuery()->with(['type'])
+            ->latest()
+            ->limit(5)
+            ->get();
+    }
+
+    #[Computed()]
+    public function non_custodial_convicts()
+    {
+        return $this->getNonCustodialConvictsQuery()->with(['status'])
             ->latest()
             ->limit(5)
             ->get();
