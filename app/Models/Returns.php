@@ -13,6 +13,7 @@ class Returns extends Model
         'returnable_id',
         'returnable_type',
         'title',
+        'status',
         'recipient_id',
         'return_type_id',
         'started_at',

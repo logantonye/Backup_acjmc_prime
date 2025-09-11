@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('cases_forwarded');
             $table->integer('cases_disposed');
             $table->integer('bail_applications');
+            $table->enum('status', ['pending', 'viewed', 'acknowledged'])->default('pending');
             $table->timestamps();
         });
     }

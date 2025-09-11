@@ -125,6 +125,26 @@
                                            color="red"
                                            :route="route('cases.court')" />
                 @endif
+
+                @if (auth()->user()->can('view inmates'))
+                    <x-dashboard.stat-card title="Remand Applications"
+                                           :value="$statsData['inmates_remand_applications']"
+                                           icon="users"
+                                           color="blue"
+                                           :route="route('inmates')" />
+
+                    <x-dashboard.stat-card title="Inmates Awaiting Trial"
+                                           :value="$statsData['inmates_awaiting_trial']"
+                                           icon="exclamation-circle"
+                                           color="green"
+                                           :route="route('inmates')" />
+
+                    <x-dashboard.stat-card title="Inmates Convicted"
+                                           :value="$statsData['inmates_convicted']"
+                                           icon="archive-box"
+                                           color="red"
+                                           :route="route('inmates')" />
+                @endif
             </div>
         @endif
 
@@ -162,6 +182,14 @@
                                          type="suspects"
                                          emptyMessage="No recent suspects"
                                          route="{{ route('suspects') }}" />
+            @endif
+
+            @if (auth()->user()->can('view inmates'))
+                <x-dashboard.recent-list title="Recent Inmates"
+                                         :items="$this->inmates"
+                                         type="inmates"
+                                         emptyMessage="No recent inmates"
+                                         route="{{ route('inmates') }}" />
             @endif
         </div>
     </div>

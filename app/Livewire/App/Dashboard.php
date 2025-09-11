@@ -6,6 +6,7 @@ use App\CaseCategory;
 use App\ComplaintStatus;
 use App\Concerns\AccessControl;
 use App\CourtCaseCategory;
+use App\InmateCategory;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -52,6 +53,12 @@ class Dashboard extends Component
             $this->statsData['appeals'] = $this->getCourtCasesQuery()->where('court_case_category_id', CourtCaseCategory::APPEAL->value)->count();
             $this->statsData['bail_applications'] = $this->getCourtCasesQuery()->where('court_case_category_id', CourtCaseCategory::BAIL_APPLICATION->value)->count();
         }
+
+        if (auth()->user()->can('view inmates')) {
+            $this->statsData['inmates_convicted'] = $this->getInmatesQuery()->where('inmate_category_id', InmateCategory::CONVICTED->value)->count();
+            $this->statsData['inmates_awaiting_trial'] = $this->getInmatesQuery()->where('inmate_category_id', InmateCategory::AWAITING_TRIAL->value)->count();
+            $this->statsData['inmates_remand_applications'] = $this->getInmatesQuery()->where('inmate_category_id', InmateCategory::REMAND_APPLICATION->value)->count();
+        }
     }
 
     #[Computed]
@@ -72,6 +79,15 @@ class Dashboard extends Component
             ->get();
     }
 
+    #[Computed()]
+    public function inmates()
+    {
+        return $this->getInmatesQuery()->with(['status'])
+            ->latest()
+            ->limit(10)
+            ->get();
+    }
+
     #[Computed]
     public function complaints()
     {
@@ -84,7 +100,10 @@ class Dashboard extends Component
     #[Computed()]
     public function returns()
     {
-        return collect();
+        return $this->getReturnsQuery()->with(['type'])
+            ->latest()
+            ->limit(10)
+            ->get();
     }
 
     public function render()

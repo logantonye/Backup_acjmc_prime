@@ -10,6 +10,7 @@ use App\Models\History;
 use App\Models\Inmate;
 use App\Models\Party;
 use App\Models\Report;
+use App\Models\Returns;
 use App\Models\Suspect;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -39,6 +40,20 @@ trait AccessControl
     private ?array $accessCourtCasesQueryModels = null;
 
     private ?array $accessInmatesQueryModels = null;
+
+    private ?array $accessReturnsQueryModels = null;
+
+    public function getReturnsQuery()
+    {
+        if (is_null($this->accessReturnsQueryModels)) {
+            $this->accessReturnsQueryModels = $this->getAccessControlModels('view returns');
+        }
+        if (empty($this->accessReturnsQueryModels)) {
+            return Auth::user()->profile->returns();
+        }
+
+        return Returns::query()->whereIn('returnable_type', $this->accessReturnsQueryModels);
+    }
 
     public function getInmatesQuery()
     {
