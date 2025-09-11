@@ -390,6 +390,26 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\NonCustodial",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "create convict"
+            },
+            {
+                "name": "view convicts"
             }
         ]
     },

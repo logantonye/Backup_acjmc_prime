@@ -15,6 +15,14 @@
                                            :route="route('complaints.opened')" />
                 @endif
 
+                @if (auth()->user()->can('view convicts'))
+                    <x-dashboard.stat-card title="Convict(s)"
+                                           :value="$statsData['total_convicts']"
+                                           icon="users"
+                                           color="red"
+                                           :route="route('convicts')" />
+                @endif
+
                 @if (auth()->user()->can('view suspects'))
                     <x-dashboard.stat-card title="Suspect(s)"
                                            :value="$statsData['total_suspects']"

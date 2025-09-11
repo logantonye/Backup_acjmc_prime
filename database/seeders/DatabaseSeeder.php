@@ -24,6 +24,7 @@ use App\Models\Profiles\HighCourt;
 use App\Models\Profiles\HighCourtDivision;
 use App\Models\Profiles\MagistrateCourt;
 use App\Models\Profiles\MagistrateCourtDivision;
+use App\Models\Profiles\NonCustodial;
 use App\Models\Profiles\Police;
 use App\Models\Quarter;
 use App\Models\ReportType;
@@ -494,6 +495,31 @@ class DatabaseSeeder extends Seeder
                         'email' => $user['email'],
                         'profileable_id' => $profile->id,
                         'profileable_type' => Custodial::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding non custodials....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'non-custodial'),
+                callback: function ($user) {
+                    $profile = new NonCustodial([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => NonCustodial::class,
                         'status' => 'active',
                     ]);
                     $model->password = Hash::make('1');

@@ -54,10 +54,14 @@ class Dashboard extends Component
             $this->statsData['bail_applications'] = $this->getCourtCasesQuery()->where('court_case_category_id', CourtCaseCategory::BAIL_APPLICATION->value)->count();
         }
 
-        if (auth()->user()->can('view inmates')) {
+        if (Auth::user()->can('view inmates')) {
             $this->statsData['inmates_convicted'] = $this->getInmatesQuery()->where('inmate_category_id', InmateCategory::CONVICTED->value)->count();
             $this->statsData['inmates_awaiting_trial'] = $this->getInmatesQuery()->where('inmate_category_id', InmateCategory::AWAITING_TRIAL->value)->count();
             $this->statsData['inmates_remand_applications'] = $this->getInmatesQuery()->where('inmate_category_id', InmateCategory::REMAND_APPLICATION->value)->count();
+        }
+
+        if (Auth::user()->can('view convicts')) {
+            $this->statsData['total_convicts'] = $this->getConvictsQuery()->count();
         }
     }
 
@@ -66,7 +70,7 @@ class Dashboard extends Component
     {
         return $this->getReportsQuery()->with(['type'])
             ->latest()
-            ->limit(10)
+            ->limit(5)
             ->get();
     }
 
@@ -75,7 +79,7 @@ class Dashboard extends Component
     {
         return $this->getSuspectsQuery()->with(['status'])
             ->latest()
-            ->limit(10)
+            ->limit(5)
             ->get();
     }
 
@@ -84,7 +88,7 @@ class Dashboard extends Component
     {
         return $this->getInmatesQuery()->with(['status'])
             ->latest()
-            ->limit(10)
+            ->limit(5)
             ->get();
     }
 
@@ -93,7 +97,7 @@ class Dashboard extends Component
     {
         return $this->getComplaintsQuery()->with(['status'])
             ->latest()
-            ->limit(10)
+            ->limit(5)
             ->get();
     }
 
@@ -102,7 +106,7 @@ class Dashboard extends Component
     {
         return $this->getReturnsQuery()->with(['type'])
             ->latest()
-            ->limit(10)
+            ->limit(5)
             ->get();
     }
 
