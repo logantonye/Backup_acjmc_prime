@@ -2,13 +2,15 @@
 
 namespace App\Livewire\App;
 
+use App\Concerns\AccessControl;
 use App\Models\Profiles\Police;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Divisions extends Component
 {
-    use WithPagination;
+    use WithPagination, AccessControl;
 
     public $search = '';
 
@@ -37,20 +39,20 @@ class Divisions extends Component
     #[\Livewire\Attributes\Computed()]
     public function divisions()
     {
-        return Police::query()
-            ->with(['user' => ['roles']])
+        return $this->getDivisionsQuery()
             ->when($this->search, function ($query) {
-                $query->where(function ($q) {
-                    $q->where('fname', 'like', '%'.$this->search.'%')
-                        ->orWhere('lname', 'like', '%'.$this->search.'%');
-                });
+                $query->where('profileable_type', 'like', '%' . $this->search . '%');
             })
             ->when($this->roleFilter, function ($query) {
-                $query->whereHas('user.roles', function ($q) {
-                    $q->where('name', $this->roleFilter);
-                });
+                $query->where('profileable_type', $this->roleFilter);
             })
             ->paginate(10);
+    }
+
+    #[Computed()]
+    public function profiles()
+    {
+        return $this->getAccessControlModels('view divisions');
     }
 
     public function render()

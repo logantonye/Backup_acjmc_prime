@@ -85,8 +85,16 @@
 
     @if (auth()->user()->can('send case files'))
         <x-sidebar.nav-item icon="folder"
-                            label="Send DPP Case Files"
-                            route="case-files" />
+                            label="Sent DPP Case Files"
+                            route="case-files"
+                            routeParams='sent' />
+    @endif
+
+    @if (auth()->user()->can('receive case files'))
+        <x-sidebar.nav-item icon="folder"
+                            label="Received DPP Case Files"
+                            route="case-files"
+                            routeParams='received' />
     @endif
 
     @if (auth()->user()->can('view legal advice'))
@@ -104,6 +112,6 @@
     @if (auth()->user()->can('view divisions'))
         <x-sidebar.nav-item route="divisions"
                             icon="building-office-2"
-                            label="Divisions" />
+                            label="Divisions / Departments" />
     @endif
 </ul>

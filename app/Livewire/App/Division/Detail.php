@@ -2,13 +2,25 @@
 
 namespace App\Livewire\App\Division;
 
+use App\Concerns\AccessControl;
 use Livewire\Component;
 
 class Detail extends Component
 {
-    public function mount()
+    use AccessControl;
+
+    public $division;
+
+    public function mount(int $id)
     {
         $this->authorize('view divisions');
+        $this->division = $this->getDivisionsQuery()
+            ->findOrFail($id);
+        $relationships = [];
+        dd('Hold up bro, Unfinished business here');
+        // foreach ($e as $item) {
+
+        // }
     }
 
     public function render()

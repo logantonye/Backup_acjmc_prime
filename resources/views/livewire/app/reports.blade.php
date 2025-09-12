@@ -1,43 +1,67 @@
-<div x-data="{activeTab: 'sent'}" class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
-    <div class="bg-white shadow h-max w-full">
+<div x-data="{ activeTab: 'sent' }"
+     class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+    <div class="h-max w-full bg-white shadow">
         <div class="border-b-2 p-4">
-            <div class="flex flex-wrap gap-4 items-center justify-between mb-4">
-                <div class="flex gap-4 items-center">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
                     @if (auth()->user()->can('create report'))
-                    <h3 x-on:click="activeTab = 'sent'"
-                        :class="activeTab === 'sent' ? 'text-blue-900' : 'text-gray-300'"
-                        class="cursor-pointer text-xl">Sent Reports</h3>
+                        <h3 x-on:click="activeTab = 'sent'"
+                            :class="activeTab === 'sent' ? 'text-blue-900' : 'text-gray-300'"
+                            class="cursor-pointer text-xl">Sent Reports</h3>
                     @endif
                     @if (auth()->user()->can('view reports'))
-                    <span class="text-gray-400">|</span>
-                    <h3 x-on:click="activeTab = 'received'"
-                        :class="activeTab === 'received' ? 'text-blue-900' : 'text-gray-300'"
-                        class="cursor-pointer text-xl">Received Reports</h3>
+                        @if (auth()->user()->cannot('create report'))
+                            <span x-intersect.once="activeTab = 'received'"></span>
+                        @else
+                            <span class="text-gray-400">|</span>
+                        @endif
+                        <h3 x-on:click="activeTab = 'received'"
+                            :class="activeTab === 'received' ? 'text-blue-900' : 'text-gray-300'"
+                            class="cursor-pointer text-xl">Received Reports</h3>
                     @endif
                 </div>
             </div>
-            <div class="flex gap-4 justify-between">
-                <div class="flex gap-4 items-center">
+            <div class="flex justify-between gap-4">
+                <div class="flex items-center gap-4">
                     <div class="relative w-full md:w-max">
-                        <input type="text" wire:model.live.debounce.300ms="search"
-                            class="md:w-80 w-full border-2 border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:border-blue-900"
-                            placeholder="Search Reports..." value="">
-                        <div class="absolute top-0 right-3 h-full flex items-center">
-                            <div wire:loading wire:target="search" class="animate-spin">
-                                <svg class="h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                        stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                        <input type="text"
+                               wire:model.live.debounce.300ms="search"
+                               class="w-full rounded-lg border-2 border-gray-300 px-4 py-2 pr-10 focus:border-blue-900 focus:outline-none md:w-80"
+                               placeholder="Search Reports..."
+                               value="">
+                        <div class="absolute right-3 top-0 flex h-full items-center">
+                            <div wire:loading
+                                 wire:target="search"
+                                 class="animate-spin">
+                                <svg class="h-5 w-5 text-blue-500"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24">
+                                    <circle class="opacity-25"
+                                            cx="12"
+                                            cy="12"
+                                            r="10"
+                                            stroke="currentColor"
+                                            stroke-width="4"></circle>
+                                    <path class="opacity-75"
+                                          fill="currentColor"
+                                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
                                     </path>
                                 </svg>
                             </div>
-                            <svg wire:loading.remove wire:target="search" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"
-                                data-slot="icon" class="h-5 w-5 text-gray-400">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z">
+                            <svg wire:loading.remove
+                                 wire:target="search"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.5"
+                                 stroke="currentColor"
+                                 aria-hidden="true"
+                                 data-slot="icon"
+                                 class="h-5 w-5 text-gray-400">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z">
                                 </path>
                             </svg>
                         </div>
@@ -53,111 +77,134 @@
                             </svg></button></div> --}}
                 </div>
                 @if (auth()->user()->can('create report'))
-                <button x-data x-on:click="$dispatch('show-create-report')"
-                    class="bg-blue-950 h-max md:h-auto p-2 md:pr-8 md:pl-4 text-white font-semibold flex gap-3 items-center rounded-full">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
-                        </path>
-                    </svg>
-                    <span class="hidden md:block">Create New Report</span>
-                </button>
+                    <button x-data
+                            x-on:click="$dispatch('show-create-report')"
+                            class="flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:h-auto md:pl-4 md:pr-8">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke-width="1.5"
+                             stroke="currentColor"
+                             aria-hidden="true"
+                             data-slot="icon"
+                             class="h-6">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
+                            </path>
+                        </svg>
+                        <span class="hidden md:block">Create New Report</span>
+                    </button>
                 @endif
             </div>
         </div>
-        <div class="overflow-x-auto w-full relative">
+        <div class="relative w-full overflow-x-auto">
             <!-- Loading overlay -->
-            <div wire:loading wire:target="search"
-                class="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-10">
+            <div wire:loading
+                 wire:target="search"
+                 class="absolute inset-0 z-10 flex items-center justify-center bg-white bg-opacity-75">
                 <div class="flex items-center space-x-2">
-                    <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
-                    <span class="text-blue-500 font-medium">Loading...</span>
+                    <div class="h-6 w-6 animate-spin rounded-full border-b-2 border-blue-500"></div>
+                    <span class="font-medium text-blue-500">Loading...</span>
                 </div>
             </div>
 
-            <table x-cloak x-show="activeTab === 'sent'" class="min-w-full divide-y divide-gray-200 text-sm"
-                wire:loading.class="opacity-50" wire:target="search">
+            <table x-cloak
+                   x-show="activeTab === 'sent'"
+                   class="min-w-full divide-y divide-gray-200 text-sm"
+                   wire:loading.class="opacity-50"
+                   wire:target="search">
                 <thead class="">
                     <tr>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap w-12">S/N</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Report Type
+                        <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
                         </th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Description
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Description
                         </th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Status</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Sent To</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Sent To</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
                 @if (auth()->user()->can('create report'))
-                <tbody class="bg-white divide-y divide-gray-100">
-                    @forelse ($this->sentReports as $report)
-                    <x-reports.report-item :report="$report" :received="false" />
-                    @empty
-                    <tr>
-                        <td colspan="8" class="px-4 py-8 text-center text-gray-500">
-                            @if($search)
-                            No sent reports found matching "{{ $search }}"
-                            @else
-                            No sent reports found
-                            @endif
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        @forelse ($this->sentReports as $report)
+                            <x-reports.report-item :report="$report"
+                                                   :received="false" />
+                        @empty
+                            <tr>
+                                <td colspan="8"
+                                    class="px-4 py-8 text-center text-gray-500">
+                                    @if ($search)
+                                        No sent reports found matching "{{ $search }}"
+                                    @else
+                                        No sent reports found
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
                 @endif
             </table>
 
             <!-- Sent Reports Pagination -->
             @if (auth()->user()->can('create report'))
-            <div x-cloak x-show="activeTab === 'sent'" class="px-4 py-3 border-t border-gray-200">
-                {{ $this->sentReports->links() }}
-            </div>
+                <div x-cloak
+                     x-show="activeTab === 'sent'"
+                     class="border-t border-gray-200 px-4 py-3">
+                    {{ $this->sentReports->links() }}
+                </div>
             @endif
 
-            <table x-cloak x-show="activeTab === 'received'" class="min-w-full divide-y divide-gray-200 text-sm"
-                wire:loading.class="opacity-50" wire:target="search">
+            <table x-cloak
+                   x-show="activeTab === 'received'"
+                   class="min-w-full divide-y divide-gray-200 text-sm"
+                   wire:loading.class="opacity-50"
+                   wire:target="search">
                 <thead class="">
                     <tr>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap w-12">S/N</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Report Type
+                        <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
                         </th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Description
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Description
                         </th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Date</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Status</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">Received From</th>
-                        <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap"></th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Received From</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
                 @if (auth()->user()->can('view reports'))
-                <tbody class="bg-white divide-y divide-gray-100">
-                    @forelse ($this->receivedReports as $report)
-                    <x-reports.report-item :report="$report" :received="true" />
-                    @empty
-                    <tr>
-                        <td colspan="8" class="px-4 py-8 text-center text-gray-500">
-                            @if($search)
-                            No received reports found matching "{{ $search }}"
-                            @else
-                            No received reports found
-                            @endif
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        @forelse ($this->receivedReports as $report)
+                            <x-reports.report-item :report="$report"
+                                                   :received="true" />
+                        @empty
+                            <tr>
+                                <td colspan="8"
+                                    class="px-4 py-8 text-center text-gray-500">
+                                    @if ($search)
+                                        No received reports found matching "{{ $search }}"
+                                    @else
+                                        No received reports found
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
                 @endif
             </table>
 
             <!-- Received Reports Pagination -->
             @if (auth()->user()->can('view reports'))
-            <div x-cloak x-show="activeTab === 'received'" class="px-4 py-3 border-t border-gray-200">
-                {{ $this->receivedReports->links() }}
-            </div>
+                <div x-cloak
+                     x-show="activeTab === 'received'"
+                     class="border-t border-gray-200 px-4 py-3">
+                    {{ $this->receivedReports->links() }}
+                </div>
             @endif
         </div>
     </div>

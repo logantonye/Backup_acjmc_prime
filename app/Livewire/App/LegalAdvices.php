@@ -4,7 +4,7 @@ namespace App\Livewire\App;
 
 use Livewire\Component;
 
-class LegalAdvice extends Component
+class LegalAdvices extends Component
 {
     public function mount()
     {
@@ -13,6 +13,6 @@ class LegalAdvice extends Component
 
     public function render()
     {
-        return view('livewire.app.legal-advice');
+        return view('livewire.app.legal-advices');
     }
 }

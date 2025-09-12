@@ -930,7 +930,7 @@
         "username": "state-intelligent-depatment",
         "phone": "0",
         "id_number": "969616",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Police Headquaters, Moscow Road",
         "status": "active"
     },
@@ -941,7 +941,7 @@
         "username": "anti-cultism",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "SARS Road, Rukpokwu",
         "status": "active"
     },
@@ -952,7 +952,7 @@
         "username": "c4i-intelligent",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Borokiri",
         "status": "active"
     },
@@ -963,7 +963,7 @@
         "username": "c.p-unit-monitoring",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Old GRA Police Station, Forces Avenue",
         "status": "active"
     },
@@ -974,7 +974,7 @@
         "username": "intelligent-surveillance",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Hypercity, Eastern Bypass, Ogbunabali",
         "status": "active"
     },
@@ -985,7 +985,7 @@
         "username": "C4I",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Rumupakani",
         "status": "active"
     },
@@ -996,7 +996,7 @@
         "username": "operation-sting",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Deputy Governor, Office Road",
         "status": "active"
     },
@@ -1007,7 +1007,7 @@
         "username": "anti-kidnapping",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Mini-Okoro",
         "status": "active"
     },
@@ -1018,7 +1018,7 @@
         "username": "c4i-strike-force",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Ilabuchi",
         "status": "active"
     },
@@ -1029,7 +1029,7 @@
         "username": "cp-x-squard",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Hypercity, Eastern Bypass, Ogbunabali",
         "status": "active"
     },
@@ -1040,7 +1040,7 @@
         "username": "operation-restore-hope",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Obirikwere, Airport Road",
         "status": "active"
     },
@@ -1051,7 +1051,7 @@
         "username": "oc-marine",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Abonema Warf",
         "status": "active"
     },
@@ -1062,7 +1062,7 @@
         "username": "sttae-traffic",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Mile One",
         "status": "active"
     },
@@ -1073,7 +1073,7 @@
         "username": "rapid-response-squad",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Police Headquaters, Moscow Road",
         "status": "active"
     },
@@ -1084,7 +1084,7 @@
         "username": "cp-strike-force",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Ada George, Rumupakani",
         "status": "active"
     },
@@ -1095,7 +1095,7 @@
         "username": "explosive-ordinance-device",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Port Harcourt Area Command",
         "status": "active"
     },
@@ -1106,7 +1106,7 @@
         "username": "special-operation-intelligent",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Mile One Police Station",
         "status": "active"
     },
@@ -1117,7 +1117,7 @@
         "username": "commander-tiger",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Omagbai-Afam",
         "status": "active"
     },
@@ -1128,7 +1128,7 @@
         "username": "commander-hawk",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Oyigbo",
         "status": "active"
     },
@@ -1139,7 +1139,7 @@
         "username": "safer-highway",
         "phone": "0",
         "id_number": "365291",
-        "role": "police",
+        "role": "tactical-division",
         "location": "Deputy Governor, Office Road",
         "status": "active"
     },

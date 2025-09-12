@@ -155,11 +155,10 @@ trait AccessControl
         if (is_null($this->accessDivisionsQueryModels)) {
             $this->accessDivisionsQueryModels = $this->getAccessControlModels('view divisions');
         }
-        if (empty($this->accessDivisionsQueryModels)) {
-            return Auth::user()->profile->divisions();
-        }
 
-        return $this->accessDivisionsQueryModels[0]::query();
+        abort_if(empty($this->accessDivisionsQueryModels), 403, " You don not have access to viewing other divisions profile");
+
+        return User::query()->whereIn('profileable_type', $this->accessDivisionsQueryModels)->others();
     }
 
     public function getComplaintsQuery()

@@ -9,6 +9,7 @@ use App\Livewire\About;
 use App\Livewire\App\Case\Create as CaseCreate;
 use App\Livewire\App\Case\Detail as CaseDetail;
 use App\Livewire\App\CaseFiles;
+use App\Livewire\App\CaseFiles\Detail as CaseFilesDetail;
 use App\Livewire\App\Cases;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
@@ -27,7 +28,7 @@ use App\Livewire\App\Divisions;
 use App\Livewire\App\History;
 use App\Livewire\App\Inmates;
 use App\Livewire\App\Inmates\Detail as InmatesDetail;
-use App\Livewire\App\LegalAdvice;
+use App\Livewire\App\LegalAdvices;
 use App\Livewire\App\Messages;
 use App\Livewire\App\NonCustodialConvicts;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
@@ -82,8 +83,8 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('convicts', Convicts::class)->name('convicts');
     Route::get('parties', Parties::class)->name('parties');
     Route::get('inmates', Inmates::class)->name('inmates');
-    Route::get('legal-advice', LegalAdvice::class)->name('legal-advice');
-    Route::get('case-files', CaseFiles::class)->name('case-files');
+    Route::get('legal-advice', LegalAdvices::class)->name('legal-advice');
+    Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
     Route::prefix('divisions')->group(function () {
         Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');
@@ -109,12 +110,10 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::prefix('cases')->group(function () {
         Route::get('create', CaseCreate::class)->name('cases.create');
         Route::get('details/{id}', CaseDetail::class)->name('case.detail');
-        // Route::get('pdf/{id}', CaseController::class)->name('case.pdf');
     });
     Route::prefix('court-cases')->group(function () {
         Route::get('create', CourtCasesCreate::class)->name('cases.court.create');
         Route::get('details/{id}', CourtCasesDetail::class)->name('case.court.detail');
-        // Route::get('pdf/{id}', CaseController::class)->name('case.pdf');
     });
     Route::prefix('convicts')->group(function () {
         Route::get('details/{id}', ConvictsDetail::class)->name('convicts.detail');
@@ -130,6 +129,9 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('non-custodial-convicts')->group(function () {
         Route::get('detail/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
+    });
+    Route::prefix('case-files')->group(function () {
+        Route::get('detail/{id}', CaseFilesDetail::class)->name('case-files-detail');
     });
 
     // File upload routes

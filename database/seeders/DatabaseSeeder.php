@@ -19,6 +19,7 @@ use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\PartyStatus;
 use App\Models\Permission;
+use App\Models\Profiles\AttorneyGeneral;
 use App\Models\Profiles\Commissioner;
 use App\Models\Profiles\Custodial;
 use App\Models\Profiles\HighCourt;
@@ -27,6 +28,7 @@ use App\Models\Profiles\MagistrateCourt;
 use App\Models\Profiles\MagistrateCourtDivision;
 use App\Models\Profiles\NonCustodial;
 use App\Models\Profiles\Police;
+use App\Models\Profiles\TacticalDivision;
 use App\Models\Quarter;
 use App\Models\ReportType;
 use App\Models\ReturnType;
@@ -360,7 +362,7 @@ class DatabaseSeeder extends Seeder
             $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
             $this->command->newLine(1);
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
-            $this->command->info('🌱 Seeding police and tactical divisions...');
+            $this->command->info('🌱 Seeding police divisions...');
             $this->command->withProgressBar(
                 totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {
@@ -376,6 +378,31 @@ class DatabaseSeeder extends Seeder
                         'email' => $user['email'],
                         'profileable_id' => $profile->id,
                         'profileable_type' => Police::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding tactical divisions...');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] === 'tactical-division')->toArray(),
+                callback: function (array $user) {
+                    $profile = new TacticalDivision([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => TacticalDivision::class,
                         'status' => 'active',
                     ]);
                     $model->password = Hash::make('1');
@@ -546,6 +573,32 @@ class DatabaseSeeder extends Seeder
                 }
             );
             $this->command->newLine();
+            $this->command->info('🌱 Seeding ministry members....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'attorney-general'),
+                callback: function ($user) {
+                    $profile = new AttorneyGeneral([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => AttorneyGeneral::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+
 
             // End of seeder run
             $this->command->newLine(2);

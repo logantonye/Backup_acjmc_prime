@@ -9,7 +9,11 @@
                 "name": "file complaints"
             },
             {
-                "name": "transfer complaints"
+                "name": "transfer complaints",
+                "models": [
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Police"
+                ]
             },
             {
                 "name": "view suspects"
@@ -38,7 +42,57 @@
                 "models": [
                     "App\\Models\\Profiles\\Police",
                     "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\TacticalDivision"
+                ]
+            }
+        ]
+    },
+    {
+        "name": "tactical-division",
+        "permissions": [
+            {
+                "name": "view stats"
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "transfer complaints",
+                "models": [
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Police"
+                ]
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "view transferred complaints"
+            },
+            {
+                "name": "create report",
+                "models": [
+                    "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\TacticalDivision"
                 ]
             }
         ]
@@ -51,7 +105,10 @@
             },
             {
                 "name": "view divisions",
-                "models": ["App\\Models\\Profiles\\Police"]
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision"
+                ]
             },
             {
                 "name": "view suspects",
@@ -63,7 +120,10 @@
             },
             {
                 "name": "view transferred complaints",
-                "models": ["App\\Models\\Profiles\\Police"]
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision"
+                ]
             },
             {
                 "name": "create report",
@@ -142,10 +202,36 @@
         ]
     },
     {
-        "name": "ministry",
+        "name": "attorney-general",
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view reports",
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\Commissioner"
+                ]
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\AttorneyGeneral",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\ChiefRegistrar",
+                    "App\\Models\\Profiles\\ChiefJudge"
+                ]
+            },
+            {
+                "name": "view divisions",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive case files",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             }
         ]
     },
@@ -309,7 +395,10 @@
             },
             {
                 "name": "send case files",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
+                "models": [
+                    "App\\Models\\Profiles\\ChiefRegistrar",
+                    "App\\Models\\Profiles\\AttorneyGeneral"
+                ]
             }
         ]
     },

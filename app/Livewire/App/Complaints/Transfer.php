@@ -2,14 +2,18 @@
 
 namespace App\Livewire\App\Complaints;
 
+use App\Concerns\AccessControl;
 use App\HistoryCategory;
 use App\Models\Complaint;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class Transfer extends Component
 {
+    use AccessControl;
+
     public $recipient;
 
     public function transfer(int $complaint)
@@ -32,21 +36,21 @@ class Transfer extends Component
         $recipient = $this->users->firstWhere('id', $this->recipient);
         Auth::user()->profile->notifications()->create([
             'title' => 'Complaint Transferred',
-            'message' => 'You have successfully transferred a complaint to '.$recipient?->fullName().'.',
+            'message' => 'You have successfully transferred a complaint to ' . $recipient?->fullName() . '.',
             'link' => null,
         ]);
         $recipient?->notifications()->create([
             'title' => 'Complaint Transferred to You',
-            'message' => 'A new complaint has been transferred to you from '.Auth::user()->profile->fullName().'.',
+            'message' => 'A new complaint has been transferred to you from ' . Auth::user()->profile->fullName() . '.',
             'link' => route('complaints.detail', ['id' => $complaint->id]),
         ]);
         Auth::user()->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Transferred a complaint with the title '{$complaint->title}' to ".$recipient?->fullName().'.',
+            'description' => "Transferred a complaint with the title '{$complaint->title}' to " . $recipient?->fullName() . '.',
         ]);
         $recipient?->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Received a transferred complaint with the title '{$complaint->title}' from ".Auth::user()->profile->fullName().'.',
+            'description' => "Received a transferred complaint with the title '{$complaint->title}' from " . Auth::user()->profile->fullName() . '.',
         ]);
         $this->reset();
         $this->dispatch('complaint_transferred');
@@ -57,11 +61,11 @@ class Transfer extends Component
     #[Computed()]
     public function users()
     {
-        return Auth::user()->profileable_type::others()
+        return User::query()
+            ->whereIn('profileable_type', $this->getAccessControlModels('transfer complaints'))
             ->get()
             ->map(function ($user) {
                 $user->name = $user->fullName();
-
                 return $user;
             });
     }

@@ -78,14 +78,4 @@ class Police extends Model
     {
         return $this->morphOne(\App\Models\User::class, 'profileable');
     }
-
-    public function scopeMe($query)
-    {
-        return $query->where('id', Auth::user()->profile->id);
-    }
-
-    public function scopeOthers($query)
-    {
-        return $query->whereNot('id', Auth::user()->profile->id);
-    }
 }
