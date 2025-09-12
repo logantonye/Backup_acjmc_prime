@@ -54,7 +54,7 @@ trait AccessControl
         if (empty($this->accessNonCustodialConvictsQueryModels)) {
             return Auth::user()->profile->convicts();
         }
-        return NonCustodialConvict::query()->whereIn('convictable', $this->accessNonCustodialConvictsQueryModels);
+        return NonCustodialConvict::query()->whereIn('convictable_type', $this->accessNonCustodialConvictsQueryModels);
     }
 
     public function getReturnsQuery()

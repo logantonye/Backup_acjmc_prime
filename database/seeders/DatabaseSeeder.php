@@ -18,6 +18,7 @@ use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\PartyStatus;
 use App\Models\Permission;
+use App\Models\Profiles\Acjmc;
 use App\Models\Profiles\AttorneyGeneral;
 use App\Models\Profiles\ChiefJudge;
 use App\Models\Profiles\ChiefRegistrar;
@@ -824,6 +825,31 @@ class DatabaseSeeder extends Seeder
                     $model->email_verified_at = now();
                     $model->save();
                     $model->assignRole($pod['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding admin....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'admin'),
+                callback: function ($user) {
+                    $profile = new Acjmc([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Acjmc::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
                 }
             );
             $this->command->newLine();

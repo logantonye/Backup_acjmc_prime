@@ -3,6 +3,7 @@
 namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
 use App\Models\Complaint;
 use App\Models\Officer;
 use App\Models\Report;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Police extends Model
 {
-    use SharedRelations;
+    use SharedRelations, ProfileNameTrait;
 
     protected $fillable = [
         'fname',
