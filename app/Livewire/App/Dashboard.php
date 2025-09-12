@@ -3,19 +3,28 @@
 namespace App\Livewire\App;
 
 use App\CaseCategory;
-use App\ComplaintStatus;
-use App\Concerns\AccessControl;
-use App\CourtCaseCategory;
 use App\InmateCategory;
-use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Computed;
 use Livewire\Component;
+use App\ComplaintStatus;
+use App\CourtCaseCategory;
+use Illuminate\Support\Str;
+use App\Concerns\AccessControl;
+use Livewire\Attributes\Computed;
+use Illuminate\Support\Facades\Auth;
 
 class Dashboard extends Component
 {
     use AccessControl;
 
     public $statsData = [];
+
+    private $colors = [
+        'red',
+        'orange',
+        'blue',
+        'green',
+        'yellow',
+    ];
 
     public function mount()
     {
@@ -36,7 +45,14 @@ class Dashboard extends Component
             $this->statsData['arrests_without_warrant'] = $this->getSuspectsQuery()->where('arrest_warrant', false)->count();
         }
         if (Auth::user()->can('view divisions')) {
-            $this->statsData['total_divisions'] = $this->getDivisionsQuery()->count();
+            $this->statsData['divisions_data'] = collect($this->getAccessControlModels('view divisions'))
+                ->map(function ($profileable) {
+                    $data = [];
+                    $data['value'] = $profileable::count();
+                    $data['color'] = $this->colors[random_int(0, 4)];
+                    $data['title'] = Str::plural(split_by_capitals(Str::of($profileable)->explode("\\")->last()), $data['value']);
+                    return $data;
+                })->toArray();
         }
         if (Auth::user()->can('view transferred complaints')) {
             $this->statsData['transferred_complaints'] = $this->getComplaintTransferredQuery()->whereNotNull('complaint_from_id')->count();

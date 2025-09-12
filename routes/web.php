@@ -26,6 +26,7 @@ use App\Livewire\App\Dashboard;
 use App\Livewire\App\Division\Detail as DivisionDetail;
 use App\Livewire\App\Divisions;
 use App\Livewire\App\History;
+use App\Livewire\App\InformationFiled;
 use App\Livewire\App\Inmates;
 use App\Livewire\App\Inmates\Detail as InmatesDetail;
 use App\Livewire\App\LegalAdvices;
@@ -85,6 +86,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('inmates', Inmates::class)->name('inmates');
     Route::get('legal-advice', LegalAdvices::class)->name('legal-advice');
     Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
+    Route::get('information-filed', InformationFiled::class)->name('information-filed');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
     Route::prefix('divisions')->group(function () {
         Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');

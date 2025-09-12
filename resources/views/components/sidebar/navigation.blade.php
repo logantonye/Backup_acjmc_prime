@@ -114,4 +114,10 @@
                             icon="building-office-2"
                             label="Divisions / Departments" />
     @endif
+
+    @if (auth()->user()->can('view information filed'))
+        <x-sidebar.nav-item route="information-filed"
+                            icon="document-text"
+                            label="Information Filed" />
+    @endif
 </ul>

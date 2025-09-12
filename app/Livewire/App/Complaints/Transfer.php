@@ -65,7 +65,7 @@ class Transfer extends Component
             ->whereIn('profileable_type', $this->getAccessControlModels('transfer complaints'))
             ->get()
             ->map(function ($user) {
-                $user->name = $user->fullName();
+                $user->name = $user->profile->fullName();
                 return $user;
             });
     }

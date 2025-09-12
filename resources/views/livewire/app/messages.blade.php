@@ -166,7 +166,7 @@
                                         {{ $this->selectedUser->profile->fullName() ?? 'Unknown User' }}
                                     </h3>
                                     <p class="text-sm capitalize text-gray-500">
-                                        {{ str_replace('App\\Models\\Profiles\\', '', $this->selectedUser->profileable_type) }}
+                                        {{ split_by_capitals(Str::of($this->selectedUser->profileable_type)->explode("\\")->last()) }}
                                     </p>
                                 </div>
                             </div>

@@ -11,7 +11,6 @@ use App\Models\Victim;
 use App\Models\Witness;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class Police extends Model

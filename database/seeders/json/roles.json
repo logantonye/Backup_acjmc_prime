@@ -158,6 +158,13 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Pod",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
             }
         ]
     },
@@ -240,6 +247,27 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\AttorneyGeneral",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\ChiefRegistrar",
+                    "App\\Models\\Profiles\\ChiefJudge"
+                ]
+            },
+            {
+                "name": "receive case files",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
+            },
+            {
+                "name": "view information filed"
+            },
+            {
+                "name": "view legal advice"
             }
         ]
     },
@@ -248,6 +276,45 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view history",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view convicts",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view divisions",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
             }
         ]
     },
@@ -256,6 +323,52 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view history",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view convicts",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view divisions",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view legal advice"
+            },
+            {
+                "name": "receive case files",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             }
         ]
     },

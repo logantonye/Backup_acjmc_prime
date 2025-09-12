@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('place_of_detentions', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
             $table->timestamps();
         });
     }

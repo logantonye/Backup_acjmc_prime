@@ -81,11 +81,13 @@
                 @endif
 
                 @if (auth()->user()->can('view divisions'))
-                    <x-dashboard.stat-card title="Total Divisions"
-                                           :value="$statsData['total_divisions']"
-                                           icon="building-office-2"
-                                           color="red"
-                                           :route="route('divisions')" />
+                    @foreach ($statsData['divisions_data'] as $division)
+                        <x-dashboard.stat-card :title="$division['title']"
+                                               :value="$division['value']"
+                                               icon="building-office-2"
+                                               :color="$division['color']"
+                                               :route="route('divisions')" />
+                    @endforeach
                 @endif
 
                 @if (auth()->user()->can('view cases'))

@@ -107,7 +107,7 @@
                 </div>
                 <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold">Date Of Incident</h5>
-                    <p class="text-base text-gray-600">{{ $complaint->complaint_at?->format('F jS, Y') }}</p>
+                    <p class="text-base text-gray-600">{{ $complaint->incident_at?->format('F jS, Y') }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold">Scene Of Crime</h5>
@@ -126,10 +126,10 @@
                     <h5 class="text-blue-950 font-semibold">Created By</h5>
                     <p class="text-base text-gray-600">{{ $complaint->creator->fullname() }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
+                {{-- <div class="grid grid-cols-2 pt-3 ">
                     <h5 class="text-blue-950 font-semibold decoration-zinc-500">Transfer History</h5>
                     <p class="text-base text-gray-600">N/A</p>
-                </div>
+                </div> --}}
             </div>
         </div>
 

@@ -14,19 +14,22 @@ use App\Models\HistoryCategory;
 use App\Models\InmateCategory;
 use App\Models\InmateStatus;
 use App\Models\NonCustodialConvictStatus;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\PartyStatus;
 use App\Models\Permission;
 use App\Models\Profiles\AttorneyGeneral;
+use App\Models\Profiles\ChiefJudge;
+use App\Models\Profiles\ChiefRegistrar;
 use App\Models\Profiles\Commissioner;
 use App\Models\Profiles\Custodial;
+use App\Models\Profiles\Dpp;
 use App\Models\Profiles\HighCourt;
 use App\Models\Profiles\HighCourtDivision;
 use App\Models\Profiles\MagistrateCourt;
 use App\Models\Profiles\MagistrateCourtDivision;
 use App\Models\Profiles\NonCustodial;
+use App\Models\Profiles\PlaceOfDetention;
 use App\Models\Profiles\Police;
 use App\Models\Profiles\TacticalDivision;
 use App\Models\Quarter;
@@ -595,6 +598,102 @@ class DatabaseSeeder extends Seeder
                     $model->email_verified_at = now();
                     $model->save();
                     $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding chief judge....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'chief-judge'),
+                callback: function ($user) {
+                    $profile = new ChiefJudge([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => ChiefJudge::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding chief registrar....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'chief-registrar'),
+                callback: function ($user) {
+                    $profile = new ChiefRegistrar([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => ChiefRegistrar::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding dpps....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'dpp'),
+                callback: function ($user) {
+                    $profile = new Dpp([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Dpp::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding pods....');
+            $this->command->withProgressBar(
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/pod.json')), associative: true),
+                callback: function ($pod) {
+                    $profile = new PlaceOfDetention([
+                        'name' => $pod['name']
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $pod['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => PlaceOfDetention::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($pod['role']);
                 }
             );
             $this->command->newLine();

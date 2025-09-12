@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('chief_judges', function (Blueprint $table) {
             $table->id();
+            $table->string('fname');
+            $table->string('lname');
+            $table->string('phone')->nullable();
+            $table->string('id_number')->nullable();
+            $table->string('location')->nullable();
             $table->timestamps();
         });
     }
