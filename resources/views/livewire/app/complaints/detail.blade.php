@@ -1,4 +1,20 @@
-<div x-data="{ selectedTab: 'general' }"
+<div x-data="{
+    selectedTab: 'general',
+    witnessModal: false,
+    victimModal: false,
+    selectedWitness: null,
+    selectedVictim: null,
+
+    showWitnessModal(witness) {
+        this.selectedWitness = witness;
+        this.witnessModal = true;
+    },
+
+    showVictimModal(victim) {
+        this.selectedVictim = victim;
+        this.victimModal = true;
+    }
+}"
      class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="flex flex-col gap-6 pb-6 print:grid-cols-1">
         <div class="bg-white p-4 shadow">
@@ -195,41 +211,61 @@
                     @endforelse
 
                 </div>
-                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400"><label
-                           class="col-span-5 text-gray-700">Witness(es)</label>
+                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400">
+                    <label class="col-span-5 text-gray-700">Witness(es)</label>
                     @forelse ($complaint->witnesses as $witness)
-                        <div class="flex cursor-pointer flex-col items-center gap-1">
+                        <div class="flex cursor-pointer flex-col items-center gap-1 rounded p-2 hover:bg-gray-50"
+                             x-on:click="showWitnessModal({
+                                fname: '{{ $witness->fname }}',
+                                lname: '{{ $witness->lname }}',
+                                email: '{{ $witness->email }}',
+                                phone: '{{ $witness->phone }}',
+                                state: '{{ $witness->state }}',
+                                gender: '{{ $witness->gender }}',
+                                nationality: '{{ $witness->nationality }}',
+                                image: {{ $witness->image ? "{ file: '" . $witness->image->file() . "' }" : 'null' }}
+                             })">
                             @if ($witness->image)
                                 <img src="{{ $witness->image->file() }}"
                                      alt="{{ $witness->fullname() }}"
-                                     class="h-full w-full object-cover">
+                                     class="aspect-square w-full rounded object-cover">
                             @else
                                 <button type="button"
-                                        class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                        class="flex aspect-square h-max w-full flex-col items-center justify-center rounded border text-blue-950">
                                     {{ strtoupper(substr($witness->fullName() ?? '', 0, 1)) }}
                                 </button>
                             @endif
-                            <small class="text-xs">{{ $witness->fullname() }}</small>
+                            <small class="text-center text-xs">{{ $witness->fullname() }}</small>
                         </div>
                     @empty
                         <small class="col-span-5 text-center">No witness(es) found.</small>
                     @endforelse
                 </div>
-                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400"><label
-                           class="col-span-5 text-gray-700">Victim(s)</label>
+                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400">
+                    <label class="col-span-5 text-gray-700">Victim(s)</label>
                     @forelse ($complaint->victims as $victim)
-                        <div class="flex cursor-pointer flex-col items-center gap-1">
+                        <div class="flex cursor-pointer flex-col items-center gap-1 rounded p-2 hover:bg-gray-50"
+                             x-on:click="showVictimModal({
+                                fname: '{{ $victim->fname }}',
+                                lname: '{{ $victim->lname }}',
+                                email: '{{ $victim->email }}',
+                                phone: '{{ $victim->phone }}',
+                                state: '{{ $victim->state }}',
+                                gender: '{{ $victim->gender }}',
+                                nationality: '{{ $victim->nationality }}',
+                                image: {{ $victim->image ? "{ file: '" . $victim->image->file() . "' }" : 'null' }}
+                             })">
                             @if ($victim->image)
                                 <img src="{{ $victim->image->file() }}"
                                      alt="{{ $victim->fullname() }}"
-                                     class="h-full w-full object-cover">
+                                     class="aspect-square w-full rounded object-cover">
                             @else
                                 <button type="button"
-                                        class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                        class="flex aspect-square h-max w-full flex-col items-center justify-center rounded border text-blue-950">
                                     {{ strtoupper(substr($victim->fullName() ?? '', 0, 1)) }}
                                 </button>
                             @endif
-                            <small class="text-xs">{{ $victim->fullname() }}</small>
+                            <small class="text-center text-xs">{{ $victim->fullname() }}</small>
                         </div>
                     @empty
                         <small class="col-span-5 text-center">No victim(s) found.</small>
@@ -238,4 +274,10 @@
             </ul>
         </div>
     </div>
+
+    <!-- Witness Detail Modal -->
+    <x-modals.witness-detail />
+
+    <!-- Victim Detail Modal -->
+    <x-modals.victim-detail />
 </div>
