@@ -897,7 +897,7 @@
         "username": "civil-defence",
         "phone": "0",
         "id_number": "570500",
-        "role": "civil",
+        "role": "civil-defence",
         "location": "Port Harcourt Area Command",
         "status": "active"
     },

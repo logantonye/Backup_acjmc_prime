@@ -9,13 +9,11 @@ use App\Models\Report;
 use App\Models\Suspect;
 use App\Models\Victim;
 use App\Models\Witness;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 
 class Police extends Model
 {
-    use HasFactory, SharedRelations;
+    use SharedRelations;
 
     protected $fillable = [
         'fname',
@@ -58,19 +56,6 @@ class Police extends Model
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');
-    }
-
-    public function fullName()
-    {
-        return collect([
-            Str::of($this->fname)->title(),
-            Str::of($this->lname)->title(),
-        ])->implode(' ');
-    }
-
-    public function getNameAttribute()
-    {
-        return $this->fullName();
     }
 
     public function user()

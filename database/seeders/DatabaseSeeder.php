@@ -21,13 +21,18 @@ use App\Models\Permission;
 use App\Models\Profiles\AttorneyGeneral;
 use App\Models\Profiles\ChiefJudge;
 use App\Models\Profiles\ChiefRegistrar;
+use App\Models\Profiles\CivilDefence;
 use App\Models\Profiles\Commissioner;
 use App\Models\Profiles\Custodial;
 use App\Models\Profiles\Dpp;
+use App\Models\Profiles\Dss;
+use App\Models\Profiles\Efcc;
 use App\Models\Profiles\HighCourt;
 use App\Models\Profiles\HighCourtDivision;
 use App\Models\Profiles\MagistrateCourt;
 use App\Models\Profiles\MagistrateCourtDivision;
+use App\Models\Profiles\Naptip;
+use App\Models\Profiles\Ndlea;
 use App\Models\Profiles\NonCustodial;
 use App\Models\Profiles\PlaceOfDetention;
 use App\Models\Profiles\Police;
@@ -667,6 +672,131 @@ class DatabaseSeeder extends Seeder
                         'email' => $user['email'],
                         'profileable_id' => $profile->id,
                         'profileable_type' => Dpp::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding dss....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'dss'),
+                callback: function ($user) {
+                    $profile = new Dss([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Dss::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding efcc....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'efcc'),
+                callback: function ($user) {
+                    $profile = new Efcc([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Efcc::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding ndlea....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'ndlea'),
+                callback: function ($user) {
+                    $profile = new Ndlea([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Ndlea::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding naptip....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'naptip'),
+                callback: function ($user) {
+                    $profile = new Naptip([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => Naptip::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
+            $this->command->info('🌱 Seeding civil defence....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'civil-defence'),
+                callback: function ($user) {
+                    $profile = new CivilDefence([
+                        'fname' => $user['fname'],
+                        'lname' => $user['lname'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => CivilDefence::class,
                         'status' => 'active',
                     ]);
                     $model->password = Hash::make('1');

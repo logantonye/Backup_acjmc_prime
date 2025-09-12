@@ -173,6 +173,32 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Dss",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
@@ -181,6 +207,32 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
@@ -189,6 +241,32 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
@@ -197,14 +275,66 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
     {
-        "name": "civil",
+        "name": "civil-defence",
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\CivilDefence",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "file complaints"
+            },
+            {
+                "name": "view complaints"
+            },
+            {
+                "name": "create suspect"
+            },
+            {
+                "name": "view suspects"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
