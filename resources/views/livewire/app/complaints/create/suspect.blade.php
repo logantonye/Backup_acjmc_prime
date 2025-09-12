@@ -342,28 +342,27 @@
                        value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2">
-                <x-forms.image-multi-input label="Upload Surety
-                        Passport Photo"
+                <x-forms.image-multi-input label="Upload Surety Passport Photo"
                                            name="surety_passport"
                                            label="Passports of Suspect" />
-            </div> <span class="text-xs text-red-500">Leave blank if not applicable</span>
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+            <div class="flex flex-col gap-2"><input wire:model='surety_address'
+                       type="text"
+                       placeholder="Surety Address"
+                       class="mt-auto"
+                       value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+            <button wire:click='submit'
+                    type="button"
+                    wire:loading.class='animate-pulse'
+                    class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
+                <span wire:loading.remove
+                      wire:target='submit'>Submit</span>
+                <span wire:loading
+                      wire:target='submit'>Processing...</span>
+            </button>
         </div>
-        <div class="flex flex-col gap-2"><input wire:model='surety_address'
-                   type="text"
-                   placeholder="Surety Address"
-                   class="mt-auto"
-                   value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
-        <button wire:click='submit'
-                type="button"
-                wire:loading.class='animate-pulse'
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
-            <span wire:loading.remove
-                  wire:target='submit'>Submit</span>
-            <span wire:loading
-                  wire:target='submit'>Processing...</span>
-        </button>
     </div>
-</div>
-{{-- End level 4 --}}
+    {{-- End level 4 --}}
 </div>

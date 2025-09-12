@@ -1,6 +1,6 @@
 <div x-data="{
     suspect: false,
-    suspectSelect: false,
+    selectSuspect: false,
     report: false,
     party: false,
     partySelect: false,
@@ -13,7 +13,7 @@
     caseSelectCurrentquarter: false
 }"
      x-on:show-create-suspect.window="suspect = true"
-     x-on:show-select-suspect.window="suspectSelect = true"
+     x-on:show-select-suspect.window="selectSuspect = true"
      x-on:show-create-report.window="report = true"
      x-on:show-create-party.window="party = true"
      x-on:show-select-party.window="partySelect = true"
@@ -42,11 +42,11 @@
 
     @if (auth()->user()->can('view suspects'))
         <div x-cloak
-             x-show="suspectSelect"
+             x-show="selectSuspect"
              x-transition.opacity.duration.200ms
-             x-trap.inert.noscroll="suspectSelect"
-             x-on:keydown.esc.window="suspectSelect = false"
-             x-on:click.self="suspectSelect = false"
+             x-trap.inert.noscroll="selectSuspect"
+             x-on:keydown.esc.window="selectSuspect = false"
+             x-on:click.self="selectSuspect = false"
              class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
@@ -167,7 +167,6 @@
     @endif
 
     @if (auth()->user()->can('view cases') || auth()->user()->can('view court cases'))
-        <!-- Brought Over Cases Selection Modal -->
         <div x-cloak
              x-show="caseSelectBroughtover"
              x-transition.opacity.duration.200ms
@@ -185,7 +184,6 @@
     @endif
 
     @if (auth()->user()->can('view cases') || auth()->user()->can('view court cases'))
-        <!-- Current Quarter Cases Selection Modal -->
         <div x-cloak
              x-show="caseSelectCurrentquarter"
              x-transition.opacity.duration.200ms
