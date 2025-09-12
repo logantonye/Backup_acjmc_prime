@@ -21,7 +21,15 @@
     </head>
 
     <body>
-        <div class="grid bg-white lg:grid-cols-5">
+        <div x-data="{
+            mobileNav: window.innerWidth < 1024 ? false : true,
+            updateMobileNav() {
+                this.mobileNav = window.innerWidth < 1024 ? false : true;
+            }
+        }"
+             x-init="updateMobileNav();
+             window.addEventListener('resize', updateMobileNav)"
+             class="grid bg-white lg:grid-cols-5">
             <x-layouts.app.sidebar :title="$title ?? ''">
                 {{ $slot }}
             </x-layouts.app.sidebar>
