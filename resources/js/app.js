@@ -269,4 +269,124 @@ document.addEventListener("alpine:init", () => {
             this.$refs.fileInput.value = null;
         },
     }));
+
+    Alpine.data("imageSingleInput", (wireModel, uploadUrl, deleteUrl) => ({
+        file: null,
+        uploading: false,
+        uploadProgress: 0,
+
+        init() {
+            // Initialize with existing Livewire value if any
+            const existingValue = this.$wire.get(wireModel);
+            if (existingValue) {
+                this.file =
+                    typeof existingValue === "string"
+                        ? { url: existingValue, name: "Existing file", size: 0 }
+                        : existingValue;
+            }
+
+            // Watch for changes in the Livewire model (e.g., when reset() is called)
+            this.$watch(
+                () => this.$wire.get(wireModel),
+                (newValue) => {
+                    if (!newValue || newValue === null || newValue === "") {
+                        // Model was reset, clear the file
+                        this.file = null;
+                    } else if (
+                        newValue !== this.file?.url &&
+                        newValue !== this.file
+                    ) {
+                        // Model was set to a new value
+                        this.file =
+                            typeof newValue === "string"
+                                ? {
+                                      url: newValue,
+                                      name: "Existing file",
+                                      size: 0,
+                                  }
+                                : newValue;
+                    }
+                }
+            );
+        },
+
+        async handleFileChange(event) {
+            const selectedFile = event.target.files[0];
+            if (!selectedFile) return;
+
+            this.uploading = true;
+            this.uploadProgress = 0;
+
+            const formData = new FormData();
+            formData.append("file", selectedFile);
+
+            // Get CSRF token
+            const token = document
+                .querySelector('meta[name="csrf-token"]')
+                ?.getAttribute("content");
+            if (token) {
+                formData.append("_token", token);
+            }
+
+            try {
+                const response = await fetch(uploadUrl, {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                    },
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    this.file = result;
+
+                    this.$wire.set(wireModel, result);
+                } else {
+                    console.error("Upload failed:", response.statusText);
+                    alert("Upload failed. Please try again.");
+                }
+            } catch (error) {
+                console.error("Upload error:", error);
+                alert("Upload failed. Please try again.");
+            } finally {
+                this.uploading = false;
+                this.uploadProgress = 0;
+                // Clear the input
+                this.$refs.fileInput.value = null;
+            }
+        },
+
+        async removeFile() {
+            if (!this.file || !this.file.path) return;
+
+            // Get CSRF token
+            const token = document
+                .querySelector('meta[name="csrf-token"]')
+                ?.getAttribute("content");
+
+            try {
+                const response = await fetch(deleteUrl, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-CSRF-TOKEN": token,
+                    },
+                    body: JSON.stringify({
+                        path: this.file.path,
+                    }),
+                });
+
+                if (response.ok) {
+                    this.file = null;
+                    this.$wire.set(wireModel, null);
+                } else {
+                    console.error("Delete failed:", response.statusText);
+                }
+            } catch (error) {
+                console.error("Delete error:", error);
+            }
+        },
+    }));
 });

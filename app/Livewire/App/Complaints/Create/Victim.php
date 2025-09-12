@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
+use App\Concerns\WithTempUploadedFiles;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -10,7 +11,7 @@ use Livewire\WithFileUploads;
 
 class Victim extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public string $first_name = '';
 
@@ -42,7 +43,7 @@ class Victim extends Component
         ]);
         if ($this->image) {
             $victim->image()->create([
-                'path' => $this->image->store('victims/'.Auth::id(), 'public'),
+                'path' => $this->temporaryUploadedFile($this->image, true),
             ]);
         }
         $this->dispatch('new_victim_added', $victim->toArray());
@@ -79,10 +80,10 @@ class Victim extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
-            'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],
+            // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],
         ];
     }
 }
