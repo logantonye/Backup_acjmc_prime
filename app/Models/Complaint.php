@@ -29,6 +29,8 @@ class Complaint extends Model
         'charge_number',
         'court_name',
         'court_location',
+        'court_number',
+        'officers',
     ];
 
     protected function casts(): array
@@ -39,11 +41,6 @@ class Complaint extends Model
             'court_at' => 'datetime',
             'transferred_at' => 'datetime',
         ];
-    }
-
-    public function officers()
-    {
-        return $this->belongsToMany(Officer::class);
     }
 
     public function status()

@@ -29,6 +29,8 @@ return new class extends Migration
             $table->string('charge_number')->nullable();
             $table->string('court_name')->nullable();
             $table->string('court_location')->nullable();
+            $table->string('court_number')->nullable();
+            $table->text('officers')->nullable();
             $table->timestamps();
         });
     }

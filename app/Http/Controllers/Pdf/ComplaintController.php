@@ -24,7 +24,6 @@ class ComplaintController extends Controller
                 'suspects' => ['images'],
                 'status',
                 'offences',
-                'officers',
                 'victims' => ['image'],
                 'witnesses' => ['image'],
                 'files',

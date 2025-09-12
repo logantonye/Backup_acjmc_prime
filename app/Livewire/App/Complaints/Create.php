@@ -6,7 +6,6 @@ use App\Concerns\WithTempUploadedFiles;
 use App\Models\ComplaintStatus;
 use App\Models\Suspect;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -135,7 +134,9 @@ class Create extends Component
             'court_at' => $this->date_charged_to_court,
             'charge_number' => $this->charge_number,
             'court_name' => $this->court_name,
-            'court_location' => $this->court_number,
+            'court_location' => $this->court_location,
+            'court_number' => $this->court_number,
+            'officers' => $this->offences,
         ]);
         $complaint->offences()->attach($this->offences);
         if (isset($this->victims) && count($this->victims) > 0) {
@@ -147,16 +148,8 @@ class Create extends Component
         if (isset($this->suspects) && count($this->suspects) > 0) {
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
-        if ($this->officers) {
-            $officers = collect($this->officers)->map(function (string $officer) {
-                return Auth::user()->profile->officers()->create([
-                    'name' => $officer,
-                ]);
-            });
-            $complaint->officers()->attach($officers->pluck('id')->toArray());
-        }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -186,7 +179,7 @@ class Create extends Component
             'date_of_incident' => ['required'],
             'location' => ['required'],
             'summary' => ['required'],
-            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
+            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
             'department_assigned' => ['required', 'string'],
             'offences' => ['required'],
             // 'files.*' => ['nullable', File::types([

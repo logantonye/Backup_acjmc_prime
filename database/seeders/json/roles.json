@@ -802,29 +802,7 @@
                 ]
             },
             {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtDivision",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateCourtDivision",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
+                "name": "view reports"
             },
             {
                 "name": "view divisions",
@@ -1077,29 +1055,7 @@
                 ]
             },
             {
-                "name": "view returns",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtDivision",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateCourtDivision",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
+                "name": "view returns"
             },
             {
                 "name": "manage roles"

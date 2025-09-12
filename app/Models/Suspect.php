@@ -69,7 +69,7 @@ class Suspect extends Model
 
     public function surety()
     {
-        return $this->morphOneOne(Surety::class, 'suretyable');
+        return $this->morphOne(Surety::class, 'suretyable');
     }
 
     public function status()

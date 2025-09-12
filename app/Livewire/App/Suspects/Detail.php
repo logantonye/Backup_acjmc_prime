@@ -3,7 +3,6 @@
 namespace App\Livewire\App\Suspects;
 
 use App\Concerns\AccessControl;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Livewire\Component;
 
 class Detail extends Component
@@ -21,15 +20,6 @@ class Detail extends Component
                 'offenceCategory',
             ])
             ->findOrFail($id);
-    }
-
-    public function print()
-    {
-        $suspect = $this->suspect;
-        $pdf = Pdf::loadView('pdf.suspect', compact('suspect'))
-            ->setPaper('a4');
-
-        return $pdf->download("suspect-{$suspect->id}.pdf");
     }
 
     public function render()

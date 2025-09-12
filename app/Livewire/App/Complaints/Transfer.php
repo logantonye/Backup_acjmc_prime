@@ -36,7 +36,7 @@ class Transfer extends Component
         $recipient = $this->users->firstWhere('id', $this->recipient);
         Auth::user()->profile->notifications()->create([
             'title' => 'Complaint Transferred',
-            'message' => 'You have successfully transferred a complaint to ' . $recipient?->fullName() . '.',
+            'message' => 'You have successfully transferred a complaint to ' . $recipient?->profile->fullName() . '.',
             'link' => null,
         ]);
         $recipient?->notifications()->create([
@@ -46,9 +46,9 @@ class Transfer extends Component
         ]);
         Auth::user()->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Transferred a complaint with the title '{$complaint->title}' to " . $recipient?->fullName() . '.',
+            'description' => "Transferred a complaint with the title '{$complaint->title}' to " . $recipient?->profile->fullName() . '.',
         ]);
-        $recipient?->histories()->create([
+        $recipient?->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
             'description' => "Received a transferred complaint with the title '{$complaint->title}' from " . Auth::user()->profile->fullName() . '.',
         ]);

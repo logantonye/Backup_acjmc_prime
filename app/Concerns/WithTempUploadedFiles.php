@@ -4,10 +4,14 @@ namespace App\Concerns;
 
 trait WithTempUploadedFiles
 {
-    public function temporaryUploadedFile(array $files, bool $single = true): string|array
+    public function temporaryUploadedFile(array $files, bool $single = true): mixed
     {
-        return ($single) ?
-            collect($files)->pluck('path')->first() :
-            collect($files)->pluck('path')->toArray();
+        $prepared = collect($files);
+        if ($single && is_null($prepared->get('path'))) {
+            return $prepared->pluck('path')->first();
+        } else {
+            return $prepared->get('path');
+        }
+        return $prepared->pluck('path')->toArray();
     }
 }

@@ -1,8 +1,9 @@
-<div x-data="{selectedTab: 'general'}" class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
-    <div class="flex flex-col print:grid-cols-1  gap-6 pb-6">
-        <div class="bg-white shadow p-4">
+<div x-data="{ selectedTab: 'general' }"
+     class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+    <div class="flex flex-col gap-6 pb-6 print:grid-cols-1">
+        <div class="bg-white p-4 shadow">
             <div class="flex items-center gap-4">
-                <div class="flex gap-4 items-center overflow-x-auto">
+                <div class="flex items-center gap-4 overflow-x-auto">
                     <h4 x-on:click="selectedTab = 'general'"
                         :class="selectedTab == 'general' ? 'text-blue-950' : 'text-gray-400'"
                         class="cursor-pointer whitespace-nowrap">
@@ -18,112 +19,143 @@
                         class="cursor-pointer whitespace-nowrap">
                         Parties Involved</h4>
                 </div>
-                <a target="__blank" href="{{ route('complaint.pdf', ['id' => $complaint->id]) }}"
-                    class="bg-blue-950 md:pr-8 md:pl-4 p-2 h-max md:py-3 mt-auto rounded-full text-white font-semibold flex gap-3 items-center hidden-print ml-auto"><svg
-                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-                        data-slot="icon" class="h-6">
+                <a target="__blank"
+                   href="{{ route('complaint.pdf', ['id' => $complaint->id]) }}"
+                   class="hidden-print ml-auto mt-auto flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:py-3 md:pl-4 md:pr-8"><svg
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true"
+                         data-slot="icon"
+                         class="h-6">
                         <path fill-rule="evenodd"
-                            d="M5.625 1.5H9a3.75 3.75 0 0 1 3.75 3.75v1.875c0 1.036.84 1.875 1.875 1.875H16.5a3.75 3.75 0 0 1 3.75 3.75v7.875c0 1.035-.84 1.875-1.875 1.875H5.625a1.875 1.875 0 0 1-1.875-1.875V3.375c0-1.036.84-1.875 1.875-1.875Zm5.845 17.03a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06l-1.72 1.72V12a.75.75 0 0 0-1.5 0v4.19l-1.72-1.72a.75.75 0 0 0-1.06 1.06l3 3Z"
-                            clip-rule="evenodd"></path>
+                              d="M5.625 1.5H9a3.75 3.75 0 0 1 3.75 3.75v1.875c0 1.036.84 1.875 1.875 1.875H16.5a3.75 3.75 0 0 1 3.75 3.75v7.875c0 1.035-.84 1.875-1.875 1.875H5.625a1.875 1.875 0 0 1-1.875-1.875V3.375c0-1.036.84-1.875 1.875-1.875Zm5.845 17.03a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06l-1.72 1.72V12a.75.75 0 0 0-1.5 0v4.19l-1.72-1.72a.75.75 0 0 0-1.06 1.06l3 3Z"
+                              clip-rule="evenodd"></path>
                         <path
-                            d="M14.25 5.25a5.23 5.23 0 0 0-1.279-3.434 9.768 9.768 0 0 1 6.963 6.963A5.23 5.23 0 0 0 16.5 7.5h-1.875a.375.375 0 0 1-.375-.375V5.25Z">
+                              d="M14.25 5.25a5.23 5.23 0 0 0-1.279-3.434 9.768 9.768 0 0 1 6.963 6.963A5.23 5.23 0 0 0 16.5 7.5h-1.875a.375.375 0 0 1-.375-.375V5.25Z">
                         </path>
                     </svg>
-                    <span class="hidden md:block whitespace-nowrap">Print details</span>
+                    <span class="hidden whitespace-nowrap md:block">Print details</span>
                 </a>
             </div>
         </div>
 
-        <div x-cloak x-show="selectedTab === 'general'"
-            class="bg-white shadow md:col-span-2 print:break-after-page h-max">
+        <div x-cloak
+             x-show="selectedTab === 'general'"
+             class="h-max bg-white shadow md:col-span-2 print:break-after-page">
             <div class="flex justify-between border-b-2 border-gray-300 p-4">
                 <div>
                     <h3>General Details</h3>
                 </div>
             </div>
-            <ul class="p-4 flex flex-col gap-3 divide-y-2 divide-gray-300">
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Complaint Title</h5>
+            <ul class="flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Complaint Title</h5>
                     <p class="text-base text-gray-600">{{ $complaint->title }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Complaint ID</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Complaint ID</h5>
                     <p class="text-base text-gray-600">{{ $complaint->id }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 min-h-[80px]">
-                    <h5 class="text-blue-950 font-semibold">Complaint Summary</h5>
-                    <p class="text-base text-gray-600">{{ $complaint->summary }}</p>
+                <div class="grid min-h-[80px] grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Complaint Summary</h5>
+                    <p class="text-base text-gray-600">{{ $complaint->description }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Court Information</h5>
+                {{-- <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Court Information</h5>
                     <p class="text-base text-gray-600">{{ $complaint->court_information }}</p>
-                </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Court Number</h5>
+                </div> --}}
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Court Number</h5>
                     <p class="text-base text-gray-600">{{ $complaint->court_number }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Charge Number</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Charge Number</h5>
                     <p class="text-base text-gray-600">{{ $complaint->charge_number }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Court Location</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Court Location</h5>
                     <p class="text-base text-gray-600">{{ $complaint->court_location }}</p>
                 </div>
-                <div class="flex flex-col col-span-2 md:col-span-1 gap-4 pt-3">
-                    <h5 class="text-blue-950 font-semibold">Files Relating To Complaint</h5>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <h5 class="font-semibold text-blue-950">Files Relating To Complaint</h5>
+                <div class="col-span-3 flex flex-col gap-2 md:col-span-1">
+                    <div class="grid w-full max-w-[30%] grid-cols-3 gap-4">
+                        @foreach ($complaint->files as $image)
+                            <div class="relative flex aspect-square items-center justify-center border text-zinc-500"><a
+                                   download=""
+                                   href="{{ $image->file() }}"
+                                   class="absolute bottom-0 right-0 bg-gradient-to-br from-transparent via-black/20 to-black/50 p-2 text-white"><svg
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         fill="currentColor"
+                                         aria-hidden="true"
+                                         data-slot="icon"
+                                         class="h-4">
+                                        <path fill-rule="evenodd"
+                                              d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
+                                              clip-rule="evenodd"></path>
+                                    </svg></a>
+                                <img src="{{ $image->file() }}"
+                                     alt="Suspect Image 1"
+                                     class="h-full w-full object-cover">
+                            </div>
+                        @endforeach
+                    </div>
+                    @if ($complaint->files->isEmpty())
                         <div
-                            class="border border-zinc-300 rounded-lg bg-zinc-50 text-blue-950 font-semibold p-6 text-center shadow-sm">
+                             class="rounded-lg border border-zinc-300 bg-zinc-50 p-6 text-center font-semibold text-blue-950 shadow-sm">
                             <span class="text-sm font-medium">No Files Relating to Complaint</span>
                         </div>
-                    </div>
+                    @endif
                 </div>
+
             </ul>
         </div>
 
-        <div x-cloak x-show="selectedTab === 'info'"
-            class="bg-white shadow flex flex-col  print:break-after-page print:top-0 print:relative h-max sticky top-28">
+        <div x-cloak
+             x-show="selectedTab === 'info'"
+             class="sticky top-28 flex h-max flex-col bg-white shadow print:relative print:top-0 print:break-after-page">
             <div class="border-b-2 border-gray-300 p-4">
                 <h3>Complaint Info</h3>
             </div>
-            <div class="h-full flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Crime Registration Number</h5>
+            <div class="flex h-full flex-col gap-3 divide-y-2 divide-gray-300 p-4">
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Crime Registration Number</h5>
                     <p class="text-base text-gray-600">{{ $complaint->crime_number }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Alleged Offence</h5>
-                    <p class="text-base text-gray-600">{{ implode(', ', $complaint->offences->pluck('name')->toArray())
-                        }}</p>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Alleged Offence</h5>
+                    <p class="text-base text-gray-600">
+                        {{ implode(', ', $complaint->offences->pluck('name')->toArray()) }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Complaint Status</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Complaint Status</h5>
                     <p class="text-base text-gray-600">{{ $complaint->status->name }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Date Opened</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Date Opened</h5>
                     <p class="text-base text-gray-600">{{ $complaint->created_at->format('F jS, Y') }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Date Of Incident</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Date Of Incident</h5>
                     <p class="text-base text-gray-600">{{ $complaint->incident_at?->format('F jS, Y') }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Scene Of Crime</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Scene Of Crime</h5>
                     <p class="text-base text-gray-600">{{ $complaint->location }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Assigned Department</h5>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Assigned Department</h5>
                     <p class="text-base text-gray-600">{{ $complaint->department }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Investigation Police Officer(s)</h5>
-                    <p class="text-base text-gray-600">{{ implode(', ',
-                        $complaint->officers->pluck('name')->toArray()) }}</p>
-                </div>
-                <div class="grid grid-cols-2 pt-3 ">
-                    <h5 class="text-blue-950 font-semibold">Created By</h5>
+                {{-- <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Investigation Police Officer(s)</h5>
+                    <p class="text-base text-gray-600">
+                        {{ implode(', ', json_decode((string) $complaint->officers, true)) }}
+                    </p>
+                </div> --}}
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Created By</h5>
                     <p class="text-base text-gray-600">{{ $complaint->creator->fullname() }}</p>
                 </div>
                 {{-- <div class="grid grid-cols-2 pt-3 ">
@@ -133,69 +165,74 @@
             </div>
         </div>
 
-        <div x-cloak x-show="selectedTab === 'parties'"
-            class="bg-white shadow md:col-span-2 print:break-after-page h-max">
+        <div x-cloak
+             x-show="selectedTab === 'parties'"
+             class="h-max bg-white shadow md:col-span-2 print:break-after-page">
             <div class="flex justify-between border-b-2 border-gray-300 p-4">
                 <div>
                     <h3>Parties Involved</h3>
                 </div>
             </div>
-            <ul class="p-4 flex flex-col gap-3 divide-y-2 divide-gray-300">
-                <div class="border-dashed border grid grid-cols-5 gap-4 p-4 text-gray-400 relative">
+            <ul class="flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
+                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400">
                     <label class="col-span-5 text-gray-700">Suspect(s)</label>
                     @forelse ($complaint->suspects as $suspect)
-                    <a wire:navigate href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
-                        class="flex flex-col items-center gap-1 cursor-pointer hover:bg-gray-50">
-                        <button type="button"
-                            class="border h-max aspect-square flex flex-col justify-center items-center text-blue-950 w-full">
-                            @if ($suspect->images->isNotEmpty())
-                            <img src="{{ $suspect->images->first()->file() }}" alt="{{ $suspect->fullname() }}"
-                                class="object-cover w-full h-full">
-                            @endif
-                        </button>
-                        <small class="text-xs">{{ $suspect->fullname() }}</small>
-                    </a>
+                        <a wire:navigate
+                           href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
+                           class="flex cursor-pointer flex-col items-center gap-1 hover:bg-gray-50">
+                            <button type="button"
+                                    class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                @if ($suspect->images->isNotEmpty())
+                                    <img src="{{ $suspect->images->first()->file() }}"
+                                         alt="{{ $suspect->fullname() }}"
+                                         class="h-full w-full object-cover">
+                                @endif
+                            </button>
+                            <small class="text-xs">{{ $suspect->fullname() }}</small>
+                        </a>
                     @empty
-                    <div class="col-span-5 text-center">No suspect(s) found.</div>
+                        <div class="col-span-5 text-center">No suspect(s) found.</div>
                     @endforelse
 
                 </div>
-                <div class="border-dashed border grid grid-cols-5 gap-4 p-4 text-gray-400 relative"><label
-                        class="col-span-5 text-gray-700">Witness(es)</label>
+                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400"><label
+                           class="col-span-5 text-gray-700">Witness(es)</label>
                     @forelse ($complaint->witnesses as $witness)
-                    <div class="flex flex-col items-center gap-1 cursor-pointer">
-                        @if ($witness->image)
-                        <img src="{{ $witness->image->file() }}" alt="{{ $witness->fullname() }}"
-                            class="object-cover w-full h-full">
-                        @else
-                        <button type="button"
-                            class="border h-max aspect-square flex flex-col justify-center items-center text-blue-950 w-full">
-                            {{ strtoupper(substr($witness->fullName() ?? '', 0, 1)) }}
-                        </button>
-                        @endif
-                        <small class="text-xs">{{ $witness->fullname() }}</small>
-                    </div>
+                        <div class="flex cursor-pointer flex-col items-center gap-1">
+                            @if ($witness->image)
+                                <img src="{{ $witness->image->file() }}"
+                                     alt="{{ $witness->fullname() }}"
+                                     class="h-full w-full object-cover">
+                            @else
+                                <button type="button"
+                                        class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                    {{ strtoupper(substr($witness->fullName() ?? '', 0, 1)) }}
+                                </button>
+                            @endif
+                            <small class="text-xs">{{ $witness->fullname() }}</small>
+                        </div>
                     @empty
-                    <small class="col-span-5 text-center">No witness(es) found.</small>
+                        <small class="col-span-5 text-center">No witness(es) found.</small>
                     @endforelse
                 </div>
-                <div class="border-dashed border grid grid-cols-5 gap-4 p-4 text-gray-400 relative"><label
-                        class="col-span-5 text-gray-700">Victim(s)</label>
+                <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400"><label
+                           class="col-span-5 text-gray-700">Victim(s)</label>
                     @forelse ($complaint->victims as $victim)
-                    <div class="flex flex-col items-center gap-1 cursor-pointer">
-                        @if ($victim->image)
-                        <img src="{{ $victim->image->file() }}" alt="{{ $victim->fullname() }}"
-                            class="object-cover w-full h-full">
-                        @else
-                        <button type="button"
-                            class="border h-max aspect-square flex flex-col justify-center items-center text-blue-950 w-full">
-                            {{ strtoupper(substr($victim->fullName() ?? '', 0, 1)) }}
-                        </button>
-                        @endif
-                        <small class="text-xs">{{ $victim->fullname() }}</small>
-                    </div>
+                        <div class="flex cursor-pointer flex-col items-center gap-1">
+                            @if ($victim->image)
+                                <img src="{{ $victim->image->file() }}"
+                                     alt="{{ $victim->fullname() }}"
+                                     class="h-full w-full object-cover">
+                            @else
+                                <button type="button"
+                                        class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                    {{ strtoupper(substr($victim->fullName() ?? '', 0, 1)) }}
+                                </button>
+                            @endif
+                            <small class="text-xs">{{ $victim->fullname() }}</small>
+                        </div>
                     @empty
-                    <small class="col-span-5 text-center">No victim(s) found.</small>
+                        <small class="col-span-5 text-center">No victim(s) found.</small>
                     @endforelse
                 </div>
             </ul>

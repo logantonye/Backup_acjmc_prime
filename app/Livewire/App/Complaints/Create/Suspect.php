@@ -122,7 +122,7 @@ class Suspect extends Component
             'arrest_officer' => $this->arresting_officer,
         ]);
         if ($this->passports) {
-            $suspect->images()->createMany(collect($this->passports)->map(fn ($passport) => [
+            $suspect->images()->createMany(collect($this->passports)->map(fn($passport) => [
                 'path' => $this->temporaryUploadedFile($passport, true),
             ])->toArray());
         }
@@ -195,9 +195,9 @@ class Suspect extends Component
             'search_warrant' => ['required'],
             // 'passports.*' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
             // 'surety_passport' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
-            'surety_gender' => [Rule::requiredIf(fn () => $this->surety_name)],
-            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name)],
-            'surety_nationality' => [Rule::requiredIf(fn () => $this->surety_name)],
+            'surety_gender' => [Rule::requiredIf(fn() => $this->surety_name)],
+            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name)],
+            'surety_nationality' => [Rule::requiredIf(fn() => $this->surety_name)],
         ];
     }
 }

@@ -19,7 +19,6 @@ class Detail extends Component
                 'suspects' => ['images'],
                 'status',
                 'offences',
-                'officers',
                 'victims' => ['image'],
                 'witnesses' => ['image'],
                 'files',
