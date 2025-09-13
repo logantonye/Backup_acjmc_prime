@@ -4,8 +4,6 @@
     witness: false,
     suspect: false,
     suspectSelect: false,
-    editVictim: false,
-    selectedVictim: null,
 }">
     <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
         <div class="col-spn-2 h-max bg-white shadow">
@@ -91,8 +89,7 @@
                         @isset($victims)
                             @foreach ($victims as $victim)
                                 <div class="group relative flex flex-col items-center gap-1">
-                                    <button x-on:click="editVictim = true, selectedVictim = @js($victim)"
-                                            type="button"
+                                    <button type="button"
                                             class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950"><svg
                                              xmlns="http://www.w3.org/2000/svg"
                                              viewBox="0 0 24 24"
@@ -396,19 +393,6 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.witness />
-        </div>
-        <div x-cloak
-             x-show="editVictim"
-             x-transition.opacity.duration.200ms
-             x-trap.inert.noscroll="editVictim"
-             x-on:keydown.esc.window="editVictim = false"
-             x-on:click.self="editVictim = false"
-             x-on:victim_updated="editVictim = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="defaultModalTitle">
-            <livewire:app.complaints.edit.victim />
         </div>
     </div>
 </div>

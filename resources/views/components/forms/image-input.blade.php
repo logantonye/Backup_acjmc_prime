@@ -34,23 +34,23 @@
                           d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
                           clip-rule="evenodd"></path>
                 </svg>
-                <span x-show="!uploading"
+                <span x-show="!$data.uploading"
                       class="mt-1 text-xs text-gray-500">Upload</span>
             </div>
         </template>
 
         <!-- Upload Progress -->
-        <div x-show="uploading"
+        <div x-show="$data.uploading"
              class="absolute inset-0 flex flex-col items-center justify-center bg-white bg-opacity-90">
             <div class="h-2 w-20 rounded-full bg-gray-200">
                 <div class="h-2 rounded-full bg-blue-600 transition-all duration-300"
-                     :style="`width: ${uploadProgress}%`"></div>
+                     :style="`width: ${$data.uploadProgress}%`"></div>
             </div>
-            <p class="mt-1 text-xs text-blue-600"><span x-text="uploadProgress"></span>%</p>
+            <p class="mt-1 text-xs text-blue-600"><span x-text="$data.uploadProgress"></span>%</p>
         </div>
 
         <!-- Remove button -->
-        <button x-show="file && file.url && !uploading"
+        <button x-show="file && file.url && !$data.uploading"
                 x-on:click.stop="removeFile()"
                 type="button"
                 class="absolute right-1 top-1 rounded-full bg-red-600 p-1 text-xs text-white hover:bg-red-700">
@@ -66,7 +66,7 @@
     </div>
 
     <!-- File info -->
-    <div x-show="file && file.url && !uploading"
+    <div x-show="file && file.url && !$data.uploading"
          class="text-center">
         <p class="text-xs text-gray-600"
            x-text="file?.name || 'Unnamed file'"></p>
@@ -80,7 +80,7 @@
            accept="{{ $accept }}"
            class="hidden"
            x-on:change="handleFileChange($event)"
-           :disabled="uploading">
+           :disabled="$data.uploading">
 
     {{ $slot }}
 </div>
