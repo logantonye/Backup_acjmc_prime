@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('report_type_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->text('description');
-            $table->timestamp('stated_at')->nullable();
+            $table->timestamp('started_at')->nullable();
             $table->timestamp('ended_at')->nullable();
             $table->enum('status', ['pending', 'viewed', 'acknowledged'])->default('pending');
             $table->timestamps();

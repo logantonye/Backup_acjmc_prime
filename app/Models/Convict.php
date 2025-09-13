@@ -50,6 +50,11 @@ class Convict extends Model
         return $this->morphOne(File::class, 'file');
     }
 
+    public function convictable()
+    {
+        return $this->morphTo();
+    }
+
     public function fullName()
     {
         return "{$this->fname} {$this->mname} {$this->lname}";

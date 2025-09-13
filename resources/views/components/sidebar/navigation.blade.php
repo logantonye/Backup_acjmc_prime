@@ -35,7 +35,7 @@
                             route="cases.court" />
     @endif
 
-    @if (auth()->user()->can('view returns'))
+    @if (auth()->user()->can('view returns') || auth()->user()->can('create return'))
         <x-sidebar.nav-item icon="document"
                             label="Returns"
                             route="returns" />

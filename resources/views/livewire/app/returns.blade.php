@@ -1,20 +1,33 @@
-<div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+<div x-data="{ activeTab: 'sent' }"
+     class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="h-max w-full bg-white shadow">
-        <div class="border-b-2 p-4">
+        <div class="border-b-2 border-gray-300 p-4">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center justify-between">
-                    <div class="">
-                        <h3 class="text-xl">Sent Returns</h3>
-                    </div>
+                <div class="flex items-center gap-4">
+                    @if (auth()->user()->can('create return'))
+                        <h3 x-on:click="activeTab = 'sent'"
+                            :class="{ 'text-blue-900': activeTab === 'sent' }"
+                            class="cursor-pointer text-xl">Sent Returns</h3>
+                    @endif
+                    @if (auth()->user()->can('view returns'))
+                        @if (auth()->user()->cannot('create return'))
+                            <span x-intersect.once="activeTab = 'received'"></span>
+                        @else
+                            <span class="text-gray-400">|</span>
+                        @endif
+                        <h3 x-on:click="activeTab = 'received'"
+                            :class="{ 'text-blue-900': activeTab === 'received' }"
+                            class="cursor-pointer text-xl">Received Returns</h3>
+                    @endif
                 </div>
             </div>
             <div class="flex justify-between gap-4">
                 <div class="flex items-center gap-4">
                     <div class="relative w-full md:w-max">
                         <input type="text"
+                               wire:model.live="search"
                                class="w-full rounded-lg border-2 border-gray-300 px-4 py-2 pr-10 focus:border-blue-900 focus:outline-none md:w-80"
-                               placeholder="Search Reports..."
-                               value="" />
+                               placeholder="Search Returns..." />
                         <div class="absolute right-3 top-0 flex h-full items-center">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                  fill="none"
@@ -31,7 +44,6 @@
                             </svg>
                         </div>
                     </div>
-
                 </div>
                 @if (auth()->user()->can('create return'))
                     <button x-on:click="$dispatch('show-create-return')"
@@ -49,42 +61,195 @@
                                   d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
                             </path>
                         </svg>
-                        <span class="hidden md:block">Create New Returns</span>
+                        <span class="hidden md:block">Create New Return</span>
                     </button>
                 @endif
             </div>
         </div>
-        <div class="w-full overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200 text-sm">
-                <thead class="">
+        <div class="relative w-full overflow-x-auto">
+            <!-- Loading overlay -->
+            <div wire:loading
+                 wire:target="search"
+                 class="absolute inset-0 z-10 flex items-center justify-center bg-white bg-opacity-75">
+                <div class="flex items-center space-x-2">
+                    <div class="h-6 w-6 animate-spin rounded-full border-b-2 border-blue-500"></div>
+                    <span class="font-medium text-blue-500">Loading...</span>
+                </div>
+            </div>
+
+            <table x-cloak
+                   x-show="activeTab === 'sent'"
+                   class="min-w-full divide-y divide-gray-200 text-sm"
+                   wire:loading.class="opacity-50"
+                   wire:target="search">
+                <thead>
                     <tr>
-                        <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            S/N
-                        </th>
+                        <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            Report Type
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Return Type</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Period</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Cases Forwarded
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            Description
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Cases Disposed
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            Date
-                        </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            Status
-                        </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            Sent To
-                        </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                            Read Receipt
-                        </th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Sent To</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 bg-white"></tbody>
+                @if (auth()->user()->can('create return'))
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        @forelse ($this->sentReturns as $return)
+                            <tr>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $loop->iteration }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    @if ($return->files->isNotEmpty())
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="1.5"
+                                             stroke="currentColor"
+                                             class="h-5 w-5 text-gray-500">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" />
+                                        </svg>
+                                    @endif
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $return->type?->name }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    {{ $return->started_at?->format('M d, Y') }} -
+                                    {{ $return->ended_at?->format('M d, Y') }}
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    <span @class([
+                                        'px-2 py-1 text-xs font-medium rounded-full',
+                                        'bg-yellow-100 text-yellow-800' => $return->status === 'pending',
+                                        'bg-green-100 text-green-800' => $return->status === 'approved',
+                                        'bg-red-100 text-red-800' => $return->status === 'rejected',
+                                    ])>
+                                        {{ str($return->status)->title() }}
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $return->cases_forwarded }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $return->cases_disposed }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    {{ $return->recipient?->profile?->fullName() }}
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    <a wire:navigate
+                                       href="{{ route('returns.detail', ['id' => $return->id]) }}"
+                                       class="text-blue-900 hover:text-blue-800">View
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9"
+                                    class="px-4 py-3 text-center text-gray-500">
+                                    No returns found
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                @endif
             </table>
+
+            <!-- Sent Returns Pagination -->
+            @if (auth()->user()->can('create return'))
+                <div x-cloak
+                     x-show="activeTab === 'sent'"
+                     class="border-t border-gray-200 px-4 py-3">
+                    {{ $this->sentReturns->links() }}
+                </div>
+            @endif
+
+            <table x-cloak
+                   x-show="activeTab === 'received'"
+                   class="min-w-full divide-y divide-gray-200 text-sm"
+                   wire:loading.class="opacity-50"
+                   wire:target="search">
+                <thead>
+                    <tr>
+                        <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Return Type</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Period</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Cases Forwarded
+                        </th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Cases Disposed
+                        </th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">From</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                    </tr>
+                </thead>
+                @if (auth()->user()->can('view returns'))
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        @forelse ($this->receivedReturns as $return)
+                            <tr>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $loop->iteration }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    @if ($return->files->isNotEmpty())
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="1.5"
+                                             stroke="currentColor"
+                                             class="h-5 w-5 text-gray-500">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" />
+                                        </svg>
+                                    @endif
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $return->type?->name }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    {{ $return->started_at?->format('M d, Y') }} -
+                                    {{ $return->ended_at?->format('M d, Y') }}
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    <span @class([
+                                        'px-2 py-1 text-xs font-medium rounded-full',
+                                        'bg-yellow-100 text-yellow-800' => $return->status === 'pending',
+                                        'bg-green-100 text-green-800' => $return->status === 'approved',
+                                        'bg-red-100 text-red-800' => $return->status === 'rejected',
+                                    ])>
+                                        {{ str($return->status)->title() }}
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $return->cases_forwarded }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $return->cases_disposed }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    {{ $return->returnable?->profile?->fullName() }}
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    <a wire:navigate
+                                       href="{{ route('returns.detail', ['id' => $return->id]) }}"
+                                       class="text-blue-900 hover:text-blue-800">View
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9"
+                                    class="px-4 py-3 text-center text-gray-500">
+                                    No returns found
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                @endif
+            </table>
+
+            <!-- Received Returns Pagination -->
+            @if (auth()->user()->can('view returns'))
+                <div x-cloak
+                     x-show="activeTab === 'received'"
+                     class="border-t border-gray-200 px-4 py-3">
+                    {{ $this->receivedReturns->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </div>

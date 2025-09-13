@@ -3,7 +3,9 @@
 use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
 use App\Http\Controllers\Pdf\ComplaintController;
+use App\Http\Controllers\Pdf\ConvictController;
 use App\Http\Controllers\Pdf\ReportController;
+use App\Http\Controllers\Pdf\ReturnController;
 use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\About;
 use App\Livewire\App\Case\Create as CaseCreate;
@@ -119,6 +121,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('convicts')->group(function () {
         Route::get('details/{id}', ConvictsDetail::class)->name('convicts.detail');
+        Route::get('pdf/{id}', ConvictController::class)->name('convict.pdf');
     });
     Route::prefix('parties')->group(function () {
         Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
@@ -128,6 +131,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('returns')->group(function () {
         Route::get('detail/{id}', ReturnsDetail::class)->name('returns.detail');
+        Route::get('pdf/{id}', ReturnController::class)->name('return.pdf');
     });
     Route::prefix('non-custodial-convicts')->group(function () {
         Route::get('detail/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');

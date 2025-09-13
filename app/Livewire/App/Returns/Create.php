@@ -111,8 +111,8 @@ class Create extends Component
         }
         if ($this->files) {
             $return->files()->createMany(
-                collect($this->temporaryUploadedFile($this->files, false))
-                    ->map(fn($file) => ['path' => $file])
+                collect($this->files)
+                    ->map(fn($file) => ['path' => $this->temporaryUploadedFile($file)])->toArray()
             );
         }
         $recipient = User::find($this->recipient);
@@ -126,6 +126,7 @@ class Create extends Component
         $this->reset();
         $this->dispatch('new_return_added', $return->toArray());
         sweetalert()->success('Return created successfully');
+        $this->redirect(route('returns.detail', ['id' => $return->id]), navigate: true);
     }
 
     #[Computed()]

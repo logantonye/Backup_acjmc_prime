@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="utf-8">
+        <title>Return Detail</title>
+        <style>
+            @page {
+                margin: 100px 30px 70px 30px;
+            }
+
+            body {
+                font-family: DejaVu Sans, sans-serif;
+                font-size: 12px;
+                color: #374151;
+            }
+
+            h3 {
+                font-size: 18px;
+                margin: 0 0 10px;
+                border-bottom: 2px solid #d1d5db;
+                padding-bottom: 5px;
+            }
+
+            h5 {
+                font-size: 14px;
+                margin: 10px 0 5px;
+                color: #1e3a8a;
+            }
+
+            p {
+                margin: 0;
+                word-wrap: break-word;
+            }
+
+            .main-content {
+                margin-top: 40px;
+            }
+
+            .card {
+                background: #fff;
+                border: 1px solid #e5e7eb;
+                border-radius: 6px;
+                padding: 15px;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+
+            .grid {
+                display: table;
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .row {
+                display: table-row;
+            }
+
+            .cell {
+                display: table-cell;
+                padding: 6px 10px;
+                vertical-align: top;
+                width: 50%;
+            }
+
+            .label {
+                font-weight: bold;
+                color: #1e3a8a;
+            }
+
+            .value {
+                color: #4b5563;
+            }
+
+            .cases-grid {
+                display: table;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .case-row {
+                display: table-row;
+            }
+
+            .case-cell {
+                display: table-cell;
+                padding: 5px 10px;
+                border-bottom: 1px solid #e5e7eb;
+                vertical-align: middle;
+            }
+
+            .case-title {
+                font-weight: bold;
+                color: #1e3a8a;
+            }
+
+            .files-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-top: 10px;
+            }
+
+            .file-item {
+                width: 150px;
+                height: 150px;
+                border: 1px solid #ccc;
+                overflow: hidden;
+                text-align: center;
+            }
+
+            .page-break {
+                page-break-before: auto;
+            }
+
+            .files-container {
+                page-break-inside: avoid;
+            }
+
+            header {
+                position: fixed;
+                top: -80px;
+                left: 0;
+                right: 0;
+                height: 60px;
+                text-align: center;
+                font-size: 14px;
+                line-height: 60px;
+                font-weight: bold;
+                color: #1e3a8a;
+            }
+
+            footer {
+                position: fixed;
+                bottom: -50px;
+                left: 0;
+                right: 0;
+                height: 40px;
+                text-align: center;
+                border-top: 1px solid #d1d5db;
+                font-size: 12px;
+                line-height: 40px;
+                color: #6b7280;
+            }
+
+            footer .pagenum:before {
+                content: counter(page);
+            }
+
+            .status-badge {
+                display: inline-block;
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 11px;
+                font-weight: bold;
+            }
+
+            .status-pending {
+                background-color: #fef3c7;
+                color: #92400e;
+            }
+
+            .status-approved {
+                background-color: #d1fae5;
+                color: #065f46;
+            }
+
+            .status-rejected {
+                background-color: #fee2e2;
+                color: #991b1b;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Fixed Header -->
+        <header>
+            Return Information: {{ $return->type?->name }} ({{ $return->started_at->format('M Y') }} -
+            {{ $return->ended_at->format('M Y') }})
+        </header>
+
+        <!-- Fixed Footer -->
+        <footer>
+            Page <span class="pagenum"></span>
+        </footer>
+
+        <div class="main-content">
+            <!-- General Details Card -->
+            <div class="card">
+                <h3>General Details</h3>
+                <div class="grid">
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Return Type</h5>
+                            <p class="value">{{ $return->type?->name }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Period</h5>
+                            <p class="value">{{ $return->started_at->format('F jS, Y') }} -
+                                {{ $return->ended_at->format('F jS, Y') }}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Cases Forwarded</h5>
+                            <p class="value">{{ $return->cases_forwarded }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Cases Disposed</h5>
+                            <p class="value">{{ $return->cases_disposed }}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Bail Applications</h5>
+                            <p class="value">{{ $return->bail_applications }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Status</h5>
+                            <p class="status-badge status-{{ $return->status }}">{{ str($return->status)->title() }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cases Information -->
+            @if ($return->cases->isNotEmpty())
+                <div class="card">
+                    <h3>Cases</h3>
+                    <div class="cases-grid">
+                        @foreach ($return->cases as $case)
+                            <div class="case-row">
+                                <div class="case-cell case-title">{{ $case->title }}</div>
+                                <div class="case-cell">{{ $case->status }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <!-- Court Cases Information -->
+            @if ($return->courtCases->isNotEmpty())
+                <div class="card">
+                    <h3>Court Cases</h3>
+                    <div class="cases-grid">
+                        @foreach ($return->courtCases as $case)
+                            <div class="case-row">
+                                <div class="case-cell case-title">{{ $case->title }}</div>
+                                <div class="case-cell">{{ $case->status }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <!-- Files Relating to Return -->
+            @if ($return->files->isNotEmpty())
+                <div class="card files-container">
+                    <h3>Files Relating to Return</h3>
+                    <div class="files-grid">
+                        @foreach ($return->files as $file)
+                            <div class="file-item">
+                                <p class="value">{{ $file->name }}</p>
+                                <p class="value">{{ $file->size }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </body>
+
+</html>

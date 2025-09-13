@@ -38,7 +38,7 @@ class Returns extends Model
 
     public function type()
     {
-        return $this->belongsTo(ReturnType::class);
+        return $this->belongsTo(ReturnType::class, 'return_type_id');
     }
 
     public function files()
@@ -54,5 +54,10 @@ class Returns extends Model
     public function courtCases()
     {
         return $this->belongsToMany(CourtCase::class);
+    }
+
+    public function recipient()
+    {
+        return $this->belongsTo(User::class, 'recipient_id');
     }
 }

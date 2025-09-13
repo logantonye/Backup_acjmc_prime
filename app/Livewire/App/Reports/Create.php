@@ -89,8 +89,8 @@ class Create extends Component
             'title' => $this->title,
             'description' => $this->summary,
             'report_type_id' => $this->type,
-            'start_date' => $this->start_date,
-            'end_date' => $this->end_date,
+            'started_at' => $this->start_date,
+            'ended_at' => $this->end_date,
             'recipient_id' => $this->recipient,
             'status' => 'pending',
         ]);

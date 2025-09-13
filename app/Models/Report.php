@@ -17,7 +17,7 @@ class Report extends Model
         'recipient_id',
         'title',
         'description',
-        'stated_at',
+        'started_at',
         'ended_at',
         'status',
     ];
@@ -25,7 +25,7 @@ class Report extends Model
     protected function casts()
     {
         return [
-            'stated_at' => 'datetime',
+            'started_at' => 'datetime',
             'ended_at' => 'datetime',
         ];
     }

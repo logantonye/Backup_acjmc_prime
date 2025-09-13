@@ -181,7 +181,7 @@
         <!-- Recent Activity -->
         <div class="flex w-full flex-col gap-4 md:gap-6">
             <!-- Recent Complaints -->
-            @if (auth()->user()->can('view complaints'))
+            @if (auth()->user()->can('file complaints'))
                 <x-dashboard.recent-list title="Recent Complaints"
                                          :items="$this->complaints"
                                          type="complaints"
@@ -197,7 +197,7 @@
                                          route="{{ route('reports') }}" />
             @endif
 
-            @if (auth()->user()->can('view returns'))
+            @if (auth()->user()->can('create return'))
                 <x-dashboard.recent-list title="Recent Returns"
                                          :items="$this->returns"
                                          type="returns"
@@ -206,7 +206,7 @@
             @endif
 
             <!-- Recent Suspects -->
-            @if (auth()->user()->can('view suspects'))
+            @if (auth()->user()->can('create suspect'))
                 <x-dashboard.recent-list title="Recent Suspects"
                                          :items="$this->suspects"
                                          type="suspects"
@@ -214,7 +214,7 @@
                                          route="{{ route('suspects') }}" />
             @endif
 
-            @if (auth()->user()->can('view inmates'))
+            @if (auth()->user()->can('create inmate'))
                 <x-dashboard.recent-list title="Recent Inmates"
                                          :items="$this->inmates"
                                          type="inmates"
@@ -222,12 +222,20 @@
                                          route="{{ route('inmates') }}" />
             @endif
 
-            @if (auth()->user()->can('view non custodial convicts'))
+            @if (auth()->user()->can('create non custodial convict'))
                 <x-dashboard.recent-list title="Recent Convicts"
                                          :items="$this->non_custodial_convicts"
                                          type="non_custodial_convicts"
                                          emptyMessage="No recent Convicts"
                                          route="{{ route('non-custodial-convicts') }}" />
+            @endif
+
+            @if (auth()->user()->can('create convict'))
+                <x-dashboard.recent-list title="Recent Convicts"
+                                         :items="$this->convicts"
+                                         type="convicts"
+                                         emptyMessage="No recent Convicts"
+                                         route="{{ route('convicts') }}" />
             @endif
         </div>
     </div>

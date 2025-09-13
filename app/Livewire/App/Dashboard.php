@@ -141,6 +141,15 @@ class Dashboard extends Component
             ->get();
     }
 
+    #[Computed()]
+    public function convicts()
+    {
+        return $this->getConvictsQuery()->with(['status'])
+            ->latest()
+            ->limit(5)
+            ->get();
+    }
+
     public function render()
     {
         return view('livewire.app.dashboard');

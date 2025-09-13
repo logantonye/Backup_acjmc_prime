@@ -27,6 +27,8 @@
                         <x-dashboard.inmate-item :inmate="$item" />
                     @elseif ($type === 'non_custodial_convicts')
                         <x-dashboard.non-custodial-convict-item :convict="$item" />
+                    @elseif ($type === 'convicts')
+                        <x-dashboard.convict-item :convict="$item" />
                     @endif
                 @endforeach
             </ul>
