@@ -2,7 +2,7 @@
     'title' => null,
 ])
 
-<div class="sticky top-0 z-40 flex w-full items-center justify-between border-b-4 border-gray-300 bg-white p-4 md:p-6">
+<div class="z-2 sticky top-0 flex w-full items-center justify-between border-b-4 border-gray-300 bg-white p-4 md:p-6">
     <div class="flex items-center gap-4">
         <x-icon x-on:click="mobileNav = true"
                 name="bars-3"

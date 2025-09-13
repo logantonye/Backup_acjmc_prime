@@ -8,7 +8,7 @@
          x-transition:leave="transition ease-in duration-300"
          x-transition:leave-start="transform translate-x-0"
          x-transition:leave-end="transform translate-x-full"
-         class="fixed left-0 top-0 z-50 grid h-full w-full bg-black/50 transition lg:grid-cols-4"
+         class="z-5 fixed left-0 top-0 grid h-full w-full bg-black/50 transition lg:grid-cols-4"
          role="dialog"
          tabindex="-1"
          aria-modal="true">

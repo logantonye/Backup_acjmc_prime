@@ -32,7 +32,7 @@
              x-on:keydown.esc.window="suspect = false"
              x-on:click.self="suspect = false"
              x-on:new_suspect_added.window="suspect = false"
-             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -47,7 +47,7 @@
              x-trap.inert.noscroll="selectSuspect"
              x-on:keydown.esc.window="selectSuspect = false"
              x-on:click.self="selectSuspect = false"
-             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -63,7 +63,7 @@
              x-on:keydown.esc.window="report = false"
              x-on:click.self="report = false"
              x-on:report-created.window="report = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -79,7 +79,7 @@
              x-on:keydown.esc.window="party = false"
              x-on:click.self="party = false"
              x-on:new_party_added.window="party = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -95,7 +95,7 @@
              x-on:keydown.esc.window="inmate = false"
              x-on:click.self="inmate = false"
              x-on:inmate-created.window="inmate = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -110,7 +110,7 @@
              x-trap.inert.noscroll="partySelect"
              x-on:keydown.esc.window="partySelect = false"
              x-on:click.self="partySelect = false"
-             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -126,7 +126,7 @@
              x-on:keydown.esc.window="convict = false"
              x-on:click.self="convict = false"
              x-on:new_convict_added.window="convict = false"
-             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -142,7 +142,7 @@
              x-on:keydown.esc.window="nonCustodialConvict = false"
              x-on:click.self="nonCustodialConvict = false"
              x-on:non-custodial-convict-created.window="nonCustodialConvict = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -158,7 +158,7 @@
              x-on:keydown.esc.window="returns = false"
              x-on:click.self="returns = false"
              x-on:new_return_added.window="returns = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -173,7 +173,7 @@
              x-trap.inert.noscroll="caseSelectBroughtover"
              x-on:keydown.esc.window="caseSelectBroughtover = false"
              x-on:click.self="caseSelectBroughtover = false"
-             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -190,7 +190,7 @@
              x-trap.inert.noscroll="caseSelectCurrentquarter"
              x-on:keydown.esc.window="caseSelectCurrentquarter = false"
              x-on:click.self="caseSelectCurrentquarter = false"
-             class="z-60 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
