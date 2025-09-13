@@ -17,8 +17,7 @@ class Ndlea extends Model
     use SharedRelations, ProfileNameTrait;
 
     protected $fillable = [
-        'fname',
-        'lname',
+        'name',
         'phone',
         'id_number',
         'location',

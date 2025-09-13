@@ -8,9 +8,6 @@ trait ProfileNameTrait
 {
     public function fullName()
     {
-        return collect([
-            Str::of($this->fname)->title(),
-            Str::of($this->lname)->title(),
-        ])->implode(' ');
+        return Str::of($this->name)->title();
     }
 }
