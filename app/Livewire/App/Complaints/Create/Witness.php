@@ -83,7 +83,7 @@ class Witness extends Component
             'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
-            'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],
+            // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],
         ];
     }
 }

@@ -112,11 +112,6 @@ class Create extends Component
         $this->witnesses = collect($this->witnesses)->forget($id)->toArray();
     }
 
-    public function removeFile(int $key)
-    {
-        $this->files = collect($this->files)->forget($key)->toArray();
-    }
-
     public function submit()
     {
         $this->validate();
