@@ -166,7 +166,7 @@
                                         {{ $this->selectedUser->profile->fullName() ?? 'Unknown User' }}
                                     </h3>
                                     <p class="text-sm capitalize text-gray-500">
-                                        {{ split_by_capitals(Str::of($this->selectedUser->profileable_type)->explode("\\")->last()) }}
+                                        {{ split_by_capitals(Str::of($this->selectedUser->profileable_type)->explode('\\')->last()) }}
                                     </p>
                                 </div>
                             </div>
@@ -221,17 +221,18 @@
 
                         <!-- Message Input -->
                         <form wire:submit="sendMessage"
+                              x-data="{ message: @entangle('newMessage') }"
                               class="border-t border-gray-200 bg-white p-4">
                             <div class="flex items-center space-x-3">
                                 <div class="relative flex-1">
                                     <input type="text"
-                                           wire:model="newMessage"
+                                           x-model="message"
                                            placeholder="Type a message..."
                                            class="w-full rounded-full border border-gray-300 px-4 py-2 pr-12 focus:border-blue-500 focus:outline-none"
                                            maxlength="1000">
                                 </div>
                                 <button type="submit"
-                                        {{ empty(trim($newMessage)) ? 'disabled' : '' }}
+                                        x-bind:disabled="!message?.trim()"
                                         class="rounded-full bg-blue-500 p-2 text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50">
                                     <div wire:loading
                                          wire:target="sendMessage"
