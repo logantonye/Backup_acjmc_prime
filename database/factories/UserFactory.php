@@ -25,8 +25,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         $profile = Police::create([
-            'fname' => fake()->firstName(),
-            'lname' => fake()->lastName(),
+            'name' => fake()->firstName() . ' ' . fake()->lastName(),
             'phone' => fake()->phoneNumber(),
             'id_number' => fake()->numerify('ID###'),
             'location' => fake()->city(),

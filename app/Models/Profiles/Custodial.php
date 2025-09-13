@@ -13,8 +13,7 @@ class Custodial extends Model
     use SharedRelations;
 
     protected $fillable = [
-        'fname',
-        'lname',
+        'name',
         'phone',
         'id_number',
         'location',

@@ -53,8 +53,8 @@ test('admin can view users list', function () {
     $admin->assignRole('admin');
     
     // Create some test users
-    $profile1 = Police::create(['fname' => 'John', 'lname' => 'Doe']);
-    $profile2 = Police::create(['fname' => 'Jane', 'lname' => 'Smith']);
+    $profile1 = Police::create(['name' => 'John Doe']);
+    $profile2 = Police::create(['name' => 'Jane Smith']);
     
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
@@ -87,8 +87,8 @@ test('admin can search users', function () {
     $admin = User::factory()->create();
     $admin->assignRole('admin');
     
-    $profile1 = Police::create(['fname' => 'John', 'lname' => 'Doe']);
-    $profile2 = Police::create(['fname' => 'Jane', 'lname' => 'Smith']);
+    $profile1 = Police::create(['name' => 'John Doe']);
+    $profile2 = Police::create(['name' => 'Jane Smith']);
     
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
@@ -159,7 +159,7 @@ test('non-admin cannot delete users', function () {
         return;
     }
     
-    $profile = Police::create(['fname' => 'Police', 'lname' => 'User']);
+    $profile = Police::create(['name' => 'Police User']);
     $policeUser = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,
@@ -212,7 +212,7 @@ test('user management navigation item only visible to authorized users', functio
     }
     
     // Admin should see user management
-    $adminProfile = Police::create(['fname' => 'Admin', 'lname' => 'User']);
+    $adminProfile = Police::create(['name' => 'Admin User']);
     $admin = User::factory()->create([
         'profileable_id' => $adminProfile->id,
         'profileable_type' => Police::class,
@@ -224,7 +224,7 @@ test('user management navigation item only visible to authorized users', functio
         ->assertSee('User Management');
     
     // Regular police user should not see user management
-    $policeProfile = Police::create(['fname' => 'Police', 'lname' => 'Officer']);
+    $policeProfile = Police::create(['name' => 'Police Officer']);
     $policeUser = User::factory()->create([
         'profileable_id' => $policeProfile->id,
         'profileable_type' => Police::class,

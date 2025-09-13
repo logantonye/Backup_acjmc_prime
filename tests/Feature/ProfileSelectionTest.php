@@ -7,8 +7,8 @@ use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
 test('profile type with backslashes is handled correctly', function () {
-    $profile1 = Police::factory()->create(['fname' => 'John', 'lname' => 'Doe']);
-    $profile2 = Police::factory()->create(['fname' => 'Jane', 'lname' => 'Smith']);
+    $profile1 = Police::factory()->create(['name' => 'John Doe']);
+    $profile2 = Police::factory()->create(['name' => 'Jane Smith']);
 
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
@@ -38,8 +38,8 @@ test('profile type with backslashes is handled correctly', function () {
 });
 
 test('search works with profile type names', function () {
-    $profile1 = Police::factory()->create(['fname' => 'Alice', 'lname' => 'Johnson']);
-    $profile2 = Police::factory()->create(['fname' => 'Bob', 'lname' => 'Wilson']);
+    $profile1 = Police::factory()->create(['name' => 'Alice Johnson']);
+    $profile2 = Police::factory()->create(['name' => 'Bob Wilson']);
 
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
@@ -76,8 +76,8 @@ test('search works with profile type names', function () {
 });
 
 test('last messages are preloaded to avoid N+1 queries', function () {
-    $profile1 = Police::factory()->create(['fname' => 'Alice', 'lname' => 'Johnson']);
-    $profile2 = Police::factory()->create(['fname' => 'Bob', 'lname' => 'Wilson']);
+    $profile1 = Police::factory()->create(['name' => 'Alice Johnson']);
+    $profile2 = Police::factory()->create(['name' => 'Bob Wilson']);
 
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,

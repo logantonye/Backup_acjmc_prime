@@ -13,8 +13,7 @@ class Commissioner extends Model
     use SharedRelations;
 
     protected $fillable = [
-        'fname',
-        'lname',
+        'name',
         'phone',
         'id_number',
         'location',
@@ -27,10 +26,7 @@ class Commissioner extends Model
 
     public function fullName()
     {
-        return collect([
-            Str::of($this->fname)->title(),
-            Str::of($this->lname)->title(),
-        ])->implode(' ');
+        return Str::of($this->name)->title();
     }
 
     public function scopeMe($query)
