@@ -86,7 +86,7 @@
                                                :value="$division['value']"
                                                icon="building-office-2"
                                                :color="$division['color']"
-                                               :route="route('divisions')" />
+                                               :route="route('divisions', ['roleFilter' => $division['model']])" />
                     @endforeach
                 @endif
 

@@ -49,6 +49,7 @@ class Dashboard extends Component
                 ->map(function ($profileable) {
                     $data = [];
                     $data['value'] = $profileable::count();
+                    $data['model'] = $profileable;
                     $data['color'] = $this->colors[random_int(0, 4)];
                     $data['title'] = Str::plural(split_by_capitals(Str::of($profileable)->explode("\\")->last()), $data['value']);
                     return $data;
