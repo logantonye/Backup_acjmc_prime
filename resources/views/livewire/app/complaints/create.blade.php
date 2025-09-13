@@ -1,4 +1,12 @@
-<div x-data="{ modalIsOpen: false, step: 1, witness: false, suspect: false, suspectSelect: false }">
+<div x-data="{
+    modalIsOpen: false,
+    step: 1,
+    witness: false,
+    suspect: false,
+    suspectSelect: false,
+    editVictim: false,
+    selectedVictim: null,
+}">
     <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
         <div class="col-spn-2 h-max bg-white shadow">
             <div class="flex items-center justify-between border-b-2 border-gray-300 p-4">
@@ -82,7 +90,9 @@
                         <label class="col-span-5 text-gray-700">Victim(s) / Complainant(s)</label>
                         @isset($victims)
                             @foreach ($victims as $victim)
-                                <div class="group relative flex flex-col items-center gap-1"><button type="button"
+                                <div class="group relative flex flex-col items-center gap-1">
+                                    <button x-on:click="editVictim = true, selectedVictim = @js($victim)"
+                                            type="button"
                                             class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950"><svg
                                              xmlns="http://www.w3.org/2000/svg"
                                              viewBox="0 0 24 24"
@@ -163,7 +173,8 @@
                                class="col-span-5 text-gray-700">Witness(es)</label>
                         @isset($witnesses)
                             @foreach ($witnesses as $witness)
-                                <div class="group relative flex flex-col items-center gap-1"><button type="button"
+                                <div class="group relative flex flex-col items-center gap-1">
+                                    <button type="button"
                                             class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950"><svg
                                              xmlns="http://www.w3.org/2000/svg"
                                              viewBox="0 0 24 24"
@@ -173,7 +184,9 @@
                                             <path fill-rule="evenodd"
                                                   d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
                                                   clip-rule="evenodd"></path>
-                                        </svg></button><small class="text-xs">{{ $witness['fname'] }}
+                                        </svg>
+                                    </button>
+                                    <small class="text-xs">{{ $witness['fname'] }}
                                         {{ $witness['lname'] }}</small>
                                     <button wire:click="removeWitness({{ $witness['id'] }})"
                                             type="button"
@@ -383,6 +396,19 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.witness />
+        </div>
+        <div x-cloak
+             x-show="editVictim"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editVictim"
+             x-on:keydown.esc.window="editVictim = false"
+             x-on:click.self="editVictim = false"
+             x-on:victim_updated="editVictim = false"
+             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.complaints.edit.victim />
         </div>
     </div>
 </div>

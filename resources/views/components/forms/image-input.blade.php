@@ -69,9 +69,9 @@
     <div x-show="file && file.url && !uploading"
          class="text-center">
         <p class="text-xs text-gray-600"
-           x-text="file.name"></p>
+           x-text="file?.name || 'Unnamed file'"></p>
         <p class="text-xs text-gray-500"
-           x-text="Math.round(file.size / 1024) + 'KB'"></p>
+           x-text="file?.size ? Math.round(file.size / 1024) + 'KB' : 'Unknown size'"></p>
     </div>
 
     <!-- File input (hidden) -->

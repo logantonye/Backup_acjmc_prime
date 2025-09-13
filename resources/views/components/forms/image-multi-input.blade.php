@@ -28,9 +28,10 @@
         @endif
 
         <!-- Show count of selected files -->
-        <p x-show="files.length > 0"
+        <p x-show="files.filter(f => f != null && f.url).length > 0"
            class="text-xs font-medium text-blue-600">
-            <span x-text="files.length"></span> file<span x-show="files.length !== 1">s</span> selected
+            <span x-text="files.filter(f => f != null && f.url).length"></span> file<span
+                  x-show="files.filter(f => f != null && f.url).length !== 1">s</span> selected
         </p>
 
         <!-- Upload Progress -->
@@ -66,26 +67,27 @@
 
     <!-- Previews -->
     <div class="mt-4 flex w-full flex-wrap justify-center gap-4">
-        <template x-for="(file, index) in files"
-                  :key="index">
-            <div class="relative">
+        <template x-for="(file, originalIndex) in files"
+                  :key="originalIndex">
+            <div class="relative"
+                 x-show="file != null && file.url">
                 <img :src="file.url"
-                     :alt="file.name"
+                     :alt="file?.name || 'File'"
                      class="h-32 w-32 rounded-md border object-cover">
 
                 <!-- File name -->
                 <div class="absolute bottom-0 left-0 right-0 truncate bg-black bg-opacity-75 p-1 text-xs text-white">
-                    <span x-text="file.name"></span>
+                    <span x-text="file?.name || 'Unnamed file'"></span>
                 </div>
 
                 <!-- File size -->
                 <div class="absolute left-0 top-0 rounded-br bg-blue-600 bg-opacity-75 px-1 py-0.5 text-xs text-white">
-                    <span x-text="Math.round(file.size / 1024) + 'KB'"></span>
+                    <span x-text="file?.size ? Math.round(file.size / 1024) + 'KB' : 'Unknown size'"></span>
                 </div>
 
                 <!-- Remove -->
                 <button type="button"
-                        x-on:click.stop="removeFile(index)"
+                        x-on:click.stop="removeFile(originalIndex)"
                         :disabled="uploading"
                         class="absolute right-0 top-0 rounded-full bg-red-500 p-1 text-white hover:bg-red-700 disabled:bg-gray-400">
                     <svg xmlns="http://www.w3.org/2000/svg"

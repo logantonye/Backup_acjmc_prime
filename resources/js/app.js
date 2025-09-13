@@ -145,7 +145,17 @@ document.addEventListener("alpine:init", () => {
         init() {
             // Initialize with existing files from Livewire
             const existing = this.$wire.get(wireModel) || [];
-            this.files = [...existing];
+            // Ensure all files have the expected structure
+            this.files = existing
+                .filter((file) => file != null)
+                .map((file) => ({
+                    url: file.url || file.path || "",
+                    path: file.path || file.url || "",
+                    name: file.name || file.original_name || "Unnamed file",
+                    size: file.size || 0,
+                    mime_type: file.mime_type || "application/octet-stream",
+                    ...file,
+                }));
         },
 
         async handleFileChange(e) {
@@ -282,7 +292,16 @@ document.addEventListener("alpine:init", () => {
                 this.file =
                     typeof existingValue === "string"
                         ? { url: existingValue, name: "Existing file", size: 0 }
-                        : existingValue;
+                        : {
+                              url:
+                                  existingValue.url || existingValue.path || "",
+                              name:
+                                  existingValue.name ||
+                                  existingValue.original_name ||
+                                  "Existing file",
+                              size: existingValue.size || 0,
+                              ...existingValue,
+                          };
             }
 
             // Watch for changes in the Livewire model (e.g., when reset() is called)
@@ -304,7 +323,15 @@ document.addEventListener("alpine:init", () => {
                                       name: "Existing file",
                                       size: 0,
                                   }
-                                : newValue;
+                                : {
+                                      url: newValue.url || newValue.path || "",
+                                      name:
+                                          newValue.name ||
+                                          newValue.original_name ||
+                                          "Existing file",
+                                      size: newValue.size || 0,
+                                      ...newValue,
+                                  };
                     }
                 }
             );
