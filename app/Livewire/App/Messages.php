@@ -35,7 +35,7 @@ class Messages extends Component
         $query = $this->getMessageProfilesQuery();
 
         if ($this->search) {
-            $query->where('profileable_type', 'like', '%'.$this->search.'%');
+            $query->where('profileable_type', 'like', '%' . $this->search . '%');
         }
 
         $users = $query->with('profile')->get();
@@ -80,7 +80,10 @@ class Messages extends Component
             $user->lastMessage = $userMessages->first(); // Already ordered by created_at desc
         });
 
-        return $users;
+        // Sort users by last message timestamp (latest first)
+        return $users->sortByDesc(function ($user) {
+            return $user->lastMessage ? $user->lastMessage->created_at : null;
+        })->values();
     }
 
     public function selectProfile($profileId, $profileType)
