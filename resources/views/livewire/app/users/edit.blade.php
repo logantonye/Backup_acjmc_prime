@@ -2,7 +2,7 @@
     @if($user)
         <div class="flex items-center justify-between border-b border-gray-200 p-6">
             <h3 class="text-lg font-semibold text-gray-900">Edit User: {{ $user->profile?->fullname() ?? $user->email }}</h3>
-            <button @click="showEditModal = false" type="button" class="text-gray-400 hover:text-gray-500">
+            <button @click="$wire.dispatch('user-updated')" type="button" class="text-gray-400 hover:text-gray-500">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
@@ -146,7 +146,7 @@
             <!-- Form Actions -->
             <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
                 <button type="button" 
-                        @click="showEditModal = false"
+                        @click="$wire.dispatch('user-updated')"
                         class="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                     Cancel
                 </button>

@@ -16,9 +16,18 @@ class Users extends Component
 
     public string $roleFilter = '';
 
+    public bool $showEditModal = false;
+
+    public ?int $editingUserId = null;
+
     protected $queryString = [
         'search' => ['except' => ''],
         'roleFilter' => ['except' => ''],
+    ];
+
+    protected $listeners = [
+        'user-created' => '$refresh',
+        'user-updated' => 'userUpdated',
     ];
 
     public function mount(): void
@@ -34,6 +43,19 @@ class Users extends Component
     public function updatingRoleFilter(): void
     {
         $this->resetPage();
+    }
+
+    public function editUser(int $userId): void
+    {
+        $this->editingUserId = $userId;
+        $this->showEditModal = true;
+    }
+
+    public function userUpdated(): void
+    {
+        $this->showEditModal = false;
+        $this->editingUserId = null;
+        $this->dispatch('$refresh');
     }
 
     public function deleteUser(int $userId): void

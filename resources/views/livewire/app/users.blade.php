@@ -1,4 +1,4 @@
-<div x-data="{ showCreateModal: false, showEditModal: false, selectedUser: null }" class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+<div x-data="{ showCreateModal: false }" class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <!-- Header -->
     <div class="flex flex-col gap-4 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between">
         <div>
@@ -105,7 +105,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                     <div class="flex space-x-2">
                                         <button type="button"
-                                                @click="selectedUser = {{ $user->toJson() }}; showEditModal = true"
+                                                @click="$wire.editUser({{ $user->id }})"
                                                 class="text-blue-600 hover:text-blue-900">
                                             Edit
                                         </button>
@@ -160,16 +160,18 @@
     </div>
 
     <!-- Edit User Modal -->
-    <div x-cloak
-         x-show="showEditModal"
-         x-transition.opacity.duration.200ms
-         x-trap.inert.noscroll="showEditModal"
-         @keydown.esc.window="showEditModal = false"
-         @click.self="showEditModal = false"
-         @user-updated.window="showEditModal = false"
-         class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
-         role="dialog"
-         aria-modal="true">
-        <livewire:app.users.edit :user-id="selectedUser?.id" :key="selectedUser?.id ?? 'new'" />
-    </div>
+    @if($showEditModal)
+        <div x-cloak
+             x-show="true"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="true"
+             @keydown.esc.window="$wire.set('showEditModal', false)"
+             @click.self="$wire.set('showEditModal', false)"
+             @user-updated.window="$wire.set('showEditModal', false)"
+             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true">
+            <livewire:app.users.edit :user-id="$editingUserId" wire:key="edit-user-{{ $editingUserId }}" />
+        </div>
+    @endif
 </div>
