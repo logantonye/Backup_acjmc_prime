@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
 use App\Http\Controllers\Pdf\ComplaintController;
 use App\Http\Controllers\Pdf\ConvictController;
+use App\Http\Controllers\Pdf\PartyController;
 use App\Http\Controllers\Pdf\ReportController;
 use App\Http\Controllers\Pdf\ReturnController;
 use App\Http\Controllers\Pdf\SuspectController;
@@ -125,6 +126,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('parties')->group(function () {
         Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
+        Route::get('pdf/{id}', PartyController::class)->name('party.pdf');
     });
     Route::prefix('inmates')->group(function () {
         Route::get('detail/{id}', InmatesDetail::class)->name('inmates.detail');
