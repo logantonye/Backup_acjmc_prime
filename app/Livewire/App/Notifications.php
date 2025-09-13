@@ -9,9 +9,42 @@ class Notifications extends Component
 {
     public $notifications;
 
+    public $lastNotificationCount = 0;
+
     public function mount()
     {
+        $this->loadNotifications();
+        $this->lastNotificationCount = $this->getUnreadCount();
+    }
+
+    public function loadNotifications()
+    {
         $this->notifications = Auth::user()->profile->notifications()->orderBy('created_at', 'desc')->get();
+    }
+
+    public function pollNotifications()
+    {
+        $previousUnreadCount = $this->lastNotificationCount;
+        $this->loadNotifications();
+        $currentUnreadCount = $this->getUnreadCount();
+
+        // Check if there are new unread notifications
+        if ($currentUnreadCount > $previousUnreadCount) {
+            $newNotificationsCount = $currentUnreadCount - $previousUnreadCount;
+
+            if ($newNotificationsCount === 1) {
+                flash()->info('You have a new notification!');
+            } else {
+                flash()->info("You have {$newNotificationsCount} new notifications!");
+            }
+        }
+
+        $this->lastNotificationCount = $currentUnreadCount;
+    }
+
+    private function getUnreadCount(): int
+    {
+        return $this->notifications->where('is_read', false)->count();
     }
 
     public function markAsRead(int $id)
