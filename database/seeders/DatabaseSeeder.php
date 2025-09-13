@@ -376,8 +376,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {
                     $profile = new Police([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -401,8 +400,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] === 'tactical-division')->toArray(),
                 callback: function (array $user) {
                     $profile = new TacticalDivision([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -426,8 +424,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'commissioner')->toArray(),
                 callback: function (array $user) {
                     $profile = new Commissioner([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -537,8 +534,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'custodial'),
                 callback: function ($user) {
                     $profile = new Custodial([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -562,8 +558,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'non-custodial'),
                 callback: function ($user) {
                     $profile = new NonCustodial([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -587,8 +582,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'attorney-general'),
                 callback: function ($user) {
                     $profile = new AttorneyGeneral([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -612,8 +606,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'chief-judge'),
                 callback: function ($user) {
                     $profile = new ChiefJudge([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -637,8 +630,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'chief-registrar'),
                 callback: function ($user) {
                     $profile = new ChiefRegistrar([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -662,8 +654,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'dpp'),
                 callback: function ($user) {
                     $profile = new Dpp([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -687,8 +678,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'dss'),
                 callback: function ($user) {
                     $profile = new Dss([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -712,8 +702,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'efcc'),
                 callback: function ($user) {
                     $profile = new Efcc([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -737,8 +726,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'ndlea'),
                 callback: function ($user) {
                     $profile = new Ndlea([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -762,8 +750,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'naptip'),
                 callback: function ($user) {
                     $profile = new Naptip([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -787,8 +774,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'civil-defence'),
                 callback: function ($user) {
                     $profile = new CivilDefence([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
@@ -833,8 +819,7 @@ class DatabaseSeeder extends Seeder
                 totalSteps: $collection->filter(fn($user) => $user['role'] == 'admin'),
                 callback: function ($user) {
                     $profile = new Acjmc([
-                        'fname' => $user['fname'],
-                        'lname' => $user['lname'],
+                        'name' => $user['name'],
                         'phone' => $user['phone'],
                         'id_number' => $user['id_number'],
                         'location' => $user['location'],
