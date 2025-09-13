@@ -6,8 +6,8 @@ use App\Models\User;
 
 test('messages are correctly linked to profiles, not users', function () {
     // Create two police profiles
-    $senderProfile = Police::factory()->create(['fname' => 'John', 'lname' => 'Doe']);
-    $receiverProfile = Police::factory()->create(['fname' => 'Jane', 'lname' => 'Smith']);
+    $senderProfile = Police::factory()->create(['name' => 'John Doe']);
+    $receiverProfile = Police::factory()->create(['name' => 'Jane Smith']);
 
     // Create users for these profiles
     $senderUser = User::factory()->create([
@@ -50,8 +50,8 @@ test('messages are correctly linked to profiles, not users', function () {
 });
 
 test('message search works with profile names', function () {
-    $profile1 = Police::factory()->create(['fname' => 'Alice', 'lname' => 'Johnson']);
-    $profile2 = Police::factory()->create(['fname' => 'Bob', 'lname' => 'Wilson']);
+    $profile1 = Police::factory()->create(['name' => 'Alice Johnson']);
+    $profile2 = Police::factory()->create(['name' => 'Bob Wilson']);
 
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
@@ -67,7 +67,7 @@ test('message search works with profile names', function () {
     expect($user1->profile->name)->toBe('Alice Johnson');
     expect($user2->profile->name)->toBe('Bob Wilson');
 
-    // Test that fname and lname are searchable
-    expect($profile1->fname)->toBe('Alice');
-    expect($profile1->lname)->toBe('Johnson');
+    // Test that the name field contains the full name
+    expect($profile1->name)->toBe('Alice Johnson');
+    expect($profile2->name)->toBe('Bob Wilson');
 });

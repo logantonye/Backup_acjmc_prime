@@ -7,7 +7,7 @@ use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
 test('messages component can be rendered by authorized users', function () {
-    $profile = Police::factory()->create(['fname' => 'Test', 'lname' => 'User']);
+    $profile = Police::factory()->create(['name' => 'Test User']);
     $user = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,
@@ -26,7 +26,7 @@ test('messages component can be rendered by authorized users', function () {
 });
 
 test('messages component requires message permission', function () {
-    $profile = Police::factory()->create(['fname' => 'Test', 'lname' => 'User']);
+    $profile = Police::factory()->create(['name' => 'Test User']);
     $user = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,
@@ -39,7 +39,7 @@ test('messages component requires message permission', function () {
 });
 
 test('user can search for other users', function () {
-    $profile = Police::factory()->create(['fname' => 'Test', 'lname' => 'User']);
+    $profile = Police::factory()->create(['name' => 'Test User']);
     $user = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,
@@ -56,7 +56,7 @@ test('user can search for other users', function () {
 });
 
 test('user can select another profile for chat', function () {
-    $profile = Police::factory()->create(['fname' => 'Test', 'lname' => 'User']);
+    $profile = Police::factory()->create(['name' => 'Test User']);
     $user = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,
@@ -73,7 +73,7 @@ test('user can select another profile for chat', function () {
         ->assertSet('selectedProfileType', 'App\\Models\\Profiles\\Police');
 });
 test('component shows appropriate message when no users found', function () {
-    $profile = Police::factory()->create(['fname' => 'Test', 'lname' => 'User']);
+    $profile = Police::factory()->create(['name' => 'Test User']);
     $user = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,

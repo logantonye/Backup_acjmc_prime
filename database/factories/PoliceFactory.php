@@ -17,8 +17,7 @@ class PoliceFactory extends Factory
     public function definition(): array
     {
         return [
-            'fname' => fake()->firstName(),
-            'lname' => fake()->lastName(),
+            'name' => fake()->firstName() . ' ' . fake()->lastName(),
             'phone' => fake()->phoneNumber(),
             'id_number' => fake()->unique()->numerify('P########'),
             'location' => fake()->city(),
