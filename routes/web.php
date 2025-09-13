@@ -48,6 +48,7 @@ use App\Livewire\App\Suspects\Detail;
 use App\Livewire\App\Suspects\WithoutWarrant;
 use App\Livewire\App\Suspects\WithWarrant;
 use App\Livewire\App\TransferredCases;
+use App\Livewire\App\Users;
 use App\Livewire\Contact;
 use App\Livewire\Login;
 use App\Livewire\Members;
@@ -91,6 +92,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
     Route::get('information-filed', InformationFiled::class)->name('information-filed');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
+    Route::get('users', Users::class)->name('users');
     Route::prefix('divisions')->group(function () {
         Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');
     });

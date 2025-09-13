@@ -120,4 +120,10 @@
                             icon="document-text"
                             label="Information Filed" />
     @endif
+
+    @if (auth()->user()->can('manage users'))
+        <x-sidebar.nav-item route="users"
+                            icon="users"
+                            label="User Management" />
+    @endif
 </ul>
