@@ -38,11 +38,14 @@ class Create extends Component
 
     public $recipient;
 
+    public $role = null;
+
     public function mount()
     {
         $this->authorize('create return');
         $this->broughtOver = [];
         $this->currentQuarter = [];
+        $this->role = Auth::user()->roles->first()->name;
     }
 
     #[On('broughtover-selected')]
@@ -99,13 +102,18 @@ class Create extends Component
             'cases_disposed' => $this->cases_disposed,
             'bail_applications' => $this->bail_applications,
         ]);
+        if (str_contains($this->role, 'high-court')) {
+            $query = $return->courtCases();
+        } else {
+            $query = $return->cases();
+        }
         if (! empty($this->broughtOver)) {
-            $return->cases()->attach(collect($this->broughtOver)->pluck('id'), attributes: [
+            $query->attach(collect($this->broughtOver)->pluck('id'), attributes: [
                 'additional' => 'broughtOver',
             ]);
         }
         if (! empty($this->currentQuarter)) {
-            $return->cases()->attach(collect($this->currentQuarter)->pluck('id'), attributes: [
+            $query->attach(collect($this->currentQuarter)->pluck('id'), attributes: [
                 'additional' => 'currentQuarter',
             ]);
         }

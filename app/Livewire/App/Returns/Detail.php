@@ -17,16 +17,18 @@ class Detail extends Component
         if (Auth::user()->cannot('view returns') && Auth::user()->cannot('create return')) {
             abort(403);
         }
-
         $this->return = $this->getReturnsQuery()
             ->with([
                 'type',
                 'files',
-                'cases',
-                'courtCases',
                 'returnable' => ['user'],
+                'cases' => fn($query) => $query->withPivot([
+                    'additional'
+                ]),
+                'courtCases' => fn($query) => $query->withPivot([
+                    'additional'
+                ])
             ])->findOrFail($id);
-
         if (
             $this->return->returnable_type != Auth::user()->profileable_type
             && Auth::id() != $this->return->returnable->user->id

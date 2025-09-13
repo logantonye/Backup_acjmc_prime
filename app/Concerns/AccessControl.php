@@ -80,18 +80,6 @@ trait AccessControl
         return Inmate::query()->whereIn('inmateable_type', $this->accessInmatesQueryModels);
     }
 
-    public function getCourtCasesQuery()
-    {
-        if (is_null($this->accessCourtCasesQueryModels)) {
-            $this->accessCourtCasesQueryModels = $this->getAccessControlModels('view court cases');
-        }
-        if (empty($this->accessCourtCasesQueryModels)) {
-            return Auth::user()->profile->courtCases();
-        }
-
-        return CourtCase::query()->whereIn('caseable_type', $this->accessCourtCasesQueryModels);
-    }
-
     public function getConvictsQuery()
     {
         if (is_null($this->accessConvictsQueryModels)) {
@@ -114,6 +102,18 @@ trait AccessControl
         }
 
         return Party::query()->whereIn('partyable_type', $this->accessPartiesQueryModels);
+    }
+
+    public function getCourtCasesQuery()
+    {
+        if (is_null($this->accessCourtCasesQueryModels)) {
+            $this->accessCourtCasesQueryModels = $this->getAccessControlModels('view court cases');
+        }
+        if (empty($this->accessCourtCasesQueryModels)) {
+            return Auth::user()->profile->courtCases();
+        }
+
+        return CourtCase::query()->whereIn('caseable_type', $this->accessCourtCasesQueryModels);
     }
 
     public function getCasesQuery()

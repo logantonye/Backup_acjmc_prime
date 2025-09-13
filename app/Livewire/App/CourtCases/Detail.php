@@ -16,7 +16,7 @@ class Detail extends Component
         $this->authorize('view court cases');
         $this->case = $this->getCourtCasesQuery()
             ->with([
-                'parties',
+                'parties' => ['image'],
                 'status',
                 'quarter',
                 'detentionCenter',
