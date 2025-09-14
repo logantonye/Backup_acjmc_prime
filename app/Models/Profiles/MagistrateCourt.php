@@ -4,6 +4,7 @@ namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
+use App\Models\CaseFile;
 use App\Models\Convict;
 use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
@@ -24,9 +25,9 @@ class MagistrateCourt extends Model
         return $this->morphOne(\App\Models\User::class, 'profileable');
     }
 
-    public function fullName()
+    public function caseFiles()
     {
-        return $this->name;
+        return $this->morphMany(CaseFile::class, 'fileable');
     }
 
     public function cases()

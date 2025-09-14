@@ -9,4 +9,5 @@ enum HistoryCategory: int
     case USER_MANAGEMENT = 3;
     case REPORT_MANAGEMENT = 4;
     case NOTIFICATION = 5;
+    case CASE_FILE_MANAGEMENT = 6;
 }

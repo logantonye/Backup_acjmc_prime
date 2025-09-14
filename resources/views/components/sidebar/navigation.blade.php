@@ -83,14 +83,21 @@
                             label="Reports" />
     @endif
 
-    @if (auth()->user()->can('send case files'))
+    @if (auth()->user()->can('send case file'))
         <x-sidebar.nav-item icon="folder"
                             label="Sent DPP Case Files"
                             route="case-files"
                             routeParams='sent' />
     @endif
 
-    @if (auth()->user()->can('receive case files'))
+    @if (auth()->user()->can('forward case file'))
+        <x-sidebar.nav-item icon="folder"
+                            label="Forwarded DPP Case Files"
+                            route="case-files"
+                            routeParams='forwarded' />
+    @endif
+
+    @if (auth()->user()->can('receive case file'))
         <x-sidebar.nav-item icon="folder"
                             label="Received DPP Case Files"
                             route="case-files"

@@ -15,6 +15,7 @@ use App\Models\Returns;
 use App\Models\Suspect;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 trait AccessControl
 {
@@ -45,6 +46,8 @@ trait AccessControl
     private ?array $accessReturnsQueryModels = null;
 
     private ?array $accessNonCustodialConvictsQueryModels = null;
+
+    private ?array $accessCaseFilesQueryModels = null;
 
     public function getNonCustodialConvictsQuery()
     {

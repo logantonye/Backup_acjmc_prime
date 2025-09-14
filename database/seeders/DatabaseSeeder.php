@@ -115,6 +115,7 @@ class DatabaseSeeder extends Seeder
                     'User Management',
                     'Report Management',
                     'Notification',
+                    'Case File Management',
                 ],
                 callback: function (string $category) {
                     $category = new HistoryCategory([

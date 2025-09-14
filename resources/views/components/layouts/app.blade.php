@@ -21,6 +21,7 @@
     </head>
 
     <body>
+        <x-dialog />
         <div x-data="{
             mobileNav: window.innerWidth < 1024 ? false : true,
             updateMobileNav() {

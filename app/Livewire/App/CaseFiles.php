@@ -10,11 +10,13 @@ class CaseFiles extends Component
 
     public function mount(string $type)
     {
-        abort_if(($type != 'sent') && ($type != 'received'), 403);
+        abort_if(($type != 'sent') && ($type != 'received') && ($type != 'forwarded'), 404);
         if ($type == 'sent') {
-            $this->authorize('send case files');
+            $this->authorize('send case file');
         } elseif ($type == 'received') {
-            $this->authorize('receive case files');
+            $this->authorize('receive case file');
+        } else {
+            $this->authorize('forward case file');
         }
         $this->type = $type;
     }

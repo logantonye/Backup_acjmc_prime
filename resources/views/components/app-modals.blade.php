@@ -10,7 +10,8 @@
     inmate: false,
     nonCustodialConvict: false,
     caseSelectBroughtover: false,
-    caseSelectCurrentquarter: false
+    caseSelectCurrentquarter: false,
+    sendCaseFile: false
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
@@ -23,7 +24,8 @@
      x-on:show-create-inmate.window="inmate = true"
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
-     x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true">
+     x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true"
+     x-on:show-send-case-file.window="sendCaseFile = true">
     @if (auth()->user()->can('create suspect'))
         <div x-cloak
              x-show="suspect"
@@ -197,6 +199,22 @@
             <div class="h-full w-full">
                 <livewire:app.case.create.cases event-prefix="currentquarter" />
             </div>
+        </div>
+    @endif
+
+    @if (auth()->user()->can('send case file'))
+        <div x-cloak
+             x-show="sendCaseFile"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="sendCaseFile"
+             x-on:keydown.esc.window="sendCaseFile = false"
+             x-on:click.self="sendCaseFile = false"
+             x-on:case_file_sent.window="sendCaseFile = false"
+             class="z-3 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.case-files.create />
         </div>
     @endif
 </div>

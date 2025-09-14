@@ -365,10 +365,6 @@
             {
                 "name": "view divisions",
                 "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive case files",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             }
         ]
     },
@@ -390,14 +386,12 @@
                 ]
             },
             {
-                "name": "receive case files",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
+                "name": "receive case file",
+                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             },
             {
-                "name": "view information filed"
-            },
-            {
-                "name": "view legal advice"
+                "name": "send legal advice",
+                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             }
         ]
     },
@@ -494,11 +488,12 @@
                 ]
             },
             {
-                "name": "view legal advice"
+                "name": "forward legal advice",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             },
             {
-                "name": "receive case files",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
+                "name": "forward case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -625,14 +620,11 @@
                 "name": "create convict"
             },
             {
-                "name": "view legal advice"
+                "name": "receive legal advice"
             },
             {
-                "name": "send case files",
-                "models": [
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\AttorneyGeneral"
-                ]
+                "name": "send case file",
+                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             }
         ]
     },
