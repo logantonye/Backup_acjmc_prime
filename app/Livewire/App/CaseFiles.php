@@ -5,12 +5,24 @@ namespace App\Livewire\App;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class CaseFiles extends Component
 {
-    public $type;
+    use WithPagination;
 
-    public function mount(string $type)
+    public string $type;
+
+    public string $search = '';
+
+    public string $status = '';
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'status' => ['except' => ''],
+    ];
+
+    public function mount(string $type): void
     {
         abort_if(($type != 'sent') && ($type != 'received') && ($type != 'forwarded'), 404);
         if ($type == 'sent') {
@@ -25,12 +37,58 @@ class CaseFiles extends Component
         $this->type = $type;
     }
 
-    #[Computed()]
+    public function updatedSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedStatus(): void
+    {
+        $this->resetPage();
+    }
+
+    #[Computed]
     public function caseFiles()
     {
-        return Auth::user()->profile->caseFiles()
-            ->with(['parties'])
-            ->paginate(5);
+        $profile = Auth::user()->profile;
+
+        $query = $profile->caseFiles()->with(['parties']);
+
+        // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type
+        if ($this->status !== '') {
+            $column = match ($this->type) {
+                'sent' => 'forwardable_acknowledged',
+                'forwarded' => 'receivable_acknowledged',
+                'received' => 'receivable_acknowledged',
+                default => null,
+            };
+            if ($column) {
+                if ($this->status === 'ack') {
+                    $query->where($column, true);
+                } elseif ($this->status === 'unack') {
+                    $query->where(function ($q) use ($column) {
+                        $q->whereNull($column)->orWhere($column, false);
+                    });
+                }
+            }
+        }
+
+        if ($this->search !== '') {
+            $search = trim($this->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('remand_application_number', 'like', "%{$search}%")
+                    ->orWhere('ccr_number', 'like', "%{$search}%")
+                    ->orWhere('court_number', 'like', "%{$search}%")
+                    ->orWhere('court_name', 'like', "%{$search}%")
+                    ->orWhereHas('parties', function ($p) use ($search) {
+                        $p->where('fname', 'like', "%{$search}%")
+                            ->orWhere('lname', 'like', "%{$search}%")
+                            ->orWhereRaw("concat(fname, ' ', lname) like ?", ["%{$search}%"]);
+                    });
+            });
+        }
+
+        return $query->latest('id')->paginate(10);
     }
 
     public function render()
