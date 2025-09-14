@@ -104,11 +104,25 @@
                             routeParams='received' />
     @endif
 
+    @if (auth()->user()->can('view case file'))
+        <x-sidebar.nav-item icon="folder"
+                            label="Received DPP Case Files"
+                            route="case-files"
+                            routeParams='view' />
+    @endif
+
     @if (auth()->user()->can('send legal advice'))
         <x-sidebar.nav-item icon="light-bulb"
                             label="Legal Advice"
                             route="legal-advice"
                             routeParams='sent' />
+    @endif
+
+    @if (auth()->user()->can('view legal advice'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Legal Advice"
+                            route="legal-advice"
+                            routeParams='view' />
     @endif
 
     @if (auth()->user()->can('forward legal advice'))

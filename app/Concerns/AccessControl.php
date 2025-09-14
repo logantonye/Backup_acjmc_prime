@@ -2,12 +2,14 @@
 
 namespace App\Concerns;
 
+use App\Models\CaseFile;
 use App\Models\Cases;
 use App\Models\Complaint;
 use App\Models\Convict;
 use App\Models\CourtCase;
 use App\Models\History;
 use App\Models\Inmate;
+use App\Models\LegalAdvice;
 use App\Models\NonCustodialConvict;
 use App\Models\Party;
 use App\Models\Report;
@@ -15,7 +17,6 @@ use App\Models\Returns;
 use App\Models\Suspect;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 
 trait AccessControl
 {
@@ -48,6 +49,33 @@ trait AccessControl
     private ?array $accessNonCustodialConvictsQueryModels = null;
 
     private ?array $accessCaseFilesQueryModels = null;
+
+    private ?array $accessLegalAdviceQueryModels = null;
+
+    public function getLegalAdvicesQuery()
+    {
+        if (is_null($this->accessLegalAdviceQueryModels)) {
+            $this->accessLegalAdviceQueryModels = $this->getAccessControlModels('view legal advice');
+        }
+        abort_if(empty($this->accessLegalAdviceQueryModels), 403);
+        return LegalAdvice::query()
+            ->whereIn('sendable_type', $this->accessLegalAdviceQueryModels)
+            ->orWhereIn('forwardable_type', $this->accessLegalAdviceQueryModels)
+            ->orWhereIn('receivable_type', $this->accessLegalAdviceQueryModels);;
+    }
+
+    public function getCaseFilesQuery()
+    {
+        if (is_null($this->accessCaseFilesQueryModels)) {
+            $this->accessCaseFilesQueryModels = $this->getAccessControlModels('view case file');
+        }
+        abort_if(empty($this->accessCaseFilesQueryModels), 403);
+
+        return CaseFile::query()
+            ->whereIn('fileable_type', $this->accessCaseFilesQueryModels)
+            ->orWhereIn('forwardable_type', $this->accessCaseFilesQueryModels)
+            ->orWhereIn('receivable_type', $this->accessCaseFilesQueryModels);
+    }
 
     public function getNonCustodialConvictsQuery()
     {

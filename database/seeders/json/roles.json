@@ -365,6 +365,14 @@
             {
                 "name": "view divisions",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },

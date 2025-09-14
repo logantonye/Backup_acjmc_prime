@@ -86,6 +86,23 @@ class Dashboard extends Component
             $this->statsData['non_custodial_convicts_awaiting_trial'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::AWAITING_TRIAL->value)->count();
             $this->statsData['non_custodial_convicts_remand_applications'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::REMAND_APPLICATION->value)->count();
         }
+
+        if (Auth::user()->can('send case file') || Auth::user()->can('forward case file') || Auth::user()->can('receive case file')) {
+            $this->statsData['dpp_case_files'] = Auth::user()->profile->caseFiles()->count();
+        }
+
+        if (Auth::user()->can('send legal advice')) {
+            $this->statsData['legal_advice'] = Auth::user()->profile->legalAdvices()->count();
+            $this->statsData['information_filed'] = Auth::user()->profile->informationFiles()->count();
+        }
+
+        if (Auth::user()->can('view case file')) {
+            $this->statsData['dpp_case_files'] = $this->getCaseFilesQuery()->count();
+        }
+
+        if (Auth::user()->can('view legal advice')) {
+            $this->statsData['legal_advice'] = $this->getLegalAdvicesQuery()->count();
+        }
     }
 
     #[Computed]

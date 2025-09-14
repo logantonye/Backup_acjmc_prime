@@ -157,24 +157,78 @@
                 @endif
 
                 @if (auth()->user()->can('view non custodial convicts'))
-                    <x-dashboard.stat-card title=" Non Custodial Remand Applications"
+                    <x-dashboard.stat-card title="Non Custodial Remand Applications"
                                            :value="$statsData['non_custodial_convicts_remand_applications']"
                                            icon="users"
                                            color="blue"
                                            :route="route('non-custodial-convicts')" />
 
-                    <x-dashboard.stat-card title=" Non Custodial Convicts Awaiting Trial"
+                    <x-dashboard.stat-card title="Non Custodial Convicts Awaiting Trial"
                                            :value="$statsData['non_custodial_convicts_awaiting_trial']"
                                            icon="exclamation-circle"
                                            color="green"
                                            :route="route('non-custodial-convicts')" />
 
-                    <x-dashboard.stat-card title=" Non Custodial Convicts Convicted"
+                    <x-dashboard.stat-card title="Non Custodial Convicts Convicted"
                                            :value="$statsData['non_custodial_convicts_convicted']"
                                            icon="archive-box"
                                            color="red"
                                            :route="route('non-custodial-convicts')" />
                 @endif
+                @if (auth()->user()->can('send case file'))
+                    <x-dashboard.stat-card title="Sent DPP Case Files"
+                                           :value="$statsData['dpp_case_files']"
+                                           icon="archive-box"
+                                           color="red"
+                                           :route="route('case-files', 'sent')" />
+                @endif
+
+                @if (auth()->user()->can('forward case file'))
+                    <x-dashboard.stat-card title="Forwarded DPP Case Files"
+                                           :value="$statsData['dpp_case_files']"
+                                           icon="archive-box"
+                                           color="red"
+                                           :route="route('case-files', 'forwarded')" />
+                @endif
+
+                @if (auth()->user()->can('receive case file'))
+                    <x-dashboard.stat-card title="Received DPP Case Files"
+                                           :value="$statsData['dpp_case_files']"
+                                           icon="archive-box"
+                                           color="red"
+                                           :route="route('case-files', 'received')" />
+                @endif
+
+                @if (auth()->user()->can('view case file'))
+                    <x-dashboard.stat-card title="Received DPP Case Files"
+                                           :value="$statsData['dpp_case_files']"
+                                           icon="archive-box"
+                                           color="yellow"
+                                           :route="route('case-files', 'view')" />
+                @endif
+
+                @if (auth()->user()->can('send legal advice'))
+                    <x-dashboard.stat-card title="Legal Advice"
+                                           :value="$statsData['legal_advice']"
+                                           icon="archive-box"
+                                           color="green"
+                                           :route="route('legal-advice', 'sent')" />
+
+                    <x-dashboard.stat-card title="Information Filed"
+                                           :value="$statsData['information_filed']"
+                                           icon="archive-box"
+                                           color="blue"
+                                           :route="route('information-filed')" />
+                @endif
+
+                @if (auth()->user()->can('view legal advice'))
+                    <x-dashboard.stat-card title="Legal Advice"
+                                           :value="$statsData['legal_advice']"
+                                           icon="archive-box"
+                                           color="orange"
+                                           :route="route('legal-advice', 'view')" />
+                @endif
+
             </div>
         @endif
 
