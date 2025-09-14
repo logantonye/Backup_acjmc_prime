@@ -21,7 +21,7 @@
      x-transition:leave="transition ease-in duration-300"
      x-transition:leave-start="translate-x-0"
      x-transition:leave-end="-translate-x-full"
-     class="z-2 fixed left-0 top-0 block h-screen w-full overflow-y-auto overflow-x-hidden border-gray-300 bg-white lg:sticky lg:block lg:w-full lg:translate-x-0 lg:border-r-4">
+     class="z-3 fixed left-0 top-0 block h-screen w-full overflow-y-auto overflow-x-hidden border-gray-300 bg-white lg:sticky lg:block lg:w-full lg:translate-x-0 lg:border-r-4">
     <x-sidebar.logo />
 
     <x-sidebar.close-button />

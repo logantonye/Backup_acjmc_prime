@@ -1,4 +1,4 @@
-<nav class="fixed top-0 z-50 w-full text-zinc-700 shadow">
+<nav class="z-5 fixed top-0 w-full text-zinc-700 shadow">
     <div class="hidden bg-blue-950 py-2 text-sm text-white md:block">
         <div class="mw flex items-center justify-between">
             <p class="">An official website of the Rivers State Administration of Criminal Justice Monitoring

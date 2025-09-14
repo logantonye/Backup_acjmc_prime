@@ -275,7 +275,7 @@
     <!-- Loading indicator -->
     <div wire:loading
          wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter"
-         class="absolute inset-x-0 top-0 z-10 flex items-center justify-center bg-blue-50 bg-opacity-90 py-2">
+         class="z-4 absolute inset-x-0 top-0 flex items-center justify-center bg-blue-50 bg-opacity-90 py-2">
         <div class="flex items-center space-x-2 rounded-md bg-white px-3 py-2 shadow-sm">
             <div class="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent"></div>
             <span class="text-sm font-medium text-blue-600">Filtering inmates...</span>

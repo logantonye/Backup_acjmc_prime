@@ -5,7 +5,6 @@ namespace App\Models\Profiles;
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\Complaint;
-use App\Models\Officer;
 use App\Models\Report;
 use App\Models\Suspect;
 use App\Models\Victim;
@@ -46,11 +45,6 @@ class Police extends Model
     public function witnesses()
     {
         return $this->morphMany(Witness::class, 'witnessable');
-    }
-
-    public function officers()
-    {
-        return $this->morphMany(Officer::class, 'officerable');
     }
 
     public function reports()

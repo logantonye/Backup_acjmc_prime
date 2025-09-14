@@ -4,17 +4,16 @@ namespace App\Models\Profiles;
 
 use App\Models\Report;
 use App\Models\Victim;
-use App\Models\Officer;
 use App\Models\Suspect;
 use App\Models\Witness;
 use App\Models\Complaint;
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
 
 class TacticalDivision extends Model
 {
-    use SharedRelations;
+    use SharedRelations, ProfileNameTrait;
 
     protected $fillable = [
         'name',
@@ -48,27 +47,9 @@ class TacticalDivision extends Model
         return $this->morphMany(Witness::class, 'witnessable');
     }
 
-    public function officers()
-    {
-        return $this->morphMany(Officer::class, 'officerable');
-    }
-
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');
-    }
-
-    public function fullName()
-    {
-        return collect([
-            Str::of($this->fname)->title(),
-            Str::of($this->lname)->title(),
-        ])->implode(' ');
-    }
-
-    public function getNameAttribute()
-    {
-        return $this->fullName();
     }
 
     public function user()

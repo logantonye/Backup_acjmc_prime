@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('place_of_detentions', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('phone')->nullable();
+            $table->string('id_number')->nullable();
+            $table->string('location')->nullable();
             $table->timestamps();
         });
     }

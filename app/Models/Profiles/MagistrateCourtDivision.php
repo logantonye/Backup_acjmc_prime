@@ -3,16 +3,20 @@
 namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
 use App\Models\Convict;
 use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourtDivision extends Model
 {
-    use SharedRelations;
+    use SharedRelations, ProfileNameTrait;
 
     protected $fillable = [
         'name',
+        'phone',
+        'id_number',
+        'location',
     ];
 
     public function user()

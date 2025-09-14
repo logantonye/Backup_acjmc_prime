@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('high_court_divisions', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('phone')->nullable();
+            $table->string('id_number')->nullable();
+            $table->string('location')->nullable();
             $table->timestamps();
         });
     }

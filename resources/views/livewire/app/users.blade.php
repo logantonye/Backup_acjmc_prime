@@ -5,7 +5,7 @@
             <h1 class="text-xl font-semibold text-gray-900">User Management</h1>
             <p class="text-sm text-gray-600">Manage system users and their roles</p>
         </div>
-        <button type="button" 
+        <button type="button"
                 @click="showCreateModal = true"
                 class="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
             <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -20,15 +20,15 @@
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             <div>
                 <label for="search" class="block text-sm font-medium text-gray-700 mb-1">Search</label>
-                <input wire:model.live="search" 
-                       type="text" 
+                <input wire:model.live="search"
+                       type="text"
                        id="search"
                        placeholder="Search by email or name..."
                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
             </div>
             <div>
                 <label for="roleFilter" class="block text-sm font-medium text-gray-700 mb-1">Filter by Role</label>
-                <select wire:model.live="roleFilter" 
+                <select wire:model.live="roleFilter"
                         id="roleFilter"
                         class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
                     <option value="">All Roles</option>
@@ -97,7 +97,7 @@
                                     {{ class_basename($user->profileable_type ?? 'N/A') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                                         {{ $user->status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
                                         {{ ucfirst($user->status ?? 'active') }}
                                     </span>
@@ -153,7 +153,7 @@
          @keydown.esc.window="showCreateModal = false"
          @click.self="showCreateModal = false"
          @user-created.window="showCreateModal = false"
-         class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+         class="fixed inset-0  flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
          role="dialog"
          aria-modal="true">
         <livewire:app.users.create />
@@ -168,7 +168,7 @@
              @keydown.esc.window="$wire.set('showEditModal', false)"
              @click.self="$wire.set('showEditModal', false)"
              @user-updated.window="$wire.set('showEditModal', false)"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="fixed inset-0 z-5 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true">
             <livewire:app.users.edit :user-id="$editingUserId" wire:key="edit-user-{{ $editingUserId }}" />

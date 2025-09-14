@@ -41,7 +41,7 @@
                            required=""
                            value="">
                     <div class="flex flex-col gap-2"><label for="alleged_offence">Alleged Offence(s)</label>
-                        <div class="relative z-10">
+                        <div class="z-4 relative">
                             <x-select wire:model='offences'
                                       placeholder="Search or Select offence(s)"
                                       :async-data="route('api.offences')"
@@ -375,7 +375,7 @@
              x-on:keydown.esc.window="modalIsOpen = false"
              x-on:click.self="modalIsOpen = false"
              x-on:new_victim_added="modalIsOpen = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
@@ -388,7 +388,7 @@
              x-on:keydown.esc.window="witness = false"
              x-on:click.self="witness = false"
              x-on:new_witness_added="witness = false"
-             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">

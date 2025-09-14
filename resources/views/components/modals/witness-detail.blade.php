@@ -6,7 +6,7 @@
      x-trap.inert.noscroll="witnessModal"
      @keydown.esc.window="witnessModal = false"
      @click.self="witnessModal = false"
-     class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+     class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
      role="dialog"
      aria-modal="true"
      aria-labelledby="witnessModalTitle">

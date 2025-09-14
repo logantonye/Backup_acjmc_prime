@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('naptips', function (Blueprint $table) {
             $table->id();
-            $table->string('fname');
-            $table->string('lname');
+            $table->string('name');
             $table->string('phone')->nullable();
             $table->string('id_number')->nullable();
             $table->string('location')->nullable();

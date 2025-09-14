@@ -3,7 +3,7 @@
      releaseDate = @entangle('date_of_release');
      detentionDuration = @entangle('duration_of_detention');"
      class="max-h-[95%] min-h-[40%] w-full max-w-4xl overflow-y-auto bg-white">
-    <div class="sticky top-0 z-10 grid grid-cols-3 border-b-2 border-gray-300 bg-white p-4">
+    <div class="z-4 sticky top-0 grid grid-cols-3 border-b-2 border-gray-300 bg-white p-4">
         <h3>Suspect Info</h3>
         <div class="flex items-center justify-center gap-2">
             <template x-for="i in 4"

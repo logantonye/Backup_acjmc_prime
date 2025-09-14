@@ -1,26 +1,32 @@
 <div>
-    <header class="h-[40vh] md:h-[75vh] relative mt-14 md:mt-24 bg-blue-950"><img
-            class="absolute h-full w-full object-top" src="/assets/bg (4)-ef33fab0.jpg">
-        <div class="absolute top-0 h-full w-full bg-blue-950/50 text-white flex items-center">
-            <div class="mw w-full flex flex-col gap-10 p-4 md:p-0">
-                <h1 class="text-white text-2xl md:text-5xl">About Rivers State ACJMC: <br> Safeguarding Justice and
-                    Integrity </h1><a href="#about" class="btn1">Explore <svg xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon"
-                        class="h-8 absolute right-4 top-4">
+    <header class="relative mt-14 h-[40vh] bg-blue-950 md:mt-24 md:h-[75vh]"><img
+             class="absolute h-full w-full object-top"
+             src="/assets/bg (4)-ef33fab0.jpg">
+        <div class="absolute top-0 flex h-full w-full items-center bg-blue-950/50 text-white">
+            <div class="mw flex w-full flex-col gap-10 p-4 md:p-0">
+                <h1 class="text-2xl text-white md:text-5xl">About Rivers State ACJMC: <br> Safeguarding Justice and
+                    Integrity </h1><a href="#about"
+                   class="btn1">Explore <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true"
+                         data-slot="icon"
+                         class="absolute right-4 top-4 h-8">
                         <path fill-rule="evenodd"
-                            d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
-                            clip-rule="evenodd"></path>
+                              d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
+                              clip-rule="evenodd"></path>
                     </svg> </a>
             </div>
         </div>
     </header>
-    <section id="about" class="bg-blue-50 ">
-        <div class="mw grid md:grid-cols-2 gap-6 md:gap-20">
+    <section id="about"
+             class="bg-blue-50">
+        <div class="mw grid gap-6 md:grid-cols-2 md:gap-20">
             <div class="flex flex-col justify-center">
-                <h2 class=" relative mb-4"> Rivers State Administration of Criminal Justice Monitoring Council (ACJMC)
-                    <div class="absolute -bottom-3 left-0 w-40 h-1 bg-blue-950"></div>
+                <h2 class="relative mb-4"> Rivers State Administration of Criminal Justice Monitoring Council (ACJMC)
+                    <div class="absolute -bottom-3 left-0 h-1 w-40 bg-blue-950"></div>
                 </h2>
-                <p class="max-w-lg mt-4 mb-10 text-m flex flex-col gap-2 text-justify"><span>Welcome to the Rivers State
+                <p class="text-m mb-10 mt-4 flex max-w-lg flex-col gap-2 text-justify"><span>Welcome to the Rivers State
                         Administration of Criminal Justice Monitoring Council (ACJMC).</span><span>The ACJMC was
                         established
                         by law to foster synergy amongst criminal justice institutions in the state, ensure
@@ -38,17 +44,19 @@
                         whole.</span> </p>
             </div>
             <div class="relative hidden md:block">
-                <div class="absolute h-10 w-10 bg-blue-950 z-0 -top-4 -left-4"></div>
-                <div class="absolute h-10 w-10 bg-blue-950 z-20 -bottom-4 -right-4"></div>
-                <div class="absolute h-full w-full bg-blue-950/20 z-10"></div><img src="/assets/bg (6)-209d45cf.jpg"
-                    class="relative h-full" alt="">
+                <div class="absolute -left-4 -top-4 z-0 h-10 w-10 bg-blue-950"></div>
+                <div class="absolute -bottom-4 -right-4 z-20 h-10 w-10 bg-blue-950"></div>
+                <div class="z-4 absolute h-full w-full bg-blue-950/20"></div><img src="/assets/bg (6)-209d45cf.jpg"
+                     class="relative h-full"
+                     alt="">
             </div>
         </div>
     </section>
-    <section class="relative px-0 py-0"><img src="/assets/bg (5)-0bcbf218.jpg" alt=""
-            class="absolute h-full w-full top-0 left-0">
-        <div class="py-20 px-4 md:px-0 bg-blue-950/70 relative">
-            <div class="mw flex flex-col gap-4 text-white ">
+    <section class="relative px-0 py-0"><img src="/assets/bg (5)-0bcbf218.jpg"
+             alt=""
+             class="absolute left-0 top-0 h-full w-full">
+        <div class="relative bg-blue-950/70 px-4 py-20 md:px-0">
+            <div class="mw flex flex-col gap-4 text-white">
                 <h2 class="font-bold text-white">Mission Statement</h2>
                 <p class="text-justify">"The Rivers State Administration of Criminal Justice Monitoring Council (ACJMC)
                     is
@@ -68,14 +76,14 @@
     </section>
     <section class="relative bg-blue-100 pb-20">
         <div class="mw">
-            <h2 class="mb-20 relative w-max text-blue-950">How to report an incident <div
-                    class="absolute -bottom-2 left-0 w-40 h-1 bg-blue-950"></div>
+            <h2 class="relative mb-20 w-max text-blue-950">How to report an incident <div
+                     class="absolute -bottom-2 left-0 h-1 w-40 bg-blue-950"></div>
             </h2>
-            <div class="grid md:grid-cols-2 gap-10 mb-10">
+            <div class="mb-10 grid gap-10 md:grid-cols-2">
                 <div class="flex gap-4">
                     <div class="w-16">
                         <div
-                            class="h-16 w-16 bg-blue-950 text-white text-5xl flex justify-center items-center font-semibold">
+                             class="flex h-16 w-16 items-center justify-center bg-blue-950 text-5xl font-semibold text-white">
                             0 </div>
                     </div>
                     <p class="md:text-xl">Navigate to report page using the report button</p>
@@ -83,7 +91,7 @@
                 <div class="flex gap-4">
                     <div class="w-16">
                         <div
-                            class="h-16 w-16 bg-blue-950 text-white text-5xl flex justify-center items-center font-semibold">
+                             class="flex h-16 w-16 items-center justify-center bg-blue-950 text-5xl font-semibold text-white">
                             1 </div>
                     </div>
                     <p class="md:text-xl">Fill in with the required information about the incident</p>
@@ -91,7 +99,7 @@
                 <div class="flex gap-4">
                     <div class="w-16">
                         <div
-                            class="h-16 w-16 bg-blue-950 text-white text-5xl flex justify-center items-center font-semibold">
+                             class="flex h-16 w-16 items-center justify-center bg-blue-950 text-5xl font-semibold text-white">
                             2 </div>
                     </div>
                     <p class="md:text-xl">Do well to attach the location of the incident where necessary</p>
@@ -99,33 +107,42 @@
                 <div class="flex gap-4">
                     <div class="w-16">
                         <div
-                            class="h-16 w-16 bg-blue-950 text-white text-5xl flex justify-center items-center font-semibold">
+                             class="flex h-16 w-16 items-center justify-center bg-blue-950 text-5xl font-semibold text-white">
                             3 </div>
                     </div>
                     <p class="md:text-xl">Submit your report and await our response (Responses take anywhere between
                         2-72
                         hours)</p>
                 </div>
-            </div><a class="btn2" href="/report">Report Incident <svg xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon"
-                    class="h-8 absolute right-4 top-4">
+            </div><a class="btn2"
+               href="/report">Report Incident <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="currentColor"
+                     aria-hidden="true"
+                     data-slot="icon"
+                     class="absolute right-4 top-4 h-8">
                     <path fill-rule="evenodd"
-                        d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
-                        clip-rule="evenodd"></path>
+                          d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
+                          clip-rule="evenodd"></path>
                 </svg> </a>
         </div>
     </section>
-    <section class="relative px-0 py-0"><img src="/assets/bg (3)-6790f8bf.jpg" alt=""
-            class="absolute h-full w-full top-0 left-0">
-        <div class="py-10 px-4 md:px-0 bg-blue-950/50 relative">
-            <div class="mw flex md:flex-row flex-col gap-4 justify-between items-center">
+    <section class="relative px-0 py-0"><img src="/assets/bg (3)-6790f8bf.jpg"
+             alt=""
+             class="absolute left-0 top-0 h-full w-full">
+        <div class="relative bg-blue-950/50 px-4 py-10 md:px-0">
+            <div class="mw flex flex-col items-center justify-between gap-4 md:flex-row">
                 <h2 class="font-bold text-white">Do you have any questions <br> or enquiries?</h2><a class="btn1"
-                    wire:navigate href="{{ route('contact') }}">Contact Us <svg xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon"
-                        class="h-8 absolute right-4 top-4">
+                   wire:navigate
+                   href="{{ route('contact') }}">Contact Us <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true"
+                         data-slot="icon"
+                         class="absolute right-4 top-4 h-8">
                         <path fill-rule="evenodd"
-                            d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
-                            clip-rule="evenodd"></path>
+                              d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
+                              clip-rule="evenodd"></path>
                     </svg> </a>
             </div>
         </div>

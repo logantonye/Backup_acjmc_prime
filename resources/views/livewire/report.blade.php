@@ -1,57 +1,87 @@
 <div>
-    <div class="md:pb-20 md:pt-44 flex justify-center items-center">
-        <div class="relative w-full mw">
-            <form class="w-full relative z-10 bg-white md:p-4 pt-20 md:pt-14">
-                <h2 class="col-span-2 md:ml-10 ml-4 md:my-8 mb-6 relative">Report incident<div
-                        class="absolute -bottom-2 left-0 w-40 h-1 bg-blue-950"></div>
+    <div class="flex items-center justify-center md:pb-20 md:pt-44">
+        <div class="mw relative w-full">
+            <form class="z-4 relative w-full bg-white pt-20 md:p-4 md:pt-14">
+                <h2 class="relative col-span-2 mb-6 ml-4 md:my-8 md:ml-10">Report incident<div
+                         class="absolute -bottom-2 left-0 h-1 w-40 bg-blue-950"></div>
                 </h2>
-                <div class="flex flex-col md:flex-row gap-4">
-                    <div class="bg-white w-full p-4 md:p-10 grid md:grid-cols-2 gap-4 md:gap-6">
-                        <h3 class="md:col-span-2">Personal Info</h3><input name="firstName" placeholder="First Name"
-                            type="text"><input name="lastName" placeholder="Last Name" type="text"><input name="email"
-                            placeholder="Email Address" type="email"><input name="phone" placeholder="Phone Number"
-                            type="tel"><textarea name="additionalInfo" placeholder="Any other personal info"
-                            class="md:col-span-2"></textarea>
+                <div class="flex flex-col gap-4 md:flex-row">
+                    <div class="grid w-full gap-4 bg-white p-4 md:grid-cols-2 md:gap-6 md:p-10">
+                        <h3 class="md:col-span-2">Personal Info</h3><input name="firstName"
+                               placeholder="First Name"
+                               type="text"><input name="lastName"
+                               placeholder="Last Name"
+                               type="text"><input name="email"
+                               placeholder="Email Address"
+                               type="email"><input name="phone"
+                               placeholder="Phone Number"
+                               type="tel">
+                        <textarea name="additionalInfo"
+                                  placeholder="Any other personal info"
+                                  class="md:col-span-2"></textarea>
                     </div>
                     <div class="border-2 border-blue-950"></div>
-                    <div class="flex flex-col gap-4 md:gap-6 bg-white w-full p-4 md:p-10">
-                        <h3 class="col-span-2">Incident Details</h3><textarea name="incidentDescription"
-                            placeholder="Describe the incident, include important details such as time of incident or names of perpetuators, victims or witnesses if necessary."
-                            class="col-span-2"></textarea>
-                        <div class="flex md:flex-row flex-col gap-4"><input name="incidentLocation"
-                                placeholder="Location of Incident" type="text"><input name="incidentTime"
-                                placeholder="Time of Incident" type="text"></div>
+                    <div class="flex w-full flex-col gap-4 bg-white p-4 md:gap-6 md:p-10">
+                        <h3 class="col-span-2">Incident Details</h3>
+                        <textarea name="incidentDescription"
+                                  placeholder="Describe the incident, include important details such as time of incident or names of perpetuators, victims or witnesses if necessary."
+                                  class="col-span-2"></textarea>
+                        <div class="flex flex-col gap-4 md:flex-row"><input name="incidentLocation"
+                                   placeholder="Location of Incident"
+                                   type="text"><input name="incidentTime"
+                                   placeholder="Time of Incident"
+                                   type="text"></div>
                         <div class="flex flex-col gap-4">
                             <div
-                                class="file border-dashed flex flex-col justify-center items-center gap-4 text-gray-400 relative">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    aria-hidden="true" data-slot="icon" class="h-10">
+                                 class="file relative flex flex-col items-center justify-center gap-4 border-dashed text-gray-400">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     viewBox="0 0 24 24"
+                                     fill="currentColor"
+                                     aria-hidden="true"
+                                     data-slot="icon"
+                                     class="h-10">
                                     <path fill-rule="evenodd"
-                                        d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
-                                        clip-rule="evenodd"></path>
+                                          d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
+                                          clip-rule="evenodd"></path>
                                 </svg>
                                 <p class="text-center text-sm">Upload any relevant files or images relating to the case
                                 </p>
-                                <input type="file" class="h-full w-full opacity-0 absolute" multiple=""
-                                    accept="image/*">
+                                <input type="file"
+                                       class="absolute h-full w-full opacity-0"
+                                       multiple=""
+                                       accept="image/*">
                             </div>
                         </div>
                         <div class="w-full">
                             <div>
                                 <div style="width: 304px; height: 78px;">
-                                    <div><iframe title="reCAPTCHA" width="304" height="78" role="presentation"
-                                            name="a-dpblabv2dgy1" frameborder="0" scrolling="no"
-                                            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation"
-                                            src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6LdGCGMqAAAAAGjmbdSvnppd81SOf3Pd2wK_A25F&amp;co=aHR0cHM6Ly9yaXZlcnNzdGF0ZWFjam1jLm9yZzo0NDM.&amp;hl=en&amp;type=image&amp;v=2sJvksnKlEApLvJt2btz_q7n&amp;theme=light&amp;size=normal&amp;badge=bottomright&amp;anchor-ms=20000&amp;execute-ms=15000&amp;cb=gnytvoptfnvd"></iframe>
-                                    </div><textarea id="g-recaptcha-response" name="g-recaptcha-response"
-                                        class="g-recaptcha-response"
-                                        style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
+                                    <div><iframe title="reCAPTCHA"
+                                                width="304"
+                                                height="78"
+                                                role="presentation"
+                                                name="a-dpblabv2dgy1"
+                                                frameborder="0"
+                                                scrolling="no"
+                                                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation"
+                                                src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6LdGCGMqAAAAAGjmbdSvnppd81SOf3Pd2wK_A25F&amp;co=aHR0cHM6Ly9yaXZlcnNzdGF0ZWFjam1jLm9yZzo0NDM.&amp;hl=en&amp;type=image&amp;v=2sJvksnKlEApLvJt2btz_q7n&amp;theme=light&amp;size=normal&amp;badge=bottomright&amp;anchor-ms=20000&amp;execute-ms=15000&amp;cb=gnytvoptfnvd"></iframe>
+                                    </div>
+                                    <textarea id="g-recaptcha-response"
+                                              name="g-recaptcha-response"
+                                              class="g-recaptcha-response"
+                                              style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
                                 </div><iframe style="display: none;"></iframe>
                             </div>
                         </div><button class="btn2 md:w-full">File Report <svg xmlns="http://www.w3.org/2000/svg"
-                                fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                aria-hidden="true" data-slot="icon" class="h-6 absolute right-4 top-5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5">
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.5"
+                                 stroke="currentColor"
+                                 aria-hidden="true"
+                                 data-slot="icon"
+                                 class="absolute right-4 top-5 h-6">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="m8.25 4.5 7.5 7.5-7.5 7.5">
                                 </path>
                             </svg> </button>
                     </div>

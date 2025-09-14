@@ -70,7 +70,7 @@
             <!-- Loading overlay -->
             <div wire:loading
                  wire:target="search"
-                 class="absolute inset-0 z-10 flex items-center justify-center bg-white bg-opacity-75">
+                 class="z-4 absolute inset-0 flex items-center justify-center bg-white bg-opacity-75">
                 <div class="flex items-center space-x-2">
                     <div class="h-6 w-6 animate-spin rounded-full border-b-2 border-blue-500"></div>
                     <span class="font-medium text-blue-500">Loading...</span>

@@ -2,10 +2,21 @@
 
 namespace App\Models\Profiles;
 
+use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class CentralCriminalRecordRegistry extends Model
 {
+    use SharedRelations, ProfileNameTrait;
+
+    protected $fillable = [
+        'name',
+        'phone',
+        'id_number',
+        'location',
+    ];
+
     public function user()
     {
         return $this->morphOne(\App\Models\User::class, 'profileable');

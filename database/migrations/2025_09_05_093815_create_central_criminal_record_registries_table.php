@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('central_criminal_record_registries', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('phone')->nullable();
+            $table->string('id_number')->nullable();
+            $table->string('location')->nullable();
             $table->timestamps();
         });
     }
