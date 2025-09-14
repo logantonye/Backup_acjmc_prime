@@ -29,28 +29,52 @@ class Detail extends Component
     public function acknowledge()
     {
         if (Auth::user()->can('forward case file')) {
-            $update = [
+            $this->file->update([
                 'forwardable_acknowledged' => true
-            ];
+            ]);
             $this->file->fileable->notifications()->create([
                 'message' => "{$this->file->forwardable->fullName()} have acknowledge receiving the case file you sent to them",
                 'title' => 'Case file acknowledged',
                 'link' => route('case-files-detail', ['id' => $this->file->id])
             ]);
-        } elseif (Auth::user()->can('receive case file')) {
-            $update = [
+            flash()->success('Case file acknowledged successfully');
+            return;
+        }
+        if (Auth::user()->can('receive case file')) {
+            $this->file->update([
                 'receivable_acknowledged' => true
-            ];
+            ]);
             $this->file->forwardable->notifications()->create([
                 'message' => "{$this->file->receivable->fullName()} have acknowledge receiving the case file you forwarded to them",
                 'title' => 'Case file acknowledged',
                 'link' => route('case-files-detail', ['id' => $this->file->id])
             ]);
-        } else {
-            abort(403);
+            $legalAdvice = Auth::user()->profile->legalAdvices()->create([
+                'remand_application_number' => $this->file->remand_application_number,
+                'ccr_number' => $this->file->ccr_number,
+                'offences' => $this->file->offences,
+                'section_of_law' => $this->file->section_of_law,
+                'magistrate_name' => $this->file->magistrate_name,
+                'court_name' => $this->file->court_name,
+                'court_number' => $this->file->court_number,
+                'magisterial_district' => $this->file->magisterial_district,
+            ]);
+            $legalAdvice->parties()->attach($this->file->parties->pluck('id'));
+            $informationFiled = Auth::user()->profile->informationFiles()->create([
+                'remand_application_number' => $this->file->remand_application_number,
+                'ccr_number' => $this->file->ccr_number,
+                'offences' => $this->file->offences,
+                'section_of_law' => $this->file->section_of_law,
+                'magistrate_name' => $this->file->magistrate_name,
+                'court_name' => $this->file->court_name,
+                'court_number' => $this->file->court_number,
+                'magisterial_district' => $this->file->magisterial_district,
+            ]);
+            $informationFiled->parties()->attach($this->file->parties->pluck('id'));
+            flash()->success('Case file acknowledged successfully');
+            return;
         }
-        $this->file->update($update);
-        flash()->success('Case file acknowledged successfully');
+        abort(403);
     }
 
     public function forward()

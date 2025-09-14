@@ -8,7 +8,7 @@ class InformationFiled extends Component
 {
     public function mount()
     {
-        $this->authorize('view information filed');
+        $this->authorize('receive case file');
     }
 
     public function render()

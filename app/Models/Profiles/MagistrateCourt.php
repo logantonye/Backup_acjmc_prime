@@ -6,6 +6,7 @@ use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\CaseFile;
 use App\Models\Convict;
+use App\Models\LegalAdvice;
 use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
 
@@ -28,6 +29,11 @@ class MagistrateCourt extends Model
     public function caseFiles()
     {
         return $this->morphMany(CaseFile::class, 'fileable');
+    }
+
+    public function legalAdvices()
+    {
+        return $this->morphMany(LegalAdvice::class, 'receivable');
     }
 
     public function cases()

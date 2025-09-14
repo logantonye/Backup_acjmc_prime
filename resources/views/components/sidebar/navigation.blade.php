@@ -104,7 +104,9 @@
                             routeParams='received' />
     @endif
 
-    @if (auth()->user()->can('view legal advice'))
+    @if (auth()->user()->can('send legal advice') ||
+            auth()->user()->can('forward legal advice') ||
+            auth()->user()->can('receive legal advice'))
         <x-sidebar.nav-item icon="light-bulb"
                             label="Legal Advice"
                             route="legal-advice" />
@@ -122,7 +124,7 @@
                             label="Divisions / Departments" />
     @endif
 
-    @if (auth()->user()->can('view information filed'))
+    @if (auth()->user()->can('receive case file'))
         <x-sidebar.nav-item route="information-filed"
                             icon="document-text"
                             label="Information Filed" />

@@ -2,6 +2,8 @@
 
 namespace App\Livewire\App;
 
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class CaseFiles extends Component
@@ -15,10 +17,20 @@ class CaseFiles extends Component
             $this->authorize('send case file');
         } elseif ($type == 'received') {
             $this->authorize('receive case file');
-        } else {
+        } elseif ($type == 'forwarded') {
             $this->authorize('forward case file');
+        } else {
+            abort(403);
         }
         $this->type = $type;
+    }
+
+    #[Computed()]
+    public function caseFiles()
+    {
+        return Auth::user()->profile->caseFiles()
+            ->with(['parties'])
+            ->paginate(5);
     }
 
     public function render()

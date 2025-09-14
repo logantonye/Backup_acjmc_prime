@@ -30,9 +30,11 @@ use App\Livewire\App\Division\Detail as DivisionDetail;
 use App\Livewire\App\Divisions;
 use App\Livewire\App\History;
 use App\Livewire\App\InformationFiled;
+use App\Livewire\App\InformationFiled\Detail as InformationFiledDetail;
 use App\Livewire\App\Inmates;
 use App\Livewire\App\Inmates\Detail as InmatesDetail;
 use App\Livewire\App\LegalAdvices;
+use App\Livewire\App\LegalAdvices\Detail as LegalAdvicesDetail;
 use App\Livewire\App\Messages;
 use App\Livewire\App\NonCustodialConvicts;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
@@ -127,21 +129,27 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
         Route::get('pdf/{id}', ConvictController::class)->name('convict.pdf');
     });
     Route::prefix('parties')->group(function () {
-        Route::get('detail/{id}', PartiesDetail::class)->name('parties.detail');
+        Route::get('details/{id}', PartiesDetail::class)->name('parties.detail');
         Route::get('pdf/{id}', PartyController::class)->name('party.pdf');
     });
     Route::prefix('inmates')->group(function () {
-        Route::get('detail/{id}', InmatesDetail::class)->name('inmates.detail');
+        Route::get('details/{id}', InmatesDetail::class)->name('inmates.detail');
     });
     Route::prefix('returns')->group(function () {
-        Route::get('detail/{id}', ReturnsDetail::class)->name('returns.detail');
+        Route::get('details/{id}', ReturnsDetail::class)->name('returns.detail');
         Route::get('pdf/{id}', ReturnController::class)->name('return.pdf');
     });
     Route::prefix('non-custodial-convicts')->group(function () {
-        Route::get('detail/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
+        Route::get('details/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
     });
     Route::prefix('case-files')->group(function () {
-        Route::get('detail/{id}', CaseFilesDetail::class)->name('case-files-detail');
+        Route::get('details/{id}', CaseFilesDetail::class)->name('case-files-detail');
+    });
+    Route::prefix('legal-advices')->group(function () {
+        Route::get('details/{id}', LegalAdvicesDetail::class)->name('legal-advices.detail');
+    });
+    Route::prefix('information_filed')->group(function () {
+        Route::get('details/{id}', InformationFiledDetail::class)->name('information-filed.detail');
     });
 
     // File upload routes

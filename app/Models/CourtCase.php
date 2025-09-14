@@ -79,6 +79,6 @@ class CourtCase extends Model
 
     public function returns()
     {
-        return $this->belongsToMany(Returns::class, 'cases_returns', 'cases_id', 'returns_id');
+        return $this->belongsToMany(Returns::class, 'court_case_returns', 'court_case_id', 'returns_id');
     }
 }

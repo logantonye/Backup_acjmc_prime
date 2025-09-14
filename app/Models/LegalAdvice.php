@@ -6,5 +6,62 @@ use Illuminate\Database\Eloquent\Model;
 
 class LegalAdvice extends Model
 {
-    //
+    protected $fillable = [
+        'status_id',
+        'sendable_id',
+        'sendable_type',
+        'forwardable_id',
+        'forwardable_type',
+        'forwardable_acknowledged',
+        'receivable_id',
+        'receivable_type',
+        'receivable_acknowledged',
+        'remand_application_number',
+        'ccr_number',
+        'offences',
+        'section_of_law',
+        'magistrate_name',
+        'court_name',
+        'court_number',
+        'magisterial_district',
+        'sent_at',
+        'forwarded_at',
+        'received_at',
+    ];
+
+    protected function casts()
+    {
+        return [
+            'sent_at' => 'datetime',
+            'forwarded_at' => 'datetime',
+            'received_at' => 'datetime',
+            'forwardable_acknowledged' => 'boolean',
+            'receivable_acknowledged' => 'boolean',
+        ];
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(LegalAdvice::class);
+    }
+
+    public function sendable()
+    {
+        return $this->morphTo();
+    }
+
+    public function forwardable()
+    {
+        return $this->morphTo();
+    }
+
+    public function receivable()
+    {
+        return $this->morphTo();
+    }
+
+    public function parties()
+    {
+        return $this->belongsToMany(Party::class, 'legal_advice_party', 'legal_advice_id', 'party_id');
+    }
 }

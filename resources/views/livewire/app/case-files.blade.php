@@ -59,53 +59,13 @@
                 </form>
             </div>
             <ul class="divide-y">
-                <li class="flex flex-col gap-2 border-b border-gray-300 py-4">
-                    <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-7">
-                        <div class="col-span-1 flex items-center gap-4 md:col-span-2">
-                            <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
-                               href="/dashboard/case-file/CF17566425212110">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     fill="none"
-                                     viewBox="0 0 24 24"
-                                     stroke-width="1.5"
-                                     stroke="currentColor"
-                                     aria-hidden="true"
-                                     data-slot="icon"
-                                     class="h-6">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
-                                    </path>
-                                </svg></a><a class="flex flex-col"
-                               href="/dashboard/case-file/CF17566425212110">
-                                <h3 class="text-xs font-semibold">
-                                    UH H RF H H4
-                                </h3>
-                                <p class="text-xs text-gray-500 md:text-sm">
-                                    Mrs bottom and spongebob
-                                </p>
-                            </a>
-                        </div>
-                        <div
-                             class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
-                            <h3 class="text-xs font-semibold">Read Receipt</h3>
-                            <div class="text-sm text-green-700">Opened</div>
-                        </div>
-                        <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-3 md:mt-0">
-                            <div class="hidden flex-col md:flex">
-                                <h3 class="text-xs font-semibold">
-                                    Date Received
-                                </h3>
-                                <div class="text-sm">1st, Jan 1970</div>
-                            </div>
-                            <div class="relative"
-                                 data-headlessui-state="">
-                                <button class="flex cursor-pointer items-center gap-2 md:pr-4"
-                                        id="headlessui-menu-button-:r16:"
-                                        type="button"
-                                        aria-haspopup="menu"
-                                        aria-expanded="false"
-                                        data-headlessui-state="">
+                @forelse ($this->caseFiles as $caseFile)
+                    <li class="flex flex-col gap-2 border-b border-gray-300 py-4">
+                        <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-7">
+                            <div class="col-span-1 flex items-center gap-4 md:col-span-4">
+                                <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
+                                   wire:navigate
+                                   href="{{ route('case-files-detail', ['id' => $caseFile->id]) }}">
                                     <svg xmlns="http://www.w3.org/2000/svg"
                                          fill="none"
                                          viewBox="0 0 24 24"
@@ -116,245 +76,79 @@
                                          class="h-6">
                                         <path stroke-linecap="round"
                                               stroke-linejoin="round"
-                                              d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
+                                              d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
                                         </path>
                                     </svg>
-                                </button>
+                                </a>
+                                <a class="flex flex-col"
+                                   wire:navigate
+                                   href="{{ route('case-files-detail', ['id' => $caseFile->id]) }}">
+                                    <h3 class="text-xs font-semibold">
+                                        {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
+                                    </h3>
+                                    <p class="text-xs text-gray-500 md:text-sm">
+                                        {{ $caseFile->parties->map(fn($party) => $party->fullName())->implode(', ') }}
+                                    </p>
+                                </a>
+                            </div>
+                            {{-- <div
+                                 class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
+                                <h3 class="text-xs font-semibold">Read Receipt</h3>
+                                <div class="text-sm text-green-700">Opened</div>
+                            </div> --}}
+                            <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-3 md:mt-0">
+                                <div class="hidden flex-col md:flex">
+                                    @if ($type == 'sent')
+                                        <h3 class="text-xs font-semibold">
+                                            Date Sent
+                                        </h3>
+                                        <div class="text-sm">{{ $caseFile->sent_at?->format('F jS, Y') }}</div>
+                                    @elseif($type == 'forwarded')
+                                        <h3 class="text-xs font-semibold">
+                                            Date Received
+                                        </h3>
+                                        <div class="text-sm">{{ $caseFile->sent_at?->format('F jS, Y') }}</div>
+                                    @elseif ($type == 'received')
+                                        <h3 class="text-xs font-semibold">
+                                            Date Received
+                                        </h3>
+                                        <div class="text-sm">{{ $caseFile->forwarded_at?->format('F jS, Y') }}</div>
+                                    @endif
+                                </div>
+                                <div class="relative">
+                                    <x-dropdown>
+                                        <x-slot name="trigger">
+                                            <x-icon name="ellipsis-vertical"
+                                                    size="10" />
+                                        </x-slot>
+                                        <x-dropdown.item wire:navigate
+                                                         href="{{ route('case-files-detail', ['id' => $caseFile->id]) }}"
+                                                         icon="eye"
+                                                         label="View" />
+                                    </x-dropdown>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="ml-16 hidden gap-2 px-4 md:flex">
+                        {{-- <div class="ml-16 hidden gap-2 px-4 md:flex">
                         <h3 class="text-xs font-semibold">Case File Status:</h3>
                         <div class="text-xs text-green-700">Acknowledged</div>
-                    </div>
-                </li>
-                <li class="flex flex-col gap-2 border-b py-4">
-                    <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-7">
-                        <div class="col-span-1 flex items-center gap-4 md:col-span-2">
-                            <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
-                               href="/dashboard/case-file/CF17561132974180"><svg xmlns="http://www.w3.org/2000/svg"
-                                     fill="none"
-                                     viewBox="0 0 24 24"
-                                     stroke-width="1.5"
-                                     stroke="currentColor"
-                                     aria-hidden="true"
-                                     data-slot="icon"
-                                     class="h-6">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
-                                    </path>
-                                </svg></a><a class="flex flex-col"
-                               href="/dashboard/case-file/CF17561132974180">
-                                <h3 class="text-xs font-semibold">rgtg</h3>
-                                <p class="text-xs text-gray-500 md:text-sm">
-                                    fgb
-                                </p>
-                            </a>
-                        </div>
-                        <div
-                             class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
-                            <h3 class="text-xs font-semibold">Read Receipt</h3>
-                            <div class="text-sm text-green-700">Opened</div>
-                        </div>
-                        <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-3 md:mt-0">
-                            <div class="hidden flex-col md:flex">
-                                <h3 class="text-xs font-semibold">
-                                    Date Received
-                                </h3>
-                                <div class="text-sm">1st, Jan 1970</div>
-                            </div>
-                            <div class="relative"
-                                 data-headlessui-state="">
-                                <button class="flex cursor-pointer items-center gap-2 md:pr-4"
-                                        id="headlessui-menu-button-:r1c:"
-                                        type="button"
-                                        aria-haspopup="menu"
-                                        aria-expanded="false"
-                                        data-headlessui-state="">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         fill="none"
-                                         viewBox="0 0 24 24"
-                                         stroke-width="1.5"
-                                         stroke="currentColor"
-                                         aria-hidden="true"
-                                         data-slot="icon"
-                                         class="h-6">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
-                                        </path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ml-16 hidden gap-2 px-4 md:flex">
-                        <h3 class="text-xs font-semibold">Case File Status:</h3>
-                        <div class="text-xs text-green-700">Acknowledged</div>
-                    </div>
-                </li>
-                <li class="flex flex-col gap-2 border-b py-4">
-                    <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-7">
-                        <div class="col-span-1 flex items-center gap-4 md:col-span-2">
-                            <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
-                               href="/dashboard/case-file/CF17552560096419"><svg xmlns="http://www.w3.org/2000/svg"
-                                     fill="none"
-                                     viewBox="0 0 24 24"
-                                     stroke-width="1.5"
-                                     stroke="currentColor"
-                                     aria-hidden="true"
-                                     data-slot="icon"
-                                     class="h-6">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
-                                    </path>
-                                </svg></a><a class="flex flex-col"
-                               href="/dashboard/case-file/CF17552560096419">
-                                <h3 class="text-xs font-semibold">
-                                    PMC/RMP/23/2025
-                                </h3>
-                                <p class="text-xs text-gray-500 md:text-sm">
-                                    COP VS. JAMES ABLE
-                                </p>
-                            </a>
-                        </div>
-                        <div
-                             class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
-                            <h3 class="text-xs font-semibold">Read Receipt</h3>
-                            <div class="text-sm text-green-700">Opened</div>
-                        </div>
-                        <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-3 md:mt-0">
-                            <div class="hidden flex-col md:flex">
-                                <h3 class="text-xs font-semibold">
-                                    Date Received
-                                </h3>
-                                <div class="text-sm">1st, Jan 1970</div>
-                            </div>
-                            <div class="relative"
-                                 data-headlessui-state="">
-                                <button class="flex cursor-pointer items-center gap-2 md:pr-4"
-                                        id="headlessui-menu-button-:r1i:"
-                                        type="button"
-                                        aria-haspopup="menu"
-                                        aria-expanded="false"
-                                        data-headlessui-state="">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         fill="none"
-                                         viewBox="0 0 24 24"
-                                         stroke-width="1.5"
-                                         stroke="currentColor"
-                                         aria-hidden="true"
-                                         data-slot="icon"
-                                         class="h-6">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
-                                        </path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ml-16 hidden gap-2 px-4 md:flex">
-                        <h3 class="text-xs font-semibold">Case File Status:</h3>
-                        <div class="text-xs text-green-700">Acknowledged</div>
-                    </div>
-                </li>
-                <li class="flex flex-col gap-2 border-b py-4">
-                    <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-7">
-                        <div class="col-span-1 flex items-center gap-4 md:col-span-2">
-                            <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
-                               href="/dashboard/case-file/CF17505132645581"><svg xmlns="http://www.w3.org/2000/svg"
-                                     fill="none"
-                                     viewBox="0 0 24 24"
-                                     stroke-width="1.5"
-                                     stroke="currentColor"
-                                     aria-hidden="true"
-                                     data-slot="icon"
-                                     class="h-6">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
-                                    </path>
-                                </svg></a><a class="flex flex-col"
-                               href="/dashboard/case-file/CF17505132645581">
-                                <h3 class="text-xs font-semibold">45677i</h3>
-                                <p class="text-xs text-gray-500 md:text-sm">
-                                    hgch
-                                </p>
-                            </a>
-                        </div>
-                        <div
-                             class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
-                            <h3 class="text-xs font-semibold">Read Receipt</h3>
-                            <div class="text-sm text-green-700">Opened</div>
-                        </div>
-                        <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-3 md:mt-0">
-                            <div class="hidden flex-col md:flex">
-                                <h3 class="text-xs font-semibold">
-                                    Date Received
-                                </h3>
-                                <div class="text-sm">11th, Jun 2025</div>
-                            </div>
-                            <div class="relative"
-                                 data-headlessui-state="">
-                                <button class="flex cursor-pointer items-center gap-2 md:pr-4"
-                                        id="headlessui-menu-button-:r1o:"
-                                        type="button"
-                                        aria-haspopup="menu"
-                                        aria-expanded="false"
-                                        data-headlessui-state="">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         fill="none"
-                                         viewBox="0 0 24 24"
-                                         stroke-width="1.5"
-                                         stroke="currentColor"
-                                         aria-hidden="true"
-                                         data-slot="icon"
-                                         class="h-6">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z">
-                                        </path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ml-16 hidden gap-2 px-4 md:flex">
-                        <h3 class="text-xs font-semibold">Case File Status:</h3>
-                        <div class="text-xs text-green-700">Acknowledged</div>
-                    </div>
-                </li>
+                    </div> --}}
+                    </li>
+                @empty
+                @endforelse
             </ul>
             <div class="mt-2 flex justify-center pb-4">
-                <button class="mx-1 rounded bg-blue-500 px-3 py-1 text-white">
-                    1
-                </button>
+                {{ $this->caseFiles->links() }}
             </div>
         </div>
         <div class="sticky top-28 flex h-max flex-col bg-white shadow">
-            <div class="border-b-2 p-4">
+            <div class="border-b-2 border-gray-300 p-4">
                 <h3>Filter</h3>
             </div>
             <div class="flex h-full flex-col gap-6 p-4">
                 <div class="flex flex-col gap-2">
                     <label for="">Status</label><select class="w-full rounded border p-2">
                         <option value="">Select Status</option>
-                        <option value="pending"
-                                title="Received DPP Case File is pending review">
-                            Pending
-                        </option>
-                        <option value="in_review"
-                                title="Received DPP Case File is currently under review">
-                            In Review
-                        </option>
-                        <option value="completed"
-                                title="Received DPP Case File review has been completed">
-                            Completed
-                        </option>
                     </select>
                 </div>
             </div>

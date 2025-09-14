@@ -13,6 +13,7 @@ use App\Models\DetentionCenter;
 use App\Models\HistoryCategory;
 use App\Models\InmateCategory;
 use App\Models\InmateStatus;
+use App\Models\LegalAdviceStatus;
 use App\Models\NonCustodialConvictStatus;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
@@ -138,6 +139,21 @@ class DatabaseSeeder extends Seeder
                 callback: function (string $quarter) {
                     $quarter = new Quarter(['name' => $quarter]);
                     $quarter->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (LegalAdviceStatus::count() === 0) {
+            $this->command->info('🌱 Seeding legal advice statuses....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Indicted',
+                    'Exonerated',
+                    'Charge for Lesser Offence'
+                ],
+                callback: function (string $status) {
+                    $status = new LegalAdviceStatus(['name' => $status]);
+                    $status->save();
                 }
             );
             $this->command->newLine();
