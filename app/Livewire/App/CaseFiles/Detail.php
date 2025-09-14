@@ -13,8 +13,6 @@ class Detail extends Component
 
     public $file;
 
-    public $fileId;
-
     public $receiver = null;
 
     public function mount(int $id)
@@ -22,8 +20,15 @@ class Detail extends Component
         abort_if(Auth::user()->cannot('send case file')
             && Auth::user()->cannot('forward case file')
             && Auth::user()->cannot('receive case file'), 403);
-        $this->fileId = $id;
-        $this->loadFile();
+        $this->file = Auth::user()->profile->caseFiles()
+            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
+            ->findOrFail($id);
+        if (Auth::user()->can('forward case file')) {
+            $this->receiver = collect($this->getAccessControlModels('forward case file'))
+                ->map(function ($model) {
+                    return User::query()->where('profileable_type', $model)->firstOrFail();
+                })->firstOrFail();
+        }
     }
 
     public function acknowledge()
@@ -42,7 +47,8 @@ class Detail extends Component
         }
         if (Auth::user()->can('receive case file')) {
             $this->file->update([
-                'receivable_acknowledged' => true
+                'receivable_acknowledged' => true,
+                'received_at' => now(),
             ]);
             $this->file->forwardable->notifications()->create([
                 'message' => "{$this->file->receivable->fullName()} have acknowledge receiving the case file you forwarded to them",
@@ -50,6 +56,10 @@ class Detail extends Component
                 'link' => route('case-files-detail', ['id' => $this->file->id])
             ]);
             $legalAdvice = Auth::user()->profile->legalAdvices()->create([
+                'forwardable_id' => $this->file->forwardable->id,
+                'forwardable_type' => $this->file->forwardable::class,
+                'receivable_id' => $this->file->fileable->id,
+                'receivable_type' => $this->file->fileable::class,
                 'remand_application_number' => $this->file->remand_application_number,
                 'ccr_number' => $this->file->ccr_number,
                 'offences' => $this->file->offences,
@@ -98,18 +108,6 @@ class Detail extends Component
         flash()->success('Case file forwarded successfully');
     }
 
-    private function loadFile()
-    {
-        $this->file = Auth::user()->profile->caseFiles()
-            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
-            ->findOrFail($this->fileId);
-        if (Auth::user()->can('forward case file')) {
-            $this->receiver = collect($this->getAccessControlModels('forward case file'))
-                ->map(function ($model) {
-                    return User::query()->where('profileable_type', $model)->firstOrFail();
-                })->firstOrFail();
-        }
-    }
 
     public function render()
     {

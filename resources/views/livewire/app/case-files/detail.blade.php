@@ -185,8 +185,8 @@
                                 </div>
                             @endif
                         @else
-                            <div class="rounded-lg border border-green-200 bg-green-50 px-6 py-3">
-                                <p class="flex items-center gap-2 font-medium text-green-600"><svg
+                            <div class="rounded-lg border border-blue-200 bg-blue-50 px-6 py-3">
+                                <p class="flex items-center gap-2 font-medium text-blue-600"><svg
                                          xmlns="http://www.w3.org/2000/svg"
                                          class="h-5 w-5"
                                          viewBox="0 0 20 20"

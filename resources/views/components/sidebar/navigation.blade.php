@@ -104,12 +104,25 @@
                             routeParams='received' />
     @endif
 
-    @if (auth()->user()->can('send legal advice') ||
-            auth()->user()->can('forward legal advice') ||
-            auth()->user()->can('receive legal advice'))
+    @if (auth()->user()->can('send legal advice'))
         <x-sidebar.nav-item icon="light-bulb"
                             label="Legal Advice"
-                            route="legal-advice" />
+                            route="legal-advice"
+                            routeParams='sent' />
+    @endif
+
+    @if (auth()->user()->can('forward legal advice'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Legal Advice"
+                            route="legal-advice"
+                            routeParams='forwarded' />
+    @endif
+
+    @if (auth()->user()->can('receive legal advice'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Legal Advice"
+                            route="legal-advice"
+                            routeParams='received' />
     @endif
 
     @if (auth()->user()->can('view history'))

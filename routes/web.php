@@ -90,7 +90,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('convicts', Convicts::class)->name('convicts');
     Route::get('parties', Parties::class)->name('parties');
     Route::get('inmates', Inmates::class)->name('inmates');
-    Route::get('legal-advice', LegalAdvices::class)->name('legal-advice');
+    Route::get('legal-advice/{type}', LegalAdvices::class)->name('legal-advice');
     Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
     Route::get('information-filed', InformationFiled::class)->name('information-filed');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');

@@ -36,7 +36,7 @@
                 <div class="flex flex-col gap-4 md:flex-row md:items-center">
                     <div class="relative flex-1">
                         <input type="text"
-                               wire:model.debounce.500ms="search"
+                               wire:model.live.debounce.500ms="search"
                                placeholder="Search by remand #, CCR #, parties, or court number..."
                                class="w-full rounded border py-2 pl-10 pr-4">
                         <svg xmlns="http://www.w3.org/2000/svg"
@@ -56,7 +56,7 @@
                              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</div>
                     </div>
                     <div class="w-full md:w-48">
-                        <select wire:model="status"
+                        <select wire:model.live="status"
                                 class="w-full rounded border p-2 text-sm">
                             <option value="">All Status</option>
                             <option value="ack">Acknowledged</option>
@@ -68,7 +68,7 @@
             <ul class="divide-y">
                 @forelse ($this->caseFiles as $caseFile)
                     <li class="flex flex-col gap-2 border-b border-gray-300 py-4">
-                        <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-7">
+                        <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-8">
                             <div class="col-span-1 flex items-center gap-4 md:col-span-4">
                                 <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
                                    wire:navigate
@@ -98,12 +98,50 @@
                                     </p>
                                 </a>
                             </div>
+                            @php
+                                $acknowledged =
+                                    $type == 'sent'
+                                        ? (bool) $caseFile->forwardable_acknowledged
+                                        : (bool) $caseFile->receivable_acknowledged;
+                            @endphp
+                            <div class="col-span-1 hidden flex-col md:col-span-2 md:flex">
+                                <h3 class="text-xs font-semibold">Status</h3>
+                                @if ($acknowledged)
+                                    <span
+                                          class="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 20 20"
+                                             fill="currentColor"
+                                             class="h-3 w-3">
+                                            <path fill-rule="evenodd"
+                                                  d="M16.704 4.153a.75.75 0 01.143 1.052l-7.5 9.5a.75.75 0 01-1.127.075l-4-4a.75.75 0 011.06-1.06l3.353 3.353 6.973-8.835a.75.75 0 011.098-.085z"
+                                                  clip-rule="evenodd" />
+                                        </svg>
+                                        Acknowledged
+                                    </span>
+                                @else
+                                    <span
+                                          class="mt-1 inline-flex items-center gap-1 rounded-full bg-yellow-100 px-2 py-0.5 text-[10px] font-medium text-yellow-800">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="1.5"
+                                             stroke="currentColor"
+                                             class="h-3 w-3">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M12 9v3.75m0 3.75h.008v.008H12V16.5zm9-4.5a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        Pending
+                                    </span>
+                                @endif
+                            </div>
                             {{-- <div
                                  class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
                                 <h3 class="text-xs font-semibold">Read Receipt</h3>
                                 <div class="text-sm text-green-700">Opened</div>
                             </div> --}}
-                            <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-3 md:mt-0">
+                            <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-2 md:mt-0">
                                 <div class="hidden flex-col md:flex">
                                     @if ($type == 'sent')
                                         <h3 class="text-xs font-semibold">
@@ -142,6 +180,9 @@
                     </div> --}}
                     </li>
                 @empty
+                    <li class="mt-2 flex w-full items-center justify-center">
+                        <span>No case files found</span>
+                    </li>
                 @endforelse
             </ul>
             <div class="mt-2 flex justify-center pb-4">
