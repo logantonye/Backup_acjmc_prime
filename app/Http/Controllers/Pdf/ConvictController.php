@@ -19,7 +19,7 @@ class ConvictController extends Controller
         if (Auth::user()->cannot('view convicts')) {
             abort(403);
         }
-        
+
         $convict = $this->getConvictsQuery()
             ->with([
                 'status',

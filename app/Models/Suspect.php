@@ -87,7 +87,7 @@ class Suspect extends Model
         return collect([
             $this->fname,
             $this->lname,
-        ])->map(fn($word) => Str::substr($word, 0, 1))
+        ])->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 

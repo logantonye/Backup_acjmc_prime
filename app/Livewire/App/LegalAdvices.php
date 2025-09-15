@@ -3,14 +3,14 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Livewire\Attributes\Computed;
-use Illuminate\Support\Facades\Auth;
 
 class LegalAdvices extends Component
 {
-    use WithPagination, AccessControl;
+    use AccessControl, WithPagination;
 
     public string $type;
 

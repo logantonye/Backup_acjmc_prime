@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ChiefRegistrar extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',

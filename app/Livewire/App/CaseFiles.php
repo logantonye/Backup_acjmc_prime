@@ -10,7 +10,7 @@ use Livewire\WithPagination;
 
 class CaseFiles extends Component
 {
-    use WithPagination, AccessControl;
+    use AccessControl, WithPagination;
 
     public string $type;
 

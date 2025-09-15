@@ -3,14 +3,14 @@
 namespace App\Livewire\App;
 
 use App\CaseCategory;
-use App\InmateCategory;
-use Livewire\Component;
 use App\ComplaintStatus;
-use App\CourtCaseCategory;
-use Illuminate\Support\Str;
 use App\Concerns\AccessControl;
-use Livewire\Attributes\Computed;
+use App\CourtCaseCategory;
+use App\InmateCategory;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Dashboard extends Component
 {
@@ -51,7 +51,8 @@ class Dashboard extends Component
                     $data['value'] = $profileable::count();
                     $data['model'] = $profileable;
                     $data['color'] = $this->colors[random_int(0, 4)];
-                    $data['title'] = Str::plural(split_by_capitals(Str::of($profileable)->explode("\\")->last()), $data['value']);
+                    $data['title'] = Str::plural(split_by_capitals(Str::of($profileable)->explode('\\')->last()), $data['value']);
+
                     return $data;
                 })->toArray();
         }

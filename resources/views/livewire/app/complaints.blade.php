@@ -1,7 +1,7 @@
 <div>
     <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
-        <div class="lex-col flex gap-6">
-            <div class="flox-col flex w-full gap-6">
+        <div class="flex flex-col gap-6">
+            <div class="flex w-full flex-col gap-6">
                 <div class="h-max w-full bg-white shadow">
                     <div class="border-b-2 border-gray-300 p-4">
                         <div class="mb-4 flex flex-wrap items-center justify-between gap-4">

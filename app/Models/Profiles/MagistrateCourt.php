@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourt extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',

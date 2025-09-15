@@ -2,11 +2,11 @@
 
 namespace App\Models\Profiles;
 
-use App\Models\Report;
-use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
 use App\Models\Inmate;
+use App\Models\Report;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Custodial extends Model
 {
@@ -18,7 +18,6 @@ class Custodial extends Model
         'id_number',
         'location',
     ];
-
 
     public function reports()
     {

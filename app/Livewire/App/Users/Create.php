@@ -74,7 +74,7 @@ class Create extends Component
             'id_number' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
             'selectedRole' => 'required|exists:roles,name',
-            'profileType' => 'required|in:' . implode(',', array_keys($this->profileTypes)),
+            'profileType' => 'required|in:'.implode(',', array_keys($this->profileTypes)),
             'status' => 'required|in:active,inactive',
         ];
     }

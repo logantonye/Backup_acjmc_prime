@@ -2,10 +2,9 @@
 
 use App\Livewire\App\Users;
 use App\Livewire\App\Users\Create;
-use App\Livewire\App\Users\Edit;
+use App\Models\Profiles\Police;
 use App\Models\Role;
 use App\Models\User;
-use App\Models\Profiles\Police;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 
@@ -18,7 +17,7 @@ beforeEach(function () {
 
 test('user management page requires manage users permission', function () {
     $user = User::factory()->create();
-    
+
     $this->actingAs($user)
         ->get('/app/users')
         ->assertStatus(403);
@@ -26,15 +25,16 @@ test('user management page requires manage users permission', function () {
 
 test('admin can access user management page', function () {
     $adminRole = Role::where('name', 'admin')->first();
-    
-    if (!$adminRole) {
+
+    if (! $adminRole) {
         $this->markTestSkipped('Admin role not found in database');
+
         return;
     }
-    
+
     $admin = User::factory()->create();
     $admin->assignRole('admin');
-    
+
     $this->actingAs($admin)
         ->get('/app/users')
         ->assertStatus(200)
@@ -43,31 +43,32 @@ test('admin can access user management page', function () {
 
 test('admin can view users list', function () {
     $adminRole = Role::where('name', 'admin')->first();
-    
-    if (!$adminRole) {
+
+    if (! $adminRole) {
         $this->markTestSkipped('Admin role not found in database');
+
         return;
     }
-    
+
     $admin = User::factory()->create();
     $admin->assignRole('admin');
-    
+
     // Create some test users
     $profile1 = Police::create(['name' => 'John Doe']);
     $profile2 = Police::create(['name' => 'Jane Smith']);
-    
+
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
         'profileable_type' => Police::class,
-        'email' => 'john@example.com'
+        'email' => 'john@example.com',
     ]);
-    
+
     $user2 = User::factory()->create([
         'profileable_id' => $profile2->id,
         'profileable_type' => Police::class,
-        'email' => 'jane@example.com'
+        'email' => 'jane@example.com',
     ]);
-    
+
     Livewire::actingAs($admin)
         ->test(Users::class)
         ->assertSee('john@example.com')
@@ -78,30 +79,31 @@ test('admin can view users list', function () {
 
 test('admin can search users', function () {
     $adminRole = Role::where('name', 'admin')->first();
-    
-    if (!$adminRole) {
+
+    if (! $adminRole) {
         $this->markTestSkipped('Admin role not found in database');
+
         return;
     }
-    
+
     $admin = User::factory()->create();
     $admin->assignRole('admin');
-    
+
     $profile1 = Police::create(['name' => 'John Doe']);
     $profile2 = Police::create(['name' => 'Jane Smith']);
-    
+
     $user1 = User::factory()->create([
         'profileable_id' => $profile1->id,
         'profileable_type' => Police::class,
-        'email' => 'john@example.com'
+        'email' => 'john@example.com',
     ]);
-    
+
     $user2 = User::factory()->create([
         'profileable_id' => $profile2->id,
         'profileable_type' => Police::class,
-        'email' => 'jane@example.com'
+        'email' => 'jane@example.com',
     ]);
-    
+
     Livewire::actingAs($admin)
         ->test(Users::class)
         ->set('search', 'john')
@@ -113,15 +115,16 @@ test('admin can search users', function () {
 test('admin can create a new user', function () {
     $adminRole = Role::where('name', 'admin')->first();
     $policeRole = Role::where('name', 'police')->first();
-    
-    if (!$adminRole || !$policeRole) {
+
+    if (! $adminRole || ! $policeRole) {
         $this->markTestSkipped('Required roles not found in database');
+
         return;
     }
-    
+
     $admin = User::factory()->create();
     $admin->assignRole('admin');
-    
+
     Livewire::actingAs($admin)
         ->test(Create::class)
         ->set([
@@ -135,16 +138,16 @@ test('admin can create a new user', function () {
             'location' => 'Test Location',
             'selectedRole' => 'police',
             'profileType' => 'App\Models\Profiles\Police',
-            'status' => 'active'
+            'status' => 'active',
         ])
         ->call('create')
         ->assertDispatched('user-created');
-    
+
     $this->assertDatabaseHas('users', [
         'email' => 'test@example.com',
-        'status' => 'active'
+        'status' => 'active',
     ]);
-    
+
     $newUser = User::where('email', 'test@example.com')->first();
     $this->assertTrue($newUser->hasRole('police'));
     $this->assertEquals('Test', $newUser->profile->fname);
@@ -153,21 +156,22 @@ test('admin can create a new user', function () {
 
 test('non-admin cannot delete users', function () {
     $policeRole = Role::where('name', 'police')->first();
-    
-    if (!$policeRole) {
+
+    if (! $policeRole) {
         $this->markTestSkipped('Police role not found in database');
+
         return;
     }
-    
+
     $profile = Police::create(['name' => 'Police User']);
     $policeUser = User::factory()->create([
         'profileable_id' => $profile->id,
         'profileable_type' => Police::class,
     ]);
     $policeUser->assignRole('police');
-    
+
     $otherUser = User::factory()->create();
-    
+
     Livewire::actingAs($policeUser)
         ->test(Users::class)
         ->call('deleteUser', $otherUser->id)
@@ -176,41 +180,43 @@ test('non-admin cannot delete users', function () {
 
 test('admin can delete other users but not themselves', function () {
     $adminRole = Role::where('name', 'admin')->first();
-    
-    if (!$adminRole) {
+
+    if (! $adminRole) {
         $this->markTestSkipped('Admin role not found in database');
+
         return;
     }
-    
+
     $admin = User::factory()->create();
     $admin->assignRole('admin');
-    
+
     $otherUser = User::factory()->create();
-    
+
     // Test deleting another user
     Livewire::actingAs($admin)
         ->test(Users::class)
         ->call('deleteUser', $otherUser->id);
-    
+
     $this->assertDatabaseMissing('users', ['id' => $otherUser->id]);
-    
+
     // Test trying to delete self (should be prevented)
     Livewire::actingAs($admin)
         ->test(Users::class)
         ->call('deleteUser', $admin->id);
-    
+
     $this->assertDatabaseHas('users', ['id' => $admin->id]);
 });
 
 test('user management navigation item only visible to authorized users', function () {
     $adminRole = Role::where('name', 'admin')->first();
     $policeRole = Role::where('name', 'police')->first();
-    
-    if (!$adminRole || !$policeRole) {
+
+    if (! $adminRole || ! $policeRole) {
         $this->markTestSkipped('Required roles not found in database');
+
         return;
     }
-    
+
     // Admin should see user management
     $adminProfile = Police::create(['name' => 'Admin User']);
     $admin = User::factory()->create([
@@ -218,11 +224,11 @@ test('user management navigation item only visible to authorized users', functio
         'profileable_type' => Police::class,
     ]);
     $admin->assignRole('admin');
-    
+
     $this->actingAs($admin)
         ->get('/app/dashboard')
         ->assertSee('User Management');
-    
+
     // Regular police user should not see user management
     $policeProfile = Police::create(['name' => 'Police Officer']);
     $policeUser = User::factory()->create([
@@ -230,7 +236,7 @@ test('user management navigation item only visible to authorized users', functio
         'profileable_type' => Police::class,
     ]);
     $policeUser->assignRole('police');
-    
+
     $this->actingAs($policeUser)
         ->get('/app/dashboard')
         ->assertDontSee('User Management');

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PlaceOfDetention extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',

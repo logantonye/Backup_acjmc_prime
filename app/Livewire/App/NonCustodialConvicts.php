@@ -2,13 +2,13 @@
 
 namespace App\Livewire\App;
 
-use Livewire\Component;
-use Livewire\Attributes\Url;
-use Livewire\WithPagination;
-use App\Models\InmateCategory;
 use App\Concerns\AccessControl;
+use App\Models\InmateCategory;
 use App\Models\NonCustodialConvictStatus;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class NonCustodialConvicts extends Component
 {
@@ -90,10 +90,10 @@ class NonCustodialConvicts extends Component
             ->with(['status', 'category', 'image', 'offences'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('name', 'like', '%' . $this->search . '%')
-                        ->orWhere('custody_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('charge_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('prosecuting_agency', 'like', '%' . $this->search . '%');
+                    $q->where('name', 'like', '%'.$this->search.'%')
+                        ->orWhere('custody_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('prosecuting_agency', 'like', '%'.$this->search.'%');
                 });
             })
             ->when($this->statusFilter !== 'all', function ($query) {

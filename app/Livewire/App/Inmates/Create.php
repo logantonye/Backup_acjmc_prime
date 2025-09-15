@@ -3,13 +3,13 @@
 namespace App\Livewire\App\Inmates;
 
 use App\Concerns\WithTempUploadedFiles;
-use App\Models\User;
-use Livewire\Component;
-use Illuminate\Support\Str;
-use App\Models\InmateStatus;
 use App\Models\InmateCategory;
+use App\Models\InmateStatus;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Create extends Component
 {
@@ -106,7 +106,7 @@ class Create extends Component
         }
         if ($this->image) {
             $inmate->image()->create([
-                'path' => $this->temporaryUploadedFile($this->image, true)
+                'path' => $this->temporaryUploadedFile($this->image, true),
             ]);
         }
         $this->reset();
@@ -130,11 +130,11 @@ class Create extends Component
     #[Computed()]
     public function courts()
     {
-        return User::query()->where('profileable_type', 'like', "%court%")
-            ->get()->map(fn($user) => [
+        return User::query()->where('profileable_type', 'like', '%court%')
+            ->get()->map(fn ($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
-                'description' => Str::of($user->profileable_type)->explode("\\")->last(),
+                'description' => Str::of($user->profileable_type)->explode('\\')->last(),
             ])->toArray();
     }
 

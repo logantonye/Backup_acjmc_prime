@@ -36,9 +36,9 @@ class Messages extends Component
 
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('profileable_type', 'like', '%' . $this->search . '%')
+                $q->where('profileable_type', 'like', '%'.$this->search.'%')
                     ->orWhereHas('profile', function ($subQ) {
-                        $subQ->where('name', 'like', '%' . $this->search . '%');
+                        $subQ->where('name', 'like', '%'.$this->search.'%');
                     });
             });
         }

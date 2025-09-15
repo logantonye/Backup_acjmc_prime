@@ -2,10 +2,10 @@
 
 namespace App\Livewire\App\CaseFiles;
 
-use App\Models\User;
-use Livewire\Component;
 use App\Concerns\AccessControl;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
 
 class Detail extends Component
 {
@@ -23,11 +23,11 @@ class Detail extends Component
             && Auth::user()->cannot('view case file'), 403);
         $this->file = (Auth::user()->can('view case file'))
             ? $this->getCaseFilesQuery()
-            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
-            ->findOrFail($id)
+                ->with(['parties', 'forwardable', 'receivable', 'fileable'])
+                ->findOrFail($id)
             : Auth::user()->profile->caseFiles()
-            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
-            ->findOrFail($id);
+                ->with(['parties', 'forwardable', 'receivable', 'fileable'])
+                ->findOrFail($id);
         if (Auth::user()->can('forward case file')) {
             $this->receiver = collect($this->getAccessControlModels('forward case file'))
                 ->map(function ($model) {
@@ -40,14 +40,15 @@ class Detail extends Component
     {
         if (Auth::user()->can('forward case file')) {
             $this->file->update([
-                'forwardable_acknowledged' => true
+                'forwardable_acknowledged' => true,
             ]);
             $this->file->fileable->notifications()->create([
                 'message' => "{$this->file->forwardable->fullName()} have acknowledge receiving the case file you sent to them",
                 'title' => 'Case file acknowledged',
-                'link' => route('case-files-detail', ['id' => $this->file->id])
+                'link' => route('case-files-detail', ['id' => $this->file->id]),
             ]);
             flash()->success('Case file acknowledged successfully');
+
             return;
         }
         if (Auth::user()->can('receive case file')) {
@@ -58,7 +59,7 @@ class Detail extends Component
             $this->file->forwardable->notifications()->create([
                 'message' => "{$this->file->receivable->fullName()} have acknowledge receiving the case file you forwarded to them",
                 'title' => 'Case file acknowledged',
-                'link' => route('case-files-detail', ['id' => $this->file->id])
+                'link' => route('case-files-detail', ['id' => $this->file->id]),
             ]);
             $legalAdvice = Auth::user()->profile->legalAdvices()->create([
                 'forwardable_id' => $this->file->forwardable->id,
@@ -87,6 +88,7 @@ class Detail extends Component
             ]);
             $informationFiled->parties()->attach($this->file->parties->pluck('id'));
             flash()->success('Case file acknowledged successfully');
+
             return;
         }
         abort(403);
@@ -98,21 +100,20 @@ class Detail extends Component
         $this->file->update([
             'receivable_id' => $this->receiver->profileable_id,
             'receivable_type' => $this->receiver->profileable_type,
-            'forwarded_at' => now()
+            'forwarded_at' => now(),
         ]);
         $this->file->fileable->notifications()->create([
             'message' => "{$this->file->forwardable->fullName()} have forwarded the case file you sent to the {$this->file->receivable->fullName()}",
             'title' => 'Case file acknowledge',
-            'link' => route('case-files-detail', ['id' => $this->file->id])
+            'link' => route('case-files-detail', ['id' => $this->file->id]),
         ]);
         $this->file->receivable->notifications()->create([
             'message' => "{$this->file->forwardable->fullName()} have forwarded a case file to you from {$this->file->fileable->fullName()}",
             'title' => 'Case file Received',
-            'link' => route('case-files-detail', ['id' => $this->file->id])
+            'link' => route('case-files-detail', ['id' => $this->file->id]),
         ]);
         flash()->success('Case file forwarded successfully');
     }
-
 
     public function render()
     {

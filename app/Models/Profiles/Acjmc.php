@@ -2,13 +2,13 @@
 
 namespace App\Models\Profiles;
 
+use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
-use App\Concerns\Models\SharedRelations;
 
 class Acjmc extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',

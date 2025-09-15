@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class AttorneyGeneral extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',
@@ -16,7 +16,6 @@ class AttorneyGeneral extends Model
         'id_number',
         'location',
     ];
-
 
     public function user()
     {

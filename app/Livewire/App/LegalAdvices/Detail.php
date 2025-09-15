@@ -4,9 +4,9 @@ namespace App\Livewire\App\LegalAdvices;
 
 use App\Concerns\AccessControl;
 use App\Models\LegalAdviceStatus;
-use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Detail extends Component
 {
@@ -15,7 +15,6 @@ class Detail extends Component
     public $advice;
 
     public $status = null;
-
 
     public function mount(int $id)
     {
@@ -30,7 +29,7 @@ class Detail extends Component
             $query = Auth::user()->profile->legalAdvices()
                 ->where('forwarded_at', '!=', null);
         } elseif (Auth::user()->can('send legal advice')) {
-            $query =  Auth::user()->profile->legalAdvices();
+            $query = Auth::user()->profile->legalAdvices();
         } else {
             $query = $this->getLegalAdvicesQuery();
         }
@@ -44,6 +43,7 @@ class Detail extends Component
         abort_unless(Auth::user()->can('send legal advice'), 403);
         if (is_null($this->status)) {
             flash()->error(message: 'Select status and try again', title: 'Send failed');
+
             return;
         }
         $this->advice->update([
@@ -53,7 +53,7 @@ class Detail extends Component
         $this->advice->forwardable->notifications()->create([
             'message' => "{$this->advice->sendable->fullName()} have sent legal advice to you",
             'title' => 'Legal Advice Received',
-            'link' => route('legal-advices.detail', ['id' => $this->advice->id])
+            'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
         flash()->success("Legal Advice successfully sent to {$this->advice->forwardable->fullName()}");
     }
@@ -68,12 +68,12 @@ class Detail extends Component
         $this->advice->receivable->notifications()->create([
             'message' => "{$this->advice->forwardable->fullName()} have forwarded legal advice to you",
             'title' => 'Legal Advice Received',
-            'link' => route('legal-advices.detail', ['id' => $this->advice->id])
+            'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
         $this->advice->sendable->notifications()->create([
             'message' => "{$this->advice->forwardable->fullName()} have acknowledged legal advice you sent",
             'title' => 'Legal Advice Acknowledged',
-            'link' => route('legal-advices.detail', ['id' => $this->advice->id])
+            'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
         flash()->success("Legal Advice successfully forwarded to {$this->advice->receivable->fullName()}");
     }
@@ -83,14 +83,14 @@ class Detail extends Component
         abort_unless(Auth::user()->can('receive legal advice'), 403);
         $this->advice->update([
             'received_at' => now(),
-            'receivable_acknowledged' => true
+            'receivable_acknowledged' => true,
         ]);
         $this->advice->forwardable->notifications()->create([
             'message' => "{$this->advice->receivable->fullName()} have acknowledged legal advice you sent",
             'title' => 'Legal Advice Acknowledged',
-            'link' => route('legal-advices.detail', ['id' => $this->advice->id])
+            'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
-        flash()->success("Legal Advice successfully acknowledged");
+        flash()->success('Legal Advice successfully acknowledged');
     }
 
     #[Computed()]

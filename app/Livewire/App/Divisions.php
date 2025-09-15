@@ -3,14 +3,13 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Models\Profiles\Police;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Divisions extends Component
 {
-    use WithPagination, AccessControl;
+    use AccessControl, WithPagination;
 
     public $search = '';
 
@@ -41,7 +40,7 @@ class Divisions extends Component
     {
         return $this->getDivisionsQuery()
             ->when($this->search, function ($query) {
-                $query->where('profileable_type', 'like', '%' . $this->search . '%');
+                $query->where('profileable_type', 'like', '%'.$this->search.'%');
             })
             ->when($this->roleFilter, function ($query) {
                 $query->where('profileable_type', $this->roleFilter);

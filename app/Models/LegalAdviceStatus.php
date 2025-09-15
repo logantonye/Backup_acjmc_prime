@@ -7,6 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class LegalAdviceStatus extends Model
 {
     protected $fillable = [
-        'name'
+        'name',
     ];
 }

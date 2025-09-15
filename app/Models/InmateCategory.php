@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class InmateCategory extends Model
 {
     protected $fillable = [
-        'name'
+        'name',
     ];
 
     public function inmates()

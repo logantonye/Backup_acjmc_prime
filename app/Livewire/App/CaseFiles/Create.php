@@ -2,12 +2,12 @@
 
 namespace App\Livewire\App\CaseFiles;
 
-use App\Models\User;
-use App\Models\Party;
-use Livewire\Component;
-use Livewire\Attributes\On;
 use App\Concerns\AccessControl;
+use App\Models\Party;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class Create extends Component
 {
@@ -60,9 +60,9 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new case file from ' . Auth::user()->profile->fullName(),
+            'message' => 'You have received a new case file from '.Auth::user()->profile->fullName(),
             'title' => 'Case file received',
-            'link' => route('case-files-detail', ['id' => $caseFile->id])
+            'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);
         $this->reset();
         sweetalert()->success("Case file successfully sent to {$eligible->profile->fullName()}");

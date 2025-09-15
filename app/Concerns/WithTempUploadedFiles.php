@@ -12,6 +12,7 @@ trait WithTempUploadedFiles
         } else {
             return $prepared->get('path');
         }
+
         return $prepared->pluck('path')->toArray();
     }
 }

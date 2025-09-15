@@ -22,12 +22,12 @@ class Detail extends Component
                 'type',
                 'files',
                 'returnable' => ['user'],
-                'cases' => fn($query) => $query->withPivot([
-                    'additional'
+                'cases' => fn ($query) => $query->withPivot([
+                    'additional',
                 ]),
-                'courtCases' => fn($query) => $query->withPivot([
-                    'additional'
-                ])
+                'courtCases' => fn ($query) => $query->withPivot([
+                    'additional',
+                ]),
             ])->findOrFail($id);
         if (
             $this->return->returnable_type != Auth::user()->profileable_type
@@ -35,7 +35,7 @@ class Detail extends Component
         ) {
             $this->return->returnable->notifications()->create([
                 'title' => 'Return Viewed',
-                'message' => 'Your return for the period "' . $this->return->started_at->format('M Y') . ' - ' . $this->return->ended_at->format('M Y') . '" has been viewed by ' . Auth::user()->profile->fullName(),
+                'message' => 'Your return for the period "'.$this->return->started_at->format('M Y').' - '.$this->return->ended_at->format('M Y').'" has been viewed by '.Auth::user()->profile->fullName(),
                 'link' => route('returns.detail', ['id' => $this->return->id]),
             ]);
             $this->return->update([

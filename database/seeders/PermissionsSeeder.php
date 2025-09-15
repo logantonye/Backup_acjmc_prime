@@ -63,10 +63,10 @@ class PermissionsSeeder extends Seeder
         // Reassign roles to users based on stored assignments
         $this->command->info('🔄 Reassigning roles to existing users...');
         foreach ($userRoles as $roleName => $userIds) {
-            if (!empty($userIds)) {
+            if (! empty($userIds)) {
                 $role = Role::where('name', $roleName)->first();
                 if ($role) {
-                    $this->command->info("Reassigning role '{$roleName}' to " . count($userIds) . " users");
+                    $this->command->info("Reassigning role '{$roleName}' to ".count($userIds).' users');
                     // Reattach the role to all users who previously had it
                     $role->users()->attach($userIds);
                 }

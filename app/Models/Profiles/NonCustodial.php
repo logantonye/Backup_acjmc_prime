@@ -2,16 +2,15 @@
 
 namespace App\Models\Profiles;
 
-use App\Models\Report;
-use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\NonCustodialConvict;
+use App\Models\Report;
+use Illuminate\Database\Eloquent\Model;
 
 class NonCustodial extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',
@@ -19,7 +18,6 @@ class NonCustodial extends Model
         'id_number',
         'location',
     ];
-
 
     public function reports()
     {
@@ -30,7 +28,6 @@ class NonCustodial extends Model
     {
         return $this->morphMany(NonCustodialConvict::class, 'convictable');
     }
-
 
     public function user()
     {

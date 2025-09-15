@@ -2,18 +2,18 @@
 
 namespace App\Models\Profiles;
 
-use App\Models\Report;
-use App\Models\Victim;
-use App\Models\Suspect;
-use App\Models\Witness;
-use App\Models\Complaint;
-use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
+use App\Models\Complaint;
+use App\Models\Report;
+use App\Models\Suspect;
+use App\Models\Victim;
+use App\Models\Witness;
+use Illuminate\Database\Eloquent\Model;
 
 class TacticalDivision extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',

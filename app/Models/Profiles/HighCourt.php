@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class HighCourt extends Model
 {
-    use SharedRelations, ProfileNameTrait;
+    use ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',

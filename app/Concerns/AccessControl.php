@@ -58,10 +58,11 @@ trait AccessControl
             $this->accessLegalAdviceQueryModels = $this->getAccessControlModels('view legal advice');
         }
         abort_if(empty($this->accessLegalAdviceQueryModels), 403);
+
         return LegalAdvice::query()
             ->whereIn('sendable_type', $this->accessLegalAdviceQueryModels)
             ->orWhereIn('forwardable_type', $this->accessLegalAdviceQueryModels)
-            ->orWhereIn('receivable_type', $this->accessLegalAdviceQueryModels);;
+            ->orWhereIn('receivable_type', $this->accessLegalAdviceQueryModels);
     }
 
     public function getCaseFilesQuery()
@@ -85,6 +86,7 @@ trait AccessControl
         if (empty($this->accessNonCustodialConvictsQueryModels)) {
             return Auth::user()->profile->convicts();
         }
+
         return NonCustodialConvict::query()->whereIn('convictable_type', $this->accessNonCustodialConvictsQueryModels);
     }
 
@@ -108,6 +110,7 @@ trait AccessControl
         if (empty($this->accessInmatesQueryModels)) {
             return Auth::user()->profile->inmates();
         }
+
         return Inmate::query()->whereIn('inmateable_type', $this->accessInmatesQueryModels);
     }
 
@@ -187,7 +190,7 @@ trait AccessControl
             $this->accessDivisionsQueryModels = $this->getAccessControlModels('view divisions');
         }
 
-        abort_if(empty($this->accessDivisionsQueryModels), 403, " You don not have access to viewing other divisions profile");
+        abort_if(empty($this->accessDivisionsQueryModels), 403, ' You don not have access to viewing other divisions profile');
 
         return User::query()->whereIn('profileable_type', $this->accessDivisionsQueryModels)->others();
     }
