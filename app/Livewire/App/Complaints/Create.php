@@ -131,7 +131,7 @@ class Create extends Component
             'court_name' => $this->court_name,
             'court_location' => $this->court_location,
             'court_number' => $this->court_number,
-            'officers' => $this->offences,
+            'officers' => $this->officers,
         ]);
         $complaint->offences()->attach($this->offences);
         if (isset($this->victims) && count($this->victims) > 0) {
