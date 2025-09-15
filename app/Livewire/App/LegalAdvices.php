@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use App\Concerns\AccessControl;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Computed;
@@ -9,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class LegalAdvices extends Component
 {
-    use WithPagination;
+    use WithPagination, AccessControl;
 
     public string $type;
 
@@ -24,7 +25,7 @@ class LegalAdvices extends Component
 
     public function mount(string $type): void
     {
-        abort_if(($type != 'sent') && ($type != 'received') && ($type != 'forwarded'), 404);
+        abort_if(($type != 'sent') && ($type != 'received') && ($type != 'forwarded') && ($type != 'view'), 404);
         if ($type == 'sent') {
             $this->authorize('send legal advice');
         } elseif ($type == 'received') {
@@ -32,7 +33,7 @@ class LegalAdvices extends Component
         } elseif ($type == 'forwarded') {
             $this->authorize('forward legal advice');
         } else {
-            abort(403);
+            $this->authorize('view legal advice');
         }
         $this->type = $type;
     }
@@ -53,13 +54,15 @@ class LegalAdvices extends Component
         $profile = Auth::user()->profile;
 
         if (Auth::user()->can('forward legal advice')) {
-            $query = $profile->legalAdvices()->with(['parties'])
+            $query = $profile->legalAdvices()->with(['parties', 'status'])
                 ->where('sent_at', '!=', null);
         } elseif (Auth::user()->can('receive legal advice')) {
-            $query = $profile->legalAdvices()->with(['parties'])
+            $query = $profile->legalAdvices()->with(['parties', 'status'])
                 ->where('forwarded_at', '!=', null);
+        } elseif (Auth::user()->can('send legal advice')) {
+            $query = $profile->legalAdvices()->with(['parties', 'status']);
         } else {
-            $query = $profile->legalAdvices()->with(['parties']);
+            $query = $this->getLegalAdvicesQuery()->with(['parties', 'status']);
         }
 
         // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type

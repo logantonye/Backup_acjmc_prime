@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\LegalAdvices;
 
+use App\Concerns\AccessControl;
 use App\Models\LegalAdviceStatus;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
@@ -9,6 +10,8 @@ use Livewire\Attributes\Computed;
 
 class Detail extends Component
 {
+    use AccessControl;
+
     public $advice;
 
     public $status = null;
@@ -18,18 +21,21 @@ class Detail extends Component
     {
         abort_if(Auth::user()->cannot('send legal advice')
             && Auth::user()->cannot('forward legal advice')
-            && Auth::user()->cannot('receive legal advice'), 403);
+            && Auth::user()->cannot('receive legal advice')
+            && Auth::user()->cannot('view legal advice'), 403);
         if (Auth::user()->can('forward legal advice')) {
             $query = Auth::user()->profile->legalAdvices()
                 ->where('sent_at', '!=', null);
         } elseif (Auth::user()->can('receive legal advice')) {
             $query = Auth::user()->profile->legalAdvices()
                 ->where('forwarded_at', '!=', null);
-        } else {
+        } elseif (Auth::user()->can('send legal advice')) {
             $query =  Auth::user()->profile->legalAdvices();
+        } else {
+            $query = $this->getLegalAdvicesQuery();
         }
         $this->advice = $query
-            ->with(['parties', 'forwardable', 'receivable', 'sendable'])
+            ->with(['parties', 'forwardable', 'receivable', 'sendable', 'status'])
             ->findOrFail($id);
     }
 
@@ -41,7 +47,8 @@ class Detail extends Component
             return;
         }
         $this->advice->update([
-            'sent_at' => now()
+            'sent_at' => now(),
+            'status_id' => $this->status,
         ]);
         $this->advice->forwardable->notifications()->create([
             'message' => "{$this->advice->sendable->fullName()} have sent legal advice to you",

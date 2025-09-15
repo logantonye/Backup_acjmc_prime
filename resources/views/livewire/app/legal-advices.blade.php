@@ -79,43 +79,20 @@
                                     </p>
                                 </a>
                             </div>
-                            @php
-                                $acknowledged =
-                                    $type == 'sent'
-                                        ? (bool) $advice->forwardable_acknowledged
-                                        : (bool) $advice->receivable_acknowledged;
-                            @endphp
                             <div class="col-span-1 hidden flex-col md:col-span-2 md:flex">
                                 <h3 class="text-xs font-semibold">Status</h3>
-                                @if ($acknowledged)
-                                    <span
-                                          class="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 20 20"
-                                             fill="currentColor"
-                                             class="h-3 w-3">
-                                            <path fill-rule="evenodd"
-                                                  d="M16.704 4.153a.75.75 0 01.143 1.052l-7.5 9.5a.75.75 0 01-1.127.075l-4-4a.75.75 0 011.06-1.06l3.353 3.353 6.973-8.835a.75.75 0 011.098-.085z"
-                                                  clip-rule="evenodd" />
-                                        </svg>
-                                        Acknowledged
-                                    </span>
-                                @else
-                                    <span
-                                          class="mt-1 inline-flex items-center gap-1 rounded-full bg-yellow-100 px-2 py-0.5 text-[10px] font-medium text-yellow-800">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             fill="none"
-                                             viewBox="0 0 24 24"
-                                             stroke-width="1.5"
-                                             stroke="currentColor"
-                                             class="h-3 w-3">
-                                            <path stroke-linecap="round"
-                                                  stroke-linejoin="round"
-                                                  d="M12 9v3.75m0 3.75h.008v.008H12V16.5zm9-4.5a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                        </svg>
-                                        Pending
-                                    </span>
-                                @endif
+                                <span
+                                      class="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 20 20"
+                                         fill="currentColor"
+                                         class="h-3 w-3">
+                                        <path fill-rule="evenodd"
+                                              d="M16.704 4.153a.75.75 0 01.143 1.052l-7.5 9.5a.75.75 0 01-1.127.075l-4-4a.75.75 0 011.06-1.06l3.353 3.353 6.973-8.835a.75.75 0 011.098-.085z"
+                                              clip-rule="evenodd" />
+                                    </svg>
+                                    {{ $advice->status?->name }}
+                                </span>
                             </div>
                             {{-- <div
                                  class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">

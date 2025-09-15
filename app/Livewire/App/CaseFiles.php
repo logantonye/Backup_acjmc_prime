@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -9,7 +10,7 @@ use Livewire\WithPagination;
 
 class CaseFiles extends Component
 {
-    use WithPagination;
+    use WithPagination, AccessControl;
 
     public string $type;
 
@@ -24,7 +25,7 @@ class CaseFiles extends Component
 
     public function mount(string $type): void
     {
-        abort_if(($type != 'sent') && ($type != 'received') && ($type != 'forwarded'), 404);
+        abort_if(($type != 'sent') && ($type != 'received') && ($type != 'forwarded') && ($type != 'view'), 404);
         if ($type == 'sent') {
             $this->authorize('send case file');
         } elseif ($type == 'received') {
@@ -32,7 +33,7 @@ class CaseFiles extends Component
         } elseif ($type == 'forwarded') {
             $this->authorize('forward case file');
         } else {
-            abort(403);
+            $this->authorize('view case file');
         }
         $this->type = $type;
     }
@@ -52,7 +53,9 @@ class CaseFiles extends Component
     {
         $profile = Auth::user()->profile;
 
-        $query = $profile->caseFiles()->with(['parties']);
+        $query = (Auth::user()->can('view case file'))
+            ? $this->getCaseFilesQuery()
+            : $profile->caseFiles()->with(['parties']);
 
         // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type
         if ($this->status !== '') {

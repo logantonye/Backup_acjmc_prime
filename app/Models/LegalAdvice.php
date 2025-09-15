@@ -42,7 +42,7 @@ class LegalAdvice extends Model
 
     public function status()
     {
-        return $this->belongsTo(LegalAdvice::class);
+        return $this->belongsTo(LegalAdviceStatus::class, 'status_id');
     }
 
     public function sendable()

@@ -31,6 +31,16 @@
                         </div>
                     </div>
                 </div>
+                @if (!is_null($advice->status))
+                    <hr class="my-2">
+                    <div class="flex flex-col gap-2">
+                        <h5 class="text-zinc-500">{{ $advice->sendable->fullName() }} advice</h5>
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <p class="break-words text-start text-base font-medium">
+                                {{ $advice->status?->name }}</p>
+                        </div>
+                    </div>
+                @endif
                 <hr class="my-2">
                 <div class="flex flex-col gap-2">
                     <h3 class="mb-2 text-lg font-semibold text-blue-950">Court Information</h3>

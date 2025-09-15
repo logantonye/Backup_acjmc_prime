@@ -291,6 +291,13 @@
                                          emptyMessage="No recent Convicts"
                                          route="{{ route('convicts') }}" />
             @endif
+
+            @if (auth()->user()->can('view case file') ||
+                    auth()->user()->can('send case file') ||
+                    auth()->user()->can('forward case file') ||
+                    auth()->user()->can('receive case file'))
+                <x-dashboard.message-card />
+            @endif
         </div>
     </div>
 </div>

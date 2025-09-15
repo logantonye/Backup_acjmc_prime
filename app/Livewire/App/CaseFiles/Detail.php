@@ -19,8 +19,13 @@ class Detail extends Component
     {
         abort_if(Auth::user()->cannot('send case file')
             && Auth::user()->cannot('forward case file')
-            && Auth::user()->cannot('receive case file'), 403);
-        $this->file = Auth::user()->profile->caseFiles()
+            && Auth::user()->cannot('receive case file')
+            && Auth::user()->cannot('view case file'), 403);
+        $this->file = (Auth::user()->can('view case file'))
+            ? $this->getCaseFilesQuery()
+            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
+            ->findOrFail($id)
+            : Auth::user()->profile->caseFiles()
             ->with(['parties', 'forwardable', 'receivable', 'fileable'])
             ->findOrFail($id);
         if (Auth::user()->can('forward case file')) {
