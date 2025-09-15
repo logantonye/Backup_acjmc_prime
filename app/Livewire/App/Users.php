@@ -79,10 +79,9 @@ class Users extends Component
     {
         $query = User::with(['profile', 'roles'])
             ->when($this->search, function ($query) {
-                $query->where('email', 'like', '%'.$this->search.'%')
+                $query->where('email', 'like', '%' . $this->search . '%')
                     ->orWhereHasMorph('profile', '*', function ($query) {
-                        $query->where('fname', 'like', '%'.$this->search.'%')
-                            ->orWhere('lname', 'like', '%'.$this->search.'%');
+                        $query->where('name', 'like', '%' . $this->search . '%');
                     });
             })
             ->when($this->roleFilter, function ($query) {

@@ -18,9 +18,9 @@ class Create extends Component
 
     public string $password_confirmation = '';
 
-    public string $fname = '';
+    public string $name = '';
 
-    public string $lname = '';
+    // public string $lname = '';
 
     public string $phone = '';
 
@@ -68,13 +68,13 @@ class Create extends Component
         return [
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
-            'fname' => 'required|string|max:255',
-            'lname' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            // 'lname' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'id_number' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
             'selectedRole' => 'required|exists:roles,name',
-            'profileType' => 'required|in:'.implode(',', array_keys($this->profileTypes)),
+            'profileType' => 'required|in:' . implode(',', array_keys($this->profileTypes)),
             'status' => 'required|in:active,inactive',
         ];
     }
@@ -88,8 +88,8 @@ class Create extends Component
         // Create the profile first
         $profileClass = $this->profileType;
         $profile = $profileClass::create([
-            'fname' => $this->fname,
-            'lname' => $this->lname,
+            'name' => $this->name,
+            // 'lname' => $this->lname,
             'phone' => $this->phone,
             'id_number' => $this->id_number,
             'location' => $this->location,
