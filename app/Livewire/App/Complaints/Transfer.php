@@ -20,37 +20,37 @@ class Transfer extends Component
     {
         $this->validate();
         $complaint = Complaint::query()->with(['suspects'])->findOrFail($complaint);
+        $recipient = $this->users->firstWhere('id', $this->recipient);
         $complaint->update([
             'complaint_id' => $this->recipient,
-            'complaint_type' => Auth::user()->profileable_type,
-            'complaint_from_id' => Auth::user()->profile->id,
+            'complaint_type' => $recipient->profileable_type,
+            'complaint_from_id' => Auth::user()->profileable_id,
             'complaint_from_type' => Auth::user()->profileable_type,
             'transferred_at' => now(),
         ]);
-        $complaint->suspects->each(function ($suspect) {
+        $complaint->suspects->each(function ($suspect) use ($recipient) {
             $new = $suspect->replicate();
             $new->profile_id = $this->recipient;
-            $new->profile_type = Auth::user()->profileable_type;
+            $new->profile_type = $recipient->profileable_type;
             $new->save();
         });
-        $recipient = $this->users->firstWhere('id', $this->recipient);
         Auth::user()->profile->notifications()->create([
             'title' => 'Complaint Transferred',
-            'message' => 'You have successfully transferred a complaint to '.$recipient?->profile->fullName().'.',
+            'message' => 'You have successfully transferred a complaint to ' . $recipient?->profile->fullName() . '.',
             'link' => null,
         ]);
         $recipient?->notifications()->create([
             'title' => 'Complaint Transferred to You',
-            'message' => 'A new complaint has been transferred to you from '.Auth::user()->profile->fullName().'.',
+            'message' => 'A new complaint has been transferred to you from ' . Auth::user()->profile->fullName() . '.',
             'link' => route('complaints.detail', ['id' => $complaint->id]),
         ]);
         Auth::user()->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Transferred a complaint with the title '{$complaint->title}' to ".$recipient?->profile->fullName().'.',
+            'description' => "Transferred a complaint with the title '{$complaint->title}' to " . $recipient?->profile->fullName() . '.',
         ]);
         $recipient?->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Received a transferred complaint with the title '{$complaint->title}' from ".Auth::user()->profile->fullName().'.',
+            'description' => "Received a transferred complaint with the title '{$complaint->title}' from " . Auth::user()->profile->fullName() . '.',
         ]);
         $this->reset();
         $this->dispatch('complaint_transferred');
