@@ -192,7 +192,7 @@
         <div class="absolute bottom-4 right-4 flex w-full justify-end gap-4">
             <button type="button"
                     wire:click="done"
-                    x-on:click="suspectSelect = false"
+                    x-on:click="selectSuspect = false"
                     wire:loading.attr="disabled"
                     @class([
                         'py-2 px-4 rounded bg-blue-950 text-white md:w-1/3',

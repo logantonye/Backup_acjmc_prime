@@ -29,16 +29,8 @@ class Suspects extends Component
     #[On('new_suspect_added')]
     public function refreshSuspectsList($suspectData = null)
     {
-        // Clear any existing selections since we're refreshing
-        $this->selected = [];
-
-        // Reset to 'all' filter to ensure new suspect is visible
-        $this->filter = 'all';
-
-        // Clear search to make sure new suspect appears in list
-        $this->search = '';
-
-        // Refresh the component to show the updated list
+        // Don't clear selections or filters - just refresh the component
+        // This will include the new suspect in the current filtered results
         $this->dispatch('$refresh');
 
         // Dispatch event to update parent components about selection changes

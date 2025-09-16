@@ -89,6 +89,8 @@
                 display: table;
                 width: 100%;
                 margin-top: 10px;
+                border-collapse: collapse;
+                table-layout: fixed;
             }
 
             .party-row {
@@ -97,9 +99,20 @@
 
             .party-cell {
                 display: table-cell;
-                padding: 5px 10px;
+                padding: 5px 8px;
                 border-bottom: 1px solid #e5e7eb;
                 vertical-align: middle;
+                width: 16.66%;
+                /* 6 columns = 100/6 */
+                font-size: 10px;
+                word-wrap: break-word;
+            }
+
+            .party-cell.label {
+                background-color: #f9fafb;
+                font-weight: bold;
+                color: #1e3a8a;
+                border-bottom: 2px solid #d1d5db;
             }
 
             .party-name {
@@ -363,7 +376,7 @@
                                 <div class="cell value">
                                     {{ $complaint->complaint_at?->format('F jS, Y') ??
                                         'Not
-                                                                                                        specified' }}
+                                                                                                                                            specified' }}
                                 </div>
                             </div>
                         </div>
@@ -450,14 +463,20 @@
                         <div class="parties-grid">
                             <div class="party-row">
                                 <div class="party-cell label">Name</div>
+                                <div class="party-cell label">Gender</div>
                                 <div class="party-cell label">Phone</div>
-                                <div class="party-cell label">Address</div>
+                                <div class="party-cell label">Email</div>
+                                <div class="party-cell label">State</div>
+                                <div class="party-cell label">Nationality</div>
                             </div>
                             @foreach ($complaint->witnesses as $witness)
                                 <div class="party-row">
                                     <div class="party-cell party-name">{{ $witness->fullName() }}</div>
+                                    <div class="party-cell value">{{ $witness->gender ?? 'Not specified' }}</div>
                                     <div class="party-cell value">{{ $witness->phone ?? 'Not specified' }}</div>
-                                    <div class="party-cell value">{{ $witness->address ?? 'Not specified' }}</div>
+                                    <div class="party-cell value">{{ $witness->email ?? 'Not specified' }}</div>
+                                    <div class="party-cell value">{{ $witness->state ?? 'Not specified' }}</div>
+                                    <div class="party-cell value">{{ $witness->nationality ?? 'Not specified' }}</div>
                                 </div>
                             @endforeach
                         </div>
@@ -491,14 +510,20 @@
                         <div class="parties-grid">
                             <div class="party-row">
                                 <div class="party-cell label">Name</div>
+                                <div class="party-cell label">Gender</div>
                                 <div class="party-cell label">Phone</div>
-                                <div class="party-cell label">Address</div>
+                                <div class="party-cell label">Email</div>
+                                <div class="party-cell label">State</div>
+                                <div class="party-cell label">Nationality</div>
                             </div>
                             @foreach ($complaint->victims as $victim)
                                 <div class="party-row">
                                     <div class="party-cell party-name">{{ $victim->fullName() }}</div>
+                                    <div class="party-cell value">{{ $victim->gender ?? 'Not specified' }}</div>
                                     <div class="party-cell value">{{ $victim->phone ?? 'Not specified' }}</div>
-                                    <div class="party-cell value">{{ $victim->address ?? 'Not specified' }}</div>
+                                    <div class="party-cell value">{{ $victim->email ?? 'Not specified' }}</div>
+                                    <div class="party-cell value">{{ $victim->state ?? 'Not specified' }}</div>
+                                    <div class="party-cell value">{{ $victim->nationality ?? 'Not specified' }}</div>
                                 </div>
                             @endforeach
                         </div>
