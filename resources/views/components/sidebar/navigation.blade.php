@@ -7,9 +7,18 @@
     @endif
 
     @if (auth()->user()->can('message'))
-        <x-sidebar.nav-item route="messages"
-                            icon="chat-bubble-left-ellipsis"
-                            label="Messages" />
+        <li class="flex flex-col gap-2">
+            <div class="flex flex-row space-x-2">
+                <a class="{{ request()->routeIs('messages') ? 'text-blue-950 border-blue-950' : '' }} relative flex items-center gap-3 border-l-4 border-transparent p-4 text-gray-500"
+                   wire:navigate
+                   href="{{ route('messages') }}">
+                    <x-icon name="chat-bubble-left-ellipsis"
+                            class="h-6" />
+                    Messages
+                </a>
+                <livewire:components.message-badge />
+            </div>
+        </li>
     @endif
 
     <li class="flex flex-col gap-2">

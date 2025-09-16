@@ -83,6 +83,15 @@ class Messages extends Component
             });
 
             $user->lastMessage = $userMessages->first(); // Already ordered by created_at desc
+
+            // Calculate unread count for messages from this user to current user
+            $user->unreadCount = $userMessages->filter(function ($message) use ($user, $currentUserProfileId, $currentUserProfileType) {
+                return $message->sender_id == $user->profileable_id &&
+                       $message->sender_type == $user->profileable_type &&
+                       $message->receiver_id == $currentUserProfileId &&
+                       $message->receiver_type == $currentUserProfileType &&
+                       is_null($message->read_at);
+            })->count();
         });
 
         // Sort users by last message timestamp (latest first)
@@ -121,8 +130,11 @@ class Messages extends Component
 
         $this->newMessage = '';
 
-        // Add the new message to the messages array
-        $this->messages[] = $message->toArray();
+        // Add the new message to the messages array with read status
+        $messageArray = $message->toArray();
+        $messageArray['read_at'] = $message->read_at?->toISOString();
+        $messageArray['is_read'] = ! is_null($message->read_at);
+        $this->messages[] = $messageArray;
 
         // Update lastPolled to this message's timestamp string to prevent re-fetching it
         $this->lastPolled = $message->created_at->toDateTimeString();
@@ -157,7 +169,40 @@ class Messages extends Component
             });
         })->orderBy('created_at', 'asc')->get();
 
-        $this->messages = $messages->toArray();
+        // Convert to array while preserving read_at information
+        $this->messages = $messages->map(function ($message) {
+            $messageArray = $message->toArray();
+            $messageArray['read_at'] = $message->read_at?->toISOString();
+            $messageArray['is_read'] = ! is_null($message->read_at);
+
+            return $messageArray;
+        })->toArray();
+
+        // Mark unread messages from the selected profile as read
+        $unreadMessages = $messages->filter(function ($message) {
+            return $message->sender_id == $this->selectedProfileId &&
+                $message->sender_type == $this->selectedProfileType &&
+                $message->receiver_id == Auth::user()->profileable_id &&
+                $message->receiver_type == Auth::user()->profileable_type &&
+                is_null($message->read_at);
+        });
+
+        if ($unreadMessages->count() > 0) {
+            // Mark messages as read
+            Message::whereIn('id', $unreadMessages->pluck('id'))
+                ->update(['read_at' => now()]);
+
+            // Update the read status in the messages array
+            foreach ($this->messages as $key => $messageArray) {
+                if (in_array($messageArray['id'], $unreadMessages->pluck('id')->toArray())) {
+                    $this->messages[$key]['read_at'] = now()->toISOString();
+                    $this->messages[$key]['is_read'] = true;
+                }
+            }
+
+            // Dispatch event to update message badge
+            $this->dispatch('message-read');
+        }
 
         // Set lastPolled to the timestamp string of the most recent message
         $this->lastPolled = $messages->isNotEmpty()
@@ -188,7 +233,41 @@ class Messages extends Component
             ->orderBy('created_at', 'asc')->get();
 
         if ($newMessages->count() > 0) {
-            $this->messages = array_merge($this->messages, $newMessages->toArray());
+            // Convert new messages to array format with read status
+            $newMessagesArray = $newMessages->map(function ($message) {
+                $messageArray = $message->toArray();
+                $messageArray['read_at'] = $message->read_at?->toISOString();
+                $messageArray['is_read'] = ! is_null($message->read_at);
+
+                return $messageArray;
+            })->toArray();
+
+            $this->messages = array_merge($this->messages, $newMessagesArray);
+
+            // Check if any of the new messages are incoming (not sent by current user)
+            $incomingMessages = $newMessages->filter(function ($message) {
+                return $message->sender_id == $this->selectedProfileId &&
+                    $message->sender_type == $this->selectedProfileType &&
+                    $message->receiver_id == Auth::user()->profileable_id &&
+                    $message->receiver_type == Auth::user()->profileable_type;
+            });
+
+            // Mark incoming messages as read since the user is viewing the conversation
+            if ($incomingMessages->count() > 0) {
+                Message::whereIn('id', $incomingMessages->pluck('id'))
+                    ->update(['read_at' => now()]);
+
+                // Update the read status in the messages array
+                foreach ($this->messages as $key => $messageArray) {
+                    if (in_array($messageArray['id'], $incomingMessages->pluck('id')->toArray())) {
+                        $this->messages[$key]['read_at'] = now()->toISOString();
+                        $this->messages[$key]['is_read'] = true;
+                    }
+                }
+
+                // Dispatch event to update message badge
+                $this->dispatch('message-read');
+            }
 
             // Update lastPolled to the timestamp string of the most recent new message
             $this->lastPolled = $newMessages->last()->created_at->toDateTimeString();
