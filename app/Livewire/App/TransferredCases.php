@@ -5,10 +5,11 @@ namespace App\Livewire\App;
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class TransferredCases extends Component
 {
-    use AccessControl;
+    use AccessControl, WithPagination;
 
     public function mount()
     {
@@ -18,12 +19,11 @@ class TransferredCases extends Component
     #[Computed()]
     public function complaints()
     {
-        // todo
         return $this->getComplaintTransferredQuery()
             ->with(['status', 'offences', 'owner', 'from'])
             ->whereNotNull('complaint_from_id')
             ->orderBy('created_at', 'asc')
-            ->get();
+            ->paginate(10);
     }
 
     public function render()
