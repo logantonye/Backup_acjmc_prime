@@ -49,9 +49,8 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Summary Of Report</h5>
-                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">
-                        {!! $report->description !!}
-                    </p>
+                    <x-read-more :text="$report->description"
+                                 :limit="200" />
                 </div>
 
                 <div class="col-span-2 flex flex-col gap-4 pb-3 md:col-span-1">

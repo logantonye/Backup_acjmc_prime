@@ -75,7 +75,8 @@
                 </div>
                 <div class="grid min-h-[80px] grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Complaint Summary</h5>
-                    <p class="text-base text-gray-600">{{ $complaint->description }}</p>
+                    <x-read-more :text="$complaint->description"
+                                 :limit="200" />
                 </div>
                 {{-- <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Court Information</h5>
