@@ -80,7 +80,7 @@
              x-trap.inert.noscroll="party"
              x-on:keydown.esc.window="party = false"
              x-on:click.self="party = false"
-             x-on:new_party_added.window="party = false"
+             x-on:party-created-broadcast.window="party = false"
              class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"

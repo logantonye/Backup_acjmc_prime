@@ -17,13 +17,27 @@ class PartyLinker extends Component
     #[On('parties-updated')]
     public function updateParties($parties)
     {
-        $this->parties = $parties;
+        // Add new parties without duplicates
+        foreach ($parties as $party) {
+            $exists = collect($this->parties)->contains('id', $party['id']);
+            if (! $exists) {
+                $this->parties[] = $party;
+            }
+        }
+    }
+
+    #[On('party-created-broadcast')]
+    public function refreshLinkedParties($partyData)
+    {
+        // Add the new party to the linked parties automatically
+        $this->parties[] = $partyData;
     }
 
     public function removeParty(int $key)
     {
-        $this->dispatch('party-removed', $key);
-        $this->parties = collect($this->parties)->forget($key)->toArray();
+        unset($this->parties[$key]);
+        $this->parties = array_values($this->parties);
+        $this->dispatch('parties-updated', $this->parties);
     }
 
     public function render()

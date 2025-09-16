@@ -56,30 +56,24 @@ class Create extends Component
         $this->authorize('create court case');
     }
 
-    #[On('parties-selected')]
-    public function handleSelectedParties($parties)
+    #[On('parties-updated')]
+    public function handlePartiesUpdated($parties)
     {
-        Party::query()
-            ->findMany($parties)
-            ->each(function ($party) {
-                $this->parties[$party->id] = $party->toArray();
-            });
-
-        $this->dispatch('parties-updated', $this->parties);
+        // Update parties array with the data from party Linker
+        $this->parties = [];
+        foreach ($parties as $party) {
+            $this->parties[$party['id']] = $party;
+        }
     }
 
-    #[On('new_party_added')]
+    #[On('party-created-broadcast')]
     public function addParty($party)
     {
-        $this->parties[$party['id']] = $party;
-        $this->dispatch('parties-updated', $this->parties);
-    }
-
-    #[On('party-removed')]
-    public function handlePartyRemoved($key)
-    {
-        $this->parties = collect($this->parties)->forget($key)->toArray();
-        $this->dispatch('parties-updated', $this->parties);
+        // Avoid duplicates
+        if (! isset($this->parties[$party['id']])) {
+            $this->parties[$party['id']] = $party;
+            $this->dispatch('parties-updated', $this->parties);
+        }
     }
 
     public function create()

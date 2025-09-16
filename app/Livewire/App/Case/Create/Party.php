@@ -76,7 +76,10 @@ class Party extends Component
         }
         $party->offences()->attach($this->offences);
         $this->reset();
-        $this->dispatch('new_party_added', $party->toArray());
+
+        // Dispatch the actual party data globally for all components to receive
+        $this->dispatch('party-created-broadcast', $party->toArray());
+
         flash()->success('Party added successfully');
     }
 

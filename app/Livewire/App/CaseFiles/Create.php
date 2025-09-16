@@ -60,7 +60,7 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new case file from '.Auth::user()->profile->fullName(),
+            'message' => 'You have received a new case file from ' . Auth::user()->profile->fullName(),
             'title' => 'Case file received',
             'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);
@@ -69,29 +69,25 @@ class Create extends Component
         $this->redirect(route('case-files-detail', ['id' => $caseFile->id]), navigate: true);
     }
 
-    #[On('parties-selected')]
-    public function handleSelectedParties($parties)
-    {
-        Party::query()
-            ->findMany($parties)
-            ->each(function ($party) {
-                $this->parties[$party->id] = $party->toArray();
-            });
-        $this->dispatch('parties-updated', $this->parties);
-    }
 
-    #[On('new_party_added')]
+    #[On('party-created-broadcast')]
     public function addParty($party)
     {
-        $this->parties[$party['id']] = $party;
-        $this->dispatch('parties-updated', $this->parties);
+        // Avoid duplicates
+        if (! isset($this->parties[$party['id']])) {
+            $this->parties[$party['id']] = $party;
+            $this->dispatch('parties-updated', $this->parties);
+        }
     }
 
-    #[On('party-removed')]
-    public function handlePartyRemoved($key)
+    #[On('parties-updated')]
+    public function handlePartiesUpdated($parties)
     {
-        $this->parties = collect($this->parties)->forget($key)->toArray();
-        $this->dispatch('parties-updated', $this->parties);
+        // Update parties array with the data from party Linker
+        $this->parties = [];
+        foreach ($parties as $party) {
+            $this->parties[$party['id']] = $party;
+        }
     }
 
     public function render()
