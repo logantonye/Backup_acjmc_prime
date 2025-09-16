@@ -124,7 +124,7 @@
                                 <td class="whitespace-nowrap px-4 py-3">
                                     <span @class([
                                         'px-2 py-1 text-xs font-medium rounded-full',
-                                        'bg-yellow-100 text-yellow-800' => $return->status === 'pending',
+                                        'bg-yellow-100 text-yellow-800' => $return->status === 'not viewed',
                                         'bg-green-100 text-green-800' => $return->status === 'approved',
                                         'bg-red-100 text-red-800' => $return->status === 'rejected',
                                     ])>
@@ -211,7 +211,7 @@
                                 <td class="whitespace-nowrap px-4 py-3">
                                     <span @class([
                                         'px-2 py-1 text-xs font-medium rounded-full',
-                                        'bg-yellow-100 text-yellow-800' => $return->status === 'pending',
+                                        'bg-yellow-100 text-yellow-800' => $return->status === 'not viewed',
                                         'bg-green-100 text-green-800' => $return->status === 'approved',
                                         'bg-red-100 text-red-800' => $return->status === 'rejected',
                                     ])>

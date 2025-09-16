@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('description');
             $table->timestamp('started_at')->nullable();
             $table->timestamp('ended_at')->nullable();
-            $table->enum('status', ['pending', 'viewed', 'acknowledged'])->default('pending');
+            $table->enum('status', ['not viewed', 'viewed', 'acknowledged'])->default('not viewed');
             $table->timestamps();
         });
     }

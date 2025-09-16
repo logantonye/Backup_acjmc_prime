@@ -36,7 +36,7 @@
             <div class="hidden flex-col md:flex">
                 <h3 class="text-xs font-semibold">Status</h3>
                 <div class="flex items-center gap-1 text-gray-700">
-                    @if ($return->status === 'pending')
+                    @if ($return->status === 'not viewed')
                         <x-icon name="clock"
                                 class="size-5 text-yellow-500" />
                     @else
