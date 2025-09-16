@@ -17,13 +17,27 @@ class SuspectLinker extends Component
     #[On('suspects-updated')]
     public function updateSuspects($suspects)
     {
-        $this->suspects = $suspects;
+        // Add new suspects without duplicates
+        foreach ($suspects as $suspect) {
+            $exists = collect($this->suspects)->contains('id', $suspect['id']);
+            if (! $exists) {
+                $this->suspects[] = $suspect;
+            }
+        }
+    }
+
+    #[On('suspect-created-broadcast')]
+    public function refreshLinkedSuspects($suspectData)
+    {
+        // Add the new suspect to the linked suspects automatically
+        $this->suspects[] = $suspectData;
     }
 
     public function removeSuspect(int $key)
     {
-        $this->dispatch('suspect-removed', $key);
-        $this->suspects = collect($this->suspects)->forget($key)->toArray();
+        unset($this->suspects[$key]);
+        $this->suspects = array_values($this->suspects);
+        $this->dispatch('suspects-updated', $this->suspects);
     }
 
     public function render()

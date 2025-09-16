@@ -3,6 +3,7 @@
 namespace App\Livewire\App\Complaints\Create;
 
 use App\Concerns\AccessControl;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -22,61 +23,11 @@ class Suspects extends Component
 
     public function mount()
     {
-        $this->resetFilters();
         $this->authorize('view suspects');
     }
 
-    #[On('new_suspect_added')]
-    public function refreshSuspectsList($suspectData = null)
-    {
-        // Don't clear selections or filters - just refresh the component
-        // This will include the new suspect in the current filtered results
-        $this->dispatch('$refresh');
-
-        // Dispatch event to update parent components about selection changes
-        $this->dispatch('selection-updated');
-    }
-
-    public function resetFilters()
-    {
-        $this->search = '';
-        $this->startDate = null;
-        $this->endDate = null;
-        $this->filter = 'all';
-        $this->selected = [];
-        $this->dispatch('selection-updated');
-    }
-
-    public function selectAll()
-    {
-        $this->selected = $this->getSuspects()->pluck('id')->map(fn($id) => (string) $id)->toArray();
-        $this->dispatch('selection-updated');
-    }
-
-    public function unselectAll()
-    {
-        $this->selected = [];
-        $this->dispatch('selection-updated');
-    }
-
-    public function toggleFilter($filter)
-    {
-        $this->filter = $filter;
-        $this->dispatch('selection-updated');
-    }
-
-    public function done()
-    {
-        if (empty($this->selected)) {
-            return;
-        }
-
-        $selectedSuspects = $this->getSuspectsQuery()->whereIn('id', $this->selected)->get();
-        $this->dispatch('suspects-selected', $selectedSuspects);
-        $this->resetFilters();
-    }
-
-    protected function getSuspects()
+    #[Computed]
+    public function suspects()
     {
         return $this->getSuspectsQuery()
             ->when($this->search, function ($query) {
@@ -86,8 +37,8 @@ class Suspects extends Component
                         ->orWhere('lname', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_warrant') {
                     $query->where('arrest_warrant', true);
@@ -99,10 +50,55 @@ class Suspects extends Component
             ->get();
     }
 
+    #[On('suspect-created-broadcast')]
+    public function handleSuspectCreated($suspectData)
+    {
+        // Just refresh suspects list to show new suspect
+        unset($this->suspects);
+    }
+
+    public function clearFilters()
+    {
+        $this->search = '';
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->filter = 'all';
+        $this->selected = [];
+        unset($this->suspects); // Force recompute
+    }
+
+    public function selectAll()
+    {
+        $this->selected = $this->suspects->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+    }
+
+    public function unselectAll()
+    {
+        $this->selected = [];
+    }
+
+    public function toggleFilter($filter)
+    {
+        $this->filter = $filter;
+        $this->selected = [];
+        unset($this->suspects); // Force recompute
+    }
+
+    public function done()
+    {
+        if (empty($this->selected)) {
+            return;
+        }
+
+        $selectedSuspects = $this->suspects->whereIn('id', $this->selected)->values();
+
+        // Dispatch selected suspects to SuspectLinker component
+        $this->dispatch('suspects-updated', $selectedSuspects->toArray());
+        $this->clearFilters();
+    }
+
     public function render()
     {
-        return view('livewire.app.complaints.create.suspects', [
-            'suspects' => $this->getSuspects(),
-        ]);
+        return view('livewire.app.complaints.create.suspects');
     }
 }

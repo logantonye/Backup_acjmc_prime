@@ -33,7 +33,7 @@
              x-trap.inert.noscroll="suspect"
              x-on:keydown.esc.window="suspect = false"
              x-on:click.self="suspect = false"
-             x-on:new_suspect_added.window="suspect = false"
+             x-on:suspect-created-broadcast.window="suspect = false"
              class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"

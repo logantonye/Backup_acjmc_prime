@@ -1,6 +1,5 @@
 <div x-data="{
-    selections: [],
-    suspects: [],
+    selections: @entangle('selected'),
     isSelected(suspectId) {
         return this.selections.includes(suspectId.toString())
     },
@@ -12,19 +11,12 @@
         } else {
             this.selections.splice(index, 1)
         }
-        $wire.set('selected', this.selections)
-    },
-    updateSelection(values) {
-        this.selections = $wire.get('selected')
-    },
-    updateSuspects() {
-        this.suspects = @js($suspects);
     }
 }"
-     x-init="updateSuspects()"
      class="relative h-full w-full bg-white">
-    <div x-on:selection-updated.window="updateSelection($wire.get('selected')), updateSuspects()"
-         class="flex h-full flex-col gap-4 border-b-2 p-4 pb-16">
+
+    <!-- Suspect Selection Section -->
+    <div class="flex h-full flex-col gap-4 border-b-2 p-4 pb-16">
         <div class="flex items-center justify-between">
             <h3 class="text-lg font-semibold">Link Suspect(s) (Optional)</h3>
             <div class="flex gap-6">
@@ -129,7 +121,7 @@
                                class="border-2 p-2">
                     </div>
                     <button type="button"
-                            wire:click="resetFilters"
+                            wire:click="clearFilters"
                             class="rounded bg-blue-950 px-4 py-2 text-white">
                         Clear
                     </button>
@@ -151,54 +143,63 @@
         </div>
 
         <div class="h-full overflow-y-auto px-4">
-            <ul class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-                <template x-for="suspect in suspects"
-                          :key="suspect.id">
-                    <li x-on:click="toggleSelection(suspect.id)"
-                        class="cursor-pointer rounded-lg border p-3 transition-all duration-200"
-                        :class="isSelected(suspect.id) ? 'bg-blue-950 text-white border-blue-950' :
-                            'bg-white hover:bg-gray-50 border-gray-200'">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="flex h-5 w-5 items-center justify-center rounded border transition-colors"
-                                     :class="isSelected(suspect.id) ? 'border-white bg-white' : 'border-gray-300'">
-                                    <svg x-show="isSelected(suspect.id)"
-                                         xmlns="http://www.w3.org/2000/svg"
-                                         class="h-4 w-4 text-blue-950"
-                                         viewBox="0 0 20 20"
-                                         fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                              clip-rule="evenodd" />
-                                    </svg>
+            @if ($this->suspects->count() > 0)
+                <ul class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($this->suspects as $suspect)
+                        <li x-on:click="toggleSelection({{ $suspect->id }})"
+                            class="cursor-pointer rounded-lg border p-3 transition-all duration-200"
+                            :class="isSelected({{ $suspect->id }}) ? 'bg-blue-950 text-white border-blue-950' :
+                                'bg-white hover:bg-gray-50 border-gray-200'">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-5 w-5 items-center justify-center rounded border transition-colors"
+                                         :class="isSelected({{ $suspect->id }}) ? 'border-white bg-white' : 'border-gray-300'">
+                                        <svg x-show="isSelected({{ $suspect->id }})"
+                                             xmlns="http://www.w3.org/2000/svg"
+                                             class="h-4 w-4 text-blue-950"
+                                             viewBox="0 0 20 20"
+                                             fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                  clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium leading-tight">
+                                            {{ $suspect->fname }} {{ $suspect->mname }} {{ $suspect->lname }}
+                                        </p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="font-medium leading-tight"
-                                       x-text="suspect.fname + ' ' + (suspect.mname || '') + ' ' + suspect.lname"></p>
-                                </div>
+                                @if ($suspect->arrest_warrant)
+                                    <div class="flex-shrink-0">
+                                        <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+                                              :class="isSelected({{ $suspect->id }}) ? 'bg-white text-blue-950' :
+                                                  'bg-green-100 text-green-700'">
+                                            Warrant
+                                        </span>
+                                    </div>
+                                @endif
                             </div>
-                            <div x-show="suspect.arrest_warrant"
-                                 class="flex-shrink-0">
-                                <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
-                                      :class="isSelected(suspect.id) ? 'bg-white text-blue-950' : 'bg-green-100 text-green-700'">
-                                    Warrant
-                                </span>
-                            </div>
-                        </div>
-                    </li>
-                </template>
-            </ul>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <div class="flex h-full items-center justify-center">
+                    <p class="text-gray-500">No suspects found matching your criteria.</p>
+                </div>
+            @endif
         </div>
+
         <div class="absolute bottom-4 right-4 flex w-full justify-end gap-4">
             <button type="button"
                     wire:click="done"
                     x-on:click="selectSuspect = false"
                     wire:loading.attr="disabled"
+                    :disabled="selections.length === 0"
                     @class([
                         'py-2 px-4 rounded bg-blue-950 text-white md:w-1/3',
                         'disabled:bg-zinc-300 disabled:text-zinc-500',
-                    ])
-                    {{ empty($selected) ? 'disabled' : '' }}>
+                    ])>
                 <span wire:loading.remove
                       wire:target='done'>Done</span>
                 <span wire:loading

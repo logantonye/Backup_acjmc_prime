@@ -196,7 +196,7 @@
                         @if ($suspect->released_at)
                             {{ $suspect->released_at->format('F jS, Y') }}
                         @elseif ($suspect->arrested_at)
-                            Still in detention
+                            Not Released
                         @else
                             N/A
                         @endif

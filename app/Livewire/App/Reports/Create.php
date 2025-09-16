@@ -38,29 +38,21 @@ class Create extends Component
         $this->authorize('create report');
     }
 
-    #[On('suspects-selected')]
-    public function handleSelectedSuspects($suspects)
+    #[On('suspects-updated')]
+    public function handleSuspectsUpdated($suspects)
     {
-        $this->getSuspectsQuery()
-            ->findMany($suspects)
-            ->each(function ($suspect) {
-                $this->suspects[$suspect->id] = $suspect->toArray();
-            });
-        $this->dispatch('suspects-updated', $this->suspects);
+        // Update suspects array with the data from SuspectLinker
+        $this->suspects = [];
+        foreach ($suspects as $suspect) {
+            $this->suspects[$suspect['id']] = $suspect;
+        }
     }
 
-    #[On(['new_suspect_added'])]
-    public function addSuspect($suspect)
+    #[On('suspect-created-broadcast')]
+    public function handleNewSuspectCreated($suspectData)
     {
-        $this->suspects[$suspect['id']] = $suspect;
-        $this->dispatch('suspects-updated', $this->suspects);
-    }
-
-    #[On('suspect-removed')]
-    public function handleSuspectRemoved($key)
-    {
-        $this->suspects = collect($this->suspects)->forget($key)->toArray();
-        $this->dispatch('suspects-updated', $this->suspects);
+        // Add newly created suspect automatically
+        $this->suspects[$suspectData['id']] = $suspectData;
     }
 
     #[Computed()]
@@ -77,7 +69,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -85,6 +77,7 @@ class Create extends Component
 
     public function submit()
     {
+        dd($this->suspects);
         $this->validate();
         $report = Auth::user()->profile->reports()->create([
             'title' => $this->title,
@@ -97,7 +90,7 @@ class Create extends Component
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -105,7 +98,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
                 'link' => route('reports.detail', $report->id),
             ]);
         }

@@ -4,11 +4,9 @@ namespace App\Livewire\App\Complaints\Create;
 
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\OffenceCategory;
-use App\Models\Suspect as SuspectModel;
 use App\Models\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -97,6 +95,7 @@ class Suspect extends Component
     public function submit()
     {
         $this->validate();
+
         $suspect = Auth::user()->profile->suspects()->create([
             'suspect_status_id' => $this->status,
             'fname' => $this->first_name,
@@ -122,12 +121,15 @@ class Suspect extends Component
             'exhibits' => $this->exhibits,
             'arrest_officer' => $this->arresting_officer,
         ]);
+
         if ($this->passports) {
-            $suspect->images()->createMany(collect($this->passports)->map(fn($passport) => [
+            $suspect->images()->createMany(collect($this->passports)->map(fn ($passport) => [
                 'path' => $this->temporaryUploadedFile($passport, true),
             ])->toArray());
         }
+
         $suspect->offenceCategory()->attach($this->offence_category);
+
         if ($this->surety_name) {
             $surety = $suspect->surety()->create([
                 'name' => $this->surety_name,
@@ -140,18 +142,19 @@ class Suspect extends Component
                 'bailed_at' => $this->date_of_bail,
                 'address' => $this->surety_address,
             ]);
+
             if ($this->surety_passport) {
                 $surety->image()->create([
                     'path' => $this->temporaryUploadedFile($this->surety_passport, true),
                 ]);
             }
         }
+
         $this->reset();
 
-        // Reload the suspect with all relationships to get complete data
-        $suspect = $suspect->fresh(['offenceCategory', 'status', 'images']);
+        // Dispatch the actual suspect data globally for all components to receive
+        $this->dispatch('suspect-created-broadcast', $suspect->toArray());
 
-        $this->dispatch('new_suspect_added', $suspect->toArray());
         flash()->success('Suspect added successfully');
     }
 
@@ -198,11 +201,9 @@ class Suspect extends Component
             'passports' => ['nullable'],
             'arrest_warrant' => ['required'],
             'search_warrant' => ['required'],
-            // 'passports.*' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
-            // 'surety_passport' => ['nullable', File::types(['image/jpg', 'image/png', 'image/jpeg'])],
-            'surety_gender' => [Rule::requiredIf(fn() => $this->surety_name)],
-            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name)],
-            'surety_nationality' => [Rule::requiredIf(fn() => $this->surety_name)],
+            'surety_gender' => [Rule::requiredIf(fn () => $this->surety_name)],
+            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name)],
+            'surety_nationality' => [Rule::requiredIf(fn () => $this->surety_name)],
         ];
     }
 }
