@@ -134,7 +134,10 @@
             },
             {
                 "name": "view reports",
-                "models": ["App\\Models\\Profiles\\Police"]
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\Commissioner"
+                ]
             },
             {
                 "name": "view history",
@@ -352,7 +355,8 @@
                 "name": "view reports",
                 "models": [
                     "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Commissioner"
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\AttorneyGeneral"
                 ]
             },
             {
