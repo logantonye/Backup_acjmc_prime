@@ -26,7 +26,7 @@ class Detail extends Component
         // Get complaints related to this profile
         if (method_exists($this->division->profile, 'complaints')) {
             return $this->division->profile->complaints()
-                ->with(['status', 'category'])
+                ->with(['status'])
                 ->latest()
                 ->take(10)
                 ->get();
