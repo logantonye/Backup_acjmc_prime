@@ -6,7 +6,7 @@
     'href' => null,
     'wireNavigate' => true,
     'clickHandler' => null,
-    'batch' => null,
+    'badge' => null,
     'routeParams' => null,
 ])
 
@@ -18,7 +18,7 @@
                         :href="$href"
                         :wireNavigate="$wireNavigate"
                         :clickHandler="$clickHandler"
-                        :batch="$batch"
+                        :badge="$badge"
                         {{ $attributes }}
                         :routeParams="$routeParams" />
 </li>

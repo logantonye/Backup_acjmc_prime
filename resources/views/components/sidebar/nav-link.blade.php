@@ -6,7 +6,7 @@
     'href' => null,
     'wireNavigate' => true,
     'clickHandler' => null,
-    'batch' => null,
+    'badge' => null,
     'routeParams' => null,
 ])
 
@@ -19,29 +19,33 @@
     $classes = $baseClasses . ' ' . ($isCurrentRoute ? $activeClasses : $inactiveClasses);
 @endphp
 
-@if ($clickHandler)
-    <span x-on:click="{{ $clickHandler }}"
-          class="{{ $classes }} cursor-pointer"
-          {{ $attributes }}>
-        @if ($icon)
-            <x-icon name="{{ $icon }}"
-                    class="h-6" />
-        @endif
-        {{ $label }}
-    </span>
-@else
-    <a class="{{ $classes }}"
-       @if ($wireNavigate) wire:navigate @endif
-       href="{{ $url }}"
-       {{ $attributes }}>
-        @if ($icon)
-            <x-icon name="{{ $icon }}"
-                    class="h-6" />
-        @endif
-        {{ $label }}
-    </a>
-@endif
-@if ($batch)
-    <x-mini-badge negative
-                  label="{{ $batch }}" />
-@endif
+<div class="flex flex-row space-x-2">
+    @if ($clickHandler)
+        <span x-on:click="{{ $clickHandler }}"
+              class="{{ $classes }} cursor-pointer"
+              {{ $attributes }}>
+            @if ($icon)
+                <x-icon name="{{ $icon }}"
+                        class="h-6" />
+            @endif
+            {{ $label }}
+        </span>
+    @else
+        <a class="{{ $classes }}"
+           @if ($wireNavigate) wire:navigate @endif
+           href="{{ $url }}"
+           {{ $attributes }}>
+            @if ($icon)
+                <x-icon name="{{ $icon }}"
+                        class="h-6" />
+            @endif
+            {{ $label }}
+        </a>
+    @endif
+    @if ($badge)
+        <x-mini-badge sm
+                      negative
+                      rounded
+                      label="{{ $badge }}" />
+    @endif
+</div>

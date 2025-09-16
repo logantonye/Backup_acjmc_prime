@@ -12,9 +12,17 @@
                             label="Messages" />
     @endif
 
-    <x-sidebar.nav-item icon="bell"
-                        label="Notifications"
-                        clickHandler="$dispatch('show-notification')" />
+    <li class="flex flex-col gap-2">
+        <div class="flex flex-row space-x-2">
+            <span x-on:click="$dispatch('show-notification')"
+                  class="relative flex cursor-pointer items-center gap-3 border-l-4 border-transparent p-4 text-gray-500">
+                <x-icon name="bell"
+                        class="h-6" />
+                Notifications
+            </span>
+            <livewire:components.notification-badge />
+        </div>
+    </li>
 
     @if (auth()->user()->can('view complaints'))
         <x-sidebar.nav-item route="complaints"

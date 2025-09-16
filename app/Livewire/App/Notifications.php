@@ -43,6 +43,9 @@ class Notifications extends Component
                     message: $notification->message
                 );
             }
+
+            // Dispatch event to update the notification badge
+            $this->dispatch('new-notification');
         }
 
         $this->lastNotificationCount = $currentUnreadCount;
@@ -58,6 +61,7 @@ class Notifications extends Component
         $notification = Auth::user()->profile->notifications()->findOrFail($id);
         if (! $notification->is_read) {
             $notification->update(['is_read' => true]);
+            $this->dispatch('notification-read');
         }
         if ($notification->link) {
             $this->redirect($notification->link, navigate: true);
