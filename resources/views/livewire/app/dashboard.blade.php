@@ -235,7 +235,7 @@
         <!-- Recent Activity -->
         <div class="flex w-full flex-col gap-4 md:gap-6">
             <!-- Recent Complaints -->
-            @if (auth()->user()->can('file complaints'))
+            @if (auth()->user()->can('file complaints') || auth()->user()->can('view complaints'))
                 <x-dashboard.recent-list title="Recent Complaints"
                                          :items="$this->complaints"
                                          type="complaints"
@@ -260,7 +260,7 @@
             @endif
 
             <!-- Recent Suspects -->
-            @if (auth()->user()->can('create suspect'))
+            @if (auth()->user()->can('create suspect') || auth()->user()->can('view suspects'))
                 <x-dashboard.recent-list title="Recent Suspects"
                                          :items="$this->suspects"
                                          type="suspects"
