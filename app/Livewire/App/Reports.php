@@ -28,13 +28,13 @@ class Reports extends Component
     }
 
     #[Computed]
-    public function receivedReports()
+    public function allReports()
     {
-        return Auth::user()->reports()
+        $receivedReports = Auth::user()->reports()
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -48,7 +48,62 @@ class Reports extends Component
                         });
                 });
             })
-            ->latest()
+            ->selectRaw("*, 'received' as report_direction")
+            ->get();
+
+        $sentReports = Auth::user()->profile->reports()
+            ->with(['type', 'recipient'])
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $searchTerm = '%' . $this->search . '%';
+                    $q->where('title', 'like', $searchTerm)
+                        ->orWhere('description', 'like', $searchTerm)
+                        ->orWhere('status', 'like', $searchTerm)
+                        ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
+                            $typeQuery->where('name', 'like', $searchTerm);
+                        });
+                });
+            })
+            ->selectRaw("*, 'sent' as report_direction")
+            ->get();
+
+        $allReports = $receivedReports->merge($sentReports)
+            ->sortBy('created_at');
+
+        return new \Illuminate\Pagination\LengthAwarePaginator(
+            $allReports->forPage(request()->get('all_page', 1), 15),
+            $allReports->count(),
+            15,
+            request()->get('all_page', 1),
+            [
+                'path' => request()->url(),
+                'pageName' => 'all_page',
+            ]
+        );
+    }
+
+    #[Computed]
+    public function receivedReports()
+    {
+        return Auth::user()->reports()
+            ->with(['type', 'reportable'])
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $searchTerm = '%' . $this->search . '%';
+                    $q->where('title', 'like', $searchTerm)
+                        ->orWhere('description', 'like', $searchTerm)
+                        ->orWhere('status', 'like', $searchTerm)
+                        ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
+                            $typeQuery->where('name', 'like', $searchTerm);
+                        })
+                        ->orWhereHas('reportable', function ($reportableQuery) use ($searchTerm) {
+                            $reportableQuery->where('fname', 'like', $searchTerm)
+                                ->orWhere('lname', 'like', $searchTerm)
+                                ->orWhereRaw("CONCAT(fname, ' ', lname) like ?", [$searchTerm]);
+                        });
+                });
+            })
+            ->orderBy('created_at', 'asc')
             ->paginate(15, ['*'], 'received_page');
     }
 
@@ -59,7 +114,7 @@ class Reports extends Component
             ->with(['type', 'recipient'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -68,7 +123,7 @@ class Reports extends Component
                         });
                 });
             })
-            ->latest()
+            ->orderBy('created_at', 'asc')
             ->paginate(15, ['*'], 'sent_page');
     }
 

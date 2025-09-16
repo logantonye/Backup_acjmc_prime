@@ -38,7 +38,18 @@
                           label="Cancel"
                           flat />
 
-                <x-button wire:click='transfer(getComplaint())'
+                <x-button x-on:confirm="{
+                            title: 'Are you sure?',
+                            description: 'This will transfer the complaint to the selected division. This action cannot be undone.',
+                            icon: 'question',
+                            accept: {
+                                label: 'Yes, Transfer',
+                                execute: () => $wire.transfer(getComplaint())
+                            },
+                            reject: {
+                                label: 'Cancel'
+                            }
+                        }"
                           label="Transfer"
                           primary
                           spinner />

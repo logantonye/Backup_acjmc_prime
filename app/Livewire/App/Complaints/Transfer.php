@@ -61,7 +61,7 @@ class Transfer extends Component
     #[Computed()]
     public function users()
     {
-        return User::query()
+        return User::query()->others()
             ->whereIn('profileable_type', $this->getAccessControlModels('transfer complaints'))
             ->get()
             ->map(function ($user) {

@@ -1,9 +1,18 @@
-<div x-data="{ activeTab: 'sent' }"
+<div x-data="{ activeTab: 'all' }"
      class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="h-max w-full bg-white shadow">
         <div class="border-b-2 p-4">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
+                    <!-- All Tab - Always visible -->
+                    <h3 x-on:click="activeTab = 'all'"
+                        :class="activeTab === 'all' ? 'text-blue-900' : 'text-gray-300'"
+                        class="cursor-pointer text-xl">All Reports</h3>
+
+                    @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
+                        <span class="text-gray-400">|</span>
+                    @endif
+
                     @if (auth()->user()->can('create report'))
                         <h3 x-on:click="activeTab = 'sent'"
                             :class="activeTab === 'sent' ? 'text-blue-900' : 'text-gray-300'"
@@ -109,6 +118,52 @@
                 </div>
             </div>
 
+            <!-- All Reports Table -->
+            <table x-cloak
+                   x-show="activeTab === 'all'"
+                   class="min-w-full divide-y divide-gray-200 text-sm"
+                   wire:loading.class="opacity-50"
+                   wire:target="search">
+                <thead class="">
+                    <tr>
+                        <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Direction</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
+                        </th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Description
+                        </th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Contact</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 bg-white">
+                    @forelse ($this->allReports as $report)
+                        <x-reports.all-report-item :report="$report" />
+                    @empty
+                        <tr>
+                            <td colspan="9"
+                                class="px-4 py-8 text-center text-gray-500">
+                                @if ($search)
+                                    No reports found matching "{{ $search }}"
+                                @else
+                                    No reports found
+                                @endif
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+
+            <!-- All Reports Pagination -->
+            <div x-cloak
+                 x-show="activeTab === 'all'"
+                 class="border-t border-gray-200 px-4 py-3">
+                {{ $this->allReports->links() }}
+            </div>
+
             <table x-cloak
                    x-show="activeTab === 'sent'"
                    class="min-w-full divide-y divide-gray-200 text-sm"
@@ -173,7 +228,8 @@
                         </th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Received From</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Received From
+                        </th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
