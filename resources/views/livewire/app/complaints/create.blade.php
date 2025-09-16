@@ -160,10 +160,10 @@
                                              placeholder="Investigating Police Officer/Teams Name"
                                              button="Add Officer/Team" />
 
-                    <x-forms.image-multi-input wire:model="files"
-                                               removeMethod="removeFile"
-                                               label="Upload any relevant files or images relating to the case"
-                                               multiple />
+                    <x-forms.file-multi-input wire:model="files"
+                                              name="files"
+                                              accept="image/*,application/pdf,.doc,.docx"
+                                              label="Upload any relevant files or images relating to the case" />
                 </div>
                 <div class="flex flex-col gap-4">
                     <div class="relative grid grid-cols-5 gap-4 border border-dashed p-4 text-gray-400"><label

@@ -192,7 +192,15 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date Of Release</h5>
-                    <p class="text-base text-gray-600">{{ $suspect->released_at?->format('F jS, Y') }}</p>
+                    <p class="text-base text-gray-600">
+                        @if ($suspect->released_at)
+                            {{ $suspect->released_at->format('F jS, Y') }}
+                        @elseif ($suspect->arrested_at)
+                            Still in detention
+                        @else
+                            N/A
+                        @endif
+                    </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date of Detention</h5>
@@ -200,7 +208,17 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Duration of Detention</h5>
-                    <p class="text-base text-gray-600">{{ $suspect->detention_duration }}</p>
+                    <p class="text-base text-gray-600">
+                        @if ($suspect->detention_duration)
+                            {{ $suspect->detention_duration }}
+                        @elseif ($suspect->arrested_at && !$suspect->released_at)
+                            {{ $suspect->arrested_at->diffForHumans(null, true) }}
+                        @elseif ($suspect->arrested_at && $suspect->released_at)
+                            {{ $suspect->arrested_at->diffForHumans($suspect->released_at, true) }}
+                        @else
+                            N/A
+                        @endif
+                    </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Religion</h5>

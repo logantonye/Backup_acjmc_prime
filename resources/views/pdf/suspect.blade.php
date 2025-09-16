@@ -286,73 +286,100 @@
                                 @endif
                             </div>
                             <div class="row">
-                                <<div class="cell label">Arrested with Search Warrant
+                                <div class="cell label">Arrested with Search Warrant</div>
+                                @if ($suspect->search_warrant)
+                                    <div class="cell value">Yes</div>
+                                @else
+                                    <div class="cell value">No</div>
+                                @endif
                             </div>
-                            @if ($suspect->search_warrant)
-                                <div class="cell value">Yes</div>
-                            @else
-                                <div class="cell value">No</div>
-                            @endif
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Offence Category</div>
-                            <div class="cell value">
-                                {{ collect($suspect->offenceCategory)->pluck('name')->implode(', ') }}
+                            <div class="row">
+                                <div class="cell label">Offence Category</div>
+                                <div class="cell value">
+                                    {{ collect($suspect->offenceCategory)->pluck('name')->implode(', ') }}
+                                </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Date Of Arrest</div>
-                            <div class="cell value">{{ $suspect->arrested_at?->format('F jS, Y') }}</div>
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Religion</div>
-                            <div class="cell value">{{ $suspect->religion }}</div>
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Tribe</div>
-                            <div class="cell value">{{ $suspect->tribe }}</div>
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Officer Arresting Suspect</div>
-                            <div class="cell value">{{ $suspect->arrest_officer }}</div>
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Items Recovered From Suspect</div>
-                            <div class="cell value">{{ implode(', ', json_decode($suspect->items, true) ?? []) }}</div>
-                        </div>
-                        <div class="row">
-                            <div class="cell label">Exhibits Recovered</div>
-                            <div class="cell value">{{ implode(', ', json_decode($suspect->exhibits, true) ?? []) }}
+                            <div class="row">
+                                <div class="cell label">Date Of Arrest</div>
+                                <div class="cell value">{{ $suspect->arrested_at?->format('F jS, Y') }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Date Of Release</div>
+                                <div class="cell value">
+                                    @if ($suspect->released_at)
+                                        {{ $suspect->released_at->format('F jS, Y') }}
+                                    @elseif ($suspect->arrested_at)
+                                        Still in detention
+                                    @else
+                                        N/A
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Duration of Detention</div>
+                                <div class="cell value">
+                                    @if ($suspect->detention_duration)
+                                        {{ $suspect->detention_duration }}
+                                    @elseif ($suspect->arrested_at && !$suspect->released_at)
+                                        {{ $suspect->arrested_at->diffForHumans(null, true) }}
+                                    @elseif ($suspect->arrested_at && $suspect->released_at)
+                                        {{ $suspect->arrested_at->diffForHumans($suspect->released_at, true) }}
+                                    @else
+                                        N/A
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Religion</div>
+                                <div class="cell value">{{ $suspect->religion }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Tribe</div>
+                                <div class="cell value">{{ $suspect->tribe }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Officer Arresting Suspect</div>
+                                <div class="cell value">{{ $suspect->arrest_officer }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Items Recovered From Suspect</div>
+                                <div class="cell value">{{ implode(', ', json_decode($suspect->items, true) ?? []) }}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="cell label">Exhibits Recovered</div>
+                                <div class="cell value">
+                                    {{ implode(', ', json_decode($suspect->exhibits, true) ?? []) }}
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-            </div>
-        </div>
-
-        <!-- More Images -->
-        @if ($suspect->images->count() > 1)
-            <div class="card images-container">
-                <h3>Additional Images of Suspect</h3>
-                <div class="images-grid">
-                    @foreach ($suspect->images->skip(1) as $image)
-                        <div class="image-item">
-                            @if (Str::contains($image->mime_type ?? 'image', 'image'))
-                                <img src="{{ public_path('storage/' . $image->path) }}"
-                                     alt="Suspect Image"
-                                     width="150"
-                                     height="150">
-                            @else
-                                <div class="file-placeholder">
-                                    <span>{{ strtoupper(pathinfo($image->path, PATHINFO_EXTENSION)) }} File</span>
-                                </div>
-                            @endif
-                        </div>
-                    @endforeach
                 </div>
             </div>
-        @endif
+
+            <!-- More Images -->
+            @if ($suspect->images->count() > 1)
+                <div class="card images-container">
+                    <h3>Additional Images of Suspect</h3>
+                    <div class="images-grid">
+                        @foreach ($suspect->images->skip(1) as $image)
+                            <div class="image-item">
+                                @if (Str::contains($image->mime_type ?? 'image', 'image'))
+                                    <img src="{{ public_path('storage/' . $image->path) }}"
+                                         alt="Suspect Image"
+                                         width="150"
+                                         height="150">
+                                @else
+                                    <div class="file-placeholder">
+                                        <span>{{ strtoupper(pathinfo($image->path, PATHINFO_EXTENSION)) }} File</span>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
 
     </body>

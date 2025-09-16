@@ -96,12 +96,12 @@
                 <h5 class="font-semibold text-blue-950">Files Relating To Complaint</h5>
                 <div class="col-span-3 flex flex-col gap-2 md:col-span-1">
                     <div class="grid w-full max-w-[30%] grid-cols-3 gap-4">
-                        @foreach ($complaint->files as $image)
-                            <div class="relative flex aspect-square items-center justify-center border text-zinc-500"><a
-                                   download=""
-                                   href="{{ $image->file() }}"
-                                   class="absolute bottom-0 right-0 bg-gradient-to-br from-transparent via-black/20 to-black/50 p-2 text-white"><svg
-                                         xmlns="http://www.w3.org/2000/svg"
+                        @foreach ($complaint->files as $file)
+                            <div class="relative flex aspect-square items-center justify-center border text-zinc-500">
+                                <a download=""
+                                   href="{{ $file->file() }}"
+                                   class="absolute bottom-0 right-0 z-10 bg-gradient-to-br from-transparent via-black/20 to-black/50 p-2 text-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
                                          viewBox="0 0 24 24"
                                          fill="currentColor"
                                          aria-hidden="true"
@@ -110,10 +110,48 @@
                                         <path fill-rule="evenodd"
                                               d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75Zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75Z"
                                               clip-rule="evenodd"></path>
-                                    </svg></a>
-                                <img src="{{ $image->file() }}"
-                                     alt="Suspect Image 1"
-                                     class="h-full w-full object-cover">
+                                    </svg>
+                                </a>
+
+                                @if (str_starts_with($file->mime_type ?? '', 'image/'))
+                                    {{-- Display image --}}
+                                    <img src="{{ $file->file() }}"
+                                         alt="Complaint File"
+                                         class="h-full w-full object-cover">
+                                @else
+                                    {{-- Display file type icon and name --}}
+                                    <div
+                                         class="flex h-full w-full flex-col items-center justify-center bg-gray-100 p-2 text-center">
+                                        @php
+                                            $extension = strtoupper(pathinfo($file->original_name, PATHINFO_EXTENSION));
+                                            $iconColor = match ($extension) {
+                                                'PDF' => 'text-red-600',
+                                                'DOC', 'DOCX' => 'text-blue-600',
+                                                'XLS', 'XLSX' => 'text-green-600',
+                                                'TXT' => 'text-gray-600',
+                                                'MP4', 'AVI', 'MOV' => 'text-purple-600',
+                                                'MP3', 'WAV' => 'text-orange-600',
+                                                default => 'text-gray-500',
+                                            };
+                                        @endphp
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 24 24"
+                                             fill="currentColor"
+                                             class="{{ $iconColor }} h-8 w-8">
+                                            <path fill-rule="evenodd"
+                                                  d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z"
+                                                  clip-rule="evenodd" />
+                                            <path
+                                                  d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" />
+                                        </svg>
+
+                                        <span
+                                              class="{{ $iconColor }} mt-1 text-xs font-medium">{{ $extension }}</span>
+                                        <span
+                                              class="mt-1 line-clamp-2 text-xs text-gray-600">{{ $file->original_name }}</span>
+                                    </div>
+                                @endif
                             </div>
                         @endforeach
                     </div>

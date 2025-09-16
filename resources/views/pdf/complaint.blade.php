@@ -156,6 +156,9 @@
                 border: 1px solid #ccc;
                 overflow: hidden;
                 text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .file-item img {
@@ -167,13 +170,37 @@
 
             .file-placeholder {
                 display: flex;
+                flex-direction: column;
                 align-items: center;
                 justify-content: center;
                 width: 100%;
                 height: 100%;
                 background-color: #f3f4f6;
-                font-size: 12px;
-                color: #9ca3af;
+                padding: 10px;
+                box-sizing: border-box;
+            }
+
+            /* File type specific styling */
+            .file-type-icon {
+                font-size: 14px;
+                font-weight: bold;
+                color: #1e3a8a;
+                margin-bottom: 5px;
+            }
+
+            .file-name {
+                font-size: 10px;
+                color: #374151;
+                word-wrap: break-word;
+                line-height: 1.2;
+                max-height: 40px;
+                overflow: hidden;
+            }
+
+            .file-size {
+                font-size: 9px;
+                color: #6b7280;
+                margin-top: 5px;
             }
 
             /* Page break helper */
@@ -336,7 +363,7 @@
                                 <div class="cell value">
                                     {{ $complaint->complaint_at?->format('F jS, Y') ??
                                         'Not
-                                                                    specified' }}
+                                                                                                        specified' }}
                                 </div>
                             </div>
                         </div>
@@ -500,33 +527,54 @@
             </div>
 
             <!-- Files Relating to Complaint -->
-            {{-- @if ($complaint->files && $complaint->files->isNotEmpty())
-        <div class="card files-container">
-            <h3>Files Relating to Complaint</h3>
-            <div class="files-grid">
-                @foreach ($complaint->files as $file)
-                <div class="file-item">
-                    @if (Str::contains($file->mime_type ?? 'image', 'image'))
-                    <img src="{{ public_path('storage/' . $file->path) }}" alt="Complaint File" width="150"
-                        height="150">
-                    @else
-                    <div class="file-placeholder">
-                        <span>{{ strtoupper(pathinfo($file->original_name, PATHINFO_EXTENSION)) }} File<br>{{
-                            $file->original_name }}</span>
+            @if ($complaint->files && $complaint->files->isNotEmpty())
+                <div class="card files-container">
+                    <h3>Files Relating to Complaint</h3>
+                    <div class="files-grid">
+                        @foreach ($complaint->files as $file)
+                            <div class="file-item">
+                                @if (str_starts_with($file->mime_type ?? '', 'image/'))
+                                    {{-- Display image --}}
+                                    <img src="{{ public_path('storage/' . $file->path) }}"
+                                         alt="Complaint File"
+                                         width="150"
+                                         height="150">
+                                @else
+                                    {{-- Display file type icon and info --}}
+                                    <div class="file-placeholder">
+                                        @php
+                                            $extension = strtoupper(pathinfo($file->original_name, PATHINFO_EXTENSION));
+                                            $fileSize = $file->size
+                                                ? round($file->size / 1024) . ' KB'
+                                                : 'Unknown size';
+                                        @endphp
+
+                                        <div
+                                             style="font-size: 16px; font-weight: bold; color: #1e3a8a; margin-bottom: 5px;">
+                                            {{ $extension ?: 'FILE' }}
+                                        </div>
+
+                                        <div style="font-size: 10px; word-wrap: break-word; line-height: 1.2;">
+                                            {{ $file->original_name }}
+                                        </div>
+
+                                        <div style="font-size: 9px; color: #6b7280; margin-top: 5px;">
+                                            {{ $fileSize }}
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
                     </div>
-                    @endif
                 </div>
-                @endforeach
-            </div>
-        </div>
-        @else
-        <div class="card">
-            <h3>Files Relating to Complaint</h3>
-            <div class="no-files">
-                No Files Relating to Complaint
-            </div>
-        </div>
-        @endif --}}
+            @else
+                <div class="card">
+                    <h3>Files Relating to Complaint</h3>
+                    <div class="no-files">
+                        No Files Relating to Complaint
+                    </div>
+                </div>
+            @endif
         </div>
 
     </body>
