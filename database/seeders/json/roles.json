@@ -138,7 +138,11 @@
             },
             {
                 "name": "view history",
-                "models": ["App\\Models\\Profiles\\Police"]
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Commissioner"
+                ]
             },
             {
                 "name": "message",

@@ -72,14 +72,14 @@ class History extends Component
             })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('description', 'like', '%'.$this->search.'%')
+                    $q->where('description', 'like', '%' . $this->search . '%')
                         ->orWhereHas('category', function ($categoryQuery) {
-                            $categoryQuery->where('name', 'like', '%'.$this->search.'%');
+                            $categoryQuery->where('name', 'like', '%' . $this->search . '%');
                         });
                 });
             })
             ->latest()
-            ->paginate(10);
+            ->paginate(5);
     }
 
     #[Computed()]

@@ -1,4 +1,3 @@
-<div>
     <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
         <div class="flex flex-col gap-6">
             <div class="flex w-full flex-col gap-6">
@@ -90,7 +89,7 @@
                                 </a>
                             @endif
                         </div>
-                        <div class="mt-4 flex w-full items-center gap-4 overflow-x-auto">
+                        <div class="mt-4 flex w-full items-center gap-4">
                             <h4 wire:click="setFilter('all')"
                                 class="{{ $filter === 'all' ? 'text-black font-semibold' : 'text-gray-400 hover:text-gray-600' }} cursor-pointer whitespace-nowrap">
                                 All</h4><span class="text-gray-400">|</span>
@@ -116,7 +115,7 @@
                                 Closed</h4>
                         </div>
                     </div>
-                    <div class="relative overflow-x-auto">
+                    <div class="relative">
                         <!-- Loading overlay -->
                         <div wire:loading
                              wire:target="search,setFilter"
@@ -127,53 +126,36 @@
                             </div>
                         </div>
 
-                        <table class="min-w-full divide-y divide-gray-200 text-sm"
-                               wire:loading.class="opacity-50"
-                               wire:target="search,setFilter">
-                            <thead class="">
-                                <tr>
-                                    <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                                        S/N
-                                    </th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Title
-                                    </th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Case
-                                        Summary</th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                                        Alleged
-                                        Offence(s)</th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date
-                                        of
-                                        Filing</th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                                        Category
-                                    </th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Case
-                                        Status</th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Bail
-                                        Status</th>
-                                    <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-100 bg-white">
-                                @forelse ($this->complaints as $index => $complaint)
-                                    <x-complaint.complaint-list :complaint="$complaint"
-                                                                :index="$index + 1" />
-                                @empty
-                                    <tr>
-                                        <td colspan="10"
-                                            class="px-4 py-8 text-center text-gray-500">
-                                            @if ($search)
-                                                No complaints found matching "{{ $search }}"
-                                            @else
-                                                No complaints found
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+                        <!-- Header -->
+                        <div
+                             class="hidden bg-gray-50 px-4 py-3 md:grid md:grid-cols-12 md:gap-4 md:text-sm md:font-semibold md:text-gray-700">
+                            <div class="md:col-span-1">S/N</div>
+                            <div class="md:col-span-2">Title</div>
+                            <div class="md:col-span-2">Case Summary</div>
+                            <div class="md:col-span-2">Alleged Offence(s)</div>
+                            <div class="md:col-span-2">Date of Filing</div>
+                            <div class="md:col-span-1">Status</div>
+                            <div class="md:col-span-1">Bail</div>
+                            <div class="md:col-span-1">Actions</div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="divide-y divide-gray-100"
+                             wire:loading.class="opacity-50"
+                             wire:target="search,setFilter">
+                            @forelse ($this->complaints as $index => $complaint)
+                                <x-complaint.complaint-list :complaint="$complaint"
+                                                            :index="$index + 1" />
+                            @empty
+                                <div class="px-4 py-8 text-center text-gray-500">
+                                    @if ($search)
+                                        No complaints found matching "{{ $search }}"
+                                    @else
+                                        No complaints found
+                                    @endif
+                                </div>
+                            @endforelse
+                        </div>
                     </div>
 
                     <!-- Pagination -->
@@ -184,4 +166,3 @@
             </div>
         </div>
     </div>
-</div>
