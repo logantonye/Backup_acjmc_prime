@@ -2,13 +2,10 @@
 
 namespace App\Models;
 
-use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Witness extends Model
 {
-    use ProfileNameTrait;
-
     protected $fillable = [
         'witnessable_id',
         'witnessable_type',
@@ -34,5 +31,10 @@ class Witness extends Model
     public function image()
     {
         return $this->morphOne(File::class, 'file');
+    }
+
+    public function fullName()
+    {
+        return "{$this->fname} {$this->lname}";
     }
 }
