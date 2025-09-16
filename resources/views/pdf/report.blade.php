@@ -261,7 +261,7 @@
                             </div>
                             <div class="row">
                                 <div class="cell label">Status</div>
-                                <div class="cell value">{{ $report->status }}</div>
+                                <div class="cell value">{{ str($report->status)->replace('_', ' ')->title() }}</div>
                             </div>
                             <div class="row">
                                 <div class="cell label">Date Opened</div>

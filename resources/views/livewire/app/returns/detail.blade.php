@@ -185,7 +185,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Status</h5>
-                    <p class="text-base text-gray-600">{{ str($return->status)->title() }}</p>
+                    <p class="text-base text-gray-600">{{ str($return->status)->replace('_', ' ')->title() }}</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date Updated</h5>

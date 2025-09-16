@@ -22,7 +22,7 @@ return new class extends Migration
             $table->integer('cases_forwarded');
             $table->integer('cases_disposed');
             $table->integer('bail_applications');
-            $table->enum('status', ['not viewed', 'viewed', 'acknowledged'])->default('not viewed');
+            $table->enum('status', ['not_opened', 'viewed', 'acknowledged'])->default('not_opened');
             $table->timestamps();
         });
     }

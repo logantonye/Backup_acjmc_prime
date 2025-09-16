@@ -217,7 +217,8 @@
                         </div>
                         <div class="cell">
                             <h5>Status</h5>
-                            <p class="status-badge status-{{ $return->status }}">{{ str($return->status)->title() }}
+                            <p class="status-badge status-{{ $return->status }}">
+                                {{ str($return->status)->replace('_', ' ')->title() }}
                             </p>
                         </div>
                     </div>

@@ -13,12 +13,12 @@ return new class extends Migration
         // Update reports table
         DB::table('reports')
             ->where('status', 'pending')
-            ->update(['status' => 'not viewed']);
+            ->update(['status' => 'not_opened']);
 
         // Update returns table
         DB::table('returns')
             ->where('status', 'pending')
-            ->update(['status' => 'not viewed']);
+            ->update(['status' => 'not_opened']);
     }
 
     /**
@@ -28,12 +28,12 @@ return new class extends Migration
     {
         // Revert reports table
         DB::table('reports')
-            ->where('status', 'not viewed')
+            ->where('status', 'not_opened')
             ->update(['status' => 'pending']);
 
         // Revert returns table
         DB::table('returns')
-            ->where('status', 'not viewed')
+            ->where('status', 'not_opened')
             ->update(['status' => 'pending']);
     }
 };

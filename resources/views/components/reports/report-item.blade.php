@@ -27,14 +27,14 @@
     <td class="whitespace-nowrap px-4 py-3">{{ $report->created_at->format('F jS, Y') }}</td>
     <td class="whitespace-nowrap px-4 py-3">
         <div class="flex items-center gap-1 text-gray-700">
-            @if ($report->status === 'not viewed')
+            @if ($report->status === 'not_opened')
                 <x-icon name="clock"
                         class="size-5 text-yellow-500" />
             @else
                 <x-icon name="check"
                         class="size-5 text-green-500" />
             @endif
-            <span class="text-sm">{{ Str::of($report->status)->title()->toString() }}</span>
+            <span class="text-sm">{{ Str::of($report->status)->replace('_', ' ')->title()->toString() }}</span>
         </div>
     </td>
     @if ($received)

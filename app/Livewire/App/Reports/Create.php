@@ -85,7 +85,7 @@ class Create extends Component
             'started_at' => $this->start_date,
             'ended_at' => $this->end_date,
             'recipient_id' => $this->recipient,
-            'status' => 'not viewed',
+            'status' => 'not_opened',
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         if ($this->files) {

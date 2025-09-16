@@ -30,12 +30,18 @@ class Notifications extends Component
 
         // Check if there are new unread notifications
         if ($currentUnreadCount > $previousUnreadCount) {
+            // Get the newest unread notifications
             $newNotificationsCount = $currentUnreadCount - $previousUnreadCount;
+            $newNotifications = $this->notifications
+                ->where('is_read', false)
+                ->take($newNotificationsCount);
 
-            if ($newNotificationsCount === 1) {
-                flash()->info('You have a new notification!');
-            } else {
-                flash()->info("You have {$newNotificationsCount} new notifications!");
+            // Flash each new notification individually
+            foreach ($newNotifications as $notification) {
+                flash()->info(
+                    title: $notification->title,
+                    message: $notification->message
+                );
             }
         }
 
