@@ -77,7 +77,6 @@ class Create extends Component
 
     public function submit()
     {
-        dd($this->suspects);
         $this->validate();
         $report = Auth::user()->profile->reports()->create([
             'title' => $this->title,

@@ -77,7 +77,23 @@
             /* Description special handling */
             .description {
                 padding: 10px 0;
-                line-height: 1.5;
+                line-height: 1.6;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+
+            /* Dedicated description page */
+            .description-page {
+                page-break-before: always;
+                min-height: 500px;
+            }
+
+            .description-content {
+                font-size: 13px;
+                line-height: 1.8;
+                text-align: justify;
+                color: #374151;
+                padding: 20px 0;
             }
 
             /* Parties section */
@@ -321,14 +337,6 @@
                         <div class="cell value">{{ $complaint->id }}</div>
                     </div>
                     <div class="row">
-                        <div class="cell label full-width">Complaint Summary</div>
-                    </div>
-                    <div class="row">
-                        <div class="cell value full-width description">
-                            {{ $complaint->summary }}
-                        </div>
-                    </div>
-                    <div class="row">
                         <div class="cell label">Court Information</div>
                         <div class="cell value">{{ $complaint->court_information ?? 'Not specified' }}</div>
                     </div>
@@ -376,7 +384,7 @@
                                 <div class="cell value">
                                     {{ $complaint->complaint_at?->format('F jS, Y') ??
                                         'Not
-                                                                                                                                            specified' }}
+                                                                                                                                                                                specified' }}
                                 </div>
                             </div>
                         </div>
@@ -600,6 +608,18 @@
                     </div>
                 </div>
             @endif
+        </div>
+
+        <!-- Complaint Summary - Separate Page -->
+        <div class="card description-page">
+            <h3>Complaint Summary</h3>
+            <div class="grid">
+                <div class="row">
+                    <div class="cell value full-width description-content">
+                        {{ $complaint->description }}
+                    </div>
+                </div>
+            </div>
         </div>
 
     </body>
