@@ -22,7 +22,7 @@
                     </button>
                 </div>
                 <div class="mt-4 flex justify-between">
-                    <div class="flex gap-4">
+                    <div class="flex items-center gap-4">
                         <div class="relative w-full md:w-max">
                             <input type="text"
                                    wire:model.live.debounce.300ms="search"
@@ -66,6 +66,101 @@
                                 </svg>
                             </div>
                         </div>
+
+                        <!-- Filter Controls Dropdown -->
+                        <div x-data="{ showFilters: false }"
+                             class="relative">
+                            <button @click="showFilters = !showFilters"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <svg class="h-4 w-4"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     viewBox="0 0 24 24">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          stroke-width="2"
+                                          d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                                    </path>
+                                </svg>
+                                Filters
+                                <svg class="h-4 w-4 transition-transform"
+                                     :class="{ 'rotate-180': showFilters }"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     viewBox="0 0 24 24">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          stroke-width="2"
+                                          d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                                @if ($selectedCategory !== 'all' || $selectedGender !== 'all' || $startDate || $endDate)
+                                    <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
+                                @endif
+                            </button>
+
+                            <div x-show="showFilters"
+                                 x-transition:enter="transition ease-out duration-100"
+                                 x-transition:enter-start="transform opacity-0 scale-95"
+                                 x-transition:enter-end="transform opacity-100 scale-100"
+                                 x-transition:leave="transition ease-in duration-75"
+                                 x-transition:leave-start="transform opacity-100 scale-100"
+                                 x-transition:leave-end="transform opacity-0 scale-95"
+                                 @click.away="showFilters = false"
+                                 class="absolute left-0 top-full z-10 mt-2 w-80 rounded-lg border border-gray-200 bg-white p-4 shadow-lg">
+
+                                <div class="space-y-4">
+                                    <!-- Category Filter -->
+                                    <div>
+                                        <label class="mb-1 block text-sm font-medium text-gray-700">Category</label>
+                                        <select wire:model.live="selectedCategory"
+                                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                                            <option value="all">All Categories</option>
+                                            @foreach ($this->categories as $category)
+                                                <option value="{{ $category->name }}">{{ $category->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <!-- Gender Filter -->
+                                    <div>
+                                        <label class="mb-1 block text-sm font-medium text-gray-700">Gender</label>
+                                        <select wire:model.live="selectedGender"
+                                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                                            <option value="all">All Genders</option>
+                                            @foreach ($this->genders as $gender)
+                                                <option value="{{ $gender['value'] }}">{{ $gender['label'] }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <!-- Date Range Filters -->
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="mb-1 block text-sm font-medium text-gray-700">From
+                                                Date</label>
+                                            <input type="date"
+                                                   wire:model.live="startDate"
+                                                   class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="mb-1 block text-sm font-medium text-gray-700">To Date</label>
+                                            <input type="date"
+                                                   wire:model.live="endDate"
+                                                   class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+
+                                    <!-- Clear Filters Button -->
+                                    <div class="border-t border-gray-200 pt-3">
+                                        <button wire:click="clearFilters"
+                                                @click="showFilters = false"
+                                                class="w-full rounded bg-gray-500 px-3 py-2 text-sm text-white hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                                            Clear All Filters
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     @if (auth()->user()->can('create convict'))
                         <button x-on:click="$dispatch('show-create-convict')"
@@ -87,54 +182,6 @@
                     @endif
                 </div>
                 <div class="mt-4 flex flex-col gap-4">
-                    <!-- Filter Controls -->
-                    <div class="flex flex-wrap items-center gap-4">
-                        <!-- Category Filter -->
-                        <div class="flex items-center gap-2">
-                            <label class="text-sm font-medium text-gray-700">Category:</label>
-                            <select wire:model.live="selectedCategory"
-                                    class="rounded border border-gray-300 px-3 py-1 text-sm">
-                                <option value="all">All Categories</option>
-                                @foreach ($this->categories as $category)
-                                    <option value="{{ $category->name }}">{{ $category->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Gender Filter -->
-                        <div class="flex items-center gap-2">
-                            <label class="text-sm font-medium text-gray-700">Gender:</label>
-                            <select wire:model.live="selectedGender"
-                                    class="rounded border border-gray-300 px-3 py-1 text-sm">
-                                <option value="all">All Genders</option>
-                                @foreach ($this->genders as $gender)
-                                    <option value="{{ $gender['value'] }}">{{ $gender['label'] }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Date Range Filters -->
-                        <div class="flex items-center gap-2">
-                            <label class="text-sm font-medium text-gray-700">From:</label>
-                            <input type="date"
-                                   wire:model.live="startDate"
-                                   class="rounded border border-gray-300 px-3 py-1 text-sm">
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <label class="text-sm font-medium text-gray-700">To:</label>
-                            <input type="date"
-                                   wire:model.live="endDate"
-                                   class="rounded border border-gray-300 px-3 py-1 text-sm">
-                        </div>
-
-                        <!-- Clear Filters Button -->
-                        <button wire:click="clearFilters"
-                                class="rounded bg-gray-500 px-3 py-1 text-sm text-white hover:bg-gray-600">
-                            Clear Filters
-                        </button>
-                    </div>
-
                     <!-- Results Summary -->
                     <div class="text-sm text-gray-600">
                         Showing {{ $this->convicts->count() }} of {{ $this->convicts->total() }} convicts
