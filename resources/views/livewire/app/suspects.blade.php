@@ -107,56 +107,26 @@
                         </div>
                     </div>
                 </div>
-                <div class="relative overflow-x-auto">
+                <div class="relative">
                     <!-- Loading overlay -->
                     <div wire:loading
                          wire:target="search,setFilter"
-                         class="z-4 absolute inset-0 flex items-center justify-center bg-white bg-opacity-75">
+                         class="absolute inset-0 z-10 flex items-center justify-center bg-white bg-opacity-75">
                         <div class="flex items-center space-x-2">
                             <div class="h-6 w-6 animate-spin rounded-full border-b-2 border-blue-500"></div>
                             <span class="font-medium text-blue-500">Loading...</span>
                         </div>
                     </div>
 
-                    <table class="min-w-full divide-y divide-gray-200 text-sm"
-                           wire:loading.class="opacity-50"
-                           wire:target="search,setFilter">
-                        <thead class="">
-                            <tr>
-                                <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">First Name
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Last Name
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Other
-                                    Name(s)
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Gender
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of
-                                    Birth
-                                </th>
-                                {{-- <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap">
-                                    Offence(s)
-                                </th> --}}
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of
-                                    Arrest
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100 bg-white">
-                            @forelse ($this->suspects as $index => $suspect)
-                                <tr class="transition-colors hover:bg-gray-50">
-                                    <td class="whitespace-nowrap px-4 py-3 text-gray-700">
-                                        {{ $this->suspects->firstItem() + $index }}
-                                    </td>
-                                    <td class="whitespace-nowrap px-4 py-3"><a
-                                           class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                    <div class="divide-y divide-gray-200"
+                         wire:loading.class="opacity-50"
+                         wire:target="search,setFilter">
+                        @forelse ($this->suspects as $index => $suspect)
+                            <div class="p-4 transition-colors hover:bg-gray-50">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-4">
+                                        <!-- Avatar -->
+                                        <a class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
                                            wire:navigate
                                            href="{{ route('suspects.detail', ['id' => $suspect->id]) }}">
                                             @if ($suspect->images->isNotEmpty())
@@ -167,47 +137,136 @@
                                                 <x-avatar md
                                                           :label="$suspect->initials()" />
                                             @endif
-                                    </td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $suspect->fname }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $suspect->lname }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $suspect->mname }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $suspect->gender }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $suspect->dob?->format('F jS, Y') }}
-                                    </td>
-                                    {{-- <td class="px-4 py-3 whitespace-nowrap">N/A</td> --}}
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        {{ $suspect->arrested_at?->format('F jS, Y') }}
-                                    </td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $suspect->status->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        <x-dropdown>
-                                            <x-slot name="trigger">
-                                                <x-icon name="ellipsis-vertical"
-                                                        size="10" />
-                                            </x-slot>
-                                            <x-dropdown.item wire:navigate
-                                                             href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
-                                                             icon="eye"
-                                                             label="View" />
-                                            <x-dropdown.item icon="pencil-square"
-                                                             label="Edit" />
-                                        </x-dropdown>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="10"
-                                        class="px-4 py-8 text-center text-gray-500">
-                                        @if ($search)
-                                            No suspects found matching "{{ $search }}"
-                                        @else
-                                            No suspects found
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                        </a>
+
+                                        <!-- Main Info -->
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center space-x-2">
+                                                <p class="truncate text-sm font-medium text-gray-900">
+                                                    {{ $suspect->fname }} {{ $suspect->lname }}
+                                                    @if ($suspect->mname)
+                                                        {{ $suspect->mname }}
+                                                    @endif
+                                                </p>
+                                                {{-- <span
+                                                      class="inline-flex items-center rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-800">
+                                                    #{{ $this->suspects->firstItem() + $index }}
+                                                </span> --}}
+                                            </div>
+
+                                            <div class="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:space-x-6">
+                                                <div class="mt-2 flex items-center text-sm text-gray-500">
+                                                    <svg class="mr-1.5 h-4 w-4 flex-shrink-0 text-gray-400"
+                                                         fill="none"
+                                                         stroke="currentColor"
+                                                         viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round"
+                                                              stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                    </svg>
+                                                    {{ ucfirst($suspect->gender) }}
+                                                </div>
+
+                                                @if ($suspect->dob)
+                                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                                        <svg class="mr-1.5 h-4 w-4 flex-shrink-0 text-gray-400"
+                                                             fill="none"
+                                                             stroke="currentColor"
+                                                             viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round"
+                                                                  stroke-linejoin="round"
+                                                                  stroke-width="2"
+                                                                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                        </svg>
+                                                        Born {{ $suspect->dob->format('F jS, Y') }}
+                                                    </div>
+                                                @endif
+
+                                                @if ($suspect->arrested_at)
+                                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                                        <svg class="mr-1.5 h-4 w-4 flex-shrink-0 text-gray-400"
+                                                             fill="none"
+                                                             stroke="currentColor"
+                                                             viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round"
+                                                                  stroke-linejoin="round"
+                                                                  stroke-width="2"
+                                                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        </svg>
+                                                        Arrested {{ $suspect->arrested_at->format('F jS, Y') }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right side - Status and Actions -->
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-right">
+                                            <span
+                                                  class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
+                                                {{ $suspect->status->name }}
+                                            </span>
+                                        </div>
+
+                                        <div class="relative">
+                                            <x-dropdown>
+                                                <x-slot name="trigger">
+                                                    <button
+                                                            class="p-2 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                                        <x-icon name="ellipsis-vertical"
+                                                                size="5" />
+                                                    </button>
+                                                </x-slot>
+                                                <x-dropdown.item wire:navigate
+                                                                 href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
+                                                                 icon="eye"
+                                                                 label="View Details" />
+                                                @if (auth()->user()->can('create suspect'))
+                                                    <x-dropdown.item wire:click="$dispatch('edit-suspect', {suspectId: {{ $suspect->id }}})"
+                                                                     icon="pencil-square"
+                                                                     label="Edit Suspect" />
+                                                @endif
+                                            </x-dropdown>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="p-8 text-center text-gray-500">
+                                @if ($search)
+                                    <div class="flex flex-col items-center">
+                                        <svg class="mb-4 h-12 w-12 text-gray-300"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                        <p class="text-lg font-medium">No suspects found</p>
+                                        <p class="text-sm">No suspects found matching "{{ $search }}"</p>
+                                    </div>
+                                @else
+                                    <div class="flex flex-col items-center">
+                                        <svg class="mb-4 h-12 w-12 text-gray-300"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                        </svg>
+                                        <p class="text-lg font-medium">No suspects found</p>
+                                        <p class="text-sm">There are no suspects in the system yet.</p>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforelse
+                    </div>
                 </div>
 
                 <!-- Pagination -->
@@ -217,4 +276,7 @@
             </div>
         </div>
     </div>
+
+    <!-- Edit Suspect Modal -->
+    <livewire:app.suspects.edit />
 </div>

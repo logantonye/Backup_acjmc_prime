@@ -21,8 +21,6 @@
     </head>
 
     <body>
-        <x-dialog />
-        <x-notifications />
         <div x-data="{
             mobileNav: window.innerWidth < 1024 ? false : true,
             updateMobileNav() {
@@ -32,6 +30,8 @@
              x-init="updateMobileNav();
              window.addEventListener('resize', updateMobileNav)"
              class="grid bg-white lg:grid-cols-5">
+            <x-dialog />
+            <x-notifications />
             <x-layouts.app.sidebar :title="$title ?? ''">
                 {{ $slot }}
             </x-layouts.app.sidebar>

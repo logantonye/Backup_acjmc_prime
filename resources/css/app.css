@@ -1,21 +1,20 @@
-@import 'tailwindcss';
-@import '../../vendor/wireui/wireui/ts/global.css';
-
-@source '../../vendor/wireui/wireui';
+@import "tailwindcss";
+@import "../../vendor/wireui/wireui/ts/global.css";
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../../vendor/wireui/wireui';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
 }
 
 @layer base {
-
     /* width */
     ::-webkit-scrollbar {
         width: 5px;
@@ -25,17 +24,17 @@
 
     /* Track */
     ::-webkit-scrollbar-track {
-        @apply bg-zinc-950
+        @apply bg-zinc-950;
     }
 
     /* Handle */
     ::-webkit-scrollbar-thumb {
-        @apply bg-blue-800 rounded-lg
+        @apply bg-blue-800 rounded-lg;
     }
 
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
-        @apply bg-blue-900
+        @apply bg-blue-900;
     }
 
     html,

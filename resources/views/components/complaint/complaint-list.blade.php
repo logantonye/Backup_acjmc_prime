@@ -50,8 +50,11 @@
                                      icon="clipboard"
                                      label="Transfer" />
                 @endif
-                <x-dropdown.item icon="pencil-square"
-                                 label="Edit" />
+                @if (auth()->user()->can('file complaints'))
+                    <x-dropdown.item x-on:click="$dispatch('edit-complaint', {complaintId: {{ $complaint->id }}})"
+                                     icon="pencil-square"
+                                     label="Edit" />
+                @endif
             </x-dropdown>
         </div>
     </div>
@@ -122,8 +125,11 @@
                                      icon="clipboard"
                                      label="Transfer" />
                 @endif
-                <x-dropdown.item icon="pencil-square"
-                                 label="Edit" />
+                @if (auth()->user()->can('file complaints'))
+                    <x-dropdown.item x-on:click="$dispatch('edit-complaint', {complaintId: {{ $complaint->id }}})"
+                                     icon="pencil-square"
+                                     label="Edit" />
+                @endif
             </x-dropdown>
         </div>
     </div>

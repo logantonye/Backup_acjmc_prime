@@ -1,3 +1,4 @@
+<div>
     <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
         <div class="flex flex-col gap-6">
             <div class="flex w-full flex-col gap-6">
@@ -166,3 +167,7 @@
             </div>
         </div>
     </div>
+
+    <!-- Edit Component -->
+    <livewire:app.complaints.edit />
+</div>
