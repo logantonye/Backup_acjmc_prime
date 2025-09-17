@@ -1145,6 +1145,10 @@
                     "App\\Models\\Profiles\\HighCourtDivision",
                     "App\\Models\\Profiles\\MagistrateCourtDivision"
                 ]
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     }
