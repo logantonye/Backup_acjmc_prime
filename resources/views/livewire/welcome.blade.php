@@ -212,6 +212,7 @@
                             Enforcement
                             Agencies, the Judiciary, M...<a
                                class="ml-2 mt-auto inline-flex h-max items-center gap-2 font-medium text-white hover:underline"
+                               wire:navigate
                                href="/practices"> Read more <svg xmlns="http://www.w3.org/2000/svg"
                                      viewBox="0 0 24 24"
                                      fill="currentColor"
@@ -244,6 +245,7 @@
                         <p class="text-gray-400">Supervise the monthly Inspection by Magistrates of Police Stations and
                             other places of detention in ...<a
                                class="ml-2 mt-auto inline-flex h-max items-center gap-2 font-medium text-white hover:underline"
+                               wire:navigate
                                href="/practices"> Read more <svg xmlns="http://www.w3.org/2000/svg"
                                      viewBox="0 0 24 24"
                                      fill="currentColor"
@@ -277,6 +279,7 @@
                             relevant
                             Criminal Justice Institutio...<a
                                class="ml-2 mt-auto inline-flex h-max items-center gap-2 font-medium text-white hover:underline"
+                               wire:navigate
                                href="/practices"> Read more <svg xmlns="http://www.w3.org/2000/svg"
                                      viewBox="0 0 24 24"
                                      fill="currentColor"
@@ -309,6 +312,7 @@
                         <p class="text-gray-400">Strategise and Organise Programmes and Visits generally geared towards
                             decongesting the Custodial Ce...<a
                                class="ml-2 mt-auto inline-flex h-max items-center gap-2 font-medium text-white hover:underline"
+                               wire:navigate
                                href="/practices"> Read more <svg xmlns="http://www.w3.org/2000/svg"
                                      viewBox="0 0 24 24"
                                      fill="currentColor"
@@ -341,6 +345,7 @@
                         <p class="text-gray-400">Organising Statutory Meetings and Trainings for Council Members, other
                             Criminal Justice Institutions...<a
                                class="ml-2 mt-auto inline-flex h-max items-center gap-2 font-medium text-white hover:underline"
+                               wire:navigate
                                href="/practices"> Read more <svg xmlns="http://www.w3.org/2000/svg"
                                      viewBox="0 0 24 24"
                                      fill="currentColor"
@@ -373,6 +378,7 @@
                             in
                             advocating for provision o...<a
                                class="ml-2 mt-auto inline-flex h-max items-center gap-2 font-medium text-white hover:underline"
+                               wire:navigate
                                href="/practices"> Read more <svg xmlns="http://www.w3.org/2000/svg"
                                      viewBox="0 0 24 24"
                                      fill="currentColor"
