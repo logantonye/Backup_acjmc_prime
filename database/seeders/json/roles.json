@@ -172,6 +172,13 @@
                     "App\\Models\\Profiles\\PlaceOfDetention",
                     "App\\Models\\Profiles\\Acjmc"
                 ]
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "view history"
             }
         ]
     },
@@ -449,6 +456,15 @@
             },
             {
                 "name": "view divisions",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
+            },
+            {
+                "name": "view reports",
                 "models": [
                     "App\\Models\\Profiles\\HighCourt",
                     "App\\Models\\Profiles\\HighCourtDivision",

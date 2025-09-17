@@ -31,7 +31,7 @@ class CaseLinker extends Component
     public function removeCase(int $key)
     {
         $this->dispatch($this->eventPrefix.'-removed', $key);
-        $this->cases = collect($this->cases)->forget($key)->toArray();
+        $this->cases = collect($this->cases)->forget($key)->values()->toArray();
     }
 
     public function render()

@@ -66,7 +66,7 @@ class Cases extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->getCases()->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+        $this->selected = $this->getCases()->pluck('id')->map(fn($id) => (string) $id)->toArray();
         $this->dispatch('selection-updated');
     }
 
@@ -93,7 +93,7 @@ class Cases extends Component
         } else {
             $selectedCases = CasesModel::whereIn('id', $this->selected)->get();
         }
-        $this->dispatch($this->eventPrefix.'-selected', $selectedCases);
+        $this->dispatch($this->eventPrefix . '-selected', $selectedCases);
         $this->resetFilters();
     }
 
@@ -108,13 +108,14 @@ class Cases extends Component
         return $query->with(['status', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
+                    // Handle search for both Cases and CourtCase models using charge_number
                     $q->where('court_number', 'like', "%{$this->search}%")
-                        ->orWhere('charge_number', 'like', "%{$this->search}%")
-                        ->orWhere('court_name', 'like', "%{$this->search}%");
+                        ->orWhere('court_name', 'like', "%{$this->search}%")
+                        ->orWhere('charge_number', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_court_number') {
                     $query->whereNotNull('court_number');

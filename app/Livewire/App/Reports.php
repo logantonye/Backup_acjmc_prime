@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -34,7 +35,7 @@ class Reports extends Component
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -50,22 +51,24 @@ class Reports extends Component
             })
             ->selectRaw("*, 'received' as report_direction")
             ->get();
-
-        $sentReports = Auth::user()->profile->reports()
-            ->with(['type', 'recipient'])
-            ->when($this->search, function ($query) {
-                $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
-                    $q->where('title', 'like', $searchTerm)
-                        ->orWhere('description', 'like', $searchTerm)
-                        ->orWhere('status', 'like', $searchTerm)
-                        ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
-                            $typeQuery->where('name', 'like', $searchTerm);
-                        });
-                });
-            })
-            ->selectRaw("*, 'sent' as report_direction")
-            ->get();
+        $sentReports = new Collection;
+        if (Auth::user()->can('create report')) {
+            $sentReports = Auth::user()->profile->reports()
+                ->with(['type', 'recipient'])
+                ->when($this->search, function ($query) {
+                    $query->where(function ($q) {
+                        $searchTerm = '%'.$this->search.'%';
+                        $q->where('title', 'like', $searchTerm)
+                            ->orWhere('description', 'like', $searchTerm)
+                            ->orWhere('status', 'like', $searchTerm)
+                            ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
+                                $typeQuery->where('name', 'like', $searchTerm);
+                            });
+                    });
+                })
+                ->selectRaw("*, 'sent' as report_direction")
+                ->get();
+        }
 
         $allReports = $receivedReports->merge($sentReports)
             ->sortBy('created_at');
@@ -89,7 +92,7 @@ class Reports extends Component
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -114,7 +117,7 @@ class Reports extends Component
             ->with(['type', 'recipient'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)

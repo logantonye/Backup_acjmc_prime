@@ -1,5 +1,4 @@
-<div x-data="{ cases: @js($cases) }"
-     class="relative flex flex-col gap-2">
+<div class="relative flex flex-col gap-2">
     <label class="font-medium text-gray-700">{{ $label }} (Optional)</label>
 
     <div class="relative gap-4 border border-dashed p-4 text-gray-400">
@@ -25,6 +24,12 @@
                                         Charge: {{ $case['charge_number'] }}
                                     </p>
                                 @endif
+                                @if (isset($case['status']) && $case['status'])
+                                    <p class="text-xs opacity-75">
+                                        Status:
+                                        {{ is_array($case['status']) ? $case['status']['name'] : $case['status'] }}
+                                    </p>
+                                @endif
                             </div>
                             <button type="button"
                                     wire:click='removeCase({{ $key }})'
@@ -40,21 +45,13 @@
             @endforeach
         </div>
 
-        <div x-data="{ isOpen: false, openedWithKeyboard: false }"
-             class="relative"
-             x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false">
-            <!-- Toggle Button -->
-            <button type="button"
-                    x-on:click="$dispatch('show-select-case-{{ $eventPrefix }}')"
-                    class="sm:min-w-sm inline-flex w-max items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-16 py-10 text-sm font-medium tracking-wide transition hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:focus-visible:outline-slate-300"
-                    aria-haspopup="true"
-                    x-on:keydown.space.prevent="openedWithKeyboard = true"
-                    x-on:keydown.enter.prevent="openedWithKeyboard = true"
-                    x-on:keydown.down.prevent="openedWithKeyboard = true"
-                    x-bind:class="isOpen || openedWithKeyboard ? 'text-black dark:text-white' : 'text-slate-700 dark:text-slate-300'"
-                    x-bind:aria-expanded="isOpen || openedWithKeyboard">
-                <x-icon name='plus' />
-            </button>
-        </div>
+        <!-- Add Cases Button -->
+        <button type="button"
+                x-on:click="$dispatch('show-select-case-{{ $eventPrefix }}')"
+                class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium tracking-wide transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800">
+            <x-icon name='plus'
+                    class="h-4 w-4" />
+            Add Cases
+        </button>
     </div>
 </div>
