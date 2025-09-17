@@ -16,11 +16,17 @@ use App\Models\Report;
 use App\Models\Returns;
 use App\Models\Suspect;
 use App\Models\User;
+use App\Models\Victim;
+use App\Models\Witness;
 use Illuminate\Support\Facades\Auth;
 
 trait AccessControl
 {
     private ?array $accessSuspectsQueryModels = null;
+
+    private ?array $accessVictimsQueryModels = null;
+
+    private ?array $accessWitnessesQueryModels = null;
 
     private ?array $accessDivisionsQueryModels = null;
 
@@ -182,6 +188,30 @@ trait AccessControl
         }
 
         return Suspect::query()->whereIn('profile_type', $this->accessSuspectsQueryModels);
+    }
+
+    public function getVictimsQuery()
+    {
+        if (is_null($this->accessVictimsQueryModels)) {
+            $this->accessVictimsQueryModels = $this->getAccessControlModels('view victims');
+        }
+        if (empty($this->accessVictimsQueryModels)) {
+            return Auth::user()->profile->victims();
+        }
+
+        return Victim::query()->whereIn('victimable_type', $this->accessVictimsQueryModels);
+    }
+
+    public function getWitnessesQuery()
+    {
+        if (is_null($this->accessWitnessesQueryModels)) {
+            $this->accessWitnessesQueryModels = $this->getAccessControlModels('view witnesses');
+        }
+        if (empty($this->accessWitnessesQueryModels)) {
+            return Auth::user()->profile->witnesses();
+        }
+
+        return Witness::query()->whereIn('witnessable_type', $this->accessWitnessesQueryModels);
     }
 
     public function getDivisionsQuery()

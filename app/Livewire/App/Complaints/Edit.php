@@ -5,9 +5,6 @@ namespace App\Livewire\App\Complaints;
 use App\Concerns\AccessControl;
 use App\Models\Complaint;
 use App\Models\ComplaintStatus;
-use App\Models\Suspect;
-use App\Models\Victim;
-use App\Models\Witness;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -18,6 +15,7 @@ class Edit extends Component
     use AccessControl, WireUiActions;
 
     public bool $showModal = false;
+
     public ?Complaint $complaint = null;
 
     // Status properties
@@ -25,14 +23,17 @@ class Edit extends Component
 
     // Victims management
     public array $availableVictims = [];
+
     public array $selectedVictims = [];
 
     // Witnesses management
     public array $availableWitnesses = [];
+
     public array $selectedWitnesses = [];
 
     // Suspects management
     public array $availableSuspects = [];
+
     public array $selectedSuspects = [];
 
     public function mount()
@@ -53,7 +54,7 @@ class Edit extends Component
                 'status',
                 'victims',
                 'witnesses',
-                'suspects'
+                'suspects',
             ])->findOrFail($complaintId);
 
             // Load current status
@@ -109,7 +110,7 @@ class Edit extends Component
             'selectedSuspects',
             'availableVictims',
             'availableWitnesses',
-            'availableSuspects'
+            'availableSuspects',
         ]);
     }
 
@@ -119,8 +120,9 @@ class Edit extends Component
         $selectedWitnessIds = collect($this->selectedWitnesses)->pluck('id')->toArray();
         $selectedSuspectIds = collect($this->selectedSuspects)->pluck('id')->toArray();
 
-        // Load available victims (not already linked)
-        $this->availableVictims = Victim::whereNotIn('id', $selectedVictimIds)
+        // Load available victims (not already linked) using access control
+        $this->availableVictims = $this->getVictimsQuery()
+            ->whereNotIn('id', $selectedVictimIds)
             ->get()
             ->map(function ($victim) {
                 return [
@@ -132,8 +134,9 @@ class Edit extends Component
             })
             ->toArray();
 
-        // Load available witnesses (not already linked)
-        $this->availableWitnesses = Witness::whereNotIn('id', $selectedWitnessIds)
+        // Load available witnesses (not already linked) using access control
+        $this->availableWitnesses = $this->getWitnessesQuery()
+            ->whereNotIn('id', $selectedWitnessIds)
             ->get()
             ->map(function ($witness) {
                 return [
@@ -145,8 +148,9 @@ class Edit extends Component
             })
             ->toArray();
 
-        // Load available suspects (not already linked)
-        $this->availableSuspects = Suspect::with('status')
+        // Load available suspects (not already linked) using access control
+        $this->availableSuspects = $this->getSuspectsQuery()
+            ->with('status')
             ->whereNotIn('id', $selectedSuspectIds)
             ->get()
             ->map(function ($suspect) {
@@ -236,8 +240,9 @@ class Edit extends Component
     {
         $this->authorize('file complaints');
 
-        if (!$this->complaint) {
+        if (! $this->complaint) {
             $this->notification()->error('Error', 'No complaint selected for update.');
+
             return;
         }
 
