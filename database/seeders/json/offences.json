@@ -1,1882 +1,1506 @@
 [
     {
         "section": "161 CC",
-        "serial_no": "1",
         "name": "Stopping mails"
     },
     {
         "section": "162 CC",
-        "serial_no": "2",
         "name": "Intercepting telegrams or postal matter"
     },
     {
         "section": "163 CC",
-        "serial_no": "3",
         "name": "Tampering with telegrams or postal matter"
     },
     {
         "section": "164 CC",
-        "serial_no": "4",
         "name": "Willful mis delivery of telegrams or postal matter"
     },
     {
         "section": "165 CC",
-        "serial_no": "5",
         "name": "Obtaining telegrams or postal matter by false pretenses"
     },
     {
         "section": "166 CC",
-        "serial_no": "6",
         "name": "Secreting letters and telegrams"
     },
     {
         "section": "167 CC",
-        "serial_no": "7",
         "name": "Fraudulent issue of money orders and postal orders"
     },
     {
         "section": "168 CC",
-        "serial_no": "8",
         "name": "Fraudulent messages respecting money orders"
     },
     {
         "section": "169 CC",
-        "serial_no": "9",
         "name": "Unlawful franking of letters"
     },
     {
         "section": "170 CC",
-        "serial_no": "10",
         "name": "Sending dangerous or obscene things by post"
     },
     {
         "section": "171 CC",
-        "serial_no": "11",
         "name": "Retarding delivery of telegrams or postal matter"
     },
     {
         "section": "172 CC",
-        "serial_no": "12",
         "name": "Obstructing mails"
     },
     {
         "section": "173 CC",
-        "serial_no": "13",
         "name": "Penalty on loitering, carelessness in delivery of mails, etc."
     },
     {
         "section": "174 CC",
-        "serial_no": "14",
         "name": "Fraudulently removing stamps"
     },
     {
         "section": "175 CC",
-        "serial_no": "15",
         "name": "Fraudulent evasion of postal laws"
     },
     {
         "section": "176 CC",
-        "serial_no": "16",
         "name": "Carrying letters otherwise than by post"
     },
     {
         "section": "177 CC",
-        "serial_no": "17",
         "name": "Illegally making postal envelopes or setting up post office or office for sale of stamps, or imitating post office"
     },
     {
         "section": "178 CC",
-        "serial_no": "18",
         "name": "Destroying or damaging letter box"
     },
     {
         "section": "179 CC",
-        "serial_no": "19",
         "name": "Placing injurious substances in or against letter box"
     },
     {
         "section": "180 CC",
-        "serial_no": "20",
         "name": "Defacing post office or letter box"
     },
     {
         "section": "181 CC",
-        "serial_no": "21",
         "name": "Obstructing post and telegraph offices"
     },
     {
         "section": "182 CC",
-        "serial_no": "22",
         "name": "Obstructing post and telegraph officers in the execution of duty"
     },
     {
         "section": "183 CC",
-        "serial_no": "23",
         "name": "Contravening exclusive privilege of the Nigerian Postal Services Department"
     },
     {
         "section": "186 CC",
-        "serial_no": "25",
         "name": "Negligently injuring telegraphs"
     },
     {
         "section": "187 CC",
-        "serial_no": "26",
         "name": "Violation of secrecy. Resisting officers"
     },
     {
         "section": "189 CC",
-        "serial_no": "27",
         "name": "Laying property in postal matter and telegraph works"
     },
     {
         "section": "190 CC",
-        "serial_no": "28",
         "name": "False declaration as to execution of sentence of death"
     },
     {
         "section": "190 CC",
-        "serial_no": "29",
         "name": "False statements in application for passports"
     },
     {
         "section": "191 CC",
-        "serial_no": "30",
         "name": "False statements in statements required to be under oath or solemn declaration"
     },
     {
         "section": "192 CC",
-        "serial_no": "31",
         "name": "False declarations and statements"
     },
     {
         "section": "193 CC",
-        "serial_no": "32",
         "name": "Evidence"
     },
     {
         "section": "194 CC",
-        "serial_no": "33",
         "name": "Shooting at customs boats or officers"
     },
     {
         "section": "195 CC",
-        "serial_no": "34",
         "name": "Resisting officers engaged in preventing smuggling"
     },
     {
         "section": "196 CC",
-        "serial_no": "35",
         "name": "Resisting customs officers"
     },
     {
         "section": "197 CC",
-        "serial_no": "36",
         "name": "Resisting public officers"
     },
     {
         "section": "198 CC",
-        "serial_no": "37",
         "name": "Refusal by public officer to perform duty"
     },
     {
         "section": "199 CC",
-        "serial_no": "38",
         "name": "Neglect of peace officer to suppress riot"
     },
     {
         "section": "200 CC",
-        "serial_no": "39",
         "name": "Neglect to aid in suppressing riot"
     },
     {
         "section": "201 CC",
-        "serial_no": "40",
         "name": "Neglect to aid in arresting offenders"
     },
     {
         "section": "202 CC",
-        "serial_no": "41",
         "name": "Disobedience to Act, Law, or Statute"
     },
     {
         "section": "203 CC",
-        "serial_no": "42",
         "name": "Disobedience to lawful order issued by constituted authority"
     },
     {
         "section": "204 CC",
-        "serial_no": "43",
         "name": "Insult to a religion"
     },
     {
         "section": "205 CC",
-        "serial_no": "44",
         "name": "Offering violence to officiating ministers of religion"
     },
     {
         "section": "206 CC",
-        "serial_no": "45",
         "name": "Disturbing religious worship"
     },
     {
         "section": "207 CC",
-        "serial_no": "46",
         "name": "Unlawful trial by ordeal: prohibited juju"
     },
     {
         "section": "208 CC",
-        "serial_no": "47",
         "name": "Directing, etc., unlawful trial by ordeal"
     },
     {
         "section": "209 CC",
-        "serial_no": "48",
         "name": "Being present at, or making poison for, unlawful trial by ordeal"
     },
     {
         "section": "210 CC",
-        "serial_no": "49",
         "name": "Offences in relation to witchcraft and juju"
     },
     {
         "section": "211 CC",
-        "serial_no": "50",
         "name": "Chiefs permitting unlawful ordeal and prohibited juju worship"
     },
     {
         "section": "212 CC",
-        "serial_no": "51",
         "name": "Destruction of place where unlawful ordeal or prohibited juju worship is held"
     },
     {
         "section": "213 CC",
-        "serial_no": "52",
         "name": "Criminal charms"
     },
     {
         "section": "214 CC",
-        "serial_no": "54",
         "name": "Unnatural offences"
     },
     {
         "section": "215 CC",
-        "serial_no": "55",
         "name": "Attempt to commit unnatural offences"
     },
     {
         "section": "216 CC",
-        "serial_no": "56",
         "name": "Indecent treatment of boys under fourteen"
     },
     {
         "section": "217 CC",
-        "serial_no": "57",
         "name": "Indecent practices between males"
     },
     {
         "section": "218 CC",
-        "serial_no": "58",
         "name": "Defilement of girls under thirteen"
     },
     {
         "section": "219 CC",
-        "serial_no": "59",
         "name": "Householder permitting defilement of young girls on his premises"
     },
     {
         "section": "220 CC",
-        "serial_no": "60",
         "name": "Defense to charge under preceding section"
     },
     {
         "section": "221 CC",
-        "serial_no": "61",
         "name": "Defilement of girls under sixteen and above thirteen, and of idiots"
     },
     {
         "section": "222 CC",
-        "serial_no": "62",
         "name": "Indecent treatment of girls under sixteen"
     },
     {
         "section": "222A CC",
-        "serial_no": "63",
         "name": "Causing or encouraging the seduction or prostitution of a girl under sixteen"
     },
     {
         "section": "222B CC",
-        "serial_no": "64",
         "name": "Allowing persons under sixteen be brothels"
     },
     {
         "section": "222C CC",
-        "serial_no": "65",
         "name": "Restriction on defense of reasonable belief"
     },
     {
         "section": "223 CC",
-        "serial_no": "66",
         "name": "Procuration"
     },
     {
         "section": "224 CC",
-        "serial_no": "67",
         "name": "Procuring defilement of woman by threats or fraud, or administering drugs"
     },
     {
         "section": "225 CC",
-        "serial_no": "68",
         "name": "Abduction of girl under eighteen with intent to have carnal knowledge"
     },
     {
         "section": "225A CC",
-        "serial_no": "69",
         "name": "Persons trading in prostitution"
     },
     {
         "section": "225B CC",
-        "serial_no": "70",
         "name": "Keeping a brothel"
     },
     {
         "section": "226 CC",
-        "serial_no": "71",
         "name": "Unlawful detention with intent to defile, or in a brothel"
     },
     {
         "section": "227 CC",
-        "serial_no": "72",
         "name": "Conspiracy to defile"
     },
     {
         "section": "228 CC",
-        "serial_no": "73",
         "name": "Attempts to procure abortion"
     },
     {
         "section": "229 CC",
-        "serial_no": "74",
         "name": "Attempt to procure own miscarriage"
     },
     {
         "section": "230 CC",
-        "serial_no": "75",
         "name": "Supplying drugs or instruments to procure abortion"
     },
     {
         "section": "231 CC",
-        "serial_no": "76",
         "name": "Indecent acts"
     },
     {
         "section": "233 CC",
-        "serial_no": "78",
         "name": "Knowledge of age immaterial"
     },
     {
         "section": "233A CC",
-        "serial_no": "79",
         "name": "Deportation of non-citizens of Nigeria"
     },
     {
         "section": "233B CC",
-        "serial_no": "81",
         "name": "Interpretation"
     },
     {
         "section": "233C CC",
-        "serial_no": "82",
         "name": "Test of obscenity"
     },
     {
         "section": "233D CC",
-        "serial_no": "83",
         "name": "Prohibition of publication of obscene matter"
     },
     {
         "section": "233E CC",
-        "serial_no": "84",
         "name": "Power of search and seizure"
     },
     {
         "section": "233F CC",
-        "serial_no": "85",
         "name": "Defense of public good"
     },
     {
         "section": "234 CC",
-        "serial_no": "87",
         "name": "Common nuisance"
     },
     {
         "section": "236 CC",
-        "serial_no": "89",
         "name": "Gaming houses. (2) Unlawful gaming"
     },
     {
         "section": "237 CC",
-        "serial_no": "90",
         "name": "Police may be authorized to enter gaming houses, etc. (2) Obstructing entry of police to be evidence of unlawful gaming"
     },
     {
         "section": "238 CC",
-        "serial_no": "91",
         "name": "Indemnity of witnesses"
     },
     {
         "section": "239 CC",
-        "serial_no": "92",
         "name": "Betting houses"
     },
     {
         "section": "239A CC",
-        "serial_no": "93",
         "name": "Pool betting"
     },
     {
         "section": "240 CC",
-        "serial_no": "95",
         "name": "Definitions: lottery: lottery ticket: public lottery"
     },
     {
         "section": "240A CC",
-        "serial_no": "96",
         "name": "Offences relating to lotteries"
     },
     {
         "section": "240B CC",
-        "serial_no": "97",
         "name": "Recovery of money paid for lottery tickets"
     },
     {
         "section": "240C CC",
-        "serial_no": "98",
         "name": "Contract for sale of lottery ticket void"
     },
     {
         "section": "240D CC",
-        "serial_no": "99",
         "name": "Saving of certain race club lotteries and sweepstakes"
     },
     {
         "section": "240E CC",
-        "serial_no": "100",
         "name": "Lotteries carried on in clubs with approval of Minister"
     },
     {
         "section": "241 CC",
-        "serial_no": "101",
         "name": "Acting as keeper of brothels, gaming houses, and betting houses"
     },
     {
         "section": "242 CC",
-        "serial_no": "102",
         "name": "Misconduct with regard to corpses"
     },
     {
         "section": "243 CC",
-        "serial_no": "104",
         "name": "Exposing for sale things unfit for food or drink. (2) Adulteration of food or drink intended for sale"
     },
     {
         "section": "244 CC",
-        "serial_no": "105",
         "name": "Dealing in diseased meat"
     },
     {
         "section": "245 CC",
-        "serial_no": "106",
         "name": "Fouling water"
     },
     {
         "section": "246 CC",
-        "serial_no": "107",
         "name": "Burials in houses"
     },
     {
         "section": "247 CC",
-        "serial_no": "108",
         "name": "Noxious acts"
     },
     {
         "section": "248 CC",
-        "serial_no": "109",
         "name": "Sale of matches made with white phosphorus: use of white phosphorus in manufacture of matches"
     },
     {
         "section": "249 CC",
-        "serial_no": "111",
         "name": "Idle and disorderly persons"
     },
     {
         "section": "250 CC",
-        "serial_no": "112",
         "name": "Rogues and vagabonds"
     },
     {
         "section": "251 CC",
-        "serial_no": "113",
         "name": "Bringing contempt on uniform"
     },
     {
         "section": "252 CC",
-        "serial_no": "116",
         "name": "Definition of assault"
     },
     {
         "section": "253 CC",
-        "serial_no": "117",
         "name": "Assaults unlawful"
     },
     {
         "section": "254 CC",
-        "serial_no": "118",
         "name": "Execution of sentence"
     },
     {
         "section": "255 CC",
-        "serial_no": "119",
         "name": "Execution of process"
     },
     {
         "section": "256 CC",
-        "serial_no": "120",
         "name": "Execution of warrant"
     },
     {
         "section": "257 CC",
-        "serial_no": "121",
         "name": "Erroneous sentence or process or warrant"
     },
     {
         "section": "258 CC",
-        "serial_no": "122",
         "name": "Sentence or process or warrant without jurisdiction"
     },
     {
         "section": "259 CC",
-        "serial_no": "123",
         "name": "Arrest of wrong person"
     },
     {
         "section": "260 CC",
-        "serial_no": "124",
         "name": "Irregular process or warrant"
     },
     {
         "section": "261 CC",
-        "serial_no": "125",
         "name": "Force used in executing process or in arrest"
     },
     {
         "section": "271 CC",
-        "serial_no": "127",
         "name": "Peace officer preventing escape from arrest"
     },
     {
         "section": "272 CC",
-        "serial_no": "128",
         "name": "Other cases of preventing escape from arrest"
     },
     {
         "section": "273 CC",
-        "serial_no": "129",
         "name": "Preventing escape or rescue after arrest"
     },
     {
         "section": "275 CC",
-        "serial_no": "131",
         "name": "Preventing a breach of the peace"
     },
     {
         "section": "276 CC",
-        "serial_no": "132",
         "name": "Suppression of riot"
     },
     {
         "section": "277 CC",
-        "serial_no": "133",
         "name": "Suppression of riot by peace officers"
     },
     {
         "section": "278 CC",
-        "serial_no": "134",
         "name": "Suppression of riot by person acting under lawful orders"
     },
     {
         "section": "279 CC",
-        "serial_no": "135",
         "name": "Suppression of riot by person acting without order in case of emergency"
     },
     {
         "section": "280 CC",
-        "serial_no": "136",
         "name": "Riot: persons subject to military law or members of the police forces"
     },
     {
         "section": "281 CC",
-        "serial_no": "137",
         "name": "Prevention of offences for which an offender may be arrested without warrant: prevention of violence by persons of unsound mind"
     },
     {
         "section": "282 CC",
-        "serial_no": "138",
         "name": "Defense of dwelling-house"
     },
     {
         "section": "283 CC",
-        "serial_no": "139",
         "name": "Provocation"
     },
     {
         "section": "284 CC",
-        "serial_no": "140",
         "name": "Defense of provocation"
     },
     {
         "section": "285 CC",
-        "serial_no": "141",
         "name": "Prevention of repetition of insult"
     },
     {
         "section": "286 CC",
-        "serial_no": "142",
         "name": "Self-defense against unprovoked assault"
     },
     {
         "section": "287 CC",
-        "serial_no": "143",
         "name": "Self-defense against provoked assault"
     },
     {
         "section": "288 CC",
-        "serial_no": "144",
         "name": "Aiding in self-defense"
     },
     {
         "section": "289 CC",
-        "serial_no": "145",
         "name": "Defense of movable property against trespassers"
     },
     {
         "section": "290 CC",
-        "serial_no": "146",
         "name": "Defence of movable property with claim of right"
     },
     {
         "section": "291 CC",
-        "serial_no": "147",
         "name": "Defence of movable property without claim of right"
     },
     {
         "section": "292 CC",
-        "serial_no": "148",
         "name": "Defence of premises against trespassers: removal of disorderly persons"
     },
     {
         "section": "293 CC",
-        "serial_no": "149",
         "name": "Defence of possession of real property or vessel with claim of right"
     },
     {
         "section": "294 CC",
-        "serial_no": "150",
         "name": "Exercise of right of way or easement"
     },
     {
         "section": "295 CC",
-        "serial_no": "151",
         "name": "Correction of child, servant, etc."
     },
     {
         "section": "296 CC",
-        "serial_no": "152",
         "name": "Use of force for Ulde"
     },
     {
         "section": "297 CC",
-        "serial_no": "153",
         "name": "Surgical operations"
     },
     {
         "section": "298 CC",
-        "serial_no": "154",
         "name": "Excessive force"
     },
     {
         "section": "299 CC",
-        "serial_no": "155",
         "name": "Consent to death immaterial"
     },
     {
         "section": "300 CC",
-        "serial_no": "157",
         "name": "Duty to provide necessaries"
     },
     {
         "section": "301 CC",
-        "serial_no": "158",
         "name": "Duty of head of family"
     },
     {
         "section": "302 CC",
-        "serial_no": "159",
         "name": "Duty of masters"
     },
     {
         "section": "303 CC",
-        "serial_no": "160",
         "name": "Duty of persons doing dangerous acts"
     },
     {
         "section": "304 CC",
-        "serial_no": "161",
         "name": "Duty of persons in charge of dangerous things"
     },
     {
         "section": "305 CC",
-        "serial_no": "162",
         "name": "Duty to do certain acts"
     },
     {
         "section": "305A CC",
-        "serial_no": "163",
         "name": "Breach of contract of person employed in certain services"
     },
     {
         "section": "306 CC",
-        "serial_no": "165",
         "name": "Killing of a human being unlawful"
     },
     {
         "section": "307 CC",
-        "serial_no": "166",
         "name": "When a child becomes a human being"
     },
     {
         "section": "308 CC",
-        "serial_no": "167",
         "name": "Definition of killing"
     },
     {
         "section": "309 CC",
-        "serial_no": "168",
         "name": "Death by acts done at childbirth"
     },
     {
         "section": "310 CC",
-        "serial_no": "169",
         "name": "Causing death by threats"
     },
     {
         "section": "311 CC",
-        "serial_no": "170",
         "name": "Acceleration of death"
     },
     {
         "section": "312 CC",
-        "serial_no": "171",
         "name": "When injury or death might be prevented by proper precaution"
     },
     {
         "section": "313 CC",
-        "serial_no": "172",
         "name": "Injury causing death in consequence of subsequent treatment"
     },
     {
         "section": "314 CC",
-        "serial_no": "173",
         "name": "Limitation as to time of death"
     },
     {
         "section": "315 CC",
-        "serial_no": "174",
         "name": "Unlawful homicide"
     },
     {
         "section": "316 CC",
-        "serial_no": "175",
         "name": "Definition of murder"
     },
     {
         "section": "317 CC",
-        "serial_no": "176",
         "name": "Definition of manslaughter"
     },
     {
         "section": "318 CC",
-        "serial_no": "177",
         "name": "Killing on provocation"
     },
     {
         "section": "319 CC",
-        "serial_no": "178",
         "name": "Punishment of murder: provision for juvenile juveniles: provision for pregnant women"
     },
     {
         "section": "320 CC",
-        "serial_no": "179",
         "name": "Attempt to murder"
     },
     {
         "section": "321 CC",
-        "serial_no": "180",
         "name": "Attempt to murder by convict"
     },
     {
         "section": "322 CC",
-        "serial_no": "181",
         "name": "Accessory after the fact to murder"
     },
     {
         "section": "323 CC",
-        "serial_no": "182",
         "name": "Written threats to murder"
     },
     {
         "section": "324 CC",
-        "serial_no": "183",
         "name": "Conspiring to murder"
     },
     {
         "section": "325 CC",
-        "serial_no": "184",
         "name": "Punishment of manslaughter"
     },
     {
         "section": "326 CC",
-        "serial_no": "185",
         "name": "Aiding suicide"
     },
     {
         "section": "327 CC",
-        "serial_no": "186",
         "name": "Attempting to commit suicide"
     },
     {
         "section": "327A CC",
-        "serial_no": "187",
         "name": "Offence of infanticide"
     },
     {
         "section": "328 CC",
-        "serial_no": "188",
         "name": "Killing unborn child"
     },
     {
         "section": "329 CC",
-        "serial_no": "189",
         "name": "Concealing the birth of children"
     },
     {
         "section": "329A CC",
-        "serial_no": "190",
         "name": "Unlawful possession of human head"
     },
     {
         "section": "330 CC",
-        "serial_no": "192",
         "name": "Disabling in order to commit felony or misdemeanor"
     },
     {
         "section": "331 CC",
-        "serial_no": "193",
         "name": "Stupefying in order to commit felony or misdemeanor"
     },
     {
         "section": "332 CC",
-        "serial_no": "194",
         "name": "Acts intended to cause grievous harm or prevent arrest"
     },
     {
         "section": "333 CC",
-        "serial_no": "195",
         "name": "Preventing escape from wreck"
     },
     {
         "section": "334 CC",
-        "serial_no": "196",
         "name": "Intentionally endangering safety of persons travelling by railway"
     },
     {
         "section": "335 CC",
-        "serial_no": "197",
         "name": "Grievous harm"
     },
     {
         "section": "336 CC",
-        "serial_no": "198",
         "name": "Attempting to injure by explosive substances"
     },
     {
         "section": "337 CC",
-        "serial_no": "199",
         "name": "Maliciously administering poison with intent to harm"
     },
     {
         "section": "338 CC",
-        "serial_no": "200",
         "name": "Wounding and similar acts"
     },
     {
         "section": "339 CC",
-        "serial_no": "201",
         "name": "Failure to supply necessaries"
     },
     {
         "section": "340 CC",
-        "serial_no": "202",
         "name": "Endangering life or health of apprentices or servants"
     },
     {
         "section": "341 CC",
-        "serial_no": "203",
         "name": "Abandoning or exposing children"
     },
     {
         "section": "342 CC",
-        "serial_no": "204",
         "name": "Setting man-trap"
     },
     {
         "section": "343 CC",
-        "serial_no": "205",
         "name": "Reckless and negligent acts"
     },
     {
         "section": "344 CC",
-        "serial_no": "206",
         "name": "Negligent acts causing harm"
     },
     {
         "section": "345 CC",
-        "serial_no": "207",
         "name": "Sending unseaworthy ship to sea"
     },
     {
         "section": "346 CC",
-        "serial_no": "208",
         "name": "Endangering safety of person travelling by railway"
     },
     {
         "section": "347 CC",
-        "serial_no": "209",
         "name": "Endangering steamships by tampering with machinery"
     },
     {
         "section": "348 CC",
-        "serial_no": "210",
         "name": "The like by engineers"
     },
     {
         "section": "349 CC",
-        "serial_no": "211",
         "name": "Evading laws as to shipping dangerous goods"
     },
     {
         "section": "350 CC",
-        "serial_no": "212",
         "name": "Landing, etc., explosives"
     },
     {
         "section": "351 CC",
-        "serial_no": "214",
         "name": "Punishment of assault"
     },
     {
         "section": "352 CC",
-        "serial_no": "215",
         "name": "Assault with intent to commit unnatural offence"
     },
     {
         "section": "353 CC",
-        "serial_no": "216",
         "name": "Indecent assault on males"
     },
     {
         "section": "354 CC",
-        "serial_no": "217",
         "name": "Assaults on persons protecting wrecks"
     },
     {
         "section": "355 CC",
-        "serial_no": "218",
         "name": "Assaults occasioning harm"
     },
     {
         "section": "356 CC",
-        "serial_no": "219",
         "name": "Serious assaults"
     },
     {
         "section": "357 CC",
-        "serial_no": "221",
         "name": "Definition of rape"
     },
     {
         "section": "358 CC",
-        "serial_no": "222",
         "name": "Punishment of rape"
     },
     {
         "section": "359 CC",
-        "serial_no": "223",
         "name": "Attempt to commit rape"
     },
     {
         "section": "360 CC",
-        "serial_no": "224",
         "name": "Indecent assaults on females"
     },
     {
         "section": "361 CC",
-        "serial_no": "225",
         "name": "Abduction"
     },
     {
         "section": "362 CC",
-        "serial_no": "226",
         "name": "Abduction of girls under sixteen"
     },
     {
         "section": "363 CC",
-        "serial_no": "227",
         "name": "Ignorance of age of girl, or consent, no defence"
     },
     {
         "section": "364 CC",
-        "serial_no": "229",
         "name": "Kidnapping"
     },
     {
         "section": "365 CC",
-        "serial_no": "230",
         "name": "Deprivation of liberty"
     },
     {
         "section": "366 CC",
-        "serial_no": "231",
         "name": "Compelling action by intimidation"
     },
     {
         "section": "367 CC",
-        "serial_no": "232",
         "name": "Compelling action by assault"
     },
     {
         "section": "368 CC",
-        "serial_no": "233",
         "name": "Concealment of matters affecting liberty"
     },
     {
         "section": "369 CC",
-        "serial_no": "234",
         "name": "Slave dealing"
     },
     {
         "section": "370 CC",
-        "serial_no": "235",
         "name": "Bigamy"
     },
     {
         "section": "371 CC",
-        "serial_no": "236",
         "name": "Child-stealing"
     },
     {
         "section": "372 CC",
-        "serial_no": "237",
         "name": "Desertion of children"
     },
     {
         "section": "373 CC",
-        "serial_no": "238",
         "name": "Definition of defamatory matter"
     },
     {
         "section": "374 CC",
-        "serial_no": "239",
         "name": "Definition of publication"
     },
     {
         "section": "375 CC",
-        "serial_no": "240",
         "name": "Publication of defamatory matter"
     },
     {
         "section": "376 CC",
-        "serial_no": "241",
         "name": "Publishing defamatory matter within tent to extort"
     },
     {
         "section": "377 CC",
-        "serial_no": "242",
         "name": "Publication of truth for public benefit"
     },
     {
         "section": "378 CC",
-        "serial_no": "243",
         "name": "Cases in which publication is absolutely privileged"
     },
     {
         "section": "379 CC",
-        "serial_no": "244",
         "name": "Cases in which publication is conditionally privileged"
     },
     {
         "section": "380 CC",
-        "serial_no": "245",
         "name": "Publication in a periodical"
     },
     {
         "section": "381 CC",
-        "serial_no": "246",
         "name": "Protection of innocent sellers of books and newspapers"
     },
     {
         "section": "382 CC",
-        "serial_no": "247",
         "name": "Things capable of being stolen"
     },
     {
         "section": "383 CC",
-        "serial_no": "248",
         "name": "Definition of stealing"
     },
     {
         "section": "384 CC",
-        "serial_no": "249",
         "name": "Special cases"
     },
     {
         "section": "385 CC",
-        "serial_no": "250",
         "name": "Funds, etc, held under direction"
     },
     {
         "section": "386 CC",
-        "serial_no": "251",
         "name": "Funds, etc, received by agents for sale"
     },
     {
         "section": "387 CC",
-        "serial_no": "252",
         "name": "Money received for another"
     },
     {
         "section": "388 CC",
-        "serial_no": "253",
         "name": "Stealing by persons having an interest in thing stolen"
     },
     {
         "section": "389 CC",
-        "serial_no": "254",
         "name": "Husband and wife"
     },
     {
         "section": "390 CC",
-        "serial_no": "255",
         "name": "Punishment of stealing"
     },
     {
         "section": "391 CC",
-        "serial_no": "256",
         "name": "Concealing registers"
     },
     {
         "section": "392 CC",
-        "serial_no": "257",
         "name": "Concealing wills"
     },
     {
         "section": "393 CC",
-        "serial_no": "258",
         "name": "Concealing deeds"
     },
     {
         "section": "394 CC",
-        "serial_no": "259",
         "name": "Killing animals with intent to steal"
     },
     {
         "section": "395 CC",
-        "serial_no": "260",
         "name": "Severing with intent to steal"
     },
     {
         "section": "396 CC",
-        "serial_no": "261",
         "name": "Fraudulently dealing with minerals in mines"
     },
     {
         "section": "397 CC",
-        "serial_no": "262",
         "name": "Bringing stolen goods into Nigeria"
     },
     {
         "section": "398 CC",
-        "serial_no": "263",
         "name": "Fraudulent disposition of mortgaged goods"
     },
     {
         "section": "399 CC",
-        "serial_no": "264",
         "name": "Definition of mortgaged goods; consent of mortgagee"
     },
     {
         "section": "400 CC",
-        "serial_no": "265",
         "name": "Fraudulent appropriation of power"
     },
     {
         "section": "401 CC",
-        "serial_no": "266",
         "name": "Definition of robbery"
     },
     {
         "section": "402 CC",
-        "serial_no": "267",
         "name": "Punishment of robbery"
     },
     {
         "section": "403 CC",
-        "serial_no": "268",
         "name": "Punishment for attempted robbery, etc."
     },
     {
         "section": "403A CC",
-        "serial_no": "269",
         "name": "Conspiracy to commit robbery"
     },
     {
         "section": "403B CC",
-        "serial_no": "270",
         "name": "Definition of firearms and offensive weapons"
     },
     {
         "section": "404 CC",
-        "serial_no": "271",
         "name": "Public servants demanding"
     },
     {
         "section": "405 CC",
-        "serial_no": "272",
         "name": "property, etc. Assault with intent to steal"
     },
     {
         "section": "406 CC",
-        "serial_no": "273",
         "name": "Demanding property with menaces with intent to steal"
     },
     {
         "section": "407 CC",
-        "serial_no": "274",
         "name": "Demanding property by written threats"
     },
     {
         "section": "408 CC",
-        "serial_no": "275",
         "name": "Attempts at extortion by threats"
     },
     {
         "section": "409 CC",
-        "serial_no": "276",
         "name": "Procuring execution of deeds, etc., by threats"
     },
     {
         "section": "410 CC",
-        "serial_no": "278",
         "name": "Definitions"
     },
     {
         "section": "411 CC",
-        "serial_no": "279",
         "name": "Housebreaking: burglary"
     },
     {
         "section": "412 CC",
-        "serial_no": "280",
         "name": "Entering dwelling-house with intent to commit felony"
     },
     {
         "section": "413 CC",
-        "serial_no": "281",
         "name": "Breaking into building and committing felony"
     },
     {
         "section": "414 CC",
-        "serial_no": "282",
         "name": "Breaking into building with intent to commit felony"
     },
     {
         "section": "415 CC",
-        "serial_no": "283",
         "name": "Breaking into place of worship and committing felony"
     },
     {
         "section": "416 CC",
-        "serial_no": "284",
         "name": "Breaking into place of worship with intent to commit felony"
     },
     {
         "section": "417 CC",
-        "serial_no": "285",
         "name": "Persons found armed, etc., with intent to commit felony"
     },
     {
         "section": "418 CC",
-        "serial_no": "287",
         "name": "Definition"
     },
     {
         "section": "419 CC",
-        "serial_no": "288",
         "name": "Obtaining goods by false pretences"
     },
     {
         "section": "419A CC",
-        "serial_no": "289",
         "name": "Obtaining credit by false pretenses or other fraud"
     },
     {
         "section": "419B CC",
-        "serial_no": "290",
         "name": "Presumption as to false pretences in certain circumstances"
     },
     {
         "section": "420 CC",
-        "serial_no": "291",
         "name": "Obtaining execution of a security by false pretences"
     },
     {
         "section": "421 CC",
-        "serial_no": "292",
         "name": "Cheating"
     },
     {
         "section": "422 CC",
-        "serial_no": "293",
         "name": "Conspiracy to defraud"
     },
     {
         "section": "423 CC",
-        "serial_no": "294",
         "name": "Frauds on sale or mortgage of property"
     },
     {
         "section": "424 CC",
-        "serial_no": "295",
         "name": "Pretending to exercise witchcraft or tell fortunes"
     },
     {
         "section": "425 CC",
-        "serial_no": "296",
         "name": "Obtaining registration, etc., by false pretences"
     },
     {
         "section": "427 CC",
-        "serial_no": "298",
         "name": "Receiving stolen property, etc."
     },
     {
         "section": "428 CC",
-        "serial_no": "299",
         "name": "Unlawful possession of arms, etc., belonging to Armed or Police Forces"
     },
     {
         "section": "429 CC",
-        "serial_no": "300",
         "name": "Receiving after change of ownership"
     },
     {
         "section": "430 CC",
-        "serial_no": "301",
         "name": "Having possession of thing reasonably suspected of having been stolen"
     },
     {
         "section": "431 CC",
-        "serial_no": "302",
         "name": "Unlawfully using animals or vehicles"
     },
     {
         "section": "432 CC",
-        "serial_no": "303",
         "name": "Suspicion of stealing animals"
     },
     {
         "section": "433 CC",
-        "serial_no": "304",
         "name": "Taking reward for recovery of property obtained by means of felony or misdemeanor"
     },
     {
         "section": "434 CC",
-        "serial_no": "306",
         "name": "Trustees fraudulently disposing of trust property"
     },
     {
         "section": "435 CC",
-        "serial_no": "307",
         "name": "Directors and officers of corporations or companies fraudulently appropriating property or keeping fraudulent accounts, or falsifying books or accounts"
     },
     {
         "section": "436 CC",
-        "serial_no": "308",
         "name": "False statements by officials of Companies"
     },
     {
         "section": "437 CC",
-        "serial_no": "309",
         "name": "Defence"
     },
     {
         "section": "438 CC",
-        "serial_no": "310",
         "name": "Fraudulent false accounting"
     },
     {
         "section": "439 CC",
-        "serial_no": "311",
         "name": "False accounting by public officer"
     },
     {
         "section": "440 CC",
-        "serial_no": "312",
         "name": "Unlawful acts"
     },
     {
         "section": "441 CC",
-        "serial_no": "313",
         "name": "Acts done with intent to defraud"
     },
     {
         "section": "442 CC",
-        "serial_no": "314",
         "name": "Damage"
     },
     {
         "section": "443 CC",
-        "serial_no": "315",
         "name": "Arson"
     },
     {
         "section": "444 CC",
-        "serial_no": "316",
         "name": "Attempts to commit arson"
     },
     {
         "section": "445 CC",
-        "serial_no": "317",
         "name": "Setting fire to crops and growing plants"
     },
     {
         "section": "446 CC",
-        "serial_no": "318",
         "name": "Attempting to set fire to crops, etc."
     },
     {
         "section": "447 CC",
-        "serial_no": "319",
         "name": "Casting away ships"
     },
     {
         "section": "448 CC",
-        "serial_no": "320",
         "name": "Attempts to cast away ships"
     },
     {
         "section": "449 CC",
-        "serial_no": "321",
         "name": "Obstructing and injuring railways"
     },
     {
         "section": "450 CC",
-        "serial_no": "322",
         "name": "Injuring animals"
     },
     {
         "section": "451 CC",
-        "serial_no": "323",
         "name": "Malicious injuries in general. Punishment in special cases"
     },
     {
         "section": "452 CC",
-        "serial_no": "324",
         "name": "Attempts to destroy property by explosive"
     },
     {
         "section": "453 CC",
-        "serial_no": "325",
         "name": "Attempts to injure mines"
     },
     {
         "section": "454 CC",
-        "serial_no": "326",
         "name": "Interfering with signals used for purposes of navigation"
     },
     {
         "section": "455 CC",
-        "serial_no": "327",
         "name": "Interfering with navigation works"
     },
     {
         "section": "456 CC",
-        "serial_no": "328",
         "name": "Communicating infectious diseases to animals"
     },
     {
         "section": "457 CC",
-        "serial_no": "329",
         "name": "Removing boundary marks with intent to defraud"
     },
     {
         "section": "458 CC",
-        "serial_no": "330",
         "name": "Wilful damage, etc., to survey and boundary marks"
     },
     {
         "section": "459 CC",
-        "serial_no": "331",
         "name": "Obstructing railways"
     },
     {
         "section": "459A CC",
-        "serial_no": "332",
         "name": "Obstructing aircraft"
     },
     {
         "section": "459B CC",
-        "serial_no": "333",
         "name": "Trespass on aerodrome"
     },
     {
         "section": "460 CC",
-        "serial_no": "334",
         "name": "Penalties for damage, etc., to railway works"
     },
     {
         "section": "461 CC",
-        "serial_no": "335",
         "name": "Sending letters threatening to burn or destroy"
     },
     {
         "section": "462 CC",
-        "serial_no": "336",
         "name": "Arrest without warrant"
     },
     {
         "section": "465 CC",
-        "serial_no": "340",
         "name": "Definition of forgery"
     },
     {
         "section": "466 CC",
-        "serial_no": "341",
         "name": "Certain matters immaterial"
     },
     {
         "section": "467 CC",
-        "serial_no": "342",
         "name": "Punishment of forgery in general. Punishment in special cases"
     },
     {
         "section": "468 CC",
-        "serial_no": "343",
         "name": "Uttering false documents and counterfeit seals"
     },
     {
         "section": "469 CC",
-        "serial_no": "344",
         "name": "Uttering cancelled or exhausted documents"
     },
     {
         "section": "470 CC",
-        "serial_no": "345",
         "name": "Uttering cancelled stamps"
     },
     {
         "section": "471 CC",
-        "serial_no": "346",
         "name": "Procuring execution of documents by false pretences"
     },
     {
         "section": "472 CC",
-        "serial_no": "347",
         "name": "Obliterating crossings on cheques"
     },
     {
         "section": "473 CC",
-        "serial_no": "348",
         "name": "Making documents without authority"
     },
     {
         "section": "474 CC",
-        "serial_no": "349",
         "name": "Demanding property upon forged testamentary instruments"
     },
     {
         "section": "475 CC",
-        "serial_no": "350",
         "name": "Purchasing forged bank notes"
     },
     {
         "section": "476 CC",
-        "serial_no": "351",
         "name": "Falsifying warrants for money payable under public authority"
     },
     {
         "section": "477 CC",
-        "serial_no": "352",
         "name": "Falsification of register"
     },
     {
         "section": "478 CC",
-        "serial_no": "353",
         "name": "Sending false certificate of marriage to registrar"
     },
     {
         "section": "479 CC",
-        "serial_no": "354",
         "name": "False statements for the purpose of registers of births, deaths and marriages"
     },
     {
         "section": "480 CC",
-        "serial_no": "356",
         "name": "Instruments and materials for forgery"
     },
     {
         "section": "480A CC",
-        "serial_no": "357",
         "name": "Unlawful inquiries relating to the possibility of forgery"
     },
     {
         "section": "481 CC",
-        "serial_no": "358",
         "name": "Counterfeit stamps"
     },
     {
         "section": "482 CC",
-        "serial_no": "359",
         "name": "Paper for postal purposes"
     },
     {
         "section": "483 CC",
-        "serial_no": "360",
         "name": "Paper and dies for postage stamps"
     },
     {
         "section": "484 CC",
-        "serial_no": "362",
         "name": "Personation in general"
     },
     {
         "section": "485 CC",
-        "serial_no": "363",
         "name": "Falsely acknowledging deeds, recognizances, etc."
     },
     {
         "section": "486 CC",
-        "serial_no": "364",
         "name": "Personation of a person named in a certificate"
     },
     {
         "section": "487 CC",
-        "serial_no": "365",
         "name": "Lending, etc, certificate for personation"
     },
     {
         "section": "488 CC",
-        "serial_no": "366",
         "name": "Personation of person name dina testimonial or character"
     },
     {
         "section": "489 CC",
-        "serial_no": "367",
         "name": "Lending, etc., testimonial for personation"
     },
     {
         "section": "490 CC",
-        "serial_no": "370",
         "name": "Fraudulent dealing with property by debtors"
     },
     {
         "section": "491 CC",
-        "serial_no": "372",
         "name": "Making or dealing in infringing copies of copyright work"
     },
     {
         "section": "492 CC",
-        "serial_no": "373",
         "name": "Being in possession of plate for making infringing copies: giving unauthorized performances of copyright work"
     },
     {
         "section": "493 CC",
-        "serial_no": "374",
         "name": "Forfeiture of copies or plates"
     },
     {
         "section": "494.(1)(a) CC",
-        "serial_no": "376",
         "name": "Corrupt acceptance of gift"
     },
     {
         "section": "494.(.(b) CC",
-        "serial_no": "377",
         "name": "Corrupt gift to agent"
     },
     {
         "section": "494.( (c) CC",
-        "serial_no": "378",
         "name": "Gift to agent of receipt, etc, with intent to mislead principal"
     },
     {
         "section": "495 CC",
-        "serial_no": "381",
         "name": "Offences of cruelty"
     },
     {
         "section": "496 CC",
-        "serial_no": "382",
         "name": "Court may order destruction of animal"
     },
     {
         "section": "497 CC",
-        "serial_no": "383",
         "name": "Court may deprive person of ownership"
     },
     {
         "section": "498 CC",
-        "serial_no": "384",
         "name": "Power of police to take charge of animal or vehicle"
     },
     {
         "section": "499 CC",
-        "serial_no": "385",
         "name": "Definitions"
     },
     {
         "section": "500 CC",
-        "serial_no": "387",
         "name": "Interpretation"
     },
     {
         "section": "501 CC",
-        "serial_no": "388",
         "name": "Offences in relationships"
     },
     {
         "section": "502 CC",
-        "serial_no": "389",
         "name": "Entering ship or wharf without ticket"
     },
     {
         "section": "503 CC",
-        "serial_no": "390",
         "name": "Power to exclude drunken person from ship"
     },
     {
         "section": "504 CC",
-        "serial_no": "391",
         "name": "Jurisdiction"
     },
     {
         "section": "505 CC",
-        "serial_no": "393",
         "name": "Interpretation"
     },
     {
         "section": "506 CC",
-        "serial_no": "394",
         "name": "Obligation to complete voyage"
     },
     {
         "section": "507 CC",
-        "serial_no": "395",
         "name": "Offences by members of a crew"
     },
     {
         "section": "508 CC",
-        "serial_no": "398",
         "name": "Attempts to commit offences"
     },
     {
         "section": "509 CC",
-        "serial_no": "399",
         "name": "Punishment of attempts to commit felonies"
     },
     {
         "section": "510 CC",
-        "serial_no": "400",
         "name": "Punishment of attempts to commit misdemeanors"
     },
     {
         "section": "511 CC",
-        "serial_no": "401",
         "name": "Punishment of attempts to commits impel offences"
     },
     {
         "section": "512 CC",
-        "serial_no": "402",
         "name": "Reduction of punishment"
     },
     {
         "section": "513 CC",
-        "serial_no": "403",
         "name": "Attempts to procure commission of criminal acts"
     },
     {
         "section": "514 CC",
-        "serial_no": "404",
         "name": "Preparation to commit crimes with explosives, etc."
     },
     {
         "section": "515 CC",
-        "serial_no": "405",
         "name": "Neglect to prevent felony"
     },
     {
         "section": "516 CC",
-        "serial_no": "407",
         "name": "Conspiracy to commit felony"
     },
     {
         "section": "516A CC",
-        "serial_no": "408",
         "name": "Conspiracy to commit felony against law of a State"
     },
     {
         "section": "517 CC",
-        "serial_no": "409",
         "name": "Conspiracy to commit offence"
     },
     {
         "section": "517A CC",
-        "serial_no": "410",
         "name": "Conspiracy to commit offence against law of a State"
     },
     {
         "section": "518 CC",
-        "serial_no": "411",
         "name": "Other conspiracies"
     },
     {
         "section": "518A CC",
-        "serial_no": "412",
         "name": "Conspiracy in trade dispute"
     },
     {
         "section": "519 CC",
-        "serial_no": "413",
         "name": "Accessories after the fact to felonies"
     },
     {
         "section": "520 CC",
-        "serial_no": "414",
         "name": "Accessories after the fact to misdemeanors"
     },
     {
         "section": "521 CC",
-        "serial_no": "415",
         "name": "Accessories after the fact to simple offences"
     }
 ]

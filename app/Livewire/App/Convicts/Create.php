@@ -2,13 +2,14 @@
 
 namespace App\Livewire\App\Convicts;
 
-use App\Concerns\WithTempUploadedFiles;
-use App\Models\ConvictCategory;
-use App\Models\ConvictStatus;
-use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\Attributes\On;
+use App\Models\ConvictStatus;
 use Livewire\WithFileUploads;
+use App\Models\ConvictCategory;
+use Livewire\Attributes\Computed;
+use Illuminate\Support\Facades\Auth;
+use App\Concerns\WithTempUploadedFiles;
 
 class Create extends Component
 {
@@ -83,6 +84,12 @@ class Create extends Component
         $this->dispatch('new_convict_added', $convict->toArray());
         $this->redirect(route('convicts.detail', ['id' => $convict->id]), navigate: true);
         sweetalert()->success('Convict added successfully');
+    }
+
+    #[On('offence_created')]
+    public function addOffence($offence)
+    {
+        $this->offences[] = $offence['id'];
     }
 
     #[Computed()]

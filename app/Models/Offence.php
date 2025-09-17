@@ -8,7 +8,6 @@ class Offence extends Model
 {
     protected $fillable = [
         'name',
-        'serial_no',
         'section',
     ];
 

@@ -58,6 +58,12 @@ class Create extends Component
         $this->authorize('file complaints');
     }
 
+    #[On('offence_created')]
+    public function addOffence($offence)
+    {
+        $this->offences[] = $offence['id'];
+    }
+
     #[On('suspects-updated')]
     public function handleSuspectsUpdated($suspects)
     {

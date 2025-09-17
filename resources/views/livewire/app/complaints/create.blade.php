@@ -48,7 +48,15 @@
                                       option-label="name"
                                       option-value="id"
                                       option-description="section"
-                                      multiselect />
+                                      multiselect>
+                                <x-slot name="afterOptions"
+                                        class="flex flex-col justify-center p-2"
+                                        x-show="displayOptions.length === 0">
+                                    <span class="mb-1 text-sm"
+                                          x-html="`Create Offence <b>${search}</b>?`"></span>
+                                    <livewire:app.offences.create x-bind:name="search" />
+                                </x-slot>
+                            </x-select>
                         </div>
                     </div>
                     <div class="mt-2 flex flex-wrap gap-2"></div>

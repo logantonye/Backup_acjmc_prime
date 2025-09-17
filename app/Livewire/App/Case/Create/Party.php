@@ -2,11 +2,12 @@
 
 namespace App\Livewire\App\Case\Create;
 
-use App\Concerns\WithTempUploadedFiles;
-use App\Models\PartyStatus;
-use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Computed;
 use Livewire\Component;
+use App\Models\PartyStatus;
+use Livewire\Attributes\On;
+use Livewire\Attributes\Computed;
+use Illuminate\Support\Facades\Auth;
+use App\Concerns\WithTempUploadedFiles;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Party extends Component
@@ -81,6 +82,12 @@ class Party extends Component
         $this->dispatch('party-created-broadcast', $party->toArray());
 
         flash()->success('Party added successfully');
+    }
+
+    #[On('offence_created')]
+    public function addOffence($offence)
+    {
+        $this->offences[] = $offence['id'];
     }
 
     #[Computed()]

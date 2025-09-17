@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('offences', function (Blueprint $table) {
             $table->id();
-            $table->integer('serial_no');
             $table->string('name');
             $table->string('section');
             $table->timestamps();
