@@ -2,9 +2,10 @@
 
 namespace App\Models\Profiles;
 
-use App\Concerns\Models\SharedRelations;
+use App\Models\Report;
 use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
+use App\Concerns\Models\SharedRelations;
 
 class CentralCriminalRecordRegistry extends Model
 {
@@ -16,6 +17,11 @@ class CentralCriminalRecordRegistry extends Model
         'id_number',
         'location',
     ];
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
 
     public function user()
     {
