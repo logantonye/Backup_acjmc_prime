@@ -139,24 +139,8 @@
                                         </x-dropdown.item>
 
                                         @if ($user->id !== auth()->id())
-                                            <x-dropdown.item @click="deleteUser{{ $user->id }}"
-                                                             x-data="{
-                                                                 deleteUser{{ $user->id }}() {
-                                                                     $wireui.confirmDialog({
-                                                                         title: 'Delete User Account',
-                                                                         description: 'WARNING: This action is IRREVERSIBLE and EXTREMELY DANGEROUS!\n\nIf the selected user has ANY records related to them on this platform (cases, reports, histories, files, etc.), deleting this account will cause IRREVERSIBLE DAMAGE that will BREAK THE ENTIRE APPLICATION.\n\nOnly proceed if you are absolutely certain this user has NO associated records whatsoever.\n\nAre you sure you want to permanently delete this user account?',
-                                                                         icon: 'exclamation',
-                                                                         iconColor: 'text-red-500',
-                                                                         accept: {
-                                                                             label: 'Yes, Delete Forever',
-                                                                             execute: () => $wire.deleteUser({{ $user->id }})
-                                                                         },
-                                                                         reject: {
-                                                                             label: 'Cancel'
-                                                                         }
-                                                                     });
-                                                                 }
-                                                             }"
+                                            <x-dropdown.item wire:click="deleteUser{{ $user->id }}"
+                                                             wire:confirm="WARNING: This action is IRREVERSIBLE and EXTREMELY DANGEROUS!\n\nIf the selected user has ANY records related to them on this platform (cases, reports, histories, files, etc.), deleting this account will cause IRREVERSIBLE DAMAGE that will BREAK THE ENTIRE APPLICATION.\n\nOnly proceed if you are absolutely certain this user has NO associated records whatsoever.\n\nAre you sure you want to permanently delete this user account?"
                                                              class="text-red-600 hover:text-red-900">
                                                 <div class="flex items-center">
                                                     <svg class="mr-2 h-4 w-4"
