@@ -22,6 +22,7 @@
 
     <body>
         <x-dialog />
+        <x-notifications />
         <div x-data="{
             mobileNav: window.innerWidth < 1024 ? false : true,
             updateMobileNav() {

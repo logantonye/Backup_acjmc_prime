@@ -121,21 +121,59 @@
                                     </span>
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-sm font-medium">
-                                    <div class="flex space-x-2">
-                                        <button type="button"
-                                                @click="$wire.editUser({{ $user->id }})"
-                                                class="text-blue-600 hover:text-blue-900">
-                                            Edit
-                                        </button>
+                                    <x-dropdown>
+                                        <x-dropdown.item @click="$wire.editUser({{ $user->id }})">
+                                            <div class="flex items-center">
+                                                <svg class="mr-2 h-4 w-4"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                                                    </path>
+                                                </svg>
+                                                Edit User
+                                            </div>
+                                        </x-dropdown.item>
+
                                         @if ($user->id !== auth()->id())
-                                            <button type="button"
-                                                    wire:click="deleteUser({{ $user->id }})"
-                                                    wire:confirm="Are you sure you want to delete this user?"
-                                                    class="text-red-600 hover:text-red-900">
-                                                Delete
-                                            </button>
+                                            <x-dropdown.item @click="deleteUser{{ $user->id }}"
+                                                             x-data="{
+                                                                 deleteUser{{ $user->id }}() {
+                                                                     $wireui.confirmDialog({
+                                                                         title: 'Delete User Account',
+                                                                         description: 'WARNING: This action is IRREVERSIBLE and EXTREMELY DANGEROUS!\n\nIf the selected user has ANY records related to them on this platform (cases, reports, histories, files, etc.), deleting this account will cause IRREVERSIBLE DAMAGE that will BREAK THE ENTIRE APPLICATION.\n\nOnly proceed if you are absolutely certain this user has NO associated records whatsoever.\n\nAre you sure you want to permanently delete this user account?',
+                                                                         icon: 'exclamation',
+                                                                         iconColor: 'text-red-500',
+                                                                         accept: {
+                                                                             label: 'Yes, Delete Forever',
+                                                                             execute: () => $wire.deleteUser({{ $user->id }})
+                                                                         },
+                                                                         reject: {
+                                                                             label: 'Cancel'
+                                                                         }
+                                                                     });
+                                                                 }
+                                                             }"
+                                                             class="text-red-600 hover:text-red-900">
+                                                <div class="flex items-center">
+                                                    <svg class="mr-2 h-4 w-4"
+                                                         fill="none"
+                                                         stroke="currentColor"
+                                                         viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round"
+                                                              stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                                        </path>
+                                                    </svg>
+                                                    Delete User
+                                                </div>
+                                            </x-dropdown.item>
                                         @endif
-                                    </div>
+                                    </x-dropdown>
                                 </td>
                             </tr>
                         @empty
@@ -179,7 +217,7 @@
          @keydown.esc.window="showCreateModal = false"
          @click.self="showCreateModal = false"
          @user-created.window="showCreateModal = false"
-         class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+         class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
          role="dialog"
          aria-modal="true">
         <livewire:app.users.create />
@@ -194,7 +232,7 @@
              @keydown.esc.window="$wire.set('showEditModal', false)"
              @click.self="$wire.set('showEditModal', false)"
              @user-updated.window="$wire.set('showEditModal', false)"
-             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true">
             <livewire:app.users.edit :user-id="$editingUserId"

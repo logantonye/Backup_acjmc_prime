@@ -22,9 +22,7 @@ class Edit extends Component
 
     public string $password_confirmation = '';
 
-    public string $fname = '';
-
-    public string $lname = '';
+    public string $name = '';
 
     public string $phone = '';
 
@@ -32,7 +30,7 @@ class Edit extends Component
 
     public string $location = '';
 
-    public array $selectedRoles = [];
+    public string $selectedRole = '';
 
     public string $profileType = '';
 
@@ -79,11 +77,10 @@ class Edit extends Component
         $this->email = $this->user->email;
         $this->status = $this->user->status ?? 'active';
         $this->profileType = $this->user->profileable_type ?? '';
-        $this->selectedRoles = $this->user->roles->pluck('name')->toArray();
+        $this->selectedRole = $this->user->roles->first()?->name ?? '';
 
         if ($this->user->profile) {
-            $this->fname = $this->user->profile->fname ?? '';
-            $this->lname = $this->user->profile->lname ?? '';
+            $this->name = $this->user->profile->name ?? '';
             $this->phone = $this->user->profile->phone ?? '';
             $this->id_number = $this->user->profile->id_number ?? '';
             $this->location = $this->user->profile->location ?? '';
@@ -94,13 +91,12 @@ class Edit extends Component
     {
         $rules = [
             'email' => 'required|email|unique:users,email,'.$this->userId,
-            'fname' => 'required|string|max:255',
-            'lname' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            // 'lname' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'id_number' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
-            'selectedRoles' => 'required|array|min:1',
-            'selectedRoles.*' => 'exists:roles,name',
+            'selectedRole' => 'required|exists:roles,name',
             'profileType' => 'required|in:'.implode(',', array_keys($this->profileTypes)),
             'status' => 'required|in:active,inactive',
         ];
@@ -139,8 +135,7 @@ class Edit extends Component
         // Update profile if profile type changed or profile data changed
         if ($this->user->profile) {
             $this->user->profile->update([
-                'fname' => $this->fname,
-                'lname' => $this->lname,
+                'name' => $this->name,
                 'phone' => $this->phone,
                 'id_number' => $this->id_number,
                 'location' => $this->location,
@@ -148,7 +143,7 @@ class Edit extends Component
         }
 
         // Update roles
-        $this->user->syncRoles($this->selectedRoles);
+        $this->user->syncRoles([$this->selectedRole]);
 
         flash()->success('User updated successfully.');
         $this->dispatch('user-updated');

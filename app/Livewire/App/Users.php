@@ -5,12 +5,14 @@ namespace App\Livewire\App;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
+use WireUi\Traits\WireUiActions;
 
 class Users extends Component
 {
-    use AuthorizesRequests, WithPagination;
+    use AuthorizesRequests, WireUiActions, WithPagination;
 
     public string $search = '';
 
@@ -65,23 +67,30 @@ class Users extends Component
         $user = User::findOrFail($userId);
 
         // Prevent deleting yourself
-        if ($user->id === auth()->id()) {
-            flash()->error('You cannot delete your own account.');
+        if ($user->id === Auth::id()) {
+            $this->notification()->error(
+                'Access Denied',
+                'You cannot delete your own account.'
+            );
 
             return;
         }
 
         $user->delete();
-        flash()->success('User deleted successfully.');
+
+        $this->notification()->success(
+            'User Deleted',
+            'User account has been permanently deleted.'
+        );
     }
 
     public function render()
     {
         $query = User::with(['profile', 'roles'])
             ->when($this->search, function ($query) {
-                $query->where('email', 'like', '%'.$this->search.'%')
+                $query->where('email', 'like', '%' . $this->search . '%')
                     ->orWhereHasMorph('profile', '*', function ($query) {
-                        $query->where('name', 'like', '%'.$this->search.'%');
+                        $query->where('name', 'like', '%' . $this->search . '%');
                     });
             })
             ->when($this->roleFilter, function ($query) {
