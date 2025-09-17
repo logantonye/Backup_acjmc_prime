@@ -1,28 +1,32 @@
 <div>
     <div class="flex items-center justify-center md:pb-20 md:pt-44">
         <div class="relative w-full max-w-md">
-            <form class="z-4 relative flex w-full flex-col gap-6 bg-white p-4 pt-20 md:p-10 md:pt-10">
+            <form wire:submit.prevent='submit'
+                  class="z-4 relative flex w-full flex-col gap-6 bg-white p-4 pt-20 md:p-10 md:pt-10">
                 <h2 class="relative col-span-2 mb-4">Contact Us<div
                          class="absolute -bottom-2 left-0 h-1 w-40 bg-blue-950">
                     </div>
-                </h2><input placeholder="Full Name"
+                    <x-layouts.errors />
+                </h2>
+                <input placeholder="Full Name"
                        type="text"
+                       wire:model='name'
                        name="fullName"
                        required=""
                        value="">
                 <div class="flex flex-col gap-4 md:flex-row"><input placeholder="Email"
                            type="email"
-                           name="email"
+                           wire:model="email"
                            required=""
                            value=""><input placeholder="Phone"
                            type="text"
-                           name="phone"
+                           wire:model="phone"
                            value=""></div>
                 <textarea placeholder="Write message..."
-                          name="message"
+                          wire:model="message"
                           required=""></textarea>
                 <div class="w-full">
-                    <div>
+                    {{-- <div>
                         <div style="width: 304px; height: 78px;">
                             <div><iframe title="reCAPTCHA"
                                         width="304"
@@ -39,9 +43,17 @@
                                       class="g-recaptcha-response"
                                       style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
                         </div><iframe style="display: none;"></iframe>
-                    </div>
-                </div><button type="submit"
-                        class="btn2 md:w-full">Submit<svg xmlns="http://www.w3.org/2000/svg"
+                    </div> --}}
+                </div>
+                <button wire:loading.class='animate-pulse'
+                        wire:target='submit'
+                        type="submit"
+                        class="btn2 md:w-full">
+                    <span wire:loading.remove
+                          wire:target='submit'>Submit</span>
+                    <span wire:loading
+                          wire:target='submit'>Submitting...</span>
+                    <svg xmlns="http://www.w3.org/2000/svg"
                          viewBox="0 0 24 24"
                          fill="currentColor"
                          aria-hidden="true"
@@ -50,7 +62,8 @@
                         <path fill-rule="evenodd"
                               d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
                               clip-rule="evenodd"></path>
-                    </svg></button>
+                    </svg>
+                </button>
             </form>
         </div>
     </div>
