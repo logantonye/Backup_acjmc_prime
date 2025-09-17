@@ -17,10 +17,21 @@
 
                 @if (auth()->user()->can('view convicts'))
                     <x-dashboard.stat-card title="Convict(s)"
-                                           :value="$statsData['total_convicts']"
+                                           :value="$statsData['convicts']"
                                            icon="users"
                                            color="red"
-                                           :route="route('convicts')" />
+                                           :route="route('convicts', ['selectedCategory' => 'Convict'])" />
+
+                    <x-dashboard.stat-card title="Sex Offender(s)"
+                                           :value="$statsData['sex_offenders']"
+                                           icon="users"
+                                           color="green"
+                                           :route="route('convicts', ['selectedCategory' => 'Sex Offender'])" />
+                    <x-dashboard.stat-card title="Juvenile(s)"
+                                           :value="$statsData['juveniles']"
+                                           icon="users"
+                                           color="blue"
+                                           :route="route('convicts', ['selectedCategory' => 'Juvenile'])" />
                 @endif
 
                 @if (auth()->user()->can('view suspects'))
@@ -284,7 +295,7 @@
                                          route="{{ route('non-custodial-convicts') }}" />
             @endif
 
-            @if (auth()->user()->can('create convict'))
+            @if (auth()->user()->can('create convict') || auth()->user()->can('view convicts'))
                 <x-dashboard.recent-list title="Recent Convicts"
                                          :items="$this->convicts"
                                          type="convicts"

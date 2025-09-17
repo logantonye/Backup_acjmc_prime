@@ -1126,6 +1126,25 @@
         "permissions": [
             {
                 "name": "view stats"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "message",
+                "models": [
+                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry",
+                    "App\\Models\\Profiles\\Acjmc"
+                ]
+            },
+            {
+                "name": "view convicts",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
             }
         ]
     }

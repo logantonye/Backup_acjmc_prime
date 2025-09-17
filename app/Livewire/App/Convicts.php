@@ -5,6 +5,7 @@ namespace App\Livewire\App;
 use App\Concerns\AccessControl;
 use App\Models\ConvictCategory;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,6 +15,7 @@ class Convicts extends Component
 
     public string $search = '';
 
+    #[Url]
     public string $selectedCategory = 'all';
 
     public string $selectedGender = 'all';
@@ -98,12 +100,12 @@ class Convicts extends Component
             ->with(['offences', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('fname', 'like', '%'.$this->search.'%')
-                        ->orWhere('lname', 'like', '%'.$this->search.'%')
-                        ->orWhere('mname', 'like', '%'.$this->search.'%')
-                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%'.$this->search.'%'])
+                    $q->where('fname', 'like', '%' . $this->search . '%')
+                        ->orWhere('lname', 'like', '%' . $this->search . '%')
+                        ->orWhere('mname', 'like', '%' . $this->search . '%')
+                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%' . $this->search . '%'])
                         ->orWhereHas('offences', function ($offenceQuery) {
-                            $offenceQuery->where('name', 'like', '%'.$this->search.'%');
+                            $offenceQuery->where('name', 'like', '%' . $this->search . '%');
                         });
                 });
             })

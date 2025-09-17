@@ -5,6 +5,7 @@ namespace App\Livewire\App;
 use App\CaseCategory;
 use App\ComplaintStatus;
 use App\Concerns\AccessControl;
+use App\ConvictCategory;
 use App\CourtCaseCategory;
 use App\InmateCategory;
 use Illuminate\Support\Facades\Auth;
@@ -79,7 +80,9 @@ class Dashboard extends Component
         }
 
         if (Auth::user()->can('view convicts')) {
-            $this->statsData['total_convicts'] = $this->getConvictsQuery()->count();
+            $this->statsData['convicts'] = $this->getConvictsQuery()->where('category_id', ConvictCategory::CONVICT->value)->count();
+            $this->statsData['sex_offenders'] = $this->getConvictsQuery()->where('category_id', ConvictCategory::SEX_OFFENDER->value)->count();
+            $this->statsData['juveniles'] = $this->getConvictsQuery()->where('category_id', ConvictCategory::JUVENILE->value)->count();
         }
 
         if (Auth::user()->can('view non custodial convicts')) {

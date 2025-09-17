@@ -21,6 +21,7 @@ use App\Models\PartyStatus;
 use App\Models\Permission;
 use App\Models\Profiles\Acjmc;
 use App\Models\Profiles\AttorneyGeneral;
+use App\Models\Profiles\CentralCriminalRecordRegistry;
 use App\Models\Profiles\ChiefJudge;
 use App\Models\Profiles\ChiefRegistrar;
 use App\Models\Profiles\CivilDefence;
@@ -390,7 +391,7 @@ class DatabaseSeeder extends Seeder
             $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
             $this->command->info('🌱 Seeding police divisions...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'police')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] === 'police')->toArray(),
                 callback: function (array $user) {
                     $profile = new Police([
                         'name' => $user['name'],
@@ -414,7 +415,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding tactical divisions...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'tactical-division')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] === 'tactical-division')->toArray(),
                 callback: function (array $user) {
                     $profile = new TacticalDivision([
                         'name' => $user['name'],
@@ -438,7 +439,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding commissioner ...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'commissioner')->toArray(),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'commissioner')->toArray(),
                 callback: function (array $user) {
                     $profile = new Commissioner([
                         'name' => $user['name'],
@@ -463,7 +464,7 @@ class DatabaseSeeder extends Seeder
             $magistrates = collect(json_decode(file_get_contents(database_path('seeders/json/magisterial_districts.json')), associative: true));
             $this->command->info('🌱 Seeding magisterial districts....');
             $this->command->withProgressBar(
-                totalSteps: $magistrates->filter(fn ($district) => $district['role'] == 'magistrate-court'),
+                totalSteps: $magistrates->filter(fn($district) => $district['role'] == 'magistrate-court'),
                 callback: function (array $district) {
                     $profile = new MagistrateCourt([
                         'name' => $district['name'],
@@ -484,7 +485,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding magisterial family districts....');
             $this->command->withProgressBar(
-                totalSteps: $magistrates->filter(fn ($district) => $district['role'] == 'magistrate-court-division'),
+                totalSteps: $magistrates->filter(fn($district) => $district['role'] == 'magistrate-court-division'),
                 callback: function (array $district) {
                     $profile = new MagistrateCourtDivision([
                         'name' => $district['name'],
@@ -506,7 +507,7 @@ class DatabaseSeeder extends Seeder
             $courts = collect(json_decode(file_get_contents(database_path('seeders/json/high_courts.json')), associative: true));
             $this->command->info('🌱 Seeding high courts....');
             $this->command->withProgressBar(
-                totalSteps: $courts->filter(fn ($court) => $court['role'] == 'high-court'),
+                totalSteps: $courts->filter(fn($court) => $court['role'] == 'high-court'),
                 callback: function (array $court) {
                     $profile = new HighCourt([
                         'name' => $court['name'],
@@ -527,7 +528,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding high courts divisions....');
             $this->command->withProgressBar(
-                totalSteps: $courts->filter(fn ($court) => $court['role'] == 'high-court-division'),
+                totalSteps: $courts->filter(fn($court) => $court['role'] == 'high-court-division'),
                 callback: function (array $court) {
                     $profile = new HighCourtDivision([
                         'name' => $court['name'],
@@ -548,7 +549,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding custodials....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'custodial'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'custodial'),
                 callback: function ($user) {
                     $profile = new Custodial([
                         'name' => $user['name'],
@@ -572,7 +573,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding non custodials....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'non-custodial'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'non-custodial'),
                 callback: function ($user) {
                     $profile = new NonCustodial([
                         'name' => $user['name'],
@@ -596,7 +597,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding ministry members....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'attorney-general'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'attorney-general'),
                 callback: function ($user) {
                     $profile = new AttorneyGeneral([
                         'name' => $user['name'],
@@ -620,7 +621,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding chief judge....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'chief-judge'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'chief-judge'),
                 callback: function ($user) {
                     $profile = new ChiefJudge([
                         'name' => $user['name'],
@@ -644,7 +645,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding chief registrar....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'chief-registrar'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'chief-registrar'),
                 callback: function ($user) {
                     $profile = new ChiefRegistrar([
                         'name' => $user['name'],
@@ -668,7 +669,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding dpps....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'dpp'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'dpp'),
                 callback: function ($user) {
                     $profile = new Dpp([
                         'name' => $user['name'],
@@ -692,7 +693,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding dss....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'dss'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'dss'),
                 callback: function ($user) {
                     $profile = new Dss([
                         'name' => $user['name'],
@@ -716,7 +717,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding efcc....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'efcc'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'efcc'),
                 callback: function ($user) {
                     $profile = new Efcc([
                         'name' => $user['name'],
@@ -740,7 +741,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding ndlea....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'ndlea'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'ndlea'),
                 callback: function ($user) {
                     $profile = new Ndlea([
                         'name' => $user['name'],
@@ -764,7 +765,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding naptip....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'naptip'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'naptip'),
                 callback: function ($user) {
                     $profile = new Naptip([
                         'name' => $user['name'],
@@ -788,7 +789,7 @@ class DatabaseSeeder extends Seeder
             $this->command->newLine();
             $this->command->info('🌱 Seeding civil defence....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'civil-defence'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'civil-defence'),
                 callback: function ($user) {
                     $profile = new CivilDefence([
                         'name' => $user['name'],
@@ -831,9 +832,33 @@ class DatabaseSeeder extends Seeder
                 }
             );
             $this->command->newLine();
+            $this->command->info('🌱 Seeding central criminal record registry....');
+            $this->command->withProgressBar(
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'ccrr'),
+                callback: function ($user) {
+                    $profile = new CentralCriminalRecordRegistry([
+                        'name' => $user['name'],
+                        'phone' => $user['phone'],
+                        'id_number' => $user['id_number'],
+                        'location' => $user['location'],
+                    ]);
+                    $profile->save();
+                    $model = new User([
+                        'email' => $user['email'],
+                        'profileable_id' => $profile->id,
+                        'profileable_type' => CentralCriminalRecordRegistry::class,
+                        'status' => 'active',
+                    ]);
+                    $model->password = Hash::make('1');
+                    $model->email_verified_at = now();
+                    $model->save();
+                    $model->assignRole($user['role']);
+                }
+            );
+            $this->command->newLine();
             $this->command->info('🌱 Seeding admin....');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'admin'),
+                totalSteps: $collection->filter(fn($user) => $user['role'] == 'admin'),
                 callback: function ($user) {
                     $profile = new Acjmc([
                         'name' => $user['name'],
