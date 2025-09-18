@@ -23,11 +23,11 @@ class Detail extends Component
             && Auth::user()->cannot('view case file'), 403);
         $this->file = (Auth::user()->can('view case file'))
             ? $this->getCaseFilesQuery()
-                ->with(['parties', 'forwardable', 'receivable', 'fileable'])
-                ->findOrFail($id)
+            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
+            ->findOrFail($id)
             : Auth::user()->profile->caseFiles()
-                ->with(['parties', 'forwardable', 'receivable', 'fileable'])
-                ->findOrFail($id);
+            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
+            ->findOrFail($id);
         if (Auth::user()->can('forward case file')) {
             $this->receiver = collect($this->getAccessControlModels('forward case file'))
                 ->map(function ($model) {
@@ -43,7 +43,7 @@ class Detail extends Component
                 'forwardable_acknowledged' => true,
             ]);
             $this->file->fileable->notifications()->create([
-                'message' => "{$this->file->forwardable->fullName()} have acknowledge receiving the case file you sent to them",
+                'message' => "{$this->file->forwardable->fullName()} has acknowledge receiving the case file you sent to them",
                 'title' => 'Case file acknowledged',
                 'link' => route('case-files-detail', ['id' => $this->file->id]),
             ]);
@@ -57,7 +57,7 @@ class Detail extends Component
                 'received_at' => now(),
             ]);
             $this->file->forwardable->notifications()->create([
-                'message' => "{$this->file->receivable->fullName()} have acknowledge receiving the case file you forwarded to them",
+                'message' => "{$this->file->receivable->fullName()} has acknowledge receiving the case file you forwarded to them",
                 'title' => 'Case file acknowledged',
                 'link' => route('case-files-detail', ['id' => $this->file->id]),
             ]);

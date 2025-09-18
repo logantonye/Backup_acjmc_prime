@@ -91,6 +91,12 @@ class History extends Component
     }
 
     #[Computed()]
+    public function canViewOthersHistory(): bool
+    {
+        return !empty($this->getAccessControlModels('view history'));
+    }
+
+    #[Computed()]
     public function categories()
     {
         return HistoryCategory::all();

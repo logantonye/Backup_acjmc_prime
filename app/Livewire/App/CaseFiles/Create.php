@@ -60,8 +60,8 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new case file from ' . Auth::user()->profile->fullName(),
-            'title' => 'Case file received',
+            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
+            'title' => 'Dpp Case file received',
             'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);
         $this->reset();

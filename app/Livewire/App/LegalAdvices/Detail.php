@@ -51,7 +51,7 @@ class Detail extends Component
             'status_id' => $this->status,
         ]);
         $this->advice->forwardable->notifications()->create([
-            'message' => "{$this->advice->sendable->fullName()} have sent legal advice to you",
+            'message' => "{$this->advice->sendable->fullName()} has sent legal advice to you",
             'title' => 'Legal Advice Received',
             'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
@@ -66,12 +66,12 @@ class Detail extends Component
             'forwardable_acknowledged' => true,
         ]);
         $this->advice->receivable->notifications()->create([
-            'message' => "{$this->advice->forwardable->fullName()} have forwarded legal advice to you",
+            'message' => "{$this->advice->forwardable->fullName()} has forwarded legal advice to you",
             'title' => 'Legal Advice Received',
             'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
         $this->advice->sendable->notifications()->create([
-            'message' => "{$this->advice->forwardable->fullName()} have acknowledged legal advice you sent",
+            'message' => "{$this->advice->forwardable->fullName()} has acknowledged legal advice you sent",
             'title' => 'Legal Advice Acknowledged',
             'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);
@@ -86,7 +86,7 @@ class Detail extends Component
             'receivable_acknowledged' => true,
         ]);
         $this->advice->forwardable->notifications()->create([
-            'message' => "{$this->advice->receivable->fullName()} have acknowledged legal advice you sent",
+            'message' => "{$this->advice->receivable->fullName()} has acknowledged legal advice you sent",
             'title' => 'Legal Advice Acknowledged',
             'link' => route('legal-advices.detail', ['id' => $this->advice->id]),
         ]);

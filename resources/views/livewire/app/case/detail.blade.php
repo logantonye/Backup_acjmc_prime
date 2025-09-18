@@ -138,11 +138,19 @@
                     <label class="col-span-5 text-gray-700">Parties</label>
 
                     @forelse ($case->parties as $party)
-                        <div class="flex cursor-pointer flex-col items-center gap-1">
-                            <button type="button"
-                                    class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950"></button><small
-                                   class="text-xs">{{ $party->fullName() }}</small>
-                        </div>
+                        <a wire:navigate
+                           href="{{ route('parties.detail', ['id' => $party->id]) }}"
+                           class="flex cursor-pointer flex-col items-center gap-1">
+                            @if ($party->image)
+                                <img src="{{ $party->image->file() }}"
+                                     class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                            @else
+                                <button type="button"
+                                        class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                </button>
+                            @endif
+                            <small class="text-xs">{{ $party->fullName() }}</small>
+                        </a>
                     @empty
                         <div class="col-span-5 text-center">No parties found.</div>
                     @endforelse

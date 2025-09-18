@@ -136,7 +136,6 @@
             <ul class="flex flex-col gap-3 divide-y-2 p-4">
                 <div class="relative grid grid-cols-5 gap-4 border border-dashed border-gray-300 p-4 text-gray-400">
                     <label class="col-span-5 text-gray-700">Parties</label>
-
                     @forelse ($case->parties as $party)
                         <a wire:navigate
                            href="{{ route('parties.detail', ['id' => $party->id]) }}"
