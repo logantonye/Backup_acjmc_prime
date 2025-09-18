@@ -38,6 +38,7 @@ use App\Livewire\App\LegalAdvices\Detail as LegalAdvicesDetail;
 use App\Livewire\App\Messages;
 use App\Livewire\App\NonCustodialConvicts;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
+use App\Livewire\App\OtherHistory;
 use App\Livewire\App\Parties;
 use App\Livewire\App\Parties\Detail as PartiesDetail;
 use App\Livewire\App\Profile;
@@ -82,6 +83,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('suspects', Suspects::class)->name('suspects');
     Route::get('reports', Reports::class)->name('reports');
     Route::get('history', History::class)->name('history');
+    Route::get('other-history', OtherHistory::class)->name('other-history');
     Route::get('profile', Profile::class)->name('profile');
     Route::get('divisions', Divisions::class)->name('divisions');
     Route::get('cases', Cases::class)->name('cases');
