@@ -33,13 +33,20 @@ class Transfer extends Component
             $new->profile_id = $this->recipient;
             $new->profile_type = $recipient->profileable_type;
             $new->save();
+            if ($suspect->images->isNotEmpty()) {
+                $suspect->images->each(function ($image) use ($new) {
+                    $new->images->create([
+                        'path' => $image->path,
+                    ]);
+                });
+            }
         });
         Auth::user()->profile->notifications()->create([
             'title' => 'Complaint Transferred',
             'message' => 'You have successfully transferred a complaint to ' . $recipient?->profile->fullName() . '.',
             'link' => null,
         ]);
-        $recipient?->notifications()->create([
+        $recipient?->profile->notifications()->create([
             'title' => 'Complaint Transferred to You',
             'message' => 'A new complaint has been transferred to you from ' . Auth::user()->profile->fullName() . '.',
             'link' => route('complaints.detail', ['id' => $complaint->id]),

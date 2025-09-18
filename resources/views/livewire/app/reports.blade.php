@@ -127,7 +127,6 @@
                 <thead class="">
                     <tr>
                         <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Direction</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
                         </th>
@@ -136,6 +135,7 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Contact</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Direction</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>

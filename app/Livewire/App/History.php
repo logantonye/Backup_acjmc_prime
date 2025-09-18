@@ -79,7 +79,7 @@ class History extends Component
                 });
             })
             ->latest()
-            ->paginate(5);
+            ->paginate(10);
     }
 
     #[Computed()]

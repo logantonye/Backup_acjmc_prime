@@ -357,7 +357,7 @@
             <div class="grid">
                 <div class="row">
                     <div class="cell value full-width description-content">
-                        {!! $report->description !!}
+                        {{ $report->description }}
                     </div>
                 </div>
             </div>

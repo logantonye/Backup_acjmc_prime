@@ -86,9 +86,9 @@
          x-show="reportStep === 2"
          class="grid gap-4 p-4 md:grid-cols-2">
         <div class="flex flex-col gap-4 border-r-2 pr-4">
-            <x-forms.image-multi-input name='files'
-                                       label="Images Relating To Report"
-                                       multiple />
+            <x-forms.file-multi-input name='files'
+                                      label="Files Relating To Report"
+                                      multiple />
             <div class="flex flex-col gap-2">
                 <label for="reportStatus">Receiving Agency</label>
                 <x-select wire:model='recipient'

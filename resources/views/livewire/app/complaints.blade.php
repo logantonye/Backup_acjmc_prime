@@ -169,5 +169,7 @@
     </div>
 
     <!-- Edit Component -->
-    <livewire:app.complaints.edit />
+    @if (auth()->user()->can('file complaints'))
+        <livewire:app.complaints.edit />
+    @endif
 </div>

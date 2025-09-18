@@ -278,5 +278,7 @@
     </div>
 
     <!-- Edit Suspect Modal -->
-    <livewire:app.suspects.edit />
+    @if (auth()->user()->can('create suspect'))
+        <livewire:app.suspects.edit />
+    @endif
 </div>
