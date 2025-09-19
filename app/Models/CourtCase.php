@@ -22,7 +22,7 @@ class CourtCase extends Model
         'court_name',
         'court_number',
         'charge_number',
-        'offences',
+        // 'offences',
         'sections_of_law',
         'filled_at',
         'assigned_at',
@@ -80,5 +80,10 @@ class CourtCase extends Model
     public function returns()
     {
         return $this->belongsToMany(Returns::class, 'court_case_returns', 'court_case_id', 'returns_id');
+    }
+
+    public function offences()
+    {
+        return $this->belongsToMany(Offence::class, 'court_case_offence', 'offence_id', 'court_case_id');
     }
 }

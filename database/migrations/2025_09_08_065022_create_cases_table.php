@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('court_name');
             $table->string('court_number');
             $table->string('charge_number');
-            $table->text('offences');
+            // $table->text('offences');
             $table->text('sections_of_law');
             $table->timestamp('filled_at')->nullable();
             $table->timestamp('assigned_at')->nullable();

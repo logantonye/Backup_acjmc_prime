@@ -224,7 +224,7 @@
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-3">{{ $case->judge_name }}</td>
                                     <td class="whitespace-nowrap px-4 py-3">
-                                        {{ implode(' ,', json_decode($case->offences, true)) }}
+                                        {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-3">
                                         {{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}

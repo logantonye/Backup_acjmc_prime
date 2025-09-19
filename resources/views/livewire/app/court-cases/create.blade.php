@@ -65,11 +65,30 @@
                 <livewire:components.party-linker :parties="$parties" />
             </div>
             <div class="flex flex-col gap-4">
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-2"><label for="alleged_offence">Alleged Offence(s)</label>
+                    <div class="z-4 relative">
+                        <x-select wire:model='offences'
+                                  placeholder="Search or Select offence(s)"
+                                  :async-data="route('api.offences')"
+                                  option-label="name"
+                                  option-value="id"
+                                  option-description="section"
+                                  multiselect>
+                            <x-slot name="afterOptions"
+                                    class="flex flex-col justify-center p-2"
+                                    x-show="displayOptions.length === 0">
+                                <span class="mb-1 text-sm"
+                                      x-html="`Create Offence <b>${search}</b>?`"></span>
+                                <livewire:app.offences.create x-bind:name="search" />
+                            </x-slot>
+                        </x-select>
+                    </div>
+                </div>
+                {{-- <div class="flex flex-col gap-2">
                     <x-forms.multi-input name="alleged_offence"
                                          placeholder="Alleged Offence(s)"
                                          label="Alleged Offence(s)" />
-                </div>
+                </div> --}}
                 <x-forms.multi-input name="section_of_law"
                                      placeholder="Full Name of Sections"
                                      label="Section(s) of The Law" />
@@ -94,7 +113,7 @@
                 <div class="flex flex-col gap-2">
                     <label for="date_of_arraignment"
                            class="font-medium">Date of Arraignment</label><input type="date"
-                           max="{{ date('Y-m-d') }}"
+                           {{-- max="{{ date('Y-m-d') }}" --}}
                            wire:model="date_of_arraignment"
                            class="rounded border border-gray-300 p-2"
                            required=""
@@ -131,7 +150,7 @@
                     <label for="place_of_detention"
                            class="font-medium">Next Adjourn Date</label><input type="date"
                            max="{{ date('Y-m-d') }}"
-                           wire:model="next_adjourn_date"
+                           {{-- wire:model="next_adjourn_date" --}}
                            class="rounded border border-gray-300 p-2"
                            required=""
                            value="" />

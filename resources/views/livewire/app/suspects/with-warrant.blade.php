@@ -1,6 +1,6 @@
 <div>
-    <div class="md:p-6 p-4 flex flex-col gap-4 md:gap-6 h-full">
-        <div class="flex flex-col md:flex-row justify-between md:items-center gap-2">
+    <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+        {{-- <div class="flex flex-col md:flex-row justify-between md:items-center gap-2">
             <div>
                 <h3 class="text-nowrap">Welcome {{ auth()->user()->profile->fullName() }}</h3>
             </div>
@@ -22,10 +22,11 @@
                             d="M14.25 5.25a5.23 5.23 0 0 0-1.279-3.434 9.768 9.768 0 0 1 6.963 6.963A5.23 5.23 0 0 0 16.5 7.5h-1.875a.375.375 0 0 1-.375-.375V5.25Z">
                         </path>
                     </svg>Generate Report</button></div>
-        </div>
-        <div class="bg-white shadow-lg rounded-lg p-6 mt-6">
-            <div class="overflow-x-auto mt-4">
-                <table class="min-w-full table-auto" id="arrestTable">
+        </div> --}}
+        <div class="mt-6 rounded-lg bg-white p-6 shadow-lg">
+            <div class="mt-4 overflow-x-auto">
+                <table class="min-w-full table-auto"
+                       id="arrestTable">
                     <thead class="bg-blue-950 text-white">
                         <tr>
                             <th class="px-6 py-3 text-left text-sm font-semibold">First Name</th>
@@ -37,21 +38,27 @@
                     </thead>
                     <tbody class="bg-gray-50">
                         @foreach ($this->suspects as $suspect)
-                        <tr class="border-b border-gray-300 hover:bg-gray-100 transition-all duration-200">
-                            <td class="px-6 py-4 text-sm text-gray-900">{{ $suspect->fname }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-900">{{ $suspect->lname }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $suspect->arrested_at?->format('F jS, Y') }}
-                            </td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $suspect->status->name }}</td>
-                            <td class="px-6 py-4 text-sm"><a wire:navigate
-                                    href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
-                                    class="text-blue-600 hover:text-blue-800 flex items-center"><svg
-                                        xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
-                                        stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15 12l-4-4m0 0l-4 4m4-4v12"></path>
-                                    </svg>View</a></td>
-                        </tr>
+                            <tr class="border-b border-gray-300 transition-all duration-200 hover:bg-gray-100">
+                                <td class="px-6 py-4 text-sm text-gray-900">{{ $suspect->fname }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-900">{{ $suspect->lname }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-700">
+                                    {{ $suspect->arrested_at?->format('F jS, Y') }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-700">{{ $suspect->status->name }}</td>
+                                <td class="px-6 py-4 text-sm"><a wire:navigate
+                                       href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
+                                       class="flex items-center text-blue-600 hover:text-blue-800"><svg
+                                             xmlns="http://www.w3.org/2000/svg"
+                                             class="mr-2 h-5 w-5"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="2">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M15 12l-4-4m0 0l-4 4m4-4v12"></path>
+                                        </svg>View</a></td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>

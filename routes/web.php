@@ -48,6 +48,7 @@ use App\Livewire\App\Returns;
 use App\Livewire\App\Returns\Detail as ReturnsDetail;
 use App\Livewire\App\Suspects;
 use App\Livewire\App\Suspects\Detail;
+use App\Livewire\App\Suspects\Detention;
 use App\Livewire\App\Suspects\WithoutWarrant;
 use App\Livewire\App\Suspects\WithWarrant;
 use App\Livewire\App\TransferredCases;
@@ -113,6 +114,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
         Route::get('pdf/{id}', SuspectController::class)->name('suspect.pdf');
         Route::get('with-warrant', WithWarrant::class)->name('suspects.with-warrant');
         Route::get('without-warrant', WithoutWarrant::class)->name('suspects.without-warrant');
+        Route::get('in-detention', Detention::class)->name('suspects.detention');
     });
     Route::prefix('reports')->group(function () {
         Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');

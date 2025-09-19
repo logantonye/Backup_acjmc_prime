@@ -26,6 +26,7 @@ return new class extends Migration
             $table->timestamp('dob')->nullable();
             $table->string('religion')->nullable();
             $table->string('tribe')->nullable();
+            $table->string('gender')->nullable();
             $table->timestamps();
         });
     }

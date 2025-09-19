@@ -8,6 +8,7 @@ use App\Concerns\AccessControl;
 use App\ConvictCategory;
 use App\CourtCaseCategory;
 use App\InmateCategory;
+use App\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
@@ -41,7 +42,7 @@ class Dashboard extends Component
         }
         if (Auth::user()->can('view suspects')) {
             $this->statsData['total_suspects'] = $this->getSuspectsQuery()->count();
-            $this->statsData['suspects_detained'] = $this->getSuspectsQuery()->whereNotNull('detained_at')->count();
+            $this->statsData['suspects_detained'] = $this->getSuspectsQuery()->where('suspect_status_id', SuspectStatus::IN_DETENTION->value)->count();
             $this->statsData['arrests_with_warrant'] = $this->getSuspectsQuery()->where('arrest_warrant', true)->count();
             $this->statsData['arrests_without_warrant'] = $this->getSuspectsQuery()->where('arrest_warrant', false)->count();
         }

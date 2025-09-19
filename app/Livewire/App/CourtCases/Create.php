@@ -29,7 +29,9 @@ class Create extends Component
 
     public array $parties = [];
 
-    public $alleged_offence;
+    // public $alleged_offence;
+
+    public $offences;
 
     public $section_of_law;
 
@@ -90,7 +92,7 @@ class Create extends Component
             'court_name' => $this->court_name,
             'court_number' => $this->court_number,
             'charge_number' => $this->charge_number,
-            'offences' => $this->alleged_offence,
+            // 'offences' => $this->alleged_offence,
             'sections_of_law' => $this->section_of_law,
             'filled_at' => $this->date_of_filling,
             'assigned_at' => $this->date_assigned,
@@ -98,7 +100,7 @@ class Create extends Component
             'next_adjourned_at' => $this->next_adjourn_date,
             'disposed_at' => $this->date_disposed,
         ]);
-
+        $case->offences()->attach($this->offences);
         if (isset($this->parties) && count($this->parties) > 0) {
             $case->parties()->attach(collect($this->parties)->pluck('id'));
         }
@@ -151,7 +153,8 @@ class Create extends Component
             'quarter' => ['required'],
             'charge_number' => ['required'],
             'category' => ['required'],
-            'alleged_offence' => ['required'],
+            // 'alleged_offence' => ['required'],
+            'offences' => ['required'],
             'section_of_law' => ['required'],
             'date_of_filling' => ['required', 'date'],
             'date_assigned' => ['required', 'date'],

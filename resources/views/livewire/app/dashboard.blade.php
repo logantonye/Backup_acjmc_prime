@@ -64,7 +64,7 @@
                                            :value="$statsData['suspects_detained']"
                                            icon="lock-closed"
                                            color="red"
-                                           :route="route('suspects')" />
+                                           :route="route('suspects.detention')" />
                 @endif
 
                 @if (auth()->user()->can('view complaints'))
