@@ -118,6 +118,9 @@ class DatabaseSeeder extends Seeder
                     'Report Management',
                     'Notification',
                     'Case File Management',
+                    'Party Management',
+                    'Convict Management',
+                    'Suspect Management',
                 ],
                 callback: function (string $category) {
                     $category = new HistoryCategory([

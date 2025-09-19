@@ -41,6 +41,7 @@ class Detail extends Component
         if (Auth::user()->can('forward case file')) {
             $this->file->update([
                 'forwardable_acknowledged' => true,
+                'forwardable_acknowledged_at' => now(),
             ]);
             $this->file->fileable->notifications()->create([
                 'message' => "{$this->file->forwardable->fullName()} has acknowledge receiving the case file you sent to them",

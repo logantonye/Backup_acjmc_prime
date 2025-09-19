@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Observers\PartyObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 
+#[ObservedBy(PartyObserver::class)]
 class Party extends Model
 {
     protected $fillable = [

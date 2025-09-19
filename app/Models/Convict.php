@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Observers\ConvictObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 
+#[ObservedBy(ConvictObserver::class)]
 class Convict extends Model
 {
     protected $fillable = [

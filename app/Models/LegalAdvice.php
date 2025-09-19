@@ -13,6 +13,8 @@ class LegalAdvice extends Model
         'forwardable_id',
         'forwardable_type',
         'forwardable_acknowledged',
+        'forwardable_acknowledged_at',
+        // 'receivable_acknowledged_at',
         'receivable_id',
         'receivable_type',
         'receivable_acknowledged',
@@ -37,6 +39,8 @@ class LegalAdvice extends Model
             'received_at' => 'datetime',
             'forwardable_acknowledged' => 'boolean',
             'receivable_acknowledged' => 'boolean',
+            'forwardable_acknowledged_at' => 'datetime',
+            // 'receivable_acknowledged_at' => 'datetime',
         ];
     }
 

@@ -29,6 +29,8 @@ return new class extends Migration
             $table->string('magisterial_district');
             $table->timestamp('sent_at')->nullable();
             $table->timestamp('forwarded_at')->nullable();
+            $table->timestamp('forwardable_acknowledged_at')->nullable();
+            // $table->timestamp('receivable_acknowledged_at')->nullable();
             $table->timestamp('received_at')->nullable();
             $table->timestamps();
         });
