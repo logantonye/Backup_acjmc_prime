@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->morphs('reportable');
             $table->string('title');
+            $table->integer('recipient_id')->nullable();
             $table->timestamp('visit_at')->nullable();
             $table->string('facility_name')->nullable();
             $table->timestamp('start_at')->nullable();

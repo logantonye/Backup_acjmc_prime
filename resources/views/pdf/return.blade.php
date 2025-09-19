@@ -232,8 +232,9 @@
                     <div class="cases-grid">
                         @foreach ($return->cases as $case)
                             <div class="case-row">
-                                <div class="case-cell case-title">{{ $case->title }}</div>
-                                <div class="case-cell">{{ $case->status }}</div>
+                                <div class="case-cell case-title">{{ $case->court_name }} - {{ $case->court_number }}
+                                </div>
+                                <div class="case-cell">{{ $case->status->name }}</div>
                             </div>
                         @endforeach
                     </div>
@@ -247,8 +248,9 @@
                     <div class="cases-grid">
                         @foreach ($return->courtCases as $case)
                             <div class="case-row">
-                                <div class="case-cell case-title">{{ $case->title }}</div>
-                                <div class="case-cell">{{ $case->status }}</div>
+                                <div class="case-cell case-title">{{ $case->court_name }} - {{ $case->court_number }}
+                                </div>
+                                <div class="case-cell">{{ $case->status->name }}</div>
                             </div>
                         @endforeach
                     </div>
@@ -256,7 +258,7 @@
             @endif
 
             <!-- Files Relating to Return -->
-            @if ($return->files->isNotEmpty())
+            {{-- @if ($return->files->isNotEmpty())
                 <div class="card files-container">
                     <h3>Files Relating to Return</h3>
                     <div class="files-grid">
@@ -268,7 +270,7 @@
                         @endforeach
                     </div>
                 </div>
-            @endif
+            @endif --}}
         </div>
     </body>
 

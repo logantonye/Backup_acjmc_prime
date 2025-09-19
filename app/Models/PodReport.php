@@ -12,13 +12,14 @@ class PodReport extends Model
     protected $fillable = [
         'reportable_id',
         'reportable_type',
+        'recipient_id',
         'title',
         'start_at',
         'end_at',
         'pod',
         'arrest_count',
         'bail_count',
-        'ro_court_count',
+        'to_court_count',
         'transferred_count',
         'in_detention_count',
         'facility_name',
@@ -45,6 +46,11 @@ class PodReport extends Model
             'start_at' => 'datetime',
             'end_at' => 'datetime',
         ];
+    }
+
+    public function recipient()
+    {
+        return $this->belongsTo(User::class, 'recipient_id');
     }
 
     public function reportable()

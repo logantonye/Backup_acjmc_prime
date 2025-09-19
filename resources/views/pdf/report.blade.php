@@ -319,7 +319,7 @@
                 @endif
             </div>
 
-            <!-- Files Relating to Report -->
+            {{-- <!-- Files Relating to Report -->
             @if ($report->files->isNotEmpty())
                 <div class="card files-container">
                     <h3>Files Relating to Report</h3>
@@ -334,7 +334,7 @@
                         @endforeach
                     </div>
                 </div>
-            @endif
+            @endif --}}
 
             <!-- Additional Information Card (if needed) -->
             @if ($report->additional_info ?? false)

@@ -4,15 +4,48 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class PodReports extends Component
 {
-    use AccessControl;
+    use AccessControl, WithPagination;
+
+    public $search = '';
 
     public function mount()
     {
         abort_unless(Auth::user()->can('create pod report') || Auth::user()->can('view pod reports'), 403);
+    }
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+
+    #[Computed()]
+    public function reports()
+    {
+        return $this->getPodReportsQuery()
+            ->with('recipient.profile')
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('title', 'like', '%' . $this->search . '%')
+                        ->orWhere('facility_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('pod', 'like', '%' . $this->search . '%')
+                        ->orWhere('comments', 'like', '%' . $this->search . '%')
+                        ->orWhere('remark', 'like', '%' . $this->search . '%')
+                        ->orWhereHas('recipient', function ($recipientQuery) {
+                            $recipientQuery->where('email', 'like', '%' . $this->search . '%')
+                                ->orWhereHas('profile', function ($profileQuery) {
+                                    $profileQuery->where('name', 'like', '%' . $this->search . '%');
+                                });
+                        });
+                });
+            })
+            ->orderByDesc('created_at')
+            ->paginate(15);
     }
 
     public function render()
