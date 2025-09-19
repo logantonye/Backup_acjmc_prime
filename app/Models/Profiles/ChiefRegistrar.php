@@ -2,11 +2,12 @@
 
 namespace App\Models\Profiles;
 
-use App\Concerns\Models\SharedRelations;
-use App\Concerns\ProfileNameTrait;
+use App\Models\Report;
 use App\Models\CaseFile;
 use App\Models\LegalAdvice;
+use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
+use App\Concerns\Models\SharedRelations;
 
 class ChiefRegistrar extends Model
 {
@@ -27,6 +28,11 @@ class ChiefRegistrar extends Model
     public function legalAdvices()
     {
         return $this->morphMany(LegalAdvice::class, 'forwardable');
+    }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
     }
 
     public function user()

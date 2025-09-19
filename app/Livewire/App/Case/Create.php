@@ -53,6 +53,10 @@ class Create extends Component
 
     public $next_adjourn_date;
 
+    public array $evidence = [];
+
+    public $judgement_outcome;
+
     public function mount()
     {
         $this->authorize('create case');
@@ -99,6 +103,8 @@ class Create extends Component
             'arraigned_at' => $this->date_of_arraignment,
             'next_adjourned_at' => $this->next_adjourn_date,
             'disposed_at' => $this->date_disposed,
+            'evidence' => ! empty($this->evidence) ? array_filter($this->evidence) : null,
+            'judgement_outcome' => $this->judgement_outcome,
         ]);
         $case->offences()->attach($this->offences);
         if (isset($this->parties) && count($this->parties) > 0) {
@@ -136,6 +142,70 @@ class Create extends Component
     public function quarters()
     {
         return Quarter::all(['id', 'name']);
+    }
+
+    public function addEvidence()
+    {
+        $this->evidence[] = '';
+    }
+
+    public function removeEvidence($index)
+    {
+        unset($this->evidence[$index]);
+        $this->evidence = array_values($this->evidence); // Re-index array
+    }
+
+    #[Computed]
+    public function judgementOptions()
+    {
+        return [
+            'Discharged & Acquitted',
+            'Cautioned & Discharged',
+            'Non-Custodial Orders',
+            'Convicted',
+            'Struck Out',
+            'Dismissed',
+        ];
+    }
+
+    #[Computed]
+    public function selectedStatusName()
+    {
+        if (! $this->status) {
+            return null;
+        }
+        $status = $this->statuses->firstWhere('id', $this->status);
+
+        return $status ? $status->name : null;
+    }
+
+    #[Computed]
+    public function needsEvidence()
+    {
+        $statusName = $this->selectedStatusName;
+
+        return in_array($statusName, ['Hearing', 'Defence']);
+    }
+
+    #[Computed]
+    public function needsJudgement()
+    {
+        $statusName = $this->selectedStatusName;
+
+        return $statusName === 'Judgement/Sentence';
+    }
+
+    #[Computed]
+    public function evidencePrefix()
+    {
+        $statusName = $this->selectedStatusName;
+        if ($statusName === 'Hearing') {
+            return 'PW'; // Prosecution Witness
+        } elseif ($statusName === 'Defence') {
+            return 'DW'; // Defence Witness
+        }
+
+        return 'Evidence';
     }
 
     public function render()

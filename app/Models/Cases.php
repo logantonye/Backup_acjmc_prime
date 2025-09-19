@@ -29,6 +29,8 @@ class Cases extends Model
         'arraigned_at',
         'next_adjourned_at',
         'disposed_at',
+        'evidence',
+        'judgement_outcome',
     ];
 
     protected function casts()
@@ -39,6 +41,7 @@ class Cases extends Model
             'arraigned_at' => 'datetime',
             'next_adjourned_at' => 'datetime',
             'disposed_at' => 'datetime',
+            'evidence' => 'array',
         ];
     }
 

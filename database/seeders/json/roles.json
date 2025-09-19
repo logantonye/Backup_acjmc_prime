@@ -525,6 +525,12 @@
             {
                 "name": "forward case file",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "create report",
+                "models": [
+                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+                ]
             }
         ]
     },

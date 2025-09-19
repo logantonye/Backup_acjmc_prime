@@ -162,8 +162,74 @@
                               :options="$this->statuses"
                               option-label="name"
                               option-value="id"
-                              wire:model='status' />
+                              wire:model.live='status' />
                 </div>
+
+                <!-- Evidence Section (Hearing/Defence Status) -->
+                @if ($this->needsEvidence)
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <label class="font-medium">{{ $this->evidencePrefix }} Evidence</label>
+                            <button type="button"
+                                    wire:click="addEvidence"
+                                    class="flex items-center gap-1 rounded bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700">
+                                <svg class="h-4 w-4"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     viewBox="0 0 24 24">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          stroke-width="2"
+                                          d="M12 4v16m8-8H4"></path>
+                                </svg>
+                                Add Evidence
+                            </button>
+                        </div>
+
+                        @if (empty($evidence))
+                            <div class="text-sm text-gray-500">
+                                Click "Add Evidence" to start adding {{ strtolower($this->evidencePrefix) }} evidence
+                                entries.
+                            </div>
+                        @else
+                            @foreach ($evidence as $index => $evidenceItem)
+                                <div class="flex gap-2">
+                                    <div class="flex-1">
+                                        <input type="text"
+                                               wire:model="evidence.{{ $index }}"
+                                               class="w-full rounded border border-gray-300 p-2"
+                                               placeholder="Add evidence of {{ $this->evidencePrefix }}{{ $index + 1 }}"
+                                               value="{{ $evidenceItem }}" />
+                                    </div>
+                                    <button type="button"
+                                            wire:click="removeEvidence({{ $index }})"
+                                            class="flex items-center rounded bg-red-600 px-3 py-2 text-white hover:bg-red-700">
+                                        <svg class="h-4 w-4"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
+                @endif
+
+                <!-- Judgement Section (Judgement/Sentence Status) -->
+                @if ($this->needsJudgement)
+                    <div class="flex flex-col gap-2">
+                        <x-select required
+                                  label="Judgement Outcome"
+                                  placeholder="Select Judgement Outcome"
+                                  :options="$this->judgementOptions"
+                                  wire:model='judgement_outcome' />
+                    </div>
+                @endif
                 <div class="flex flex-col gap-2">
                     <label for="place_of_detention"
                            class="font-medium">Date Disposed</label>
