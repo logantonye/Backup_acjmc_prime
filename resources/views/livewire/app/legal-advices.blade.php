@@ -81,18 +81,35 @@
                             </div>
                             <div class="col-span-1 hidden flex-col md:col-span-2 md:flex">
                                 <h3 class="text-xs font-semibold">Status</h3>
-                                <span
-                                      class="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 20 20"
-                                         fill="currentColor"
-                                         class="h-3 w-3">
-                                        <path fill-rule="evenodd"
-                                              d="M16.704 4.153a.75.75 0 01.143 1.052l-7.5 9.5a.75.75 0 01-1.127.075l-4-4a.75.75 0 011.06-1.06l3.353 3.353 6.973-8.835a.75.75 0 011.098-.085z"
-                                              clip-rule="evenodd" />
-                                    </svg>
-                                    {{ $advice->status?->name }}
-                                </span>
+                                @if (is_null($advice->status_id))
+                                    <span
+                                          class="mt-1 inline-flex items-center gap-1 rounded-full bg-yellow-100 px-2 py-0.5 text-[10px] font-medium text-yellow-800">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="1.5"
+                                             stroke="currentColor"
+                                             class="size-3">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg>
+                                        Draft
+                                    </span>
+                                @else
+                                    <span
+                                          class="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 20 20"
+                                             fill="currentColor"
+                                             class="h-3 w-3">
+                                            <path fill-rule="evenodd"
+                                                  d="M16.704 4.153a.75.75 0 01.143 1.052l-7.5 9.5a.75.75 0 01-1.127.075l-4-4a.75.75 0 011.06-1.06l3.353 3.353 6.973-8.835a.75.75 0 011.098-.085z"
+                                                  clip-rule="evenodd" />
+                                        </svg>
+                                        {{ $advice->status?->name }}
+                                    </span>
+                                @endif
                             </div>
                             {{-- <div
                                  class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">

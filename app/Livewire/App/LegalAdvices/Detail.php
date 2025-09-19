@@ -3,6 +3,7 @@
 namespace App\Livewire\App\LegalAdvices;
 
 use App\Concerns\AccessControl;
+use App\LegalAdviceStatus as AppLegalAdviceStatus;
 use App\Models\LegalAdviceStatus;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -44,6 +45,24 @@ class Detail extends Component
         if (is_null($this->status)) {
             flash()->error(message: 'Select status and try again', title: 'Send failed');
 
+            return;
+        }
+        if ($this->status == AppLegalAdviceStatus::INDICTED) {
+            $informationFiled = Auth::user()->profile->informationFiles()->create([
+                'remand_application_number' => $this->advice->remand_application_number,
+                'ccr_number' => $this->advice->ccr_number,
+                'offences' => $this->advice->offences,
+                'section_of_law' => $this->advice->section_of_law,
+                'magistrate_name' => $this->advice->magistrate_name,
+                'court_name' => $this->advice->court_name,
+                'court_number' => $this->advice->court_number,
+                'magisterial_district' => $this->advice->magisterial_district,
+            ]);
+            $informationFiled->parties()->attach($this->advice->parties->pluck('id'));
+            $this->advice->update([
+                'status_id' => $this->status,
+            ]);
+            flash()->success("Information Filed Successfully");
             return;
         }
         $this->advice->update([

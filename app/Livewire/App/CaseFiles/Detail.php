@@ -76,17 +76,17 @@ class Detail extends Component
                 'magisterial_district' => $this->file->magisterial_district,
             ]);
             $legalAdvice->parties()->attach($this->file->parties->pluck('id'));
-            $informationFiled = Auth::user()->profile->informationFiles()->create([
-                'remand_application_number' => $this->file->remand_application_number,
-                'ccr_number' => $this->file->ccr_number,
-                'offences' => $this->file->offences,
-                'section_of_law' => $this->file->section_of_law,
-                'magistrate_name' => $this->file->magistrate_name,
-                'court_name' => $this->file->court_name,
-                'court_number' => $this->file->court_number,
-                'magisterial_district' => $this->file->magisterial_district,
-            ]);
-            $informationFiled->parties()->attach($this->file->parties->pluck('id'));
+            // $informationFiled = Auth::user()->profile->informationFiles()->create([
+            //     'remand_application_number' => $this->file->remand_application_number,
+            //     'ccr_number' => $this->file->ccr_number,
+            //     'offences' => $this->file->offences,
+            //     'section_of_law' => $this->file->section_of_law,
+            //     'magistrate_name' => $this->file->magistrate_name,
+            //     'court_name' => $this->file->court_name,
+            //     'court_number' => $this->file->court_number,
+            //     'magisterial_district' => $this->file->magisterial_district,
+            // ]);
+            // $informationFiled->parties()->attach($this->file->parties->pluck('id'));
             flash()->success('Case file acknowledged successfully');
 
             return;

@@ -102,7 +102,7 @@
                     <p class="text-base font-medium">{{ $advice->updated_at->format('F jS, Y, H:i A') }}</p>
                 </div>
                 @if (auth()->user()->can('send legal advice'))
-                    @if (is_null($advice->sent_at))
+                    @if (is_null($advice->sent_at) && is_null($advice->status_id))
                         <x-dialog z-index="z-5"
                                   title="Select Legal Advice Status"
                                   align="center"
