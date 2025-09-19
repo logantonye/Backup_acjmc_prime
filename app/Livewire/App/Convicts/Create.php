@@ -61,7 +61,7 @@ class Create extends Component
             'fname' => $this->first_name,
             'mname' => $this->middle_name,
             'lname' => $this->last_name,
-            'phone' => $this->phone_number,
+            'phone_number' => $this->phone_number,
             'email' => $this->email,
             'state' => $this->state,
             'lga' => $this->lga,

@@ -150,7 +150,7 @@
                             </div>
                         </div>
                     </div>
-                    @if (auth()->user()->can('create party'))
+                    {{-- @if (auth()->user()->can('create party'))
                         <button x-on:click="$dispatch('show-create-party')"
                                 class="hidden items-center gap-3 rounded-full bg-blue-950 pl-4 pr-8 font-semibold text-white md:flex">
                             <svg xmlns="http://www.w3.org/2000/svg"
@@ -167,7 +167,7 @@
                             </svg>
                             Add New Party
                         </button>
-                    @endif
+                    @endif --}}
                 </div>
                 <div class="mt-4 flex flex-col gap-4">
                     <!-- Results Summary -->

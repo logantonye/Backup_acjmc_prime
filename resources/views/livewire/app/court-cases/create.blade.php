@@ -8,6 +8,15 @@
               class="grid grid-cols-2 gap-4 p-4">
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-2">
+                    <label for="magisterial_district"
+                           class="font-medium">Judicial Division</label><input type="text"
+                           wire:model="judicial_division"
+                           class="rounded border border-gray-300 p-2"
+                           required=""
+                           placeholder="Enter Judicial Division"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2">
                     <label for="judge_name"
                            class="font-medium">Name of Judge</label>
                     <input type="text"
@@ -33,15 +42,6 @@
                            placeholder="Enter Court Number"
                            class="w-full rounded border border-gray-300 p-2"
                            required=""
-                           value="" />
-                </div>
-                <div class="flex flex-col gap-2">
-                    <label for="magisterial_district"
-                           class="font-medium">Judicial Division</label><input type="text"
-                           wire:model="judicial_division"
-                           class="rounded border border-gray-300 p-2"
-                           required=""
-                           placeholder="Enter Judicial Division"
                            value="" />
                 </div>
                 <div class="flex flex-col gap-2">

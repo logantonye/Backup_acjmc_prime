@@ -6,6 +6,7 @@ use App\Concerns\AccessControl;
 use App\Models\Cases as CasesModel;
 use App\Models\CourtCase;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -31,7 +32,15 @@ class Cases extends Component
     {
         $this->eventPrefix = $eventPrefix;
         $this->resetFilters();
-        abort_if(Auth::user()->cannot('view cases') && Auth::user()->cannot('view court cases'), 403);
+        try {
+            $this->authorize('view cases');
+        } catch (\Exception $e) {
+            try {
+                $this->authorize('view court cases');
+            } catch (\Exception $e2) {
+                abort(403);
+            }
+        }
         $this->role = Auth::user()->roles->first()->name;
     }
 
@@ -47,11 +56,8 @@ class Cases extends Component
         // Clear search to make sure new case appears in list
         $this->search = '';
 
-        // Refresh the component to show the updated list
-        $this->dispatch('$refresh');
-
-        // Dispatch event to update parent components about selection changes
-        $this->dispatch('selection-updated');
+        // Force refresh of the cases computed property
+        unset($this->cases);
     }
 
     public function resetFilters()
@@ -61,25 +67,28 @@ class Cases extends Component
         $this->endDate = null;
         $this->filter = 'all';
         $this->selected = [];
-        $this->dispatch('selection-updated');
     }
 
     public function selectAll()
     {
-        $this->selected = $this->getCases()->pluck('id')->map(fn($id) => (string) $id)->toArray();
-        $this->dispatch('selection-updated');
+        $this->selected = $this->cases->pluck('id')->map(fn($id) => (string) $id)->toArray();
+    }
+
+    private function getCases()
+    {
+        return $this->cases;
     }
 
     public function unselectAll()
     {
         $this->selected = [];
-        $this->dispatch('selection-updated');
     }
 
     public function toggleFilter($filter)
     {
         $this->filter = $filter;
-        $this->dispatch('selection-updated');
+        $this->selected = [];
+        unset($this->cases); // Force recompute
     }
 
     public function done()
@@ -97,7 +106,8 @@ class Cases extends Component
         $this->resetFilters();
     }
 
-    protected function getCases()
+    #[Computed()]
+    public function cases()
     {
         if (str_contains($this->role, 'high-court')) {
             $query = $this->getCourtCasesQuery();
@@ -133,8 +143,6 @@ class Cases extends Component
 
     public function render()
     {
-        return view('livewire.app.case.create.cases', [
-            'cases' => $this->getCases(),
-        ]);
+        return view('livewire.app.case.create.cases');
     }
 }

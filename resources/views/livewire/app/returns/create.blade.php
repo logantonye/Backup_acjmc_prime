@@ -30,7 +30,7 @@
             <input wire:model='title'
                    type="text"
                    name="report_title"
-                   placeholder="Title of Report"
+                   placeholder="Title of Return"
                    value=""
                    required />
             <div class="flex flex-col gap-2">

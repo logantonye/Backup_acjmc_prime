@@ -1,6 +1,5 @@
 <div x-data="{
-    selections: [],
-    cases: [],
+    selections: @entangle('selected'),
     isSelected(caseId) {
         return this.selections.includes(caseId.toString())
     },
@@ -12,19 +11,10 @@
         } else {
             this.selections.splice(index, 1)
         }
-        $wire.set('selected', this.selections)
-    },
-    updateSelection(values) {
-        this.selections = $wire.get('selected')
-    },
-    updateCases() {
-        this.cases = @js($cases);
     }
 }"
-     x-init="updateCases()"
      class="relative h-full w-full bg-white">
-    <div x-on:selection-updated.window="updateSelection($wire.get('selected')), updateCases()"
-         class="flex h-full flex-col gap-4 border-b-2 p-4 pb-16">
+    <div class="flex h-full flex-col gap-4 border-b-2 p-4 pb-16">
         <div class="flex items-center justify-between">
             <h3 class="text-lg font-semibold">Link Cases (Optional)</h3>
             <div class="flex gap-6">
@@ -171,65 +161,78 @@
         </div>
 
         <div class="h-full overflow-y-auto px-4">
-            <ul class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-                <template x-for="case_ in cases"
-                          :key="case_.id">
-                    <li x-on:click="toggleSelection(case_.id)"
-                        class="cursor-pointer rounded-lg border p-3 transition-all duration-200"
-                        :class="isSelected(case_.id) ? 'bg-blue-950 text-white border-blue-950' :
-                            'bg-white hover:bg-gray-50 border-gray-200'">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="flex h-5 w-5 items-center justify-center rounded border transition-colors"
-                                     :class="isSelected(case_.id) ? 'border-white bg-white' : 'border-gray-300'">
-                                    <svg x-show="isSelected(case_.id)"
-                                         xmlns="http://www.w3.org/2000/svg"
-                                         class="h-4 w-4 text-blue-950"
-                                         viewBox="0 0 20 20"
-                                         fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                              clip-rule="evenodd" />
-                                    </svg>
+            @if ($this->cases->count() > 0)
+                <ul class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($this->cases as $case)
+                        <li x-on:click="toggleSelection({{ $case->id }})"
+                            class="cursor-pointer rounded-lg border p-3 transition-all duration-200"
+                            :class="isSelected({{ $case->id }}) ? 'bg-blue-950 text-white border-blue-950' :
+                                'bg-white hover:bg-gray-50 border-gray-200'">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-5 w-5 items-center justify-center rounded border transition-colors"
+                                         :class="isSelected({{ $case->id }}) ? 'border-white bg-white' : 'border-gray-300'">
+                                        <svg x-show="isSelected({{ $case->id }})"
+                                             xmlns="http://www.w3.org/2000/svg"
+                                             class="h-4 w-4 text-blue-950"
+                                             viewBox="0 0 20 20"
+                                             fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                  clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium leading-tight">
+                                            {{ $case->court_number ?: 'No Court Number' }}
+                                        </p>
+                                        <p class="text-xs opacity-75">
+                                            {{ $case->court_name ?: 'Court Name Not Set' }}
+                                        </p>
+                                        @if ($case->charge_number)
+                                            <p class="text-xs opacity-75">
+                                                Charge: {{ $case->charge_number }}
+                                            </p>
+                                        @endif
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="font-medium leading-tight"
-                                       x-text="case_.court_number || 'No Court Number'"></p>
-                                    <p class="text-xs opacity-75"
-                                       x-text="case_.court_name || 'Court Name Not Set'"></p>
-                                    <p class="text-xs opacity-75"
-                                       x-show="case_.charge_number"
-                                       x-text="'Charge: ' + case_.charge_number"></p>
+                                <div class="flex flex-col gap-1">
+                                    @if ($case->category)
+                                        <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+                                              :class="isSelected({{ $case->id }}) ? 'bg-white text-blue-950' :
+                                                  'bg-blue-100 text-blue-700'">
+                                            {{ $case->category->name }}
+                                        </span>
+                                    @endif
+                                    @if ($case->status)
+                                        <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+                                              :class="isSelected({{ $case->id }}) ? 'bg-white text-blue-950' :
+                                                  ({{ $case->disposed_at ? 'true' : 'false' }} ?
+                                                      'bg-red-100 text-red-700' : 'bg-green-100 text-green-700')">
+                                            {{ $case->status->name }}
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
-                            <div class="flex flex-col gap-1">
-                                <span x-show="case_.category"
-                                      class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
-                                      :class="isSelected(case_.id) ? 'bg-white text-blue-950' : 'bg-blue-100 text-blue-700'"
-                                      x-text="case_.category?.name">
-                                </span>
-                                <span x-show="case_.status"
-                                      class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
-                                      :class="isSelected(case_.id) ? 'bg-white text-blue-950' : case_.disposed_at ?
-                                          'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'"
-                                      x-text="case_.status?.name">
-                                </span>
-                            </div>
-                        </div>
-                    </li>
-                </template>
-            </ul>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <div class="flex h-full items-center justify-center">
+                    <p class="text-gray-500">No cases found matching your criteria.</p>
+                </div>
+            @endif
         </div>
         <div class="absolute bottom-4 right-4 flex w-full justify-end gap-4">
             <button type="button"
                     wire:click="done"
                     x-on:click="caseSelect{{ ucfirst($eventPrefix) }} = false"
                     wire:loading.attr="disabled"
+                    :disabled="selections.length === 0"
                     @class([
                         'py-2 px-4 rounded bg-blue-950 text-white md:w-1/3',
                         'disabled:bg-zinc-300 disabled:text-zinc-500',
-                    ])
-                    {{ empty($selected) ? 'disabled' : '' }}>
+                    ])>
                 <span wire:loading.remove
                       wire:target='done'>Done</span>
                 <span wire:loading

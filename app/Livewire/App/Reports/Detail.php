@@ -20,6 +20,7 @@ class Detail extends Component
         $this->report = $this->getReportsQuery()
             ->with([
                 'suspects',
+                'convicts',
                 'type',
                 'files',
                 'reportable' => ['user'],
@@ -28,14 +29,16 @@ class Detail extends Component
             $this->report->reportable_type != Auth::user()->profileable_type
             && Auth::id() != $this->report->reportable->user->id
         ) {
-            $this->report->reportable->notifications()->create([
-                'title' => 'Report Viewed',
-                'message' => 'Your report titled "'.$this->report->title.'" has been viewed by '.Auth::user()->profile->fullName(),
-                'link' => route('reports.detail', ['id' => $this->report->id]),
-            ]);
-            $this->report->update([
-                'status' => 'viewed',
-            ]);
+            if ($this->report->status != 'viewed') {
+                $this->report->reportable->notifications()->create([
+                    'title' => 'Report Viewed',
+                    'message' => 'Your report titled "' . $this->report->title . '" has been viewed by ' . Auth::user()->profile->fullName(),
+                    'link' => route('reports.detail', ['id' => $this->report->id]),
+                ]);
+                $this->report->update([
+                    'status' => 'viewed',
+                ]);
+            }
         }
     }
 

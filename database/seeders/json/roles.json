@@ -567,6 +567,10 @@
             },
             {
                 "name": "create convict"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
@@ -608,6 +612,10 @@
             },
             {
                 "name": "create convict"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
@@ -657,6 +665,10 @@
             {
                 "name": "send case file",
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },
@@ -698,6 +710,10 @@
             },
             {
                 "name": "create convict"
+            },
+            {
+                "name": "create report",
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             }
         ]
     },

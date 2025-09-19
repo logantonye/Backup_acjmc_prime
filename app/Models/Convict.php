@@ -50,6 +50,11 @@ class Convict extends Model
         return $this->morphOne(File::class, 'file');
     }
 
+    public function reports()
+    {
+        return $this->belongsToMany(Report::class);
+    }
+
     public function convictable()
     {
         return $this->morphTo();

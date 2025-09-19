@@ -1,6 +1,7 @@
 <div x-data="{
     suspect: false,
     selectSuspect: false,
+    selectConvict: false,
     report: false,
     party: false,
     partySelect: false,
@@ -15,6 +16,7 @@
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
+     x-on:show-select-convict.window="selectConvict = true"
      x-on:show-create-report.window="report = true"
      x-on:show-create-party.window="party = true"
      x-on:show-select-party.window="partySelect = true"
@@ -54,6 +56,21 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.suspects />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('view convicts'))
+        <div x-cloak
+             x-show="selectConvict"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="selectConvict"
+             x-on:keydown.esc.window="selectConvict = false"
+             x-on:click.self="selectConvict = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.reports.create.convicts />
         </div>
     @endif
 

@@ -2,12 +2,13 @@
 
 namespace App\Models\Profiles;
 
-use App\Concerns\Models\SharedRelations;
-use App\Concerns\ProfileNameTrait;
+use App\Models\Report;
 use App\Models\Convict;
-use App\Models\CourtCase;
 use App\Models\Returns;
+use App\Models\CourtCase;
+use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
+use App\Concerns\Models\SharedRelations;
 
 class HighCourt extends Model
 {
@@ -43,5 +44,10 @@ class HighCourt extends Model
     public function returns()
     {
         return $this->morphMany(Returns::class, 'returnable');
+    }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
     }
 }

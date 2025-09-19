@@ -19,6 +19,8 @@ class Create extends Component
 
     public $suspects = [];
 
+    public $convicts = [];
+
     public $title = '';
 
     public $summary = '';
@@ -55,6 +57,22 @@ class Create extends Component
         $this->suspects[$suspectData['id']] = $suspectData;
     }
 
+    #[On('convicts-updated')]
+    public function handleConvictsUpdated($convicts)
+    {
+        $this->convicts = [];
+        foreach ($convicts as $convict) {
+            $this->convicts[$convict['id']] = $convict;
+        }
+    }
+
+    #[On('convict-created-broadcast')]
+    public function handleNewConvictCreated($convictData)
+    {
+        $this->convicts[$convictData['id']] = $convictData;
+    }
+
+
     #[Computed()]
     public function types()
     {
@@ -88,6 +106,7 @@ class Create extends Component
             'status' => 'not_opened',
         ]);
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
+        $report->convicts()->attach(collect($this->convicts)->pluck('id'));
         if ($this->files) {
             $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
