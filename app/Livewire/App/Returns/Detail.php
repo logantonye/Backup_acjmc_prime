@@ -22,10 +22,10 @@ class Detail extends Component
                 'type',
                 'files',
                 'returnable' => ['user'],
-                'cases' => fn ($query) => $query->withPivot([
+                'cases' => fn($query) => $query->withPivot([
                     'additional',
                 ]),
-                'courtCases' => fn ($query) => $query->withPivot([
+                'courtCases' => fn($query) => $query->withPivot([
                     'additional',
                 ]),
             ])->findOrFail($id);
@@ -33,14 +33,16 @@ class Detail extends Component
             $this->return->returnable_type != Auth::user()->profileable_type
             && Auth::id() != $this->return->returnable->user->id
         ) {
-            $this->return->returnable->notifications()->create([
-                'title' => 'Return Viewed',
-                'message' => 'Your return for the period "'.$this->return->started_at->format('M Y').' - '.$this->return->ended_at->format('M Y').'" has been viewed by '.Auth::user()->profile->fullName(),
-                'link' => route('returns.detail', ['id' => $this->return->id]),
-            ]);
-            $this->return->update([
-                'status' => 'viewed',
-            ]);
+            if ($this->return->status != 'viewed') {
+                $this->return->returnable->notifications()->create([
+                    'title' => 'Return Viewed',
+                    'message' => 'Your return for the period "' . $this->return->started_at->format('M Y') . ' - ' . $this->return->ended_at->format('M Y') . '" has been viewed by ' . Auth::user()->profile->fullName(),
+                    'link' => route('returns.detail', ['id' => $this->return->id]),
+                ]);
+                $this->return->update([
+                    'status' => 'viewed',
+                ]);
+            }
         }
     }
 
