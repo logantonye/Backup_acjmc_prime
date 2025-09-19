@@ -1139,6 +1139,10 @@
             },
             {
                 "name": "manage permissions"
+            },
+            {
+                "name": "view pod reports",
+                "models": ["App\\Models\\Profiles\\PlaceOfDetention"]
             }
         ]
     },
