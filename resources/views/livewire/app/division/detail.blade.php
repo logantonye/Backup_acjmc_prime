@@ -9,22 +9,30 @@
                         :class="activeTab === 'general' ? 'text-blue-950' : 'text-gray-400'"
                         class="cursor-pointer whitespace-nowrap">General</h4>
                     <span class="text-gray-400">|</span>
-                    <h4 x-on:click="activeTab = 'complaints'"
-                        :class="activeTab === 'complaints' ? 'text-blue-950' : 'text-gray-400'"
-                        class="cursor-pointer whitespace-nowrap">Complaints ({{ $this->complaints->count() }})</h4>
-                    <span class="text-gray-400">|</span>
-                    <h4 x-on:click="activeTab = 'reports'"
-                        :class="activeTab === 'reports' ? 'text-blue-950' : 'text-gray-400'"
-                        class="cursor-pointer whitespace-nowrap">Reports ({{ $this->reports->count() }})</h4>
-                    <span class="text-gray-400">|</span>
-                    <h4 x-on:click="activeTab = 'cases'"
-                        :class="activeTab === 'cases' ? 'text-blue-950' : 'text-gray-400'"
-                        class="cursor-pointer whitespace-nowrap">Cases ({{ $this->cases->count() }})</h4>
-                    <span class="text-gray-400">|</span>
-                    <h4 x-on:click="activeTab = 'suspects'"
-                        :class="activeTab === 'suspects' ? 'text-blue-950' : 'text-gray-400'"
-                        class="cursor-pointer whitespace-nowrap">Suspects ({{ $this->suspects->count() }})</h4>
-                    @if ($this->convicts->count() > 0)
+                    @if ($division->can('file complaints'))
+                        <h4 x-on:click="activeTab = 'complaints'"
+                            :class="activeTab === 'complaints' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Complaints ({{ $this->complaints->count() }})</h4>
+                        <span class="text-gray-400">|</span>
+                    @endif
+                    @if ($division->can('create report'))
+                        <h4 x-on:click="activeTab = 'reports'"
+                            :class="activeTab === 'reports' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Reports ({{ $this->reports->count() }})</h4>
+                        <span class="text-gray-400">|</span>
+                    @endif
+                    @if ($division->can('create case') || $division->can('create court case'))
+                        <h4 x-on:click="activeTab = 'cases'"
+                            :class="activeTab === 'cases' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Cases ({{ $this->cases->count() }})</h4>
+                        <span class="text-gray-400">|</span>
+                    @endif
+                    @if ($division->can('create suspect'))
+                        <h4 x-on:click="activeTab = 'suspects'"
+                            :class="activeTab === 'suspects' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Suspects ({{ $this->suspects->count() }})</h4>
+                    @endif
+                    @if ($division->can('create convict'))
                         <span class="text-gray-400">|</span>
                         <h4 x-on:click="activeTab = 'convicts'"
                             :class="activeTab === 'convicts' ? 'text-blue-950' : 'text-gray-400'"
@@ -70,28 +78,41 @@
 
                 <!-- Quick Stats -->
                 <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-5">
-                    <div class="rounded-lg bg-blue-50 p-3 text-center">
-                        <div class="text-2xl font-bold text-blue-600">{{ $this->profileStats['complaints_count'] }}
+                    @if ($division->can('file complaints'))
+                        <div class="rounded-lg bg-blue-50 p-3 text-center">
+                            <div class="text-2xl font-bold text-blue-600">{{ $this->profileStats['complaints_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Complaints</div>
                         </div>
-                        <div class="text-sm text-gray-600">Complaints</div>
-                    </div>
-                    <div class="rounded-lg bg-green-50 p-3 text-center">
-                        <div class="text-2xl font-bold text-green-600">{{ $this->profileStats['reports_count'] }}</div>
-                        <div class="text-sm text-gray-600">Reports</div>
-                    </div>
-                    <div class="rounded-lg bg-yellow-50 p-3 text-center">
-                        <div class="text-2xl font-bold text-yellow-600">{{ $this->profileStats['cases_count'] }}</div>
-                        <div class="text-sm text-gray-600">Cases</div>
-                    </div>
-                    <div class="rounded-lg bg-red-50 p-3 text-center">
-                        <div class="text-2xl font-bold text-red-600">{{ $this->profileStats['suspects_count'] }}</div>
-                        <div class="text-sm text-gray-600">Suspects</div>
-                    </div>
-                    <div class="rounded-lg bg-purple-50 p-3 text-center">
-                        <div class="text-2xl font-bold text-purple-600">{{ $this->profileStats['convicts_count'] }}
+                    @endif
+                    @if ($division->can('create report'))
+                        <div class="rounded-lg bg-green-50 p-3 text-center">
+                            <div class="text-2xl font-bold text-green-600">{{ $this->profileStats['reports_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Reports</div>
                         </div>
-                        <div class="text-sm text-gray-600">Convicts</div>
-                    </div>
+                    @endif
+                    @if ($division->can('create case') || $division->can('create court case'))
+                        <div class="rounded-lg bg-yellow-50 p-3 text-center">
+                            <div class="text-2xl font-bold text-yellow-600">{{ $this->profileStats['cases_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Cases</div>
+                        </div>
+                    @endif
+                    @if ($division->can('create suspect'))
+                        <div class="rounded-lg bg-red-50 p-3 text-center">
+                            <div class="text-2xl font-bold text-red-600">{{ $this->profileStats['suspects_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Suspects</div>
+                        </div>
+                    @endif
+                    @if ($division->can('create convict'))
+                        <div class="rounded-lg bg-purple-50 p-3 text-center">
+                            <div class="text-2xl font-bold text-purple-600">{{ $this->profileStats['convicts_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Convicts</div>
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -194,9 +215,9 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th
+                                        {{-- <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            ID</th>
+                                            ID</th> --}}
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Category</th>
@@ -210,9 +231,11 @@
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($this->complaints as $complaint)
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                #{{ $complaint->id }}</td>
+                                        <tr wire:navigate
+                                            href="{{ route('complaints.detail', ['id' => $complaint->id]) }}"
+                                            class="hover:bg-gray-50">
+                                            {{-- <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
+                                                #{{ $complaint->id }}</td> --}}
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
                                                 {{ $complaint->category->name ?? 'N/A' }}</td>
                                             <td class="whitespace-nowrap px-4 py-4 text-sm">
@@ -254,9 +277,9 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th
+                                        {{-- <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            ID</th>
+                                            ID</th> --}}
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Type</th>
@@ -273,9 +296,11 @@
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($this->reports as $report)
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                #{{ $report->id }}</td>
+                                        <tr wire:navigate
+                                            href="{{ route('reports.detail', ['id' => $report->id]) }}"
+                                            class="hover:bg-gray-50">
+                                            {{-- <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
+                                                #{{ $report->id }}</td> --}}
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
                                                 {{ $report->type->name ?? 'N/A' }}</td>
                                             <td class="px-4 py-4 text-sm text-gray-900">
@@ -321,9 +346,9 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th
+                                        {{-- <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            ID</th>
+                                            ID</th> --}}
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Type</th>
@@ -337,9 +362,11 @@
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($this->cases as $case)
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                #{{ $case->id }}</td>
+                                        <tr wire:navigate
+                                            href="{{ str_contains(class_basename($case), 'Court') ? route('case.court.detail', ['id' => $case->id]) : route('case.detail', ['id' => $case->id]) }}"
+                                            class="hover:bg-gray-50">
+                                            {{-- <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
+                                                #{{ $case->id }}</td> --}}
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
                                                 {{ class_basename($case) }}</td>
                                             <td class="whitespace-nowrap px-4 py-4 text-sm">
@@ -388,9 +415,9 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th
+                                        {{-- <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            ID</th>
+                                            ID</th> --}}
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Name</th>
@@ -404,9 +431,11 @@
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($this->suspects as $suspect)
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                #{{ $suspect->id }}</td>
+                                        <tr wire:navigate
+                                            href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
+                                            class="hover:bg-gray-50">
+                                            {{-- <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
+                                                #{{ $suspect->id }}</td> --}}
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
                                                 {{ $suspect->fullName() }}</td>
                                             <td class="whitespace-nowrap px-4 py-4 text-sm">
@@ -449,9 +478,9 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th
+                                        {{-- <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            ID</th>
+                                            ID</th> --}}
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Name</th>
@@ -465,9 +494,11 @@
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 bg-white">
                                     @foreach ($this->convicts as $convict)
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                #{{ $convict->id }}</td>
+                                        <tr wire:navigate
+                                            href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
+                                            class="hover:bg-gray-50">
+                                            {{-- <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
+                                                #{{ $convict->id }}</td> --}}
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
                                                 {{ $convict->fullName() }}</td>
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">

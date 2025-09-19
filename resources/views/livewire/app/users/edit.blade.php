@@ -160,14 +160,11 @@
                     </div>
 
                     <div>
-                        <x-select label="Role *"
-                                  placeholder="Select a role"
-                                  wire:model="selectedRole">
-                            @foreach ($roles as $role)
-                                <x-select.option label="{{ ucwords(str_replace('-', ' ', $role->name)) }}"
-                                                 value="{{ $role->name }}" />
-                            @endforeach
-                        </x-select>
+                        <label class="mb-2 block text-sm font-medium text-gray-700">Role</label>
+                        <p class="rounded border bg-gray-50 p-2 text-sm text-gray-600">
+                            {{ ucwords(str_replace('-', ' ', $selectedRole)) }}
+                            <span class="text-xs text-gray-500">(Role type cannot be changed)</span>
+                        </p>
                     </div>
                 </div>
             </div>

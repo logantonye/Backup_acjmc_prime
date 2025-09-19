@@ -91,14 +91,14 @@ class Detail extends Component
             );
         }
 
-        if (method_exists($this->division->profile, 'caseFiles')) {
-            $cases = $cases->merge(
-                $this->division->profile->caseFiles()
-                    ->latest()
-                    ->take(5)
-                    ->get()
-            );
-        }
+        // if (method_exists($this->division->profile, 'caseFiles')) {
+        //     $cases = $cases->merge(
+        //         $this->division->profile->caseFiles()
+        //             ->latest()
+        //             ->take(5)
+        //             ->get()
+        //     );
+        // }
 
         return $cases;
     }

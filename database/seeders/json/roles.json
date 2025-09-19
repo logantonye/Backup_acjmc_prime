@@ -143,8 +143,7 @@
                 "name": "view history",
                 "models": [
                     "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Commissioner"
+                    "App\\Models\\Profiles\\TacticalDivision"
                 ]
             },
             {
