@@ -12,6 +12,7 @@ use App\Models\Inmate;
 use App\Models\LegalAdvice;
 use App\Models\NonCustodialConvict;
 use App\Models\Party;
+use App\Models\PodReport;
 use App\Models\Report;
 use App\Models\Returns;
 use App\Models\Suspect;
@@ -57,6 +58,19 @@ trait AccessControl
     private ?array $accessCaseFilesQueryModels = null;
 
     private ?array $accessLegalAdviceQueryModels = null;
+
+    private ?array $accessPodReportsQueryModels = null;
+
+    public function getPodReportsQuery()
+    {
+        if (is_null($this->accessPodReportsQueryModels)) {
+            $this->accessPodReportsQueryModels = $this->getAccessControlModels('view pod reports');
+        }
+        if (empty($this->accessPodReportsQueryModels)) {
+            return Auth::user()->profile->podReports();
+        }
+        return PodReport::query()->whereIn('reportable_type', $this->accessPodReportsQueryModels);
+    }
 
     public function getLegalAdvicesQuery()
     {

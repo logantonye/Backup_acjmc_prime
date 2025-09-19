@@ -173,7 +173,7 @@
                 ]
             },
             {
-                "name": "create report",
+                "name": "create pod report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
             },
             {

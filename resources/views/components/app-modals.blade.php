@@ -12,7 +12,8 @@
     nonCustodialConvict: false,
     caseSelectBroughtover: false,
     caseSelectCurrentquarter: false,
-    sendCaseFile: false
+    sendCaseFile: false,
+    podReport: false
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
@@ -27,7 +28,8 @@
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
      x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true"
-     x-on:show-send-case-file.window="sendCaseFile = true">
+     x-on:show-send-case-file.window="sendCaseFile = true"
+     x-on:show-create-pod-report.window="podReport = true">
     @if (auth()->user()->can('create suspect'))
         <div x-cloak
              x-show="suspect"
@@ -87,6 +89,22 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.reports.create />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('create pod report'))
+        <div x-cloak
+             x-show="podReport"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="podReport"
+             x-on:keydown.esc.window="podReport = false"
+             x-on:click.self="podReport = false"
+             x-on:pod-report-created.window="podReport = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.pod-reports.create />
         </div>
     @endif
 

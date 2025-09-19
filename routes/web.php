@@ -41,6 +41,8 @@ use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
 use App\Livewire\App\OtherHistory;
 use App\Livewire\App\Parties;
 use App\Livewire\App\Parties\Detail as PartiesDetail;
+use App\Livewire\App\PodReports;
+use App\Livewire\App\PodReports\Detail as PodReportsDetail;
 use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
 use App\Livewire\App\Reports\Detail as ReportsDetail;
@@ -97,6 +99,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
     Route::get('information-filed', InformationFiled::class)->name('information-filed');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
+    Route::get('pod-reports', PodReports::class)->name('pod-reports');
     Route::get('users', Users::class)->name('users');
     Route::prefix('divisions')->group(function () {
         Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');
@@ -154,6 +157,9 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('information_filed')->group(function () {
         Route::get('details/{id}', InformationFiledDetail::class)->name('information-filed.detail');
+    });
+    Route::prefix('pod-reports')->group(function () {
+        Route::get('details/{id}', PodReportsDetail::class)->name('pod-reports.detail');
     });
 
     // File upload routes

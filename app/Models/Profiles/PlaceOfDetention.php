@@ -5,7 +5,7 @@ namespace App\Models\Profiles;
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\Inmate;
-use App\Models\Report;
+use App\Models\PodReport;
 use Illuminate\Database\Eloquent\Model;
 
 class PlaceOfDetention extends Model
@@ -29,8 +29,8 @@ class PlaceOfDetention extends Model
         return $this->morphMany(Inmate::class, 'inmateable');
     }
 
-    public function reports()
+    public function podReports()
     {
-        return $this->morphMany(Report::class, 'reportable');
+        return $this->morphMany(PodReport::class, 'reportable');
     }
 }

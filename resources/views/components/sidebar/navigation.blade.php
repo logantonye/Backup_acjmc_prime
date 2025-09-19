@@ -100,6 +100,12 @@
                             label="Reports" />
     @endif
 
+    @if (auth()->user()->can('create pod report') || auth()->user()->can('view pod reports'))
+        <x-sidebar.nav-item route="pod-reports"
+                            icon="clipboard-document-list"
+                            label="Reports" />
+    @endif
+
     @if (auth()->user()->can('send case file'))
         <x-sidebar.nav-item icon="folder"
                             label="Sent DPP Case Files"
