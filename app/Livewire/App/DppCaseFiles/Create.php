@@ -40,6 +40,14 @@ class Create extends Component
             'ipo' => $this->ipo_name,
         ]);
         $file->suspects()->attach(collect($this->suspects)->pluck('id'));
+        $eligible->profile->notifications()->create([
+            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
+            'title' => 'Dpp Case file received',
+            'link' => route('dpp-case-files.detail', ['id' => $file->id]),
+        ]);
+        $this->reset();
+        sweetalert()->success("Case file successfully sent to {$eligible->profile->fullName()}");
+        $this->redirect(route('dpp-case-files.detail', ['id' => $file->id]), navigate: true);
     }
 
     #[On('suspects-updated')]
