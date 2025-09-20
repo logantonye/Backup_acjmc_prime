@@ -47,7 +47,7 @@ class Report extends Model
 
     public function inmates()
     {
-        return $this->belongsTo(Inmate::class);
+        return $this->belongsToMany(Inmate::class);
     }
 
     public function type()
