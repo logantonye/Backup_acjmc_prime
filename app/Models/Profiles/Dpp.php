@@ -5,6 +5,7 @@ namespace App\Models\Profiles;
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\CaseFile;
+use App\Models\DppCaseFile;
 use App\Models\InformationFiled;
 use App\Models\LegalAdvice;
 use Illuminate\Database\Eloquent\Model;
@@ -28,6 +29,11 @@ class Dpp extends Model
     public function caseFiles()
     {
         return $this->morphMany(CaseFile::class, 'receivable');
+    }
+
+    public function dppCaseFiles()
+    {
+        return $this->morphMany(DppCaseFile::class, 'receivable');
     }
 
     public function legalAdvices()

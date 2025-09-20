@@ -45,6 +45,10 @@
                     "App\\Models\\Profiles\\Acjmc",
                     "App\\Models\\Profiles\\TacticalDivision"
                 ]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -94,6 +98,10 @@
                     "App\\Models\\Profiles\\Acjmc",
                     "App\\Models\\Profiles\\TacticalDivision"
                 ]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -209,6 +217,10 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -243,6 +255,10 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -277,6 +293,10 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -311,6 +331,10 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -345,6 +369,10 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },

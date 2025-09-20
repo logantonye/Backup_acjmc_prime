@@ -2,14 +2,15 @@
 
 namespace App\Models\Profiles;
 
-use App\Concerns\Models\SharedRelations;
-use App\Concerns\ProfileNameTrait;
-use App\Models\Complaint;
 use App\Models\Report;
-use App\Models\Suspect;
 use App\Models\Victim;
+use App\Models\Suspect;
 use App\Models\Witness;
+use App\Models\Complaint;
+use App\Models\DppCaseFile;
+use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
+use App\Concerns\Models\SharedRelations;
 
 class Ndlea extends Model
 {
@@ -50,6 +51,11 @@ class Ndlea extends Model
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');
+    }
+
+    public function dppCaseFiles()
+    {
+        return $this->morphMany(DppCaseFile::class, 'sendable');
     }
 
     public function user()

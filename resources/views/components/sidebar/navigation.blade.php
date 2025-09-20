@@ -112,6 +112,20 @@
                             route="old-cases" />
     @endif
 
+    @if (auth()->user()->can('send dpp case file'))
+        <x-sidebar.nav-item icon="folder"
+                            label="Forward Case File"
+                            route="dpp-case-files"
+                            routeParams='sent' />
+    @endif
+
+    @if (auth()->user()->can('receive dpp case file'))
+        <x-sidebar.nav-item icon="folder"
+                            label="Received Case File"
+                            route="dpp-case-files"
+                            routeParams='received' />
+    @endif
+
     @if (auth()->user()->can('send case file'))
         <x-sidebar.nav-item icon="folder"
                             label="Sent DPP Case Files"
