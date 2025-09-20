@@ -7,6 +7,7 @@ use App\Models\Cases;
 use App\Models\Complaint;
 use App\Models\Convict;
 use App\Models\CourtCase;
+use App\Models\DppCaseFile;
 use App\Models\History;
 use App\Models\Inmate;
 use App\Models\LegalAdvice;
@@ -56,6 +57,8 @@ trait AccessControl
     private ?array $accessNonCustodialConvictsQueryModels = null;
 
     private ?array $accessCaseFilesQueryModels = null;
+
+    private ?array $accessDppCaseFilesQueryModels = null;
 
     private ?array $accessLegalAdviceQueryModels = null;
 
@@ -112,6 +115,18 @@ trait AccessControl
             ->whereIn('fileable_type', $this->accessCaseFilesQueryModels)
             ->orWhereIn('forwardable_type', $this->accessCaseFilesQueryModels)
             ->orWhereIn('receivable_type', $this->accessCaseFilesQueryModels);
+    }
+
+    public function getDppCaseFilesQuery()
+    {
+        if (is_null($this->accessDppCaseFilesQueryModels)) {
+            $this->accessDppCaseFilesQueryModels = $this->getAccessControlModels('view dpp case file');
+        }
+        abort_if(empty($this->accessDppCaseFilesQueryModels), 403);
+
+        return DppCaseFile::query()
+            ->whereIn('sendable_type', $this->accessDppCaseFilesQueryModels)
+            ->orWhereIn('receivable_type', $this->accessDppCaseFilesQueryModels);
     }
 
     public function getNonCustodialConvictsQuery()

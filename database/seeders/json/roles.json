@@ -445,6 +445,13 @@
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             },
             {
+                "name": "receive dpp case file",
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision"
+                ]
+            },
+            {
                 "name": "send legal advice",
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             },

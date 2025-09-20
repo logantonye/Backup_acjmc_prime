@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('dpp_case_file_suspect', function (Blueprint $table) {
             $table->id();
-            $table->integer('ddp_case_file_id');
+            $table->integer('dpp_case_file_id');
             $table->integer('suspect_id');
             $table->timestamps();
         });

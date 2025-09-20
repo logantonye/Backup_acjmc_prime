@@ -72,16 +72,13 @@ class Create extends Component
         return view('livewire.app.dpp-case-files.create');
     }
 
-    // protected function rules()
-    // {
-    //     return [
-    //         'sendable_id',
-    //         'sendable_type',
-    //         'receivable_type',
-    //         'receivable_id',
-    //         'ccr_number',
-    //         'complainant',
-    //         'ipo',
-    //     ];
-    // }
+    protected function rules()
+    {
+        return [
+            'ccr_number' => 'required|string|max:255',
+            'complainant_name' => 'required|string|max:255',
+            'ipo_name' => 'required|string|max:255',
+            'suspects' => 'required|array|min:1',
+        ];
+    }
 }
