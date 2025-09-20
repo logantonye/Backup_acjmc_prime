@@ -106,6 +106,12 @@
                             label="Reports" />
     @endif
 
+    @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Old DPP Cases"
+                            route="old-cases" />
+    @endif
+
     @if (auth()->user()->can('send case file'))
         <x-sidebar.nav-item icon="folder"
                             label="Sent DPP Case Files"

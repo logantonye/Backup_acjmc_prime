@@ -29,6 +29,7 @@ class LegalAdvice extends Model
         'sent_at',
         'forwarded_at',
         'received_at',
+        'old',
     ];
 
     protected function casts()
@@ -40,6 +41,7 @@ class LegalAdvice extends Model
             'forwardable_acknowledged' => 'boolean',
             'receivable_acknowledged' => 'boolean',
             'forwardable_acknowledged_at' => 'datetime',
+            'old' => 'boolean',
             // 'receivable_acknowledged_at' => 'datetime',
         ];
     }
@@ -67,5 +69,15 @@ class LegalAdvice extends Model
     public function parties()
     {
         return $this->belongsToMany(Party::class, 'legal_advice_party', 'legal_advice_id', 'party_id');
+    }
+
+    public function scopeOld($query)
+    {
+        return $query->where('old', true);
+    }
+
+    public function scopeNotOld($query)
+    {
+        return $query->where('old', false);
     }
 }

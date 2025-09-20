@@ -21,10 +21,10 @@
                 <div class="flex flex-col gap-2">
                     <h5 class="text-zinc-500">Summary of Case Details</h5>
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                        <div>
+                        <div class="col-span-2">
                             <p class="text-sm text-gray-600">Parties Involved</p>
                             <div class="mt-3 space-y-4">
-                                @forelse ($file->parties as $party)
+                                @forelse ($advice->parties as $party)
                                     <div
                                          class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
                                         <!-- Party Avatar -->
@@ -200,22 +200,23 @@
                         </div>
                         <div class="flex flex-col space-y-5">
                             @if (auth()->user()->can('send legal advice') || auth()->user()->can('receive legal advice'))
-                                @if (!is_null($file->forwardable_acknowledged_at))
+                                @if (!is_null($advice->forwardable_acknowledged_at))
                                     <div class="flex flex-col items-center justify-start">
                                         <p class="text-sm text-gray-600">Date received by
-                                            {{ $file->forwardable->fullName() }}
+                                            {{ $advice->forwardable->fullName() }}
                                         </p>
                                         <p class="text-base font-medium">
-                                            {{ $file->forwardable_acknowledged_at?->format('F jS, Y') }}</p>
+                                            {{ $advice->forwardable_acknowledged_at?->format('F jS, Y') }}</p>
                                     </div>
                                 @endif
                             @endif
                             @if (auth()->user()->can('send legal advice') || auth()->user()->can('forward legal advice'))
-                                @if (!is_null($file->received_at))
+                                @if (!is_null($advice->received_at))
                                     <div class="flex flex-col items-center justify-start">
                                         <p class="text-sm text-gray-600">Date received by
-                                            {{ $file->receivable?->fullName() }}</p>
-                                        <p class="text-base font-medium">{{ $file->received_at?->format('F jS, Y') }}
+                                            {{ $advice->receivable?->fullName() }}</p>
+                                        <p class="text-base font-medium">
+                                            {{ $advice->received_at?->format('F jS, Y') }}
                                         </p>
                                     </div>
                                 @endif
@@ -261,10 +262,9 @@
                         </x-dialog>
                         <div class="mt-4 flex flex-col gap-4 border-t border-gray-300 pt-4">
                             <div class="flex flex-col gap-2">
-                                <h5 class="text-black-500 font-bold">Acknowledge &amp; Forward</h5>
-                                <p class="text-sm text-red-600">By clicking this button, you acknowledge receipt and
-                                    will
-                                    forward the legal advice to the {{ $advice->forwardable->fullName() }}.</p>
+                                <h5 class="text-black-500 font-bold">Update Status</h5>
+                                {{-- <p class="text-sm text-red-600">By clicking this button, you are
+                                        forward the legal advice to the {{ $advice->forwardable->fullName() }}.</p> --}}
                                 <button x-on:click="$wireui.dialog({
                                             id: 'custom',
                                              accept: {
@@ -279,24 +279,38 @@
                                         wire:target='send'
                                         class="rounded bg-blue-950 px-4 py-2 text-white transition-colors hover:bg-blue-900">
                                     <span wire:loading.remove
-                                          wire:target='send'>Send Legal Advice</span>
+                                          wire:target='send'>Update Status</span>
                                     <span wire:loading
-                                          wire:target='send'>Sending...</span>
+                                          wire:target='send'>Updating...</span>
                                 </button>
                             </div>
                         </div>
                     @else
-                        <div class="rounded-lg border border-green-200 bg-green-50 px-6 py-3">
-                            <p class="flex items-center gap-2 font-medium text-green-600"><svg
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     class="h-5 w-5"
-                                     viewBox="0 0 20 20"
-                                     fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                          clip-rule="evenodd"></path>
-                                </svg>Sent to {{ $advice->forwardable->fullName() }}</p>
-                        </div>
+                        @if ($advice->status_id = 1)
+                            <div class="rounded-lg border border-blue-200 bg-blue-50 px-6 py-3">
+                                <p class="flex items-center gap-2 font-medium text-blue-600"><svg
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         class="h-5 w-5"
+                                         viewBox="0 0 20 20"
+                                         fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                              clip-rule="evenodd"></path>
+                                    </svg>Information Filled</p>
+                            </div>
+                        @else
+                            <div class="rounded-lg border border-green-200 bg-green-50 px-6 py-3">
+                                <p class="flex items-center gap-2 font-medium text-green-600"><svg
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         class="h-5 w-5"
+                                         viewBox="0 0 20 20"
+                                         fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                              clip-rule="evenodd"></path>
+                                    </svg>Sent to {{ $advice->forwardable->fullName() }}</p>
+                            </div>
+                        @endif
                     @endif
                     @if ($advice->forwardable_acknowledged && !is_null($advice->forwarded_at))
                         <div class="rounded-lg border border-blue-200 bg-blue-50 px-6 py-3">

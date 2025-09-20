@@ -20,6 +20,11 @@ class Dpp extends Model
         'location',
     ];
 
+    public function parties()
+    {
+        return $this->morphMany(\App\Models\Party::class, 'partyable');
+    }
+
     public function caseFiles()
     {
         return $this->morphMany(CaseFile::class, 'receivable');
@@ -38,5 +43,10 @@ class Dpp extends Model
     public function user()
     {
         return $this->morphOne(\App\Models\User::class, 'profileable');
+    }
+
+    public function oldCases()
+    {
+        return $this->morphMany(LegalAdvice::class, 'sendable')->old();
     }
 }

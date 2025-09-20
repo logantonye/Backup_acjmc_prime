@@ -60,9 +60,9 @@ class LegalAdvices extends Component
             $query = $profile->legalAdvices()->with(['parties', 'status'])
                 ->where('forwarded_at', '!=', null);
         } elseif (Auth::user()->can('send legal advice')) {
-            $query = $profile->legalAdvices()->with(['parties', 'status']);
+            $query = $profile->legalAdvices()->with(['parties', 'status'])->notOld();
         } else {
-            $query = $this->getLegalAdvicesQuery()->with(['parties', 'status']);
+            $query = $this->getLegalAdvicesQuery()->with(['parties', 'status'])->notOld();
         }
 
         // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type

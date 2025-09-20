@@ -384,6 +384,14 @@
             {
                 "name": "view legal advice",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view history",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view old case files",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -411,6 +419,22 @@
             {
                 "name": "send legal advice",
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
+            },
+            {
+                "name": "create old case file",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
+            },
+            {
+                "name": "view old case files"
+            },
+            {
+                "name": "view history"
+            },
+            {
+                "name": "create party"
+            },
+            {
+                "name": "view parties"
             }
         ]
     },

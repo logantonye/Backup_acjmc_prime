@@ -40,6 +40,7 @@ use App\Livewire\App\LegalAdvices\Detail as LegalAdvicesDetail;
 use App\Livewire\App\Messages;
 use App\Livewire\App\NonCustodialConvicts;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
+use App\Livewire\App\OldCases;
 use App\Livewire\App\OtherHistory;
 use App\Livewire\App\Parties;
 use App\Livewire\App\Parties\Detail as PartiesDetail;
@@ -101,6 +102,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
     Route::get('information-filed', InformationFiled::class)->name('information-filed');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
+    Route::get('old-dpp-cases', OldCases::class)->name('old-cases');
     Route::get('pod-reports', PodReports::class)->name('pod-reports');
     Route::get('users', Users::class)->name('users');
     Route::prefix('divisions')->group(function () {

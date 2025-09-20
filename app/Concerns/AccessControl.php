@@ -61,6 +61,22 @@ trait AccessControl
 
     private ?array $accessPodReportsQueryModels = null;
 
+    private ?array $accessOldCasesQueryModels = null;
+
+    public function getOldCasesQuery()
+    {
+        if (is_null($this->accessOldCasesQueryModels)) {
+            $this->accessOldCasesQueryModels = $this->getAccessControlModels('view old case files');
+        }
+        if (empty($this->accessOldCasesQueryModels)) {
+            return Auth::user()->profile->oldCases();
+        }
+        return LegalAdvice::query()->old()
+            ->whereIn('sendable_type', $this->accessOldCasesQueryModels)
+            ->orWhereIn('forwardable_type', $this->accessOldCasesQueryModels)
+            ->orWhereIn('receivable_type', $this->accessOldCasesQueryModels);
+    }
+
     public function getPodReportsQuery()
     {
         if (is_null($this->accessPodReportsQueryModels)) {

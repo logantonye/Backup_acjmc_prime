@@ -47,7 +47,7 @@ class Detail extends Component
 
             return;
         }
-        if ($this->status == AppLegalAdviceStatus::INDICTED) {
+        if ($this->status == AppLegalAdviceStatus::INDICTED->value) {
             $informationFiled = Auth::user()->profile->informationFiles()->create([
                 'remand_application_number' => $this->advice->remand_application_number,
                 'ccr_number' => $this->advice->ccr_number,
