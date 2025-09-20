@@ -46,7 +46,7 @@
                                             <div class="flex items-center justify-between">
                                                 <h4 class="text-lg font-semibold text-gray-900">{{ $party->fullName() }}
                                                 </h4>
-                                                <a wire:navigate
+                                                {{-- <a wire:navigate
                                                    href="{{ route('parties.detail', ['id' => $party->id]) }}"
                                                    class="inline-flex items-center gap-1 rounded-full bg-blue-600 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-blue-700">
                                                     <svg class="h-3 w-3"
@@ -63,7 +63,7 @@
                                                               d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                     </svg>
                                                     View Details
-                                                </a>
+                                                </a> --}}
                                             </div>
 
                                             <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -190,13 +190,13 @@
                         <div class="flex flex-col space-y-5">
                             @if (auth()->user()->can('send case file') || auth()->user()->can('receive case file'))
                                 @if (!is_null($file->forwardable_acknowledged_at))
-                                   <div class="flex flex-col items-center justify-start">
-                                    <p class="text-sm text-gray-600">Date received by
-                                        {{ $file->forwardable->fullName() }}
-                                    </p>
-                                    <p class="text-base font-medium">
-                                        {{ $file->forwardable_acknowledged_at?->format('F jS, Y') }}</p>
-                                </div>
+                                    <div class="flex flex-col items-center justify-start">
+                                        <p class="text-sm text-gray-600">Date received by
+                                            {{ $file->forwardable->fullName() }}
+                                        </p>
+                                        <p class="text-base font-medium">
+                                            {{ $file->forwardable_acknowledged_at?->format('F jS, Y') }}</p>
+                                    </div>
                                 @endif
                             @endif
                             @if (auth()->user()->can('send case file') || auth()->user()->can('forward case file'))

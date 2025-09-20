@@ -99,8 +99,12 @@ class Dashboard extends Component
         }
 
         if (Auth::user()->can('send legal advice')) {
-            $this->statsData['legal_advice'] = Auth::user()->profile->legalAdvices()->count();
+            $this->statsData['legal_advice'] = Auth::user()->profile->legalAdvices()->notOld()->count();
             $this->statsData['information_filed'] = Auth::user()->profile->informationFiles()->count();
+        }
+
+        if (Auth::user()->can('create old case file') || Auth::user()->can('view old case files')) {
+            $this->statsData['old_cases'] = $this->getOldCasesQuery()->count();
         }
 
         if (Auth::user()->can('view case file')) {

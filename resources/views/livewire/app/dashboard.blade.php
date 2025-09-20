@@ -270,6 +270,14 @@
                                            :route="route('legal-advice', 'view')" />
                 @endif
 
+                @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
+                    <x-dashboard.stat-card title="Old DPP Cases"
+                                           :value="$statsData['old_cases']"
+                                           icon="archive-box"
+                                           color="yellow"
+                                           :route="route('old-cases')" />
+                @endif
+
             </div>
         @endif
 

@@ -66,7 +66,7 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $this->reset();
-        sweetalert()->success("Case file successfully sent to {$eligible->profile->fullName()}");
+        sweetalert()->success("Old DPP case created successfully");
         $this->redirect(route('legal-advices.detail', ['id' => $caseFile->id]), navigate: true);
     }
 
