@@ -22,7 +22,7 @@ class Create extends Component
 
     public function mount()
     {
-        $this->authorize('create dpp case file');
+        $this->authorize('send dpp case file');
     }
 
     public function create()
