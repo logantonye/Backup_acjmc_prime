@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
 use App\Http\Controllers\Pdf\ComplaintController;
 use App\Http\Controllers\Pdf\ConvictController;
+use App\Http\Controllers\Pdf\InmateController;
+use App\Http\Controllers\Pdf\NonCustodialConvictController;
 use App\Http\Controllers\Pdf\PartyController;
 use App\Http\Controllers\Pdf\ReportController;
 use App\Http\Controllers\Pdf\ReturnController;
@@ -141,6 +143,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('inmates')->group(function () {
         Route::get('details/{id}', InmatesDetail::class)->name('inmates.detail');
+        Route::get('pdf/{id}', InmateController::class)->name('inmate.pdf');
     });
     Route::prefix('returns')->group(function () {
         Route::get('details/{id}', ReturnsDetail::class)->name('returns.detail');
@@ -148,6 +151,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('non-custodial-convicts')->group(function () {
         Route::get('details/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
+        Route::get('pdf/{id}', NonCustodialConvictController::class)->name('non-custodial-convict.pdf');
     });
     Route::prefix('case-files')->group(function () {
         Route::get('details/{id}', CaseFilesDetail::class)->name('case-files-detail');
