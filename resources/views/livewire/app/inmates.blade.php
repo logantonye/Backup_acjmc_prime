@@ -307,6 +307,11 @@
                                                              href="{{ route('inmates.detail', ['id' => $inmate->id]) }}"
                                                              icon="eye"
                                                              label="View Details" />
+                                            @if (auth()->user()->can('create inmate'))
+                                                <x-dropdown.item wire:click="$dispatch('edit-inmate', {inmateId: {{ $inmate->id }}})"
+                                                                 icon="pencil-square"
+                                                                 label="Edit Inmate" />
+                                            @endif
                                         </x-dropdown>
                                     </td>
                                 </tr>
@@ -345,4 +350,9 @@
             <span class="text-sm font-medium text-blue-600">Filtering inmates...</span>
         </div>
     </div>
+
+    <!-- Edit Inmate Modal -->
+    @if (auth()->user()->can('create inmate'))
+        <livewire:app.inmates.edit />
+    @endif
 </div>

@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Livewire\App\Inmates;
+
+use App\Concerns\AccessControl;
+use App\Models\Inmate;
+use App\Models\InmateCategory;
+use App\Models\InmateStatus;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use WireUi\Traits\WireUiActions;
+
+class Edit extends Component
+{
+    use AccessControl, WireUiActions;
+
+    public ?Inmate $inmate = null;
+
+    public bool $showModal = false;
+
+    // Inmate fields
+    public ?string $inmate_status_id = null;
+
+    public ?string $inmate_category_id = null;
+
+    public ?string $released_at = null;
+
+    public ?string $remark = null;
+
+    protected function rules(): array
+    {
+        return [
+            'inmate_status_id' => 'required|exists:inmate_statuses,id',
+            'inmate_category_id' => 'required|exists:inmate_categories,id',
+            'released_at' => 'nullable|date|after_or_equal:admitted_at',
+            'remark' => 'nullable|string|max:1000',
+        ];
+    }
+
+    public function mount(): void
+    {
+        $this->authorize('create inmate');
+    }
+
+    #[On('edit-inmate')]
+    public function handleEditInmate($inmateId): void
+    {
+        $this->editInmate((int) $inmateId);
+    }
+
+    public function editInmate(int $inmateId): void
+    {
+        try {
+            $this->inmate = $this->getInmatesQuery()
+                ->with(['status', 'category'])
+                ->findOrFail($inmateId);
+
+            // Load inmate data
+            $this->inmate_status_id = $this->inmate->inmate_status_id ? (string) $this->inmate->inmate_status_id : null;
+            $this->inmate_category_id = $this->inmate->inmate_category_id ? (string) $this->inmate->inmate_category_id : null;
+            $this->released_at = $this->inmate->released_at?->format('Y-m-d');
+            $this->remark = $this->inmate->remark;
+
+            $this->showModal = true;
+            $this->resetValidation();
+        } catch (\Exception $e) {
+            $this->notification()->error('Error', 'Failed to load inmate data.');
+        }
+    }
+
+    public function save(): void
+    {
+        $this->authorize('create inmate');
+
+        $this->validate();
+
+        // Additional validation: only allow setting release date if it's currently null
+        if ($this->inmate->released_at && $this->released_at !== $this->inmate->released_at?->format('Y-m-d')) {
+            $this->addError('released_at', 'Release date can only be set if the inmate has not been released yet.');
+
+            return;
+        }
+
+        try {
+            $this->inmate->update([
+                'inmate_status_id' => $this->inmate_status_id,
+                'inmate_category_id' => $this->inmate_category_id,
+                'released_at' => $this->released_at,
+                'remark' => $this->remark,
+            ]);
+
+            $this->notification()->success('Success', 'Inmate updated successfully!');
+            $this->dispatch('inmate-updated');
+            $this->closeModal();
+        } catch (\Exception $e) {
+            $this->notification()->error('Error', 'Failed to update inmate.');
+        }
+    }
+
+    public function closeModal(): void
+    {
+        $this->showModal = false;
+        $this->reset(['inmate', 'inmate_status_id', 'inmate_category_id', 'released_at', 'remark']);
+        $this->resetValidation();
+    }
+
+    #[Computed()]
+    public function statuses()
+    {
+        return InmateStatus::orderBy('name')->get();
+    }
+
+    #[Computed()]
+    public function categories()
+    {
+        return InmateCategory::orderBy('name')->get();
+    }
+
+    public function render()
+    {
+        return view('livewire.app.inmates.edit');
+    }
+}
