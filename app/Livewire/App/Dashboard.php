@@ -8,6 +8,7 @@ use App\Concerns\AccessControl;
 use App\ConvictCategory;
 use App\CourtCaseCategory;
 use App\InmateCategory;
+use App\NonCustodialConvictStatus;
 use App\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -90,6 +91,7 @@ class Dashboard extends Component
             $this->statsData['non_custodial_convicts_convicted'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::CONVICTED->value)->count();
             $this->statsData['non_custodial_convicts_awaiting_trial'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::AWAITING_TRIAL->value)->count();
             $this->statsData['non_custodial_convicts_remand_applications'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::REMAND_APPLICATION->value)->count();
+            $this->statsData['non_custodial_convicts_converted_sentence'] = $this->getNonCustodialConvictsQuery()->where('convict_status_id', NonCustodialConvictStatus::CONVERTED_SENTENCE->value)->count();
         }
 
         if (Auth::user()->can('send case file') || Auth::user()->can('forward case file') || Auth::user()->can('receive case file')) {

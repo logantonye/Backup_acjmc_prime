@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 
 class NonCustodialConvict extends Model
@@ -76,5 +77,10 @@ class NonCustodialConvict extends Model
     public function image()
     {
         return $this->morphOne(File::class, 'file');
+    }
+
+    public function initials(): string
+    {
+        return Str::substr($this->name, 0, 1);
     }
 }

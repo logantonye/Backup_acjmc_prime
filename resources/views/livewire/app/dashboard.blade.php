@@ -209,6 +209,12 @@
                                            icon="archive-box"
                                            color="red"
                                            :route="route('non-custodial-convicts')" />
+
+                    <x-dashboard.stat-card title="Non Custodial Convicts Converted Sentence"
+                                           :value="$statsData['non_custodial_convicts_converted_sentence']"
+                                           icon="archive-box"
+                                           color="yellow"
+                                           :route="route('non-custodial-convicts')" />
                 @endif
                 @if (auth()->user()->can('send case file'))
                     <x-dashboard.stat-card title="Sent DPP Case Files"
