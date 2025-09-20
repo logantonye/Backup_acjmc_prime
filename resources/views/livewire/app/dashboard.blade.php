@@ -165,6 +165,30 @@
                                            icon="archive-box"
                                            color="red"
                                            :route="route('inmates')" />
+
+                    <x-dashboard.stat-card title="Lifers"
+                                           :value="0"
+                                           icon="archive-box"
+                                           color="yellow"
+                                           :route="route('inmates')" />
+
+                    <x-dashboard.stat-card title="Short Term"
+                                           :value="0"
+                                           icon="archive-box"
+                                           color="orange"
+                                           :route="route('inmates')" />
+
+                    <x-dashboard.stat-card title="Death Row"
+                                           :value="0"
+                                           icon="archive-box"
+                                           color="blue"
+                                           :route="route('inmates')" />
+
+                    <x-dashboard.stat-card title="Long Term"
+                                           :value="0"
+                                           icon="archive-box"
+                                           color="green"
+                                           :route="route('inmates')" />
                 @endif
 
                 @if (auth()->user()->can('view non custodial convicts'))

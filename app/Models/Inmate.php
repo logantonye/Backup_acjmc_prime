@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 
 class Inmate extends Model
@@ -66,6 +67,11 @@ class Inmate extends Model
     public function court()
     {
         return $this->belongsTo(User::class, 'court_id');
+    }
+
+    public function initials(): string
+    {
+        return Str::substr($this->name, 0, 1);
     }
 
     public function image()

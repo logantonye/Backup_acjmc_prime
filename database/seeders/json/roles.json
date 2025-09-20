@@ -127,10 +127,7 @@
             },
             {
                 "name": "create report",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
+                "models": ["App\\Models\\Profiles\\Acjmc"]
             },
             {
                 "name": "view reports",

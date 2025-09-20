@@ -189,7 +189,7 @@
                     @endif
                 </div>
 
-                <!-- Results Counter -->
+                {{-- <!-- Results Counter -->
                 @if ($this->inmates->total() > 0)
                     <div class="border-t border-gray-200 px-4 py-2">
                         <p class="text-sm text-gray-600">
@@ -197,16 +197,16 @@
                             of {{ $this->inmates->total() }} inmates
                         </p>
                     </div>
-                @endif
+                @endif --}}
             </div>
             <ul class="">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="">
                             <tr>
-                                {{-- <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N
-                                </th> --}}
-                                {{-- <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th> --}}
+                                <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N
+                                </th>
+                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                                 <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Full Name
                                 </th>
                                 <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Gender
@@ -230,6 +230,26 @@
                                wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter">
                             @forelse ($this->inmates as $inmate)
                                 <tr class="transition-colors hover:bg-gray-50">
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $inmate->id }}
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3">
+                                        <a class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                           wire:navigate
+                                           href="{{ route('inmates.detail', ['id' => $inmate->id]) }}">
+                                            @if ($inmate->image)
+                                                <x-avatar md
+                                                          primary
+                                                          :src="$inmate->image->file()" />
+                                            @else
+                                                <x-avatar md
+                                                          :label="$inmate->initials()" />
+                                            @endif
+                                        </a>
+                                    </td>
+                                    {{-- <td class="whitespace-nowrap px-4 py-3">
+                                        {{ $inmate->id }}
+                                    </td> --}}
                                     <td class="whitespace-nowrap px-4 py-3">
                                         <div class="font-medium">{{ $inmate->name }}</div>
                                         <div class="text-xs text-gray-500">{{ $inmate->custody_number }}</div>
