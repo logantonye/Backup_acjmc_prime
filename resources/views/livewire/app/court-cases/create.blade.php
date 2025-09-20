@@ -149,8 +149,8 @@
                 <div class="flex flex-col gap-2">
                     <label for="place_of_detention"
                            class="font-medium">Next Adjourn Date</label><input type="date"
-                           max="{{ date('Y-m-d') }}"
-                           {{-- wire:model="next_adjourn_date" --}}
+                           {{-- max="{{ date('Y-m-d') }}" --}}
+                           wire:model="next_adjourn_date"
                            class="rounded border border-gray-300 p-2"
                            required=""
                            value="" />

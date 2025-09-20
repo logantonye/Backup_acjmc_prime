@@ -144,33 +144,15 @@
             </div>
         </div>
 
-        <!-- Role and Profile Type -->
+        <!-- Profile Type and Auto-Assigned Role -->
         <div class="space-y-4">
-            <h4 class="text-md font-medium text-gray-900">Role Assignment</h4>
+            <h4 class="text-md font-medium text-gray-900">Profile Type & Role Assignment</h4>
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                    <label for="selectedRole"
-                           class="mb-1 block text-sm font-medium text-gray-700">Role *</label>
-                    <select wire:model="selectedRole"
-                            id="selectedRole"
-                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                            required>
-                        <option value="">Select a role</option>
-                        @foreach ($roles as $role)
-                            <option value="{{ $role->name }}">{{ ucwords(str_replace('-', ' ', $role->name)) }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('selectedRole')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
                     <label for="profileType"
                            class="mb-1 block text-sm font-medium text-gray-700">Profile Type *</label>
-                    <select wire:model="profileType"
+                    <select wire:model.live="profileType"
                             id="profileType"
                             class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                             required>
@@ -182,6 +164,22 @@
                     @error('profileType')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
+                </div>
+
+                <div>
+                    <label class="mb-1 block text-sm font-medium text-gray-700">Assigned Role</label>
+                    <div
+                         class="block w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm text-gray-900">
+                        @if ($this->selectedRoleName)
+                            <span
+                                  class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
+                                {{ $this->selectedRoleName }}
+                            </span>
+                        @else
+                            <span class="text-gray-500">Select profile type to see assigned role</span>
+                        @endif
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Role is automatically assigned based on profile type</p>
                 </div>
             </div>
         </div>

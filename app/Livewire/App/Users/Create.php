@@ -28,14 +28,12 @@ class Create extends Component
 
     public string $location = '';
 
-    public string $selectedRole = '';
-
     public string $profileType = '';
 
     public string $status = 'active';
 
     protected array $profileTypes = [
-        // 'App\Models\Profiles\Acjmc' => 'ACJMC',
+        'App\Models\Profiles\Acjmc' => 'ACJMC',
         'App\Models\Profiles\AttorneyGeneral' => 'Attorney General',
         'App\Models\Profiles\CentralCriminalRecordRegistry' => 'Central Criminal Record Registry',
         'App\Models\Profiles\ChiefJudge' => 'Chief Judge',
@@ -58,6 +56,35 @@ class Create extends Component
         'App\Models\Profiles\TacticalDivision' => 'Tactical Division',
     ];
 
+    /**
+     * Profile type to role mapping based on database seeder patterns.
+     * This ensures that the correct role is automatically assigned based on the selected profile type,
+     * preventing role-profile mismatches that could cause permission issues.
+     */
+    protected array $profileToRoleMapping = [
+        'App\Models\Profiles\Acjmc' => 'admin',
+        'App\Models\Profiles\AttorneyGeneral' => 'attorney-general',
+        'App\Models\Profiles\CentralCriminalRecordRegistry' => 'ccrr',
+        'App\Models\Profiles\ChiefJudge' => 'chief-judge',
+        'App\Models\Profiles\ChiefRegistrar' => 'chief-registrar',
+        'App\Models\Profiles\CivilDefence' => 'civil-defence',
+        'App\Models\Profiles\Commissioner' => 'commissioner',
+        'App\Models\Profiles\Custodial' => 'custodial',
+        'App\Models\Profiles\Dpp' => 'dpp',
+        'App\Models\Profiles\Dss' => 'dss',
+        'App\Models\Profiles\Efcc' => 'efcc',
+        'App\Models\Profiles\HighCourt' => 'high-court',
+        'App\Models\Profiles\HighCourtDivision' => 'high-court-division',
+        'App\Models\Profiles\MagistrateCourt' => 'magistrate-court',
+        'App\Models\Profiles\MagistrateCourtDivision' => 'magistrate-court-division',
+        'App\Models\Profiles\Naptip' => 'naptip',
+        'App\Models\Profiles\Ndlea' => 'ndlea',
+        'App\Models\Profiles\NonCustodial' => 'non-custodial',
+        'App\Models\Profiles\PlaceOfDetention' => 'place-of-detention',
+        'App\Models\Profiles\Police' => 'police',
+        'App\Models\Profiles\TacticalDivision' => 'tactical-division',
+    ];
+
     public function mount(): void
     {
         $this->authorize('manage users');
@@ -73,7 +100,6 @@ class Create extends Component
             'phone' => 'nullable|string|max:20',
             'id_number' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
-            'selectedRole' => 'required|exists:roles,name',
             'profileType' => 'required|in:' . implode(',', array_keys($this->profileTypes)),
             'status' => 'required|in:active,inactive',
         ];
@@ -104,12 +130,24 @@ class Create extends Component
             'status' => $this->status,
         ]);
 
-        // Assign the role
-        $user->assignRole($this->selectedRole);
+        // Automatically assign the correct role based on profile type
+        $roleName = $this->profileToRoleMapping[$this->profileType];
+        $user->assignRole($roleName);
 
         flash()->success('User created successfully.');
         $this->dispatch('user-created');
         $this->reset();
+    }
+
+    public function getSelectedRoleNameProperty(): string
+    {
+        if (empty($this->profileType)) {
+            return '';
+        }
+
+        $roleName = $this->profileToRoleMapping[$this->profileType] ?? '';
+
+        return ucwords(str_replace('-', ' ', $roleName));
     }
 
     public function render()
