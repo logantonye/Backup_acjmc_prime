@@ -68,6 +68,9 @@
             @if (auth()->user()->can('view convicts'))
                 <livewire:components.convict-linker :convicts="$convicts" />
             @endif
+            @if (auth()->user()->can('view inmates'))
+                <livewire:components.inmate-linker :inmates="$inmates" />
+            @endif
             <button x-on:click="reportStep = 2"
                     type="button"
                     class="btn2 md:w-full">Next <svg xmlns="http://www.w3.org/2000/svg"

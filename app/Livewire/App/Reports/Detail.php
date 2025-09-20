@@ -21,6 +21,7 @@ class Detail extends Component
             ->with([
                 'suspects',
                 'convicts',
+                'inmates',
                 'type',
                 'files',
                 'reportable' => ['user'],

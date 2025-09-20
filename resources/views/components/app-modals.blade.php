@@ -9,6 +9,7 @@
     returns: false,
     caseSelect: false,
     inmate: false,
+    selectInmate: false,
     nonCustodialConvict: false,
     caseSelectBroughtover: false,
     caseSelectCurrentquarter: false,
@@ -17,6 +18,7 @@
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
+     x-on:show-select-inmate.window="selectInmate = true"
      x-on:show-select-convict.window="selectConvict = true"
      x-on:show-create-report.window="report = true"
      x-on:show-create-party.window="party = true"
@@ -58,6 +60,21 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.complaints.create.suspects />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('view inmates'))
+        <div x-cloak
+             x-show="selectInmate"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="selectInmate"
+             x-on:keydown.esc.window="selectInmate = false"
+             x-on:click.self="selectInmate = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.inmates.create.inmates />
         </div>
     @endif
 

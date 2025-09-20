@@ -45,6 +45,11 @@ class Report extends Model
         return $this->belongsToMany(Convict::class);
     }
 
+    public function inmates()
+    {
+        return $this->belongsTo(Inmate::class);
+    }
+
     public function type()
     {
         return $this->belongsTo(ReportType::class, 'report_type_id');
