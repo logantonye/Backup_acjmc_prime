@@ -132,7 +132,7 @@ class Create extends Component
     {
         $this->validate();
 
-        Auth::user()->profile->preSentenceSupervisionIntakeForms()->create([
+        $model = Auth::user()->profile->preSentenceSupervisionIntakeForms()->create([
             'officer_name' => $this->officer_name,
             'officer_rank' => $this->officer_rank,
             'officer_phone' => $this->officer_phone,
@@ -176,9 +176,8 @@ class Create extends Component
             'additional_comments' => $this->additional_comments,
             'supervision_date' => $this->supervision_date,
         ]);
-
-        session()->flash('message', 'Pre-Sentence Supervision Intake Form created successfully!');
-        $this->redirect(route('app.non-custodial-reports.pre-sentence-supervision-intake-form.list'));
+        flash()->success('Pre-Sentence Supervision Intake Form created successfully!');
+        $this->redirect(route('non-custodial-reports.pre-sentence-supervision-intake-form.detail', ['id' => $model->id]));
     }
 
     public function render()

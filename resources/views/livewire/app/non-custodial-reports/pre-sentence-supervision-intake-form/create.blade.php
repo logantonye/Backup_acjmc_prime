@@ -720,6 +720,8 @@
                             </div>
                         </div>
 
+                        <x-layouts.errors />
+
                         {{-- Submit Button --}}
                         <div class="flex items-center justify-center">
                             <button wire:click='save'
@@ -746,19 +748,6 @@
                     </div>
                 </div>
             </form>
-
-            {{-- Success Message --}}
-            @if (session()->has('message'))
-                <div class="mt-4 rounded-md bg-green-50 p-4">
-                    <div class="flex">
-                        <div class="ml-3">
-                            <p class="text-sm font-medium text-green-800">
-                                {{ session('message') }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            @endif
         </div>
     </div>
 </div>
