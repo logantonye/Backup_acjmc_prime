@@ -113,7 +113,57 @@
     @endif
 
     @can('create non custodial report')
-        {{-- Navigation for non custodial reports here --}}
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Pre-Sentence Supervision Intake"
+                            route="non-custodial-reports.pre-sentence-supervision-intake-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Pre-Sentence Fast Delivery"
+                            route="non-custodial-reports.pre-sentence-fast-delivery-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Non-Custodial Progress Report"
+                            route="non-custodial-reports.non-custodial-sentence-progress-report.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Non-Custodial Breach Form"
+                            route="non-custodial-reports.non-custodial-sentence-breach-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Non-Custodial Completion Form"
+                            route="non-custodial-reports.non-custodial-sentence-completion-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Community Service Assessment"
+                            route="non-custodial-reports.same-day-community-service-assessment-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Consent Form"
+                            route="non-custodial-reports.consent-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Case Management Plan"
+                            route="non-custodial-reports.case-management-plan.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Non-Custodial Service Record"
+                            route="non-custodial-reports.non-custodial-service-record.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Warning Letter"
+                            route="non-custodial-reports.warning-letter.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Final Warning Breach Proceeding"
+                            route="non-custodial-reports.final-warning-of-breach-proceeding.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Restoration Intervention Screening"
+                            route="non-custodial-reports.restoration-intervention-screening-form.list" />
+
+        <x-sidebar.nav-item icon="clipboard-document-list"
+                            label="Failure to Observe Condition"
+                            route="non-custodial-reports.failure-to-observe-condition-form.list" />
     @endcan
 
     @if (auth()->user()->can('send dpp case file'))
