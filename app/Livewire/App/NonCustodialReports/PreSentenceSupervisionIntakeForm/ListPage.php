@@ -17,7 +17,7 @@ class ListPage extends Component
 
     public function mount()
     {
-        $this->authorize('create non custodial report');
+        $this->authorize('view non custodial reports');
     }
 
     public function updatedSearch(): void
@@ -31,15 +31,23 @@ class ListPage extends Component
         return $this->getPreSentenceSupervisionIntakeFormQuery()
             ->with(['reportable'])
             ->when($this->search, function ($query) {
-                $searchTerm = '%'.$this->search.'%';
-                $query->whereHas('reportable', function ($reportableQuery) use ($searchTerm) {
-                    $reportableQuery->where('fname', 'like', $searchTerm)
-                        ->orWhere('lname', 'like', $searchTerm)
-                        ->orWhereRaw("CONCAT(fname, ' ', lname) like ?", [$searchTerm]);
+                $searchTerm = '%' . $this->search . '%';
+                $query->where(function ($searchQuery) use ($searchTerm) {
+                    $searchQuery->where('defendant_name', 'like', $searchTerm)
+                        ->orWhere('officer_name', 'like', $searchTerm)
+                        ->orWhere('officer_rank', 'like', $searchTerm)
+                        ->orWhere('offences', 'like', $searchTerm)
+                        ->orWhere('charge_numbers', 'like', $searchTerm)
+                        ->orWhere('arrest_place', 'like', $searchTerm)
+                        ->orWhere('arresting_agency', 'like', $searchTerm)
+                        ->orWhereHas('reportable', function ($reportableQuery) use ($searchTerm) {
+                            $reportableQuery->where('fname', 'like', $searchTerm)
+                                ->orWhere('lname', 'like', $searchTerm);
+                        });
                 });
             })
-            ->latest()
-            ->paginate(10);
+            // ->latest()
+            ->paginate(15);
     }
 
     public function render()
