@@ -62,6 +62,8 @@ use App\Livewire\App\Suspects\WithWarrant;
 use App\Livewire\App\TransferredCases;
 use App\Livewire\App\Users;
 use App\Livewire\Contact;
+use App\Livewire\DppInformationFiled;
+use App\Livewire\DppLegalAdvices;
 use App\Livewire\Login;
 use App\Livewire\Members;
 use App\Livewire\Practices;
@@ -104,6 +106,8 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('legal-advice/{type}', LegalAdvices::class)->name('legal-advice');
     Route::get('case-files/{type}', CaseFiles::class)->name('case-files');
     Route::get('information-filed', InformationFiled::class)->name('information-filed');
+    Route::get('dpp-legal-advices', DppLegalAdvices::class)->name('dpp-legal-advices');
+    Route::get('dpp-information-filed', DppInformationFiled::class)->name('dpp-information-filed');
     Route::get('non-custodial-convicts', NonCustodialConvicts::class)->name('non-custodial-convicts');
     Route::get('old-dpp-cases', OldCases::class)->name('old-cases');
     Route::get('pod-reports', PodReports::class)->name('pod-reports');
