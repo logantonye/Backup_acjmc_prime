@@ -15,6 +15,19 @@ use App\Models\InformationFiled;
 use App\Models\Inmate;
 use App\Models\LegalAdvice;
 use App\Models\NonCustodialConvict;
+use App\Models\NonCustodialReports\CaseManagementPlan;
+use App\Models\NonCustodialReports\ConsentForm;
+use App\Models\NonCustodialReports\FailureToObserveConditionForm;
+use App\Models\NonCustodialReports\FinalWarningOfBreachProceeding;
+use App\Models\NonCustodialReports\NonCustodialSentenceBreachForm;
+use App\Models\NonCustodialReports\NonCustodialSentenceCompletionForm;
+use App\Models\NonCustodialReports\NonCustodialSentenceProgressReport;
+use App\Models\NonCustodialReports\NonCustodialServiceRecord;
+use App\Models\NonCustodialReports\PreSentenceFastDeliveryForm;
+use App\Models\NonCustodialReports\PreSentenceSupervisionIntakeForm;
+use App\Models\NonCustodialReports\RestorationInterventionScreeningForm;
+use App\Models\NonCustodialReports\SameDayCommunityServiceAssessmentForm;
+use App\Models\NonCustodialReports\WarningLetter;
 use App\Models\Party;
 use App\Models\PodReport;
 use App\Models\Report;
@@ -75,6 +88,35 @@ trait AccessControl
 
     private ?array $accessDppInformationFiledQueryModels = null;
 
+    // Non custodial reports properties
+    private ?array $accessPreSentenceSupervisionIntakeFormQueryModels = null;
+
+    private ?array $accessPreSentenceFastDeliveryFormQueryModels = null;
+
+    private ?array $accessNonCustodialSentenceProgressReportQueryModels = null;
+
+    private ?array $accessNonCustodialSentenceBreachFormQueryModels = null;
+
+    private ?array $accessNonCustodialSentenceCompletionFormQueryModels = null;
+
+    private ?array $accessSameDayCommunityServiceAssessmentFormQueryModels = null;
+
+    private ?array $accessConsentFormQueryModels = null;
+
+    private ?array $accessCaseManagementPlanQueryModels = null;
+
+    private ?array $accessNonCustodialServiceRecordQueryModels = null;
+
+    private ?array $accessWarningLetterQueryModels = null;
+
+    private ?array $accessFinalWarningOfBreachProceedingQueryModels = null;
+
+    private ?array $accessRestorationInterventionScreeningFormQueryModels = null;
+
+    private ?array $accessFailureToObserveConditionFormQueryModels = null;
+
+    // Non custodial reports properties and methods
+
     public function getDppInformationFiledQuery()
     {
         if (is_null($this->accessDppInformationFiledQueryModels)) {
@@ -117,6 +159,7 @@ trait AccessControl
         if (empty($this->accessOldCasesQueryModels)) {
             return Auth::user()->profile->oldCases();
         }
+
         return LegalAdvice::query()->old()
             ->whereIn('sendable_type', $this->accessOldCasesQueryModels)
             ->orWhereIn('forwardable_type', $this->accessOldCasesQueryModels)
@@ -131,6 +174,7 @@ trait AccessControl
         if (empty($this->accessPodReportsQueryModels)) {
             return Auth::user()->profile->podReports();
         }
+
         return PodReport::query()->whereIn('reportable_type', $this->accessPodReportsQueryModels);
     }
 
@@ -359,6 +403,163 @@ trait AccessControl
         }
 
         return History::query()->whereIn('historyable_type', $this->accessHistoriesQueryModels);
+    }
+
+    // Non-custodial reports query methods
+    public function getPreSentenceSupervisionIntakeFormQuery()
+    {
+        if (is_null($this->accessPreSentenceSupervisionIntakeFormQueryModels)) {
+            $this->accessPreSentenceSupervisionIntakeFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessPreSentenceSupervisionIntakeFormQueryModels)) {
+            return Auth::user()->profile->preSentenceSupervisionIntakeForms();
+        }
+
+        return PreSentenceSupervisionIntakeForm::query()->whereIn('reportable_type', $this->accessPreSentenceSupervisionIntakeFormQueryModels);
+    }
+
+    public function getPreSentenceFastDeliveryFormQuery()
+    {
+        if (is_null($this->accessPreSentenceFastDeliveryFormQueryModels)) {
+            $this->accessPreSentenceFastDeliveryFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessPreSentenceFastDeliveryFormQueryModels)) {
+            return Auth::user()->profile->preSentenceFastDeliveryForms();
+        }
+
+        return PreSentenceFastDeliveryForm::query()->whereIn('reportable_type', $this->accessPreSentenceFastDeliveryFormQueryModels);
+    }
+
+    public function getNonCustodialSentenceProgressReportQuery()
+    {
+        if (is_null($this->accessNonCustodialSentenceProgressReportQueryModels)) {
+            $this->accessNonCustodialSentenceProgressReportQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessNonCustodialSentenceProgressReportQueryModels)) {
+            return Auth::user()->profile->nonCustodialSentenceProgressReports();
+        }
+
+        return NonCustodialSentenceProgressReport::query()->whereIn('reportable_type', $this->accessNonCustodialSentenceProgressReportQueryModels);
+    }
+
+    public function getNonCustodialSentenceBreachFormQuery()
+    {
+        if (is_null($this->accessNonCustodialSentenceBreachFormQueryModels)) {
+            $this->accessNonCustodialSentenceBreachFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessNonCustodialSentenceBreachFormQueryModels)) {
+            return Auth::user()->profile->nonCustodialSentenceBreachForms();
+        }
+
+        return NonCustodialSentenceBreachForm::query()->whereIn('reportable_type', $this->accessNonCustodialSentenceBreachFormQueryModels);
+    }
+
+    public function getNonCustodialSentenceCompletionFormQuery()
+    {
+        if (is_null($this->accessNonCustodialSentenceCompletionFormQueryModels)) {
+            $this->accessNonCustodialSentenceCompletionFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessNonCustodialSentenceCompletionFormQueryModels)) {
+            return Auth::user()->profile->nonCustodialSentenceCompletionForms();
+        }
+
+        return NonCustodialSentenceCompletionForm::query()->whereIn('reportable_type', $this->accessNonCustodialSentenceCompletionFormQueryModels);
+    }
+
+    public function getSameDayCommunityServiceAssessmentFormQuery()
+    {
+        if (is_null($this->accessSameDayCommunityServiceAssessmentFormQueryModels)) {
+            $this->accessSameDayCommunityServiceAssessmentFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessSameDayCommunityServiceAssessmentFormQueryModels)) {
+            return Auth::user()->profile->sameDayCommunityServiceAssessmentForms();
+        }
+
+        return SameDayCommunityServiceAssessmentForm::query()->whereIn('reportable_type', $this->accessSameDayCommunityServiceAssessmentFormQueryModels);
+    }
+
+    public function getConsentFormQuery()
+    {
+        if (is_null($this->accessConsentFormQueryModels)) {
+            $this->accessConsentFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessConsentFormQueryModels)) {
+            return Auth::user()->profile->consentForms();
+        }
+
+        return ConsentForm::query()->whereIn('reportable_type', $this->accessConsentFormQueryModels);
+    }
+
+    public function getCaseManagementPlanQuery()
+    {
+        if (is_null($this->accessCaseManagementPlanQueryModels)) {
+            $this->accessCaseManagementPlanQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessCaseManagementPlanQueryModels)) {
+            return Auth::user()->profile->caseManagementPlans();
+        }
+
+        return CaseManagementPlan::query()->whereIn('reportable_type', $this->accessCaseManagementPlanQueryModels);
+    }
+
+    public function getNonCustodialServiceRecordQuery()
+    {
+        if (is_null($this->accessNonCustodialServiceRecordQueryModels)) {
+            $this->accessNonCustodialServiceRecordQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessNonCustodialServiceRecordQueryModels)) {
+            return Auth::user()->profile->nonCustodialServiceRecords();
+        }
+
+        return NonCustodialServiceRecord::query()->whereIn('reportable_type', $this->accessNonCustodialServiceRecordQueryModels);
+    }
+
+    public function getWarningLetterQuery()
+    {
+        if (is_null($this->accessWarningLetterQueryModels)) {
+            $this->accessWarningLetterQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessWarningLetterQueryModels)) {
+            return Auth::user()->profile->warningLetters();
+        }
+
+        return WarningLetter::query()->whereIn('reportable_type', $this->accessWarningLetterQueryModels);
+    }
+
+    public function getFinalWarningOfBreachProceedingQuery()
+    {
+        if (is_null($this->accessFinalWarningOfBreachProceedingQueryModels)) {
+            $this->accessFinalWarningOfBreachProceedingQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessFinalWarningOfBreachProceedingQueryModels)) {
+            return Auth::user()->profile->finalWarningOfBreachProceedings();
+        }
+
+        return FinalWarningOfBreachProceeding::query()->whereIn('reportable_type', $this->accessFinalWarningOfBreachProceedingQueryModels);
+    }
+
+    public function getRestorationInterventionScreeningFormQuery()
+    {
+        if (is_null($this->accessRestorationInterventionScreeningFormQueryModels)) {
+            $this->accessRestorationInterventionScreeningFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessRestorationInterventionScreeningFormQueryModels)) {
+            return Auth::user()->profile->restorationInterventionScreeningForms();
+        }
+
+        return RestorationInterventionScreeningForm::query()->whereIn('reportable_type', $this->accessRestorationInterventionScreeningFormQueryModels);
+    }
+
+    public function getFailureToObserveConditionFormQuery()
+    {
+        if (is_null($this->accessFailureToObserveConditionFormQueryModels)) {
+            $this->accessFailureToObserveConditionFormQueryModels = $this->getAccessControlModels('view non custodial report');
+        }
+        if (empty($this->accessFailureToObserveConditionFormQueryModels)) {
+            return Auth::user()->profile->failureToObserveConditionForms();
+        }
+
+        return FailureToObserveConditionForm::query()->whereIn('reportable_type', $this->accessFailureToObserveConditionFormQueryModels);
     }
 
     private function getAccessControlModels(string $permissionName): array

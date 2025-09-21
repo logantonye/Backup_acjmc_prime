@@ -17,6 +17,19 @@
     podReport: false,
     oldCase: false,
     sendDppCaseFile: false,
+    preSentenceSupervisionIntakeForm: false,
+    preSentenceFastDeliveryForm: false,
+    nonCustodialSentenceProgressReport: false,
+    nonCustodialSentenceBreachForm: false,
+    nonCustodialSentenceCompletionForm: false,
+    sameDayCommunityServiceAssessmentForm: false,
+    consentForm: false,
+    caseManagementPlan: false,
+    nonCustodialServiceRecord: false,
+    warningLetter: false,
+    finalWarningOfBreachProceeding: false,
+    restorationInterventionScreeningForm: false,
+    failureToObserveConditionForm: false,
 }"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
@@ -35,7 +48,20 @@
      x-on:show-send-case-file.window="sendCaseFile = true"
      x-on:show-send-dpp-case-file.window="sendDppCaseFile = true"
      x-on:show-create-pod-report.window="podReport = true"
-     x-on:show-send-old-case-file.window="oldCase = true">
+     x-on:show-send-old-case-file.window="oldCase = true"
+     x-on:show-create-pre-sentence-supervision-intake-form.window="preSentenceSupervisionIntakeForm = true"
+     x-on:show-create-pre-sentence-fast-delivery-form.window="preSentenceFastDeliveryForm = true"
+     x-on:show-create-non-custodial-sentence-progress-report.window="nonCustodialSentenceProgressReport = true"
+     x-on:show-create-non-custodial-sentence-breach-form.window="nonCustodialSentenceBreachForm = true"
+     x-on:show-create-non-custodial-sentence-completion-form.window="nonCustodialSentenceCompletionForm = true"
+     x-on:show-create-same-day-community-service-assessment-form.window="sameDayCommunityServiceAssessmentForm = true"
+     x-on:show-create-consent-form.window="consentForm = true"
+     x-on:show-create-case-management-plan.window="caseManagementPlan = true"
+     x-on:show-create-non-custodial-service-record.window="nonCustodialServiceRecord = true"
+     x-on:show-create-warning-letter.window="warningLetter = true"
+     x-on:show-create-final-warning-of-breach-proceeding.window="finalWarningOfBreachProceeding = true"
+     x-on:show-create-restoration-intervention-screening-form.window="restorationInterventionScreeningForm = true"
+     x-on:show-create-failure-to-observe-condition-form.window="failureToObserveConditionForm = true">
     @if (auth()->user()->can('create suspect'))
         <div x-cloak
              x-show="suspect"
@@ -305,4 +331,201 @@
             <livewire:app.old-cases.create />
         </div>
     @endif
+
+    @can('create non custodial report')
+        {{-- Pre-Sentence Supervision Intake Form --}}
+        <div x-cloak
+             x-show="preSentenceSupervisionIntakeForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="preSentenceSupervisionIntakeForm"
+             x-on:keydown.esc.window="preSentenceSupervisionIntakeForm = false"
+             x-on:click.self="preSentenceSupervisionIntakeForm = false"
+             x-on:pre-sentence-supervision-intake-form-created.window="preSentenceSupervisionIntakeForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.pre-sentence-supervision-intake-form.create />
+        </div>
+
+        {{-- Pre-Sentence Fast Delivery Form --}}
+        <div x-cloak
+             x-show="preSentenceFastDeliveryForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="preSentenceFastDeliveryForm"
+             x-on:keydown.esc.window="preSentenceFastDeliveryForm = false"
+             x-on:click.self="preSentenceFastDeliveryForm = false"
+             x-on:pre-sentence-fast-delivery-form-created.window="preSentenceFastDeliveryForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.pre-sentence-fast-delivery-form.create />
+        </div>
+
+        {{-- Non-Custodial Sentence Progress Report --}}
+        <div x-cloak
+             x-show="nonCustodialSentenceProgressReport"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="nonCustodialSentenceProgressReport"
+             x-on:keydown.esc.window="nonCustodialSentenceProgressReport = false"
+             x-on:click.self="nonCustodialSentenceProgressReport = false"
+             x-on:non-custodial-sentence-progress-report-created.window="nonCustodialSentenceProgressReport = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.non-custodial-sentence-progress-report.create />
+        </div>
+
+        {{-- Non-Custodial Sentence Breach Form --}}
+        <div x-cloak
+             x-show="nonCustodialSentenceBreachForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="nonCustodialSentenceBreachForm"
+             x-on:keydown.esc.window="nonCustodialSentenceBreachForm = false"
+             x-on:click.self="nonCustodialSentenceBreachForm = false"
+             x-on:non-custodial-sentence-breach-form-created.window="nonCustodialSentenceBreachForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.non-custodial-sentence-breach-form.create />
+        </div>
+
+        {{-- Non-Custodial Sentence Completion Form --}}
+        <div x-cloak
+             x-show="nonCustodialSentenceCompletionForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="nonCustodialSentenceCompletionForm"
+             x-on:keydown.esc.window="nonCustodialSentenceCompletionForm = false"
+             x-on:click.self="nonCustodialSentenceCompletionForm = false"
+             x-on:non-custodial-sentence-completion-form-created.window="nonCustodialSentenceCompletionForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.non-custodial-sentence-completion-form.create />
+        </div>
+
+        {{-- Same Day Community Service Assessment Form --}}
+        <div x-cloak
+             x-show="sameDayCommunityServiceAssessmentForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="sameDayCommunityServiceAssessmentForm"
+             x-on:keydown.esc.window="sameDayCommunityServiceAssessmentForm = false"
+             x-on:click.self="sameDayCommunityServiceAssessmentForm = false"
+             x-on:same-day-community-service-assessment-form-created.window="sameDayCommunityServiceAssessmentForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.same-day-community-service-assessment-form.create />
+        </div>
+
+        {{-- Consent Form --}}
+        <div x-cloak
+             x-show="consentForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="consentForm"
+             x-on:keydown.esc.window="consentForm = false"
+             x-on:click.self="consentForm = false"
+             x-on:consent-form-created.window="consentForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.consent-form.create />
+        </div>
+
+        {{-- Case Management Plan --}}
+        <div x-cloak
+             x-show="caseManagementPlan"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseManagementPlan"
+             x-on:keydown.esc.window="caseManagementPlan = false"
+             x-on:click.self="caseManagementPlan = false"
+             x-on:case-management-plan-created.window="caseManagementPlan = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.case-management-plan.create />
+        </div>
+
+        {{-- Non-Custodial Service Record --}}
+        <div x-cloak
+             x-show="nonCustodialServiceRecord"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="nonCustodialServiceRecord"
+             x-on:keydown.esc.window="nonCustodialServiceRecord = false"
+             x-on:click.self="nonCustodialServiceRecord = false"
+             x-on:non-custodial-service-record-created.window="nonCustodialServiceRecord = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.non-custodial-service-record.create />
+        </div>
+
+        {{-- Warning Letter --}}
+        <div x-cloak
+             x-show="warningLetter"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="warningLetter"
+             x-on:keydown.esc.window="warningLetter = false"
+             x-on:click.self="warningLetter = false"
+             x-on:warning-letter-created.window="warningLetter = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.warning-letter.create />
+        </div>
+
+        {{-- Final Warning of Breach Proceeding --}}
+        <div x-cloak
+             x-show="finalWarningOfBreachProceeding"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="finalWarningOfBreachProceeding"
+             x-on:keydown.esc.window="finalWarningOfBreachProceeding = false"
+             x-on:click.self="finalWarningOfBreachProceeding = false"
+             x-on:final-warning-of-breach-proceeding-created.window="finalWarningOfBreachProceeding = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.final-warning-of-breach-proceeding.create />
+        </div>
+
+        {{-- Restoration Intervention Screening Form --}}
+        <div x-cloak
+             x-show="restorationInterventionScreeningForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="restorationInterventionScreeningForm"
+             x-on:keydown.esc.window="restorationInterventionScreeningForm = false"
+             x-on:click.self="restorationInterventionScreeningForm = false"
+             x-on:restoration-intervention-screening-form-created.window="restorationInterventionScreeningForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.restoration-intervention-screening-form.create />
+        </div>
+
+        {{-- Failure to Observe Condition Form --}}
+        <div x-cloak
+             x-show="failureToObserveConditionForm"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="failureToObserveConditionForm"
+             x-on:keydown.esc.window="failureToObserveConditionForm = false"
+             x-on:click.self="failureToObserveConditionForm = false"
+             x-on:failure-to-observe-condition-form-created.window="failureToObserveConditionForm = false"
+             class="z-4 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.non-custodial-reports.failure-to-observe-condition-form.create />
+        </div>
+    @endcan
 </div>

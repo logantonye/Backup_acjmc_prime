@@ -884,6 +884,12 @@
             },
             {
                 "name": "view non custodial convicts"
+            },
+            {
+                "name": "create non custodial report"
+            },
+            {
+                "name": "view non custodial reports"
             }
         ]
     },

@@ -44,6 +44,19 @@ use App\Livewire\App\LegalAdvices\Detail as LegalAdvicesDetail;
 use App\Livewire\App\Messages;
 use App\Livewire\App\NonCustodialConvicts;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
+use App\Livewire\App\NonCustodialReports\CaseManagementPlan\Detail as CaseManagementPlanDetail;
+use App\Livewire\App\NonCustodialReports\ConsentForm\Detail as ConsentFormDetail;
+use App\Livewire\App\NonCustodialReports\FailureToObserveConditionForm\Detail as FailureToObserveConditionFormDetail;
+use App\Livewire\App\NonCustodialReports\FinalWarningOfBreachProceeding\Detail as FinalWarningOfBreachProceedingDetail;
+use App\Livewire\App\NonCustodialReports\NonCustodialSentenceBreachForm\Detail as NonCustodialSentenceBreachFormDetail;
+use App\Livewire\App\NonCustodialReports\NonCustodialSentenceCompletionForm\Detail as NonCustodialSentenceCompletionFormDetail;
+use App\Livewire\App\NonCustodialReports\NonCustodialSentenceProgressReport\Detail as NonCustodialSentenceProgressReportDetail;
+use App\Livewire\App\NonCustodialReports\NonCustodialServiceRecord\Detail as NonCustodialServiceRecordDetail;
+use App\Livewire\App\NonCustodialReports\PreSentenceFastDeliveryForm\Detail as PreSentenceFastDeliveryFormDetail;
+use App\Livewire\App\NonCustodialReports\PreSentenceSupervisionIntakeForm\Detail as PreSentenceSupervisionIntakeFormDetail;
+use App\Livewire\App\NonCustodialReports\RestorationInterventionScreeningForm\Detail as RestorationInterventionScreeningFormDetail;
+use App\Livewire\App\NonCustodialReports\SameDayCommunityServiceAssessmentForm\Detail as SameDayCommunityServiceAssessmentFormDetail;
+use App\Livewire\App\NonCustodialReports\WarningLetter\Detail as WarningLetterDetail;
 use App\Livewire\App\OldCases;
 use App\Livewire\App\OtherHistory;
 use App\Livewire\App\Parties;
@@ -184,6 +197,47 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('dpp-information-filed')->group(function () {
         Route::get('detail/{id}', DppInformationFiledDetail::class)->name('dpp-information-filed.detail');
+    });
+    Route::prefix('non-custodial-reports')->group(function () {
+        Route::prefix('pre-sentence-supervision-intake-form')->group(function () {
+            Route::get('detail/{id}', PreSentenceSupervisionIntakeFormDetail::class)->name('non-custodial-reports.pre-sentence-supervision-intake-form.detail');
+        });
+        Route::prefix('pre-sentence-fast-delivery-form')->group(function () {
+            Route::get('detail/{id}', PreSentenceFastDeliveryFormDetail::class)->name('non-custodial-reports.pre-sentence-fast-delivery-form.detail');
+        });
+        Route::prefix('non-custodial-sentence-progress-report')->group(function () {
+            Route::get('detail/{id}', NonCustodialSentenceProgressReportDetail::class)->name('non-custodial-reports.non-custodial-sentence-progress-report.detail');
+        });
+        Route::prefix('non-custodial-sentence-breach-form')->group(function () {
+            Route::get('detail/{id}', NonCustodialSentenceBreachFormDetail::class)->name('non-custodial-reports.non-custodial-sentence-breach-form.detail');
+        });
+        Route::prefix('non-custodial-sentence-completion-form')->group(function () {
+            Route::get('detail/{id}', NonCustodialSentenceCompletionFormDetail::class)->name('non-custodial-reports.non-custodial-sentence-completion-form.detail');
+        });
+        Route::prefix('same-day-community-service-assessment-form')->group(function () {
+            Route::get('detail/{id}', SameDayCommunityServiceAssessmentFormDetail::class)->name('non-custodial-reports.same-day-community-service-assessment-form.detail');
+        });
+        Route::prefix('consent-form')->group(function () {
+            Route::get('detail/{id}', ConsentFormDetail::class)->name('non-custodial-reports.consent-form.detail');
+        });
+        Route::prefix('case-management-plan')->group(function () {
+            Route::get('detail/{id}', CaseManagementPlanDetail::class)->name('non-custodial-reports.case-management-plan.detail');
+        });
+        Route::prefix('non-custodial-service-record')->group(function () {
+            Route::get('detail/{id}', NonCustodialServiceRecordDetail::class)->name('non-custodial-reports.non-custodial-service-record.detail');
+        });
+        Route::prefix('warning-letter')->group(function () {
+            Route::get('detail/{id}', WarningLetterDetail::class)->name('non-custodial-reports.warning-letter.detail');
+        });
+        Route::prefix('final-warning-of-breach-proceeding')->group(function () {
+            Route::get('detail/{id}', FinalWarningOfBreachProceedingDetail::class)->name('non-custodial-reports.final-warning-of-breach-proceeding.detail');
+        });
+        Route::prefix('restoration-intervention-screening-form')->group(function () {
+            Route::get('detail/{id}', RestorationInterventionScreeningFormDetail::class)->name('non-custodial-reports.restoration-intervention-screening-form.detail');
+        });
+        Route::prefix('failure-to-observe-condition-form')->group(function () {
+            Route::get('detail/{id}', FailureToObserveConditionFormDetail::class)->name('non-custodial-reports.failure-to-observe-condition-form.detail');
+        });
     });
 
     // File upload routes
