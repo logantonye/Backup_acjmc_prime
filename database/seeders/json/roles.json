@@ -49,6 +49,10 @@
             {
                 "name": "send dpp case file",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -101,6 +105,10 @@
             },
             {
                 "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
                 "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
@@ -221,6 +229,10 @@
             {
                 "name": "send dpp case file",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -258,6 +270,10 @@
             },
             {
                 "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
                 "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
@@ -297,6 +313,10 @@
             {
                 "name": "send dpp case file",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -335,6 +355,10 @@
             {
                 "name": "send dpp case file",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -372,6 +396,10 @@
             },
             {
                 "name": "send dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "receive dpp legal advice",
                 "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
@@ -448,12 +476,29 @@
                 "name": "receive dpp case file",
                 "models": [
                     "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision"
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Dss",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\CivilDefence"
                 ]
             },
             {
                 "name": "send legal advice",
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
+            },
+            {
+                "name": "send dpp legal advice",
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Dss",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\CivilDefence"
+                ]
             },
             {
                 "name": "create old case file",

@@ -32,6 +32,7 @@ use App\Livewire\App\Division\Detail as DivisionDetail;
 use App\Livewire\App\Divisions;
 use App\Livewire\App\DppCaseFiles;
 use App\Livewire\App\DppCaseFiles\Detail as DppCaseFilesDetail;
+use App\Livewire\App\DppLegalAdvices\Detail as DppLegalAdvicesDetail;
 use App\Livewire\App\History;
 use App\Livewire\App\InformationFiled;
 use App\Livewire\App\InformationFiled\Detail as InformationFiledDetail;
@@ -172,6 +173,9 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     });
     Route::prefix('dpp-case-files')->group(function () {
         Route::get('detail/{id}', DppCaseFilesDetail::class)->name('dpp-case-files.detail');
+    });
+    Route::prefix('dpp-legal-advices')->group(function () {
+        Route::get('detail/{id}', DppLegalAdvicesDetail::class)->name('dpp-legal-advices.detail');
     });
 
     // File upload routes

@@ -11,6 +11,7 @@ use App\Models\DppCaseFile;
 use App\Concerns\ProfileNameTrait;
 use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
+use App\Models\DppLegalAdvice;
 
 class Police extends Model
 {
@@ -56,6 +57,11 @@ class Police extends Model
     public function dppCaseFiles()
     {
         return $this->morphMany(DppCaseFile::class, 'sendable');
+    }
+
+    public function dppLegalAdvices()
+    {
+        return $this->morphMany(DppLegalAdvice::class, 'receivable');
     }
 
     public function user()

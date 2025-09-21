@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Livewire\App\DppLegalAdvices;
+
+use Livewire\Component;
+use App\Concerns\AccessControl;
+use App\LegalAdviceStatus as AppLegalAdviceStatus;
+use App\Models\LegalAdviceStatus;
+use Livewire\Attributes\Computed;
+use Illuminate\Support\Facades\Auth;
+
+class Detail extends Component
+{
+    use AccessControl;
+
+    public $advice;
+
+    public $status;
+
+    public function mount(int $id)
+    {
+        abort_if(Auth::user()->cannot('send dpp legal advice')
+            && Auth::user()->cannot('receive dpp legal advice')
+            && Auth::user()->cannot('view dpp legal advice'), 403);
+
+        if (Auth::user()->can('receive dpp legal advice')) {
+            $query = Auth::user()->profile->dppLegalAdvices()
+                ->where('sent_at', '!=', null);
+        } elseif (Auth::user()->can('send dpp legal advice')) {
+            $query = Auth::user()->profile->dppLegalAdvices();
+        } else {
+            $query = $this->getDppLegalAdvicesQuery();
+        }
+        $this->advice = $query
+            ->with(['suspects', 'receivable', 'sendable', 'status'])
+            ->findOrFail($id);
+        // dd($this->advice);
+    }
+
+    public function send()
+    {
+        abort_unless(Auth::user()->can('send dpp legal advice'), 403);
+        if (is_null($this->status)) {
+            flash()->error(message: 'Select status and try again', title: 'Send failed');
+
+            return;
+        }
+        if ($this->status == AppLegalAdviceStatus::INDICTED->value) {
+            $informationFiled = Auth::user()->profile->dppInformationFiles()->create([
+                'ccr_number' => $this->advice->ccr_number,
+                'complainant' => $this->advice->complainant,
+                'ipo' => $this->advice->ipo,
+            ]);
+            $informationFiled->suspects()->attach($this->advice->suspects->pluck('id'));
+            $this->advice->update([
+                'status_id' => $this->status,
+            ]);
+            flash()->success("Information Filed Successfully");
+            return;
+        }
+        $this->advice->update([
+            'sent_at' => now(),
+            'status_id' => $this->status,
+        ]);
+        $this->advice->receivable->notifications()->create([
+            'message' => "{$this->advice->sendable->fullName()} has sent legal advice to you",
+            'title' => 'Legal Advice Received',
+            'link' => route('dpp-legal-advices.detail', ['id' => $this->advice->id]),
+        ]);
+        flash()->success("Legal Advice successfully sent to {$this->advice->receivable->fullName()}");
+    }
+
+    public function acknowledge()
+    {
+        abort_unless(Auth::user()->can('receive dpp legal advice'), 403);
+        $this->advice->update([
+            'received_at' => now(),
+            'receivable_acknowledged' => true,
+        ]);
+        $this->advice->sendable->notifications()->create([
+            'message' => "{$this->advice->receivable->fullName()} has acknowledged legal advice you sent",
+            'title' => 'Legal Advice Acknowledged',
+            'link' => route('dpp-legal-advices.detail', ['id' => $this->advice->id]),
+        ]);
+        flash()->success('Legal Advice successfully acknowledged');
+    }
+
+    #[Computed()]
+    public function statuses()
+    {
+        return LegalAdviceStatus::all(['id', 'name']);
+    }
+
+    public function render()
+    {
+        return view('livewire.app.dpp-legal-advices.detail');
+    }
+}

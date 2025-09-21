@@ -3,7 +3,6 @@
 namespace App\Livewire\App\DppCaseFiles;
 
 use App\Concerns\AccessControl;
-use App\Models\DppCaseFile;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
@@ -31,18 +30,23 @@ class Detail extends Component
     public function acknowledge()
     {
         abort_unless(Auth::user()->can('receive dpp case file'), 403);
-
         $this->file->update([
             'receivable_acknowledged' => true,
             'received_at' => now(),
         ]);
-
+        $advice = Auth::user()->profile->dppLegalAdvices()->create([
+            'receivable_id' => $this->file->sendable->id,
+            'receivable_type' => $this->file->sendable::class,
+            'ccr_number' => $this->file->ccr_number,
+            'complainant' => $this->file->complainant,
+            'ipo' => $this->file->ipo,
+        ]);
+        $advice->suspects()->attach($this->file->suspects->pluck('id'));
         $this->file->sendable->notifications()->create([
             'message' => "{$this->file->receivable->fullName()} has acknowledged receiving the DPP case file you sent to them",
             'title' => 'DPP Case file acknowledged',
             'link' => route('dpp-case-files.detail', ['id' => $this->file->id]),
         ]);
-
         flash()->success('DPP Case file acknowledged successfully');
     }
 

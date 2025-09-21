@@ -8,6 +8,7 @@ use App\Models\Complaint;
 use App\Models\Convict;
 use App\Models\CourtCase;
 use App\Models\DppCaseFile;
+use App\Models\DppLegalAdvice;
 use App\Models\History;
 use App\Models\Inmate;
 use App\Models\LegalAdvice;
@@ -65,6 +66,21 @@ trait AccessControl
     private ?array $accessPodReportsQueryModels = null;
 
     private ?array $accessOldCasesQueryModels = null;
+
+    private ?array $accessDppLegalAdvicesQueryModels = null;
+
+    public function getDppLegalAdvicesQuery()
+    {
+        if (is_null($this->accessDppLegalAdvicesQueryModels)) {
+            $this->accessDppLegalAdvicesQueryModels = $this->getAccessControlModels('view dpp legal advice');
+        }
+
+        abort_if(empty($this->accessDppLegalAdvicesQueryModels), 403);
+
+        return DppLegalAdvice::query()
+            ->whereIn('sendable_type', $this->accessDppLegalAdvicesQueryModels)
+            ->orWhereIn('receivable_type', $this->accessDppLegalAdvicesQueryModels);
+    }
 
     public function getOldCasesQuery()
     {

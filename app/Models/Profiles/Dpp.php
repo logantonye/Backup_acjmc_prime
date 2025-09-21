@@ -6,6 +6,8 @@ use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\CaseFile;
 use App\Models\DppCaseFile;
+use App\Models\DppInformationFiled;
+use App\Models\DppLegalAdvice;
 use App\Models\InformationFiled;
 use App\Models\LegalAdvice;
 use Illuminate\Database\Eloquent\Model;
@@ -41,9 +43,19 @@ class Dpp extends Model
         return $this->morphMany(LegalAdvice::class, 'sendable');
     }
 
+    public function dppLegalAdvices()
+    {
+        return $this->morphMany(DppLegalAdvice::class, 'sendable');
+    }
+
     public function informationFiles()
     {
         return $this->morphMany(InformationFiled::class, 'fileable');
+    }
+
+    public function dppInformationFiles()
+    {
+        return $this->morphMany(DppInformationFiled::class, 'fileable');
     }
 
     public function user()
