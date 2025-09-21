@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('pre_sentence_supervision_intake_forms', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

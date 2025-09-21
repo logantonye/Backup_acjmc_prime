@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('restoration_intervention_screening_forms', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

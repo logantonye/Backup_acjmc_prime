@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('non_custodial_sentence_breach_forms', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

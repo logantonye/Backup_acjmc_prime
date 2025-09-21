@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('pre_sentence_fast_delivery_forms', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('final_warning_of_breach_proceedings', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

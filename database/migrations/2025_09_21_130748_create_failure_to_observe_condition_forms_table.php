@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('failure_to_observe_condition_forms', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

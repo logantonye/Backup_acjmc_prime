@@ -6,5 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class NonCustodialSentenceBreachForm extends Model
 {
-    //
+    protected $fillable = [
+        'reportable_id',
+        'reportable_type',
+    ];
+
+    public function reportable()
+    {
+        return $this->morphTo();
+    }
 }

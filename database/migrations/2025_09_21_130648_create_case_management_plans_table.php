@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('case_management_plans', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }

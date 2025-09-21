@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('same_day_community_service_assessment_forms', function (Blueprint $table) {
             $table->id();
+            $table->morphs('reportable');
             $table->timestamps();
         });
     }
