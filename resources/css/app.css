@@ -118,5 +118,67 @@
         .hidden-print {
             display: none;
         }
+
+        /* Hide everything by default */
+        body * {
+            visibility: hidden;
+        }
+
+        /* Show only the printable content */
+        .printable-content,
+        .printable-content * {
+            visibility: visible;
+        }
+
+        /* Position the printable content */
+        .printable-content {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+        }
+
+        /* Remove shadows and adjust spacing for print */
+        .printable-content .shadow,
+        .printable-content .shadow-sm {
+            box-shadow: none !important;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Optimize text for print */
+        .printable-content {
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+
+        /* Page breaks */
+        .print-section {
+            break-inside: avoid;
+            margin-bottom: 20pt;
+        }
+
+        /* Header styling for print */
+        .print-header {
+            border-bottom: 2pt solid #1e40af;
+            margin-bottom: 20pt;
+            padding-bottom: 10pt;
+        }
+
+        /* Print-specific adjustments */
+        .printable-content h1,
+        .printable-content h2,
+        .printable-content h3 {
+            color: #1e40af !important;
+        }
+
+        /* Ensure proper spacing for form sections */
+        .printable-content .space-y-8 > * + * {
+            margin-top: 2rem !important;
+        }
+
+        /* Better background colors for print */
+        .printable-content .bg-gray-50 {
+            background-color: #f9fafb !important;
+        }
     }
 }

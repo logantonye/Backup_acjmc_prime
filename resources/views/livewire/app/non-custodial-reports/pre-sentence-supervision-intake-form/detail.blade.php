@@ -1,7 +1,7 @@
 <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="grid gap-6 md:grid-cols-3">
-        <div class="h-max bg-white shadow md:col-span-2">
-            <div class="flex justify-between border-b-2 border-gray-300 p-4">
+        <div class="printable-content h-max bg-white shadow md:col-span-2">
+            <div class="print-header flex justify-between border-b-2 border-gray-300 p-4">
                 <div>
                     <h3 class="text-xl font-semibold text-blue-950">Pre-Sentence Supervision Intake Form Details</h3>
                     <p class="mt-1 text-sm text-gray-600">Created on
@@ -10,7 +10,7 @@
             </div>
             <div class="space-y-8 p-4">
                 {{-- Officer Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Supervising Officer Information</h3>
                     </div>
@@ -34,7 +34,7 @@
                 </div>
 
                 {{-- Defendant Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Defendant Information</h3>
                     </div>
@@ -68,7 +68,7 @@
                 </div>
 
                 {{-- Personal Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Personal Information</h3>
                     </div>
@@ -97,7 +97,7 @@
                 </div>
 
                 {{-- Location Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Location Information</h3>
                     </div>
@@ -126,7 +126,7 @@
                 </div>
 
                 {{-- Contact & Employment Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Contact & Employment Information</h3>
                     </div>
@@ -170,7 +170,7 @@
                 </div>
 
                 {{-- Family Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Family Information</h3>
                     </div>
@@ -212,7 +212,7 @@
                 </div>
 
                 {{-- Next of Kin Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Next of Kin Information</h3>
                     </div>
@@ -237,7 +237,7 @@
                 </div>
 
                 {{-- Additional Information Section --}}
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="print-section overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                         <h3 class="text-lg font-semibold text-gray-900">Additional Information</h3>
                     </div>
@@ -374,7 +374,8 @@
                     Print Report
                 </button>
 
-                <a href="{{ route('non-custodial-reports.pre-sentence-supervision-intake-form.list') }}"
+                <a wire:navigate
+                   href="{{ route('non-custodial-reports.pre-sentence-supervision-intake-form.list') }}"
                    class="inline-flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                     <svg class="-ml-1 mr-2 h-4 w-4"
                          xmlns="http://www.w3.org/2000/svg"
