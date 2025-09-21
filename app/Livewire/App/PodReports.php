@@ -31,15 +31,15 @@ class PodReports extends Component
             ->with('recipient.profile')
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('title', 'like', '%' . $this->search . '%')
-                        ->orWhere('facility_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('pod', 'like', '%' . $this->search . '%')
-                        ->orWhere('comments', 'like', '%' . $this->search . '%')
-                        ->orWhere('remark', 'like', '%' . $this->search . '%')
+                    $q->where('title', 'like', '%'.$this->search.'%')
+                        ->orWhere('facility_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('pod', 'like', '%'.$this->search.'%')
+                        ->orWhere('comments', 'like', '%'.$this->search.'%')
+                        ->orWhere('remark', 'like', '%'.$this->search.'%')
                         ->orWhereHas('recipient', function ($recipientQuery) {
-                            $recipientQuery->where('email', 'like', '%' . $this->search . '%')
+                            $recipientQuery->where('email', 'like', '%'.$this->search.'%')
                                 ->orWhereHas('profile', function ($profileQuery) {
-                                    $profileQuery->where('name', 'like', '%' . $this->search . '%');
+                                    $profileQuery->where('name', 'like', '%'.$this->search.'%');
                                 });
                         });
                 });

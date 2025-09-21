@@ -11,7 +11,7 @@ use Livewire\WithPagination;
 
 class DppInformationFiled extends Component
 {
-    use WithPagination, AccessControl;
+    use AccessControl, WithPagination;
 
     #[Url]
     public $search = '';
@@ -36,7 +36,6 @@ class DppInformationFiled extends Component
         } else {
             $query = $this->getDppInformationFiledQuery();
         }
-
 
         if ($this->search) {
             $query->where(function ($query) {

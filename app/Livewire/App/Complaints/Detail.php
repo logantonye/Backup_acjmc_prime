@@ -40,6 +40,7 @@ class Detail extends Component
                         'creator',
                     ])
                     ->findOrFail($id);
+
                 return;
             }
             throw $th;

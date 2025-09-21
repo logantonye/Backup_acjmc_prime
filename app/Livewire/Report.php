@@ -12,7 +12,7 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 #[Layout('components.layouts.dist')]
 class Report extends Component
 {
-    use WithFileUploads, RateLimited;
+    use RateLimited, WithFileUploads;
 
     public $first_name;
 

@@ -24,7 +24,7 @@ class Convict extends Model
         'dob',
         'religion',
         'tribe',
-        'gender'
+        'gender',
     ];
 
     protected function casts()

@@ -9,60 +9,94 @@ class Create extends Component
 {
     // Officer Information
     public string $officer_name = '';
+
     public string $officer_rank = '';
+
     public string $officer_phone = '';
 
     // Defendant Information
     public string $defendant_name = '';
+
     public string $offences = '';
+
     public string $charge_numbers = '';
+
     public string $arrest_date = '';
+
     public string $arrest_place = '';
 
     // Personal Information
     public string $date_of_birth = '';
+
     public int $age = 0;
+
     public string $gender = '';
+
     public string $address = '';
 
     // Location Information
     public string $nationality = '';
+
     public string $state_origin = '';
+
     public string $lga = '';
+
     public string $town = '';
 
     // Contact & Employment Information
     public string $phone = '';
+
     public string $email = '';
+
     public string $arresting_agency = '';
+
     public string $employment_status = '';
+
     public string $employer_details = '';
+
     public float $annual_income = 0.0;
 
     // Family Information
     public string $marital_status = '';
+
     public string $spouse_name = '';
+
     public string $spouse_address = '';
+
     public string $spouse_phone = '';
+
     public int $children_count = 0;
 
     // Next of Kin Information
     public string $next_of_kin = '';
+
     public string $nok_address = '';
+
     public string $nok_phone = '';
 
     // Additional Information
     public string $previous_conviction = '';
+
     public string $conviction_details = '';
+
     public string $previous_sanctions = '';
+
     public string $health_issues = '';
+
     public string $mental_health_history = '';
+
     public string $medical_contact = '';
+
     public string $background_info = '';
+
     public string $support_factors = '';
+
     public string $court_decision = '';
+
     public string $further_reports = '';
+
     public string $additional_comments = '';
+
     public string $supervision_date = '';
 
     protected function rules(): array

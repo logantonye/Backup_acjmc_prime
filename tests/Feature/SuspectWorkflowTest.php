@@ -3,8 +3,8 @@
 use App\Models\Suspect;
 use App\Models\SuspectStatus;
 use App\Models\User;
-use Livewire\Livewire;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 

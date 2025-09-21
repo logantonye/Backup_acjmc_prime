@@ -2,12 +2,12 @@
 
 namespace App\Livewire\App\DppLegalAdvices;
 
-use Livewire\Component;
 use App\Concerns\AccessControl;
 use App\LegalAdviceStatus as AppLegalAdviceStatus;
 use App\Models\LegalAdviceStatus;
-use Livewire\Attributes\Computed;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Detail extends Component
 {
@@ -55,7 +55,8 @@ class Detail extends Component
             $this->advice->update([
                 'status_id' => $this->status,
             ]);
-            flash()->success("Information Filed Successfully");
+            flash()->success('Information Filed Successfully');
+
             return;
         }
         $this->advice->update([

@@ -37,8 +37,8 @@ class Inmates extends Component
                         ->orWhere('charge_number', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn($query) => $query->whereDate('admitted_at', '>=', $this->startDate))
-            ->when($this->endDate, fn($query) => $query->whereDate('admitted_at', '<=', $this->endDate))
+            ->when($this->startDate, fn ($query) => $query->whereDate('admitted_at', '>=', $this->startDate))
+            ->when($this->endDate, fn ($query) => $query->whereDate('admitted_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'released') {
                     $query->whereNotNull('released_at');
@@ -72,7 +72,7 @@ class Inmates extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->inmates->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $this->selected = $this->inmates->pluck('id')->map(fn ($id) => (string) $id)->toArray();
     }
 
     public function unselectAll()

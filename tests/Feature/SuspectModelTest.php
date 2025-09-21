@@ -9,7 +9,7 @@ uses(RefreshDatabase::class);
 it('suspect workflow logic works correctly', function () {
     // Create status
     $status = SuspectStatus::firstOrCreate(['name' => 'Free']);
-    
+
     // Create suspects directly
     $suspect1 = Suspect::create([
         'profile_type' => 'App\Models\Police',
@@ -21,7 +21,7 @@ it('suspect workflow logic works correctly', function () {
         'gender' => 'male',
         'nationality' => 'Nigerian',
     ]);
-    
+
     $suspect2 = Suspect::create([
         'profile_type' => 'App\Models\Police',
         'profile_id' => 1,
@@ -32,19 +32,19 @@ it('suspect workflow logic works correctly', function () {
         'gender' => 'female',
         'nationality' => 'Nigerian',
     ]);
-    
+
     // Test basic model functionality
     expect(Suspect::count())->toBe(2);
     expect($suspect1->fname)->toBe('John');
     expect($suspect1->lname)->toBe('Doe');
     expect($suspect2->fname)->toBe('Jane');
     expect($suspect2->lname)->toBe('Smith');
-    
+
     // Test search functionality
     $searchResults = Suspect::where('fname', 'like', '%John%')->get();
     expect($searchResults)->toHaveCount(1);
     expect($searchResults->first()->fname)->toBe('John');
-    
+
     // Test status relationship
     expect($suspect1->status->name)->toBe('Free');
     expect($suspect2->status->name)->toBe('Free');

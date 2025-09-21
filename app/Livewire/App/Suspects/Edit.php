@@ -15,23 +15,35 @@ class Edit extends Component
     use AccessControl, WireUiActions;
 
     public ?Suspect $suspect = null;
+
     public bool $showModal = false;
 
     // Suspect fields
     public ?string $suspect_status_id = null;
+
     public ?string $location_of_arrest = null;
+
     public ?string $detained_at = null;
+
     public ?string $released_at = null;
 
     // Surety fields
     public ?string $surety_name = null;
+
     public ?string $surety_gender = null;
+
     public ?string $surety_nationality = null;
+
     public ?string $surety_state = null;
+
     public ?string $surety_lga = null;
+
     public ?string $surety_dob = null;
+
     public ?string $surety_occupation = null;
+
     public ?string $surety_address = null;
+
     public ?string $bailed_at = null;
 
     protected function rules(): array
@@ -92,9 +104,10 @@ class Edit extends Component
 
             $this->showModal = true;
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load suspect: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to load suspect: '.$e->getMessage());
         }
     }
+
     public function closeModal(): void
     {
         $this->showModal = false;
@@ -121,8 +134,9 @@ class Edit extends Component
     {
         $this->validate();
 
-        if (!$this->suspect) {
+        if (! $this->suspect) {
             $this->notification()->error('Error', 'Suspect not found');
+
             return;
         }
 
@@ -134,19 +148,19 @@ class Edit extends Component
                 $suspectData['suspect_status_id'] = $this->suspect_status_id;
             }
 
-            if ($this->location_of_arrest && !$this->suspect->location_of_arrest) {
+            if ($this->location_of_arrest && ! $this->suspect->location_of_arrest) {
                 $suspectData['location_of_arrest'] = $this->location_of_arrest;
             }
 
-            if ($this->detained_at && !$this->suspect->detained_at) {
+            if ($this->detained_at && ! $this->suspect->detained_at) {
                 $suspectData['detained_at'] = $this->detained_at;
             }
 
-            if ($this->released_at && !$this->suspect->released_at) {
+            if ($this->released_at && ! $this->suspect->released_at) {
                 $suspectData['released_at'] = $this->released_at;
             }
 
-            if (!empty($suspectData)) {
+            if (! empty($suspectData)) {
                 $this->suspect->update($suspectData);
             }
 
@@ -170,7 +184,7 @@ class Edit extends Component
                 ];
 
                 // Remove null values
-                $suretyData = array_filter($suretyData, fn($value) => $value !== null);
+                $suretyData = array_filter($suretyData, fn ($value) => $value !== null);
 
                 if ($this->suspect->surety) {
                     $this->suspect->surety->update($suretyData);
@@ -183,7 +197,7 @@ class Edit extends Component
             $this->dispatch('suspect-updated');
             $this->closeModal();
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update suspect: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to update suspect: '.$e->getMessage());
         }
     }
 

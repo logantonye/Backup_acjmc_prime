@@ -60,7 +60,7 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
+            'message' => 'You have received a new dpp case file from '.Auth::user()->profile->fullName(),
             'title' => 'Dpp Case file received',
             'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);
@@ -68,7 +68,6 @@ class Create extends Component
         sweetalert()->success("Case file successfully sent to {$eligible->profile->fullName()}");
         $this->redirect(route('case-files-detail', ['id' => $caseFile->id]), navigate: true);
     }
-
 
     #[On('party-created-broadcast')]
     public function addParty($party)

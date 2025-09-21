@@ -2,7 +2,6 @@
 
 namespace App\Livewire\App\Users;
 
-use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Hash;
@@ -90,14 +89,14 @@ class Edit extends Component
     public function rules(): array
     {
         $rules = [
-            'email' => 'required|email|unique:users,email,' . $this->userId,
+            'email' => 'required|email|unique:users,email,'.$this->userId,
             'name' => 'required|string|max:255',
             // 'lname' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'id_number' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
             'selectedRole' => 'required|exists:roles,name',
-            'profileType' => 'required|in:' . implode(',', array_keys($this->profileTypes)),
+            'profileType' => 'required|in:'.implode(',', array_keys($this->profileTypes)),
             'status' => 'required|in:active,inactive',
         ];
 

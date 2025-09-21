@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use Livewire\Livewire;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
@@ -12,7 +11,7 @@ it('read more component renders correctly for short text', function () {
     $shortText = 'This is a short description.';
 
     $component = Blade::render('<x-read-more :text="$text" :limit="200" />', [
-        'text' => $shortText
+        'text' => $shortText,
     ]);
 
     expect($component)
@@ -25,7 +24,7 @@ it('read more component renders correctly for long text', function () {
     $longText = str_repeat('This is a very long description that exceeds the limit. ', 10);
 
     $component = Blade::render('<x-read-more :text="$text" :limit="200" />', [
-        'text' => $longText
+        'text' => $longText,
     ]);
 
     expect($component)
@@ -39,7 +38,7 @@ it('read more component has proper attributes', function () {
     $text = 'Test text for read more component';
 
     $component = Blade::render('<x-read-more :text="$text" :limit="10" class="custom-class" />', [
-        'text' => $text
+        'text' => $text,
     ]);
 
     expect($component)
@@ -49,7 +48,7 @@ it('read more component has proper attributes', function () {
 
 it('read more component handles empty text', function () {
     $component = Blade::render('<x-read-more :text="$text" :limit="200" />', [
-        'text' => ''
+        'text' => '',
     ]);
 
     expect($component)

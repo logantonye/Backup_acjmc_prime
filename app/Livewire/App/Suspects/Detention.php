@@ -2,10 +2,10 @@
 
 namespace App\Livewire\App\Suspects;
 
-use Livewire\Component;
 use App\Concerns\AccessControl;
 use App\SuspectStatus;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
 
 class Detention extends Component
 {

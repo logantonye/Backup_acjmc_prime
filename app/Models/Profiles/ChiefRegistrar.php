@@ -2,12 +2,12 @@
 
 namespace App\Models\Profiles;
 
-use App\Models\Report;
+use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
 use App\Models\CaseFile;
 use App\Models\LegalAdvice;
-use App\Concerns\ProfileNameTrait;
+use App\Models\Report;
 use Illuminate\Database\Eloquent\Model;
-use App\Concerns\Models\SharedRelations;
 
 class ChiefRegistrar extends Model
 {

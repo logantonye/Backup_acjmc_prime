@@ -33,7 +33,7 @@ class Contact extends Component
             'name',
             'email',
             'phone',
-            'message'
+            'message',
         ]));
         $this->reset();
         $this->limiterHit(request()->ip());

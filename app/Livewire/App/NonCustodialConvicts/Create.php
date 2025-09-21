@@ -2,15 +2,15 @@
 
 namespace App\Livewire\App\NonCustodialConvicts;
 
-use App\Models\User;
-use Livewire\Component;
-use Illuminate\Support\Str;
-use Livewire\Attributes\On;
-use App\Models\InmateCategory;
-use Livewire\Attributes\Computed;
-use Illuminate\Support\Facades\Auth;
 use App\Concerns\WithTempUploadedFiles;
+use App\Models\InmateCategory;
 use App\Models\NonCustodialConvictStatus;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class Create extends Component
 {
@@ -182,7 +182,7 @@ class Create extends Component
     public function courts()
     {
         return User::query()->where('profileable_type', 'like', '%court%')
-            ->get()->map(fn($user) => [
+            ->get()->map(fn ($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
                 'description' => Str::of($user->profileable_type)->explode('\\')->last(),

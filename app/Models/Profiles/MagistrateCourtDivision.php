@@ -2,12 +2,12 @@
 
 namespace App\Models\Profiles;
 
-use App\Models\Report;
-use App\Models\Convict;
-use App\Models\Returns;
-use App\Concerns\ProfileNameTrait;
-use Illuminate\Database\Eloquent\Model;
 use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
+use App\Models\Convict;
+use App\Models\Report;
+use App\Models\Returns;
+use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourtDivision extends Model
 {

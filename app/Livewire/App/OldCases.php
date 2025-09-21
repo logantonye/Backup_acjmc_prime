@@ -2,11 +2,11 @@
 
 namespace App\Livewire\App;
 
-use Livewire\Component;
-use Livewire\WithPagination;
 use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class OldCases extends Component
 {

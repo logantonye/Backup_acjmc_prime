@@ -40,9 +40,9 @@ class Divisions extends Component
     {
         return $this->getDivisionsQuery()
             ->when($this->search, function ($query) {
-                $query->where('profileable_type', 'like', '%' . $this->search . '%')
+                $query->where('profileable_type', 'like', '%'.$this->search.'%')
                     ->orWhereHas('profile', function ($subQ) {
-                        $subQ->where('name', 'like', '%' . $this->search . '%');
+                        $subQ->where('name', 'like', '%'.$this->search.'%');
                     });
             })
             ->when($this->roleFilter, function ($query) {

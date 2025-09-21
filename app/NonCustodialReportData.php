@@ -130,6 +130,7 @@ readonly class NonCustodialReportData
     public static function getModelByCode(string $code): ?string
     {
         $report = self::getReportByCode($code);
+
         return $report['model'] ?? null;
     }
 
@@ -139,6 +140,7 @@ readonly class NonCustodialReportData
     public static function getLabelByCode(string $code): ?string
     {
         $report = self::getReportByCode($code);
+
         return $report['label'] ?? null;
     }
 
@@ -152,6 +154,7 @@ readonly class NonCustodialReportData
                 return $code;
             }
         }
+
         return null;
     }
 }

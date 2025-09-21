@@ -31,7 +31,7 @@ class ListPage extends Component
         return $this->getCaseManagementPlanQuery()
             ->with(['reportable'])
             ->when($this->search, function ($query) {
-                $searchTerm = '%' . $this->search . '%';
+                $searchTerm = '%'.$this->search.'%';
                 $query->whereHas('reportable', function ($reportableQuery) use ($searchTerm) {
                     $reportableQuery->where('fname', 'like', $searchTerm)
                         ->orWhere('lname', 'like', $searchTerm)

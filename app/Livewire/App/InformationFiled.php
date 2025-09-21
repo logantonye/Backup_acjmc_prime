@@ -11,7 +11,7 @@ use Livewire\WithPagination;
 
 class InformationFiled extends Component
 {
-    use WithPagination, AccessControl;
+    use AccessControl, WithPagination;
 
     #[Url]
     public $search = '';

@@ -3,7 +3,6 @@
 namespace App\Livewire\App\NonCustodialReports\PreSentenceSupervisionIntakeForm;
 
 use App\Concerns\AccessControl;
-use App\Models\NonCustodialReports\PreSentenceSupervisionIntakeForm;
 use Livewire\Component;
 
 class Detail extends Component

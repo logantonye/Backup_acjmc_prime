@@ -33,7 +33,7 @@ class Detail extends Component
             if ($this->report->status != 'viewed') {
                 $this->report->reportable->notifications()->create([
                     'title' => 'Report Viewed',
-                    'message' => 'Your report titled "' . $this->report->title . '" has been viewed by ' . Auth::user()->profile->fullName(),
+                    'message' => 'Your report titled "'.$this->report->title.'" has been viewed by '.Auth::user()->profile->fullName(),
                     'link' => route('reports.detail', ['id' => $this->report->id]),
                 ]);
                 $this->report->update([

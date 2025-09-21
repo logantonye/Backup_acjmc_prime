@@ -3,7 +3,6 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Models\DppCaseFile;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Component;

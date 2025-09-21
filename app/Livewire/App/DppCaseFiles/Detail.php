@@ -20,11 +20,11 @@ class Detail extends Component
 
         $this->file = (Auth::user()->can('view dpp case file'))
             ? $this->getDppCaseFilesQuery()
-            ->with(['suspects', 'sendable', 'receivable'])
-            ->findOrFail($id)
+                ->with(['suspects', 'sendable', 'receivable'])
+                ->findOrFail($id)
             : Auth::user()->profile->dppCaseFiles()
-            ->with(['suspects', 'sendable', 'receivable'])
-            ->findOrFail($id);
+                ->with(['suspects', 'sendable', 'receivable'])
+                ->findOrFail($id);
     }
 
     public function acknowledge()

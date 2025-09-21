@@ -2,14 +2,14 @@
 
 namespace App\Livewire\App\Convicts;
 
-use Livewire\Component;
-use Livewire\Attributes\On;
-use App\Models\ConvictStatus;
-use Livewire\WithFileUploads;
-use App\Models\ConvictCategory;
-use Livewire\Attributes\Computed;
-use Illuminate\Support\Facades\Auth;
 use App\Concerns\WithTempUploadedFiles;
+use App\Models\ConvictCategory;
+use App\Models\ConvictStatus;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Create extends Component
 {

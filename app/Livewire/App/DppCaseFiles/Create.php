@@ -2,11 +2,11 @@
 
 namespace App\Livewire\App\DppCaseFiles;
 
-use App\Models\User;
-use Livewire\Component;
-use Livewire\Attributes\On;
 use App\Concerns\AccessControl;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class Create extends Component
 {
@@ -41,7 +41,7 @@ class Create extends Component
         ]);
         $file->suspects()->attach(collect($this->suspects)->pluck('id'));
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
+            'message' => 'You have received a new dpp case file from '.Auth::user()->profile->fullName(),
             'title' => 'Dpp Case file received',
             'link' => route('dpp-case-files.detail', ['id' => $file->id]),
         ]);

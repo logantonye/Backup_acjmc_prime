@@ -2,16 +2,16 @@
 
 namespace App\Models\Profiles;
 
-use App\Models\Report;
-use App\Models\Victim;
-use App\Models\Suspect;
-use App\Models\Witness;
+use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
 use App\Models\Complaint;
 use App\Models\DppCaseFile;
 use App\Models\DppLegalAdvice;
-use App\Concerns\ProfileNameTrait;
+use App\Models\Report;
+use App\Models\Suspect;
+use App\Models\Victim;
+use App\Models\Witness;
 use Illuminate\Database\Eloquent\Model;
-use App\Concerns\Models\SharedRelations;
 
 class TacticalDivision extends Model
 {

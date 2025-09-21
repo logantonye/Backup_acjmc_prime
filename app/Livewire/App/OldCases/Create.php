@@ -2,13 +2,13 @@
 
 namespace App\Livewire\App\OldCases;
 
-use App\Models\User;
-use Livewire\Component;
-use Illuminate\Support\Str;
-use Livewire\Attributes\On;
 use App\Concerns\AccessControl;
-use Livewire\Attributes\Computed;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class Create extends Component
 {
@@ -66,7 +66,7 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $this->reset();
-        sweetalert()->success("Old DPP case created successfully");
+        sweetalert()->success('Old DPP case created successfully');
         $this->redirect(route('legal-advices.detail', ['id' => $caseFile->id]), navigate: true);
     }
 
@@ -98,6 +98,7 @@ class Create extends Component
             ->get()->map(function ($user) {
                 $user->description = split_by_capitals(Str::of($user->profileable_type)->explode('\\')->last());
                 $user->name = $user->profile->fullName();
+
                 return $user;
             });
     }
@@ -120,7 +121,7 @@ class Create extends Component
             'court_number' => 'required',
             'magisterial_district' => 'required',
             'date_sent' => 'required',
-            'recipient' => ['required']
+            'recipient' => ['required'],
         ];
     }
 }

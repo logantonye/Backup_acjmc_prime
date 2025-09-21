@@ -62,7 +62,8 @@ class Detail extends Component
             $this->advice->update([
                 'status_id' => $this->status,
             ]);
-            flash()->success("Information Filed Successfully");
+            flash()->success('Information Filed Successfully');
+
             return;
         }
         $this->advice->update([

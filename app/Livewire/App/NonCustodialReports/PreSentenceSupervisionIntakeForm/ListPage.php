@@ -31,7 +31,7 @@ class ListPage extends Component
         return $this->getPreSentenceSupervisionIntakeFormQuery()
             ->with(['reportable'])
             ->when($this->search, function ($query) {
-                $searchTerm = '%' . $this->search . '%';
+                $searchTerm = '%'.$this->search.'%';
                 $query->where(function ($searchQuery) use ($searchTerm) {
                     $searchQuery->where('defendant_name', 'like', $searchTerm)
                         ->orWhere('officer_name', 'like', $searchTerm)

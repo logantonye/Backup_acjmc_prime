@@ -62,7 +62,7 @@ class Suspects extends Component
             ->with(['status', 'images'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('fname', 'like', $searchTerm)
                         ->orWhere('lname', 'like', $searchTerm)
                         ->orWhere('mname', 'like', $searchTerm)

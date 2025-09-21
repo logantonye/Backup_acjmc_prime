@@ -95,7 +95,7 @@ class Edit extends Component
 
             $this->showModal = true;
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load complaint: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to load complaint: '.$e->getMessage());
         }
     }
 
@@ -170,7 +170,7 @@ class Edit extends Component
         if ($victim) {
             $this->selectedVictims[] = $victim;
             $this->availableVictims = collect($this->availableVictims)
-                ->reject(fn($v) => $v['id'] === $victimId)
+                ->reject(fn ($v) => $v['id'] === $victimId)
                 ->values()
                 ->toArray();
         }
@@ -182,7 +182,7 @@ class Edit extends Component
         if ($victim) {
             $this->availableVictims[] = $victim;
             $this->selectedVictims = collect($this->selectedVictims)
-                ->reject(fn($v) => $v['id'] === $victimId)
+                ->reject(fn ($v) => $v['id'] === $victimId)
                 ->values()
                 ->toArray();
         }
@@ -194,7 +194,7 @@ class Edit extends Component
         if ($witness) {
             $this->selectedWitnesses[] = $witness;
             $this->availableWitnesses = collect($this->availableWitnesses)
-                ->reject(fn($w) => $w['id'] === $witnessId)
+                ->reject(fn ($w) => $w['id'] === $witnessId)
                 ->values()
                 ->toArray();
         }
@@ -206,7 +206,7 @@ class Edit extends Component
         if ($witness) {
             $this->availableWitnesses[] = $witness;
             $this->selectedWitnesses = collect($this->selectedWitnesses)
-                ->reject(fn($w) => $w['id'] === $witnessId)
+                ->reject(fn ($w) => $w['id'] === $witnessId)
                 ->values()
                 ->toArray();
         }
@@ -218,7 +218,7 @@ class Edit extends Component
         if ($suspect) {
             $this->selectedSuspects[] = $suspect;
             $this->availableSuspects = collect($this->availableSuspects)
-                ->reject(fn($s) => $s['id'] === $suspectId)
+                ->reject(fn ($s) => $s['id'] === $suspectId)
                 ->values()
                 ->toArray();
         }
@@ -230,7 +230,7 @@ class Edit extends Component
         if ($suspect) {
             $this->availableSuspects[] = $suspect;
             $this->selectedSuspects = collect($this->selectedSuspects)
-                ->reject(fn($s) => $s['id'] === $suspectId)
+                ->reject(fn ($s) => $s['id'] === $suspectId)
                 ->values()
                 ->toArray();
         }
@@ -272,7 +272,7 @@ class Edit extends Component
             // Refresh the parent component
             $this->dispatch('complaint-updated');
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update complaint: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to update complaint: '.$e->getMessage());
         }
     }
 

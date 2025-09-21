@@ -43,21 +43,21 @@ class Transfer extends Component
         });
         Auth::user()->profile->notifications()->create([
             'title' => 'Complaint Transferred',
-            'message' => 'You have successfully transferred a complaint to ' . $recipient?->profile->fullName() . '.',
+            'message' => 'You have successfully transferred a complaint to '.$recipient?->profile->fullName().'.',
             'link' => null,
         ]);
         $recipient?->profile->notifications()->create([
             'title' => 'Complaint Transferred to You',
-            'message' => 'A new complaint has been transferred to you from ' . Auth::user()->profile->fullName() . '.',
+            'message' => 'A new complaint has been transferred to you from '.Auth::user()->profile->fullName().'.',
             'link' => route('complaints.detail', ['id' => $complaint->id]),
         ]);
         Auth::user()->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Transferred a complaint with the title '{$complaint->title}' to " . $recipient?->profile->fullName() . '.',
+            'description' => "Transferred a complaint with the title '{$complaint->title}' to ".$recipient?->profile->fullName().'.',
         ]);
         $recipient?->profile->histories()->create([
             'history_category_id' => HistoryCategory::COMPLAINT_MANAGEMENT->value,
-            'description' => "Received a transferred complaint with the title '{$complaint->title}' from " . Auth::user()->profile->fullName() . '.',
+            'description' => "Received a transferred complaint with the title '{$complaint->title}' from ".Auth::user()->profile->fullName().'.',
         ]);
         $this->reset();
         $this->dispatch('complaint_transferred');

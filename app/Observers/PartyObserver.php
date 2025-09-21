@@ -2,8 +2,8 @@
 
 namespace App\Observers;
 
-use App\Models\Party;
 use App\HistoryCategory;
+use App\Models\Party;
 use Illuminate\Support\Facades\Auth;
 
 class PartyObserver

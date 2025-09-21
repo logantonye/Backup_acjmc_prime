@@ -2,8 +2,8 @@
 
 namespace App\Observers;
 
-use App\Models\Convict;
 use App\HistoryCategory;
+use App\Models\Convict;
 use Illuminate\Support\Facades\Auth;
 
 class ConvictObserver
