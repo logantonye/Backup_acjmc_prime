@@ -45,8 +45,10 @@
                         <h3>Sent Legal Advice</h3>
                     @elseif ($type == 'forwarded')
                         <h3>Forwarded Legal Advice</h3>
-                    @else
+                    @elseif($type == 'received')
                         <h3>Received Legal Advice</h3>
+                    @else
+                        <h3>Legal Advice</h3>
                     @endif
                 </div>
             </div>
