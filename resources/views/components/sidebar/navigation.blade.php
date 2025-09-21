@@ -182,6 +182,13 @@
                             routeParams='received' />
     @endif
 
+    @if (auth()->user()->can('receive dpp legal advice'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Legal Advice"
+                            route="dpp-legal-advice"
+                            routeParams='received' />
+    @endif
+
     @if (auth()->user()->can('view history'))
         <x-sidebar.nav-item route="history"
                             icon="clock"
@@ -194,7 +201,7 @@
                             label="Divisions / Departments" />
     @endif
 
-    @if (auth()->user()->can('receive case file'))
+    @if (auth()->user()->can('receive case file') || auth()->user()->can('view case file'))
         <x-sidebar.nav-item route="information-filed"
                             icon="document-text"
                             label="Information Filed" />

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -10,14 +11,14 @@ use Livewire\WithPagination;
 
 class InformationFiled extends Component
 {
-    use WithPagination;
+    use WithPagination, AccessControl;
 
     #[Url]
     public $search = '';
 
     public function mount()
     {
-        $this->authorize('receive case file');
+        abort_unless(Auth::user()->can('receive case file') || Auth::user()->can('view case file'), 403);
     }
 
     public function updatedSearch()
@@ -28,7 +29,11 @@ class InformationFiled extends Component
     #[Computed()]
     public function information()
     {
-        $query = Auth::user()->profile->informationFiles();
+        if (Auth::user()->can('receive case file')) {
+            $query = Auth::user()->profile->informationFiles();
+        } else {
+            $query = $this->getInformationFiledQuery();
+        }
 
         if ($this->search) {
             $query->where(function ($query) {

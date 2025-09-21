@@ -1,4 +1,43 @@
 <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
+
+    @can('send dpp legal advice')
+        <div class="rounded-lg bg-white shadow">
+            <div class="border-b border-gray-200">
+                <nav class="flex space-x-8 p-4"
+                     aria-label="Tabs">
+                    <a wire:navigate
+                       class="whitespace-nowrap border-b-2 border-blue-500 px-1 py-2 text-sm font-medium text-blue-600">
+                        From Chief Registrar
+                    </a>
+                    <a wire:navigate
+                       href="{{ route('dpp-information-filed') }}"
+                       class="whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
+                        From Other Divisions
+                    </a>
+                </nav>
+            </div>
+        </div>
+    @endcan
+
+    @can('view dpp legal advice')
+        <div class="rounded-lg bg-white shadow">
+            <div class="border-b border-gray-200">
+                <nav class="flex space-x-8 p-4"
+                     aria-label="Tabs">
+                    <a wire:navigate
+                       class="whitespace-nowrap border-b-2 border-blue-500 px-1 py-2 text-sm font-medium text-blue-600">
+                        From Chief Registrar
+                    </a>
+                    <a wire:navigate
+                       href="{{ route('dpp-information-filed') }}"
+                       class="whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
+                        From Other Divisions
+                    </a>
+                </nav>
+            </div>
+        </div>
+    @endcan
+
     <div class="grid gap-6 md:grid-cols-3">
         <div class="h-max bg-white shadow md:col-span-3">
             <div class="border-b-2 border-gray-300 p-4">

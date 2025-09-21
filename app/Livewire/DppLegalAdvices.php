@@ -2,10 +2,94 @@
 
 namespace App\Livewire;
 
+use App\Concerns\AccessControl;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class DppLegalAdvices extends Component
 {
+    use AccessControl, WithPagination;
+
+    public string $type;
+
+    public string $search = '';
+
+    public string $status = '';
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'status' => ['except' => ''],
+    ];
+
+    public function mount(string $type): void
+    {
+        abort_if(($type != 'sent') && ($type != 'received') && ($type != 'view'), 404);
+        if ($type == 'sent') {
+            $this->authorize('send dpp legal advice');
+        } elseif ($type == 'received') {
+            $this->authorize('receive dpp legal advice');
+        } else {
+            $this->authorize('view dpp legal advice');
+        }
+        $this->type = $type;
+    }
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedStatus(): void
+    {
+        $this->resetPage();
+    }
+
+    #[Computed]
+    public function dppLegalAdvices()
+    {
+        $profile = Auth::user()->profile;
+
+        if (Auth::user()->can('receive dpp legal advice')) {
+            $query = $profile->dppLegalAdvices()->with(['status'])
+                ->where('sent_at', '!=', null);
+        } elseif (Auth::user()->can('send dpp legal advice')) {
+            $query = $profile->dppLegalAdvices()->with(['status']);
+        } else {
+            $query = $this->getDppLegalAdvicesQuery()->with(['status']);
+        }
+
+        // Status filter (acknowledged/unacknowledged)
+        if ($this->status !== '') {
+            $column = match ($this->type) {
+                'sent' => 'receivable_acknowledged',
+                'received' => 'receivable_acknowledged',
+                default => null,
+            };
+            if ($column) {
+                if ($this->status === 'ack') {
+                    $query->where($column, true);
+                } elseif ($this->status === 'unack') {
+                    $query->where(function ($q) use ($column) {
+                        $q->whereNull($column)->orWhere($column, false);
+                    });
+                }
+            }
+        }
+
+        if ($this->search !== '') {
+            $search = trim($this->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('ccr_number', 'like', "%{$search}%")
+                    ->orWhere('complainant', 'like', "%{$search}%")
+                    ->orWhere('ipo', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->latest('id')->paginate(10);
+    }
+
     public function render()
     {
         return view('livewire.dpp-legal-advices');

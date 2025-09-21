@@ -448,6 +448,14 @@
             {
                 "name": "view old case files",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view dpp legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },

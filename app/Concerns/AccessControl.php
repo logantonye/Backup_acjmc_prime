@@ -8,8 +8,10 @@ use App\Models\Complaint;
 use App\Models\Convict;
 use App\Models\CourtCase;
 use App\Models\DppCaseFile;
+use App\Models\DppInformationFiled;
 use App\Models\DppLegalAdvice;
 use App\Models\History;
+use App\Models\InformationFiled;
 use App\Models\Inmate;
 use App\Models\LegalAdvice;
 use App\Models\NonCustodialConvict;
@@ -68,6 +70,31 @@ trait AccessControl
     private ?array $accessOldCasesQueryModels = null;
 
     private ?array $accessDppLegalAdvicesQueryModels = null;
+
+    private ?array $accessInformationFiledQueryModels = null;
+
+    private ?array $accessDppInformationFiledQueryModels = null;
+
+    public function getDppInformationFiledQuery()
+    {
+        if (is_null($this->accessDppInformationFiledQueryModels)) {
+            $this->accessDppInformationFiledQueryModels = $this->getAccessControlModels('view dpp legal advice');
+        }
+
+        abort_if(empty($this->accessDppInformationFiledQueryModels), 403);
+
+        return DppInformationFiled::query()->whereIn('fileable_type', $this->accessDppInformationFiledQueryModels);
+    }
+
+    public function getInformationFiledQuery()
+    {
+        if (is_null($this->accessInformationFiledQueryModels)) {
+            $this->accessInformationFiledQueryModels = $this->getAccessControlModels('view legal advice');
+        }
+        abort_if(empty($this->accessInformationFiledQueryModels), 403);
+
+        return InformationFiled::query()->whereIn('fileable_type', $this->accessInformationFiledQueryModels);
+    }
 
     public function getDppLegalAdvicesQuery()
     {
