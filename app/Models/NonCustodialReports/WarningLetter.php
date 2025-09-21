@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class WarningLetter extends Model
 {
+    protected $table = 'nc_warning_letters';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

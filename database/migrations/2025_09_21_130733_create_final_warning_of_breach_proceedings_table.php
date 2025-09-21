@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('final_warning_of_breach_proceedings', function (Blueprint $table) {
+        Schema::create('nc_final_warnings', function (Blueprint $table) {
             $table->id();
             $table->morphs('reportable');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('final_warning_of_breach_proceedings');
+        Schema::dropIfExists('nc_final_warnings');
     }
 };

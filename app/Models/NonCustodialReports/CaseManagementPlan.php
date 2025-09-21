@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class CaseManagementPlan extends Model
 {
+    protected $table = 'nc_case_plans';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

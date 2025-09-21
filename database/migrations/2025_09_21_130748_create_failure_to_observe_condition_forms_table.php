@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('failure_to_observe_condition_forms', function (Blueprint $table) {
+        Schema::create('nc_condition_forms', function (Blueprint $table) {
             $table->id();
             $table->morphs('reportable');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('failure_to_observe_condition_forms');
+        Schema::dropIfExists('nc_condition_forms');
     }
 };

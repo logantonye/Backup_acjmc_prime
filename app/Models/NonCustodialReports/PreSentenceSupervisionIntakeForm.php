@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class PreSentenceSupervisionIntakeForm extends Model
 {
+    protected $table = 'nc_intake_forms';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

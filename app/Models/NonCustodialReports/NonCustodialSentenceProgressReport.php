@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class NonCustodialSentenceProgressReport extends Model
 {
+    protected $table = 'nc_progress_reports';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class NonCustodialSentenceBreachForm extends Model
 {
+    protected $table = 'nc_breach_forms';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

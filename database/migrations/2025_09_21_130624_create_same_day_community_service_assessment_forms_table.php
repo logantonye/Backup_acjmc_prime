@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('same_day_community_service_assessment_forms', function (Blueprint $table) {
+        Schema::create('nc_assessment_forms', function (Blueprint $table) {
             $table->id();
             $table->morphs('reportable');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('same_day_community_service_assessment_forms');
+        Schema::dropIfExists('nc_assessment_forms');
     }
 };

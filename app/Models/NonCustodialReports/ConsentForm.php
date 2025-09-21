@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConsentForm extends Model
 {
+    protected $table = 'nc_consent_forms';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

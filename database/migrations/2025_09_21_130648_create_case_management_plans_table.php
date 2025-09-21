@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('case_management_plans', function (Blueprint $table) {
+        Schema::create('nc_case_plans', function (Blueprint $table) {
             $table->id();
             $table->morphs('reportable');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('case_management_plans');
+        Schema::dropIfExists('nc_case_plans');
     }
 };

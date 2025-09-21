@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class NonCustodialSentenceCompletionForm extends Model
 {
+    protected $table = 'nc_completion_forms';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

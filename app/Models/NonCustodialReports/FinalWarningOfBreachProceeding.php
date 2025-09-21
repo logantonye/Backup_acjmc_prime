@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class FinalWarningOfBreachProceeding extends Model
 {
+    protected $table = 'nc_final_warnings';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

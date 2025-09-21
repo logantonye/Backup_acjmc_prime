@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pre_sentence_fast_delivery_forms', function (Blueprint $table) {
+        Schema::create('nc_fast_delivery_forms', function (Blueprint $table) {
             $table->id();
             $table->morphs('reportable');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pre_sentence_fast_delivery_forms');
+        Schema::dropIfExists('nc_fast_delivery_forms');
     }
 };

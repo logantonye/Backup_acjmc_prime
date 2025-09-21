@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class PreSentenceFastDeliveryForm extends Model
 {
+    protected $table = 'nc_fast_delivery_forms';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

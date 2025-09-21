@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class FailureToObserveConditionForm extends Model
 {
+    protected $table = 'nc_condition_forms';
+
     protected $fillable = [
         'reportable_id',
         'reportable_type',

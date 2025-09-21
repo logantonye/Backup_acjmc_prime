@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('non_custodial_sentence_completion_forms', function (Blueprint $table) {
+        Schema::create('nc_completion_forms', function (Blueprint $table) {
             $table->id();
             $table->morphs('reportable');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('non_custodial_sentence_completion_forms');
+        Schema::dropIfExists('nc_completion_forms');
     }
 };
