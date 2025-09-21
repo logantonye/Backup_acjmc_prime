@@ -127,6 +127,7 @@ Route::middleware('auth:web')->prefix('app')->group(function () {
     Route::get('pod-reports', PodReports::class)->name('pod-reports');
     Route::get('dpp-case-files/{type}', DppCaseFiles::class)->name('dpp-case-files');
     Route::get('users', Users::class)->name('users');
+    // Non Custodial Reports List Routes go here
     Route::prefix('divisions')->group(function () {
         Route::get('detail/{id}', DivisionDetail::class)->name('divisions.detail');
     });

@@ -112,6 +112,10 @@
                             route="old-cases" />
     @endif
 
+    @can('create non custodial report')
+        {{-- Navigation for non custodial reports here --}}
+    @endcan
+
     @if (auth()->user()->can('send dpp case file'))
         <x-sidebar.nav-item icon="folder"
                             label="Forward Case File"
