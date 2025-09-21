@@ -101,6 +101,10 @@ class Dashboard extends Component
         if (Auth::user()->can('send legal advice')) {
             $this->statsData['legal_advice'] = Auth::user()->profile->legalAdvices()->notOld()->count();
             $this->statsData['information_filed'] = Auth::user()->profile->informationFiles()->count();
+            if (Auth::user()->can('send dpp legal advice')) {
+                $this->statsData['legal_advice'] = $this->statsData['legal_advice'] + Auth::user()->profile->dppLegalAdvices()->count();
+                $this->statsData['information_filed'] = $this->statsData['information_filed'] + Auth::user()->profile->dppInformationFiles()->count();
+            }
         }
 
         if (Auth::user()->can('create old case file') || Auth::user()->can('view old case files')) {
@@ -113,6 +117,11 @@ class Dashboard extends Component
 
         if (Auth::user()->can('view legal advice')) {
             $this->statsData['legal_advice'] = $this->getLegalAdvicesQuery()->count();
+            $this->statsData['information_filed'] = $this->getInformationFiledQuery()->count();
+            if (Auth::user()->can('view dpp legal advice')) {
+                $this->statsData['legal_advice'] = $this->statsData['legal_advice'] + $this->getDppLegalAdvicesQuery()->count();
+                $this->statsData['information_filed'] = $this->statsData['information_filed'] + $this->getDppInformationFiledQuery()->count();
+            }
         }
     }
 

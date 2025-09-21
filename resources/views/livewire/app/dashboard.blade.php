@@ -266,8 +266,14 @@
                     <x-dashboard.stat-card title="Legal Advice"
                                            :value="$statsData['legal_advice']"
                                            icon="archive-box"
-                                           color="orange"
+                                           color="blue"
                                            :route="route('legal-advice', 'view')" />
+
+                    <x-dashboard.stat-card title="Information Filed"
+                                           :value="$statsData['information_filed']"
+                                           icon="archive-box"
+                                           color="green"
+                                           :route="route('information-filed')" />
                 @endif
 
                 @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
