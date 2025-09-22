@@ -94,6 +94,23 @@
                             @endforeach
                         </div>
                     </div>
+
+                    <div class="col-span-2 flex flex-col gap-4 pb-3 md:col-span-1">
+                        <h5 class="pt-3 font-semibold text-blue-950">Criminal Cases Disposed Within the Quarter</h5>
+                        <div class="grid grid-cols-1 justify-start gap-6 md:grid-cols-2">
+                            @foreach ($return->cases->filter(fn($case) => $case->pivot->additional == 'disposed') as $case)
+                                <a wire:navigate
+                                   href="{{ route('case.detail', ['id' => $case->id]) }}"
+                                   class="flex items-center gap-4 rounded-lg border border-gray-300 p-4">
+                                    <div class="flex flex-col gap-1">
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}</p>
+                                        <p class="text-sm text-gray-600">{{ $case->status->name }}</p>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
                 @endif
 
                 @if ($return->courtCases->isNotEmpty())
@@ -118,6 +135,23 @@
                         <h5 class="pt-3 font-semibold text-blue-950">Court Cases from Current Quarter</h5>
                         <div class="grid grid-cols-1 justify-start gap-6 md:grid-cols-2">
                             @foreach ($return->courtCases->filter(fn($case) => $case->pivot->additional == 'currentQuarter') as $case)
+                                <a wire:navigate
+                                   href="{{ route('case.court.detail', ['id' => $case->id]) }}"
+                                   class="flex items-center gap-4 rounded-lg border border-gray-300 p-4">
+                                    <div class="flex flex-col gap-1">
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}</p>
+                                        <p class="text-sm text-gray-600">{{ $case->status->name }}</p>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div class="col-span-2 flex flex-col gap-4 pb-3 md:col-span-1">
+                        <h5 class="pt-3 font-semibold text-blue-950">Criminal Cases Disposed Within the Quarter</h5>
+                        <div class="grid grid-cols-1 justify-start gap-6 md:grid-cols-2">
+                            @foreach ($return->courtCases->filter(fn($case) => $case->pivot->additional == 'disposed') as $case)
                                 <a wire:navigate
                                    href="{{ route('case.court.detail', ['id' => $case->id]) }}"
                                    class="flex items-center gap-4 rounded-lg border border-gray-300 p-4">

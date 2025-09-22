@@ -20,6 +20,7 @@
     nonCustodialConvict: false,
     caseSelectBroughtover: false,
     caseSelectCurrentquarter: false,
+    caseSelectDisposed: false,
     sendCaseFile: false,
     podReport: false,
     oldCase: false,
@@ -59,6 +60,7 @@
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
      x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true"
+     x-on:show-select-case-disposed.window="caseSelectDisposed = true"
      x-on:show-send-case-file.window="sendCaseFile = true"
      x-on:show-send-dpp-case-file.window="sendDppCaseFile = true"
      x-on:show-create-pod-report.window="podReport = true"
@@ -342,9 +344,7 @@
                 <livewire:app.case.create.cases event-prefix="broughtover" />
             </div>
         </div>
-    @endif
 
-    @if (auth()->user()->can('view cases') || auth()->user()->can('view court cases'))
         <div x-cloak
              x-show="caseSelectCurrentquarter"
              x-transition.opacity.duration.200ms
@@ -357,6 +357,21 @@
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
                 <livewire:app.case.create.cases event-prefix="currentquarter" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectDisposed"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectDisposed"
+             x-on:keydown.esc.window="caseSelectDisposed = false"
+             x-on:click.self="caseSelectDisposed = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="disposed" />
             </div>
         </div>
     @endif

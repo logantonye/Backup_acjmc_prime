@@ -21,6 +21,14 @@ class Returns extends Model
         'cases_forwarded',
         'cases_disposed',
         'bail_applications',
+        'dpp_cases',
+        'remand_applications',
+        'private_complaints',
+        'criminal_cases',
+        'd_old_dpp_cases',
+        'd_remand_applications',
+        'd_private_complaints',
+        'd_criminal_cases'
     ];
 
     protected function casts()

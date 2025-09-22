@@ -53,6 +53,48 @@
                                                  label="Criminal Case(s) from Current Quarter"
                                                  event-prefix="currentquarter" />
             </div>
+
+            <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
+                <livewire:components.case-linker :cases="$caseDisposed"
+                                                 label="Criminal Case(s) Disposed Within the Quarter"
+                                                 event-prefix="disposed" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Remand Application Brought Forward</label>
+                <input wire:model='remand_applications'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of DPP Cases Brought Forward</label>
+                <input wire:model='dpp_cases'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Private Complaints Brought Forward</label>
+                <input wire:model='private_complaints'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Criminal Cases Brought Forward</label>
+                <input wire:model='criminal_cases'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
         </div>
         <div class="flex flex-col gap-6">
             <h3>Part B</h3>
@@ -112,6 +154,44 @@
                        required
                        value="" />
             </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Disposed Old DPP Cases</label>
+                <input wire:model='disposed_old_dpp_cases'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Disposed Remand Applications</label>
+                <input wire:model='disposed_remand_applications'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Disposed Private Complaints</label>
+                <input wire:model='disposed_private_complaints'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="reportType">Total Number of Disposed Criminal Cases</label>
+                <input wire:model='disposed_criminal_cases'
+                       type="number"
+                       name="bail_applications"
+                       placeholder="Enter Number"
+                       required
+                       value="" />
+            </div>
+
             <button wire:loading.class='animate-pulse'
                     wire:target='submit'
                     type="submit"
