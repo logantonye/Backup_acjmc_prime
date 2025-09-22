@@ -62,10 +62,22 @@
                         <h5 class="font-semibold text-blue-950">Full Name</h5>
                         <p class="text-base text-gray-600">{{ $convict->fullName() }}</p>
                     </div>
+                    @if ($convict->mname)
+                        <div class="grid grid-cols-2 gap-2 pt-3">
+                            <h5 class="font-semibold text-blue-950">Other Names</h5>
+                            <p class="text-base text-gray-600">{{ $convict->mname }}</p>
+                        </div>
+                    @endif
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="font-semibold text-blue-950">Phone Number</h5>
                         <p class="text-base text-gray-600">{{ $convict->phone_number }}</p>
                     </div>
+                    @if ($convict->occupation)
+                        <div class="grid grid-cols-2 gap-2 pt-3">
+                            <h5 class="font-semibold text-blue-950">Occupation</h5>
+                            <p class="text-base text-gray-600">{{ $convict->occupation }}</p>
+                        </div>
+                    @endif
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="font-semibold text-blue-950">State</h5>
                         <p class="text-base text-gray-600">{{ $convict->state }}</p>
@@ -130,6 +142,32 @@
                     <p class="text-base text-gray-600">
                         {{ $convict->convictable?->name ?? $convict->convictable?->fullName() }}</p>
                 </div>
+                {{-- @if ($convict->category_id == 2) --}}
+                @if ($convict->court_number)
+                    <div class="grid grid-cols-2 gap-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Court Number</h5>
+                        <p class="text-base text-gray-600">{{ $convict->court_number }}</p>
+                    </div>
+                @endif
+                @if ($convict->court_name)
+                    <div class="grid grid-cols-2 gap-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Court Name</h5>
+                        <p class="text-base text-gray-600">{{ $convict->court_name }}</p>
+                    </div>
+                @endif
+                @if ($convict->magistrate_judge)
+                    <div class="grid grid-cols-2 gap-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Magistrate/Judge</h5>
+                        <p class="text-base text-gray-600">{{ $convict->magistrate_judge }}</p>
+                    </div>
+                @endif
+                @if ($convict->convicted_at)
+                    <div class="grid grid-cols-2 gap-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Date of Conviction</h5>
+                        <p class="text-base text-gray-600">{{ $convict->convicted_at->format('F jS, Y') }}</p>
+                    </div>
+                @endif
+                {{-- @endif --}}
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date Added</h5>
                     <p class="text-base text-gray-600">{{ $convict->created_at->format('F jS, Y') }}</p>

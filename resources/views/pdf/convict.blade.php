@@ -295,49 +295,49 @@
                         </div>
                     </div>
 
-                    @if ($convict->category_id == 2)
-                        @if ($convict->court_number || $convict->court_name)
-                            <div class="row">
-                                @if ($convict->court_number)
-                                    <div class="cell">
-                                        <h5>Court Number</h5>
-                                        <p class="value">{{ $convict->court_number }}</p>
-                                    </div>
-                                @else
-                                    <div class="cell"></div>
-                                @endif
-                                @if ($convict->court_name)
-                                    <div class="cell">
-                                        <h5>Court Name</h5>
-                                        <p class="value">{{ $convict->court_name }}</p>
-                                    </div>
-                                @else
-                                    <div class="cell"></div>
-                                @endif
-                            </div>
-                        @endif
-
-                        @if ($convict->magistrate_judge || $convict->convicted_at)
-                            <div class="row">
-                                @if ($convict->magistrate_judge)
-                                    <div class="cell">
-                                        <h5>Magistrate/Judge</h5>
-                                        <p class="value">{{ $convict->magistrate_judge }}</p>
-                                    </div>
-                                @else
-                                    <div class="cell"></div>
-                                @endif
-                                @if ($convict->convicted_at)
-                                    <div class="cell">
-                                        <h5>Date of Conviction</h5>
-                                        <p class="value">{{ $convict->convicted_at->format('F jS, Y') }}</p>
-                                    </div>
-                                @else
-                                    <div class="cell"></div>
-                                @endif
-                            </div>
-                        @endif
+                    {{-- @if ($convict->category_id == 2) --}}
+                    @if ($convict->court_number || $convict->court_name)
+                        <div class="row">
+                            @if ($convict->court_number)
+                                <div class="cell">
+                                    <h5>Court Number</h5>
+                                    <p class="value">{{ $convict->court_number }}</p>
+                                </div>
+                            @else
+                                <div class="cell"></div>
+                            @endif
+                            @if ($convict->court_name)
+                                <div class="cell">
+                                    <h5>Court Name</h5>
+                                    <p class="value">{{ $convict->court_name }}</p>
+                                </div>
+                            @else
+                                <div class="cell"></div>
+                            @endif
+                        </div>
                     @endif
+
+                    @if ($convict->magistrate_judge || $convict->convicted_at)
+                        <div class="row">
+                            @if ($convict->magistrate_judge)
+                                <div class="cell">
+                                    <h5>Magistrate/Judge</h5>
+                                    <p class="value">{{ $convict->magistrate_judge }}</p>
+                                </div>
+                            @else
+                                <div class="cell"></div>
+                            @endif
+                            @if ($convict->convicted_at)
+                                <div class="cell">
+                                    <h5>Date of Conviction</h5>
+                                    <p class="value">{{ $convict->convicted_at->format('F jS, Y') }}</p>
+                                </div>
+                            @else
+                                <div class="cell"></div>
+                            @endif
+                        </div>
+                    @endif
+                    {{-- @endif --}}
                 </div>
             </div>
         </div>
