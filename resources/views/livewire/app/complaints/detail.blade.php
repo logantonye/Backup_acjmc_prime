@@ -78,10 +78,10 @@
                     <x-read-more :text="$complaint->description"
                                  :limit="200" />
                 </div>
-                {{-- <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Court Information</h5>
-                    <p class="text-base text-gray-600">{{ $complaint->court_information }}</p>
-                </div> --}}
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Court Name</h5>
+                    <p class="text-base text-gray-600">{{ $complaint->court_name }}</p>
+                </div>
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Court Number</h5>
                     <p class="text-base text-gray-600">{{ $complaint->court_number }}</p>
@@ -203,12 +203,12 @@
                     <h5 class="font-semibold text-blue-950">Assigned Department</h5>
                     <p class="text-base text-gray-600">{{ $complaint->department }}</p>
                 </div>
-                {{-- <div class="grid grid-cols-2 pt-3">
+                <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Investigation Police Officer(s)</h5>
                     <p class="text-base text-gray-600">
                         {{ implode(', ', json_decode((string) $complaint->officers, true)) }}
                     </p>
-                </div> --}}
+                </div>
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Created By</h5>
                     <p class="text-base text-gray-600">{{ $complaint->creator->fullname() }}</p>
