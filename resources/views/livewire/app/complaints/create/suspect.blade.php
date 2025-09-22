@@ -109,14 +109,15 @@
             <x-forms.nationality-input name="nationality" />
         </div>
         <div class="flex flex-col gap-2"><label for="">Gender</label>
-            <x-select wire:model='gender'
-                      name="gender"
-                      required=""
-                      placeholder="Select gender">
-                <x-select.option value="Male">Male</x-select.option>
-                <x-select.option value="Female">Female</x-select.option>
-                <x-select.option value="Other">Other</x-select.option>
-            </x-select>
+            <select wire:model='gender'
+                    name="gender"
+                    required
+                    class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
         </div>
         <div class="flex flex-col gap-2"><label>Date of Birth</label>
             <input wire:model='date_of_birth'
@@ -176,7 +177,7 @@
                        type="date"
                        placeholder="Date of Release"
                        max="{{ now()->toDateString() }}"
-                       :min="detentionDate">
+                       min="detentionDate">
                 <span class="text-xs text-gray-500"
                       x-show="detentionDate">Must be on or after detention date</span>
             </div>

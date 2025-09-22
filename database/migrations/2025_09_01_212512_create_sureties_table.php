@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('sureties', function (Blueprint $table) {
             $table->id();
             $table->morphs('suretyable');
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('gender')->nullable();
             $table->string('nationality')->nullable();
             $table->string('state')->nullable();

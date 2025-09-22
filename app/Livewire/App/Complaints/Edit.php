@@ -21,6 +21,11 @@ class Edit extends Component
     // Status properties
     public ?string $complaint_status_id = null;
 
+    // Editable complaint fields
+    public ?string $charge_number = null;
+    public ?string $description = null;
+    public ?string $department = null;
+
     // Victims management
     public array $availableVictims = [];
 
@@ -62,6 +67,11 @@ class Edit extends Component
                 ? (string) $this->complaint->complaint_status_id
                 : null;
 
+            // Load current editable fields
+            $this->charge_number = $this->complaint->charge_number;
+            $this->description = $this->complaint->description;
+            $this->department = $this->complaint->department;
+
             // Load current relationships
             $this->selectedVictims = $this->complaint->victims->map(function ($victim) {
                 return [
@@ -95,7 +105,7 @@ class Edit extends Component
 
             $this->showModal = true;
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load complaint: '.$e->getMessage());
+            $this->notification()->error('Error', 'Failed to load complaint: ' . $e->getMessage());
         }
     }
 
@@ -105,6 +115,9 @@ class Edit extends Component
         $this->reset([
             'complaint',
             'complaint_status_id',
+            'charge_number',
+            'description',
+            'department',
             'selectedVictims',
             'selectedWitnesses',
             'selectedSuspects',
@@ -170,7 +183,7 @@ class Edit extends Component
         if ($victim) {
             $this->selectedVictims[] = $victim;
             $this->availableVictims = collect($this->availableVictims)
-                ->reject(fn ($v) => $v['id'] === $victimId)
+                ->reject(fn($v) => $v['id'] === $victimId)
                 ->values()
                 ->toArray();
         }
@@ -182,7 +195,7 @@ class Edit extends Component
         if ($victim) {
             $this->availableVictims[] = $victim;
             $this->selectedVictims = collect($this->selectedVictims)
-                ->reject(fn ($v) => $v['id'] === $victimId)
+                ->reject(fn($v) => $v['id'] === $victimId)
                 ->values()
                 ->toArray();
         }
@@ -194,7 +207,7 @@ class Edit extends Component
         if ($witness) {
             $this->selectedWitnesses[] = $witness;
             $this->availableWitnesses = collect($this->availableWitnesses)
-                ->reject(fn ($w) => $w['id'] === $witnessId)
+                ->reject(fn($w) => $w['id'] === $witnessId)
                 ->values()
                 ->toArray();
         }
@@ -206,7 +219,7 @@ class Edit extends Component
         if ($witness) {
             $this->availableWitnesses[] = $witness;
             $this->selectedWitnesses = collect($this->selectedWitnesses)
-                ->reject(fn ($w) => $w['id'] === $witnessId)
+                ->reject(fn($w) => $w['id'] === $witnessId)
                 ->values()
                 ->toArray();
         }
@@ -218,7 +231,7 @@ class Edit extends Component
         if ($suspect) {
             $this->selectedSuspects[] = $suspect;
             $this->availableSuspects = collect($this->availableSuspects)
-                ->reject(fn ($s) => $s['id'] === $suspectId)
+                ->reject(fn($s) => $s['id'] === $suspectId)
                 ->values()
                 ->toArray();
         }
@@ -230,7 +243,7 @@ class Edit extends Component
         if ($suspect) {
             $this->availableSuspects[] = $suspect;
             $this->selectedSuspects = collect($this->selectedSuspects)
-                ->reject(fn ($s) => $s['id'] === $suspectId)
+                ->reject(fn($s) => $s['id'] === $suspectId)
                 ->values()
                 ->toArray();
         }
@@ -247,11 +260,30 @@ class Edit extends Component
         }
 
         try {
+            // Prepare update data
+            $updateData = [];
+
             // Update complaint status if changed
             if ($this->complaint_status_id && $this->complaint_status_id !== (string) $this->complaint->complaint_status_id) {
-                $this->complaint->update([
-                    'complaint_status_id' => $this->complaint_status_id,
-                ]);
+                $updateData['complaint_status_id'] = $this->complaint_status_id;
+            }
+
+            // Update editable fields if changed
+            if ($this->charge_number !== $this->complaint->charge_number) {
+                $updateData['charge_number'] = $this->charge_number;
+            }
+
+            if ($this->description !== $this->complaint->description) {
+                $updateData['description'] = $this->description;
+            }
+
+            if ($this->department !== $this->complaint->department) {
+                $updateData['department'] = $this->department;
+            }
+
+            // Update complaint if there are changes
+            if (!empty($updateData)) {
+                $this->complaint->update($updateData);
             }
 
             // Update victims relationships
@@ -272,7 +304,7 @@ class Edit extends Component
             // Refresh the parent component
             $this->dispatch('complaint-updated');
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update complaint: '.$e->getMessage());
+            $this->notification()->error('Error', 'Failed to update complaint: ' . $e->getMessage());
         }
     }
 

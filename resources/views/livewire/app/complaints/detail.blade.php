@@ -69,10 +69,10 @@
                     <h5 class="font-semibold text-blue-950">Complaint Title</h5>
                     <p class="text-base text-gray-600">{{ $complaint->title }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3">
+                {{-- <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Complaint ID</h5>
                     <p class="text-base text-gray-600">{{ $complaint->id }}</p>
-                </div>
+                </div> --}}
                 <div class="grid min-h-[80px] grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Complaint Summary</h5>
                     <x-read-more :text="$complaint->description"

@@ -109,6 +109,42 @@
                                     @enderror
                                 </div>
 
+                                <!-- Charge Number -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700">Charge Number</label>
+                                    <input type="text"
+                                           wire:model="charge_number"
+                                           placeholder="Enter charge number"
+                                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    @error('charge_number')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Department -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700">Department</label>
+                                    <input type="text"
+                                           wire:model="department"
+                                           placeholder="Enter department"
+                                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    @error('department')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Summary/Description (spans full width) -->
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700">Summary</label>
+                                    <textarea wire:model="description"
+                                              rows="4"
+                                              placeholder="Enter complaint summary/description"
+                                              class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                                    @error('description')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
                                 <!-- Complaint Info (Read-only) -->
                                 @if ($complaint)
                                     <div class="space-y-2">

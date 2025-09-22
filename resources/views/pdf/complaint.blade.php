@@ -332,10 +332,10 @@
                         <div class="cell label">Complaint Title</div>
                         <div class="cell value">{{ $complaint->title }}</div>
                     </div>
-                    <div class="row">
+                    {{-- <div class="row">
                         <div class="cell label">Complaint ID</div>
                         <div class="cell value">{{ $complaint->id }}</div>
-                    </div>
+                    </div> --}}
                     <div class="row">
                         <div class="cell label">Court Information</div>
                         <div class="cell value">{{ $complaint->court_information ?? 'Not specified' }}</div>
@@ -384,7 +384,7 @@
                                 <div class="cell value">
                                     {{ $complaint->complaint_at?->format('F jS, Y') ??
                                         'Not
-                                                                                                                                                                                specified' }}
+                                                                                                                                                                                                                    specified' }}
                                 </div>
                             </div>
                         </div>

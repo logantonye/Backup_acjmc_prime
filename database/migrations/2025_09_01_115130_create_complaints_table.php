@@ -19,9 +19,9 @@ return new class extends Migration
             $table->integer('complaint_status_id');
             $table->string('crime_number');
             $table->string('title');
-            $table->string('location');
-            $table->timestamp('incident_at');
-            $table->timestamp('complaint_at');
+            $table->string('location')->nullable();
+            $table->timestamp('incident_at')->nullable();
+            $table->timestamp('complaint_at')->nullable();
             $table->timestamp('transferred_at')->nullable();
             $table->text('description')->nullable();
             $table->string('department')->nullable();
