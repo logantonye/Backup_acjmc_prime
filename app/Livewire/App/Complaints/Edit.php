@@ -35,10 +35,7 @@ class Edit extends Component
     // Witnesses management
     public array $witnesses = [];
 
-    // Suspects management
-    public array $availableSuspects = [];
-
-    public array $selectedSuspects = [];
+    public array $suspects = [];
 
     public function mount()
     {
@@ -49,6 +46,23 @@ class Edit extends Component
     public function addOffence($offence)
     {
         $this->offences[] = $offence['id'];
+    }
+
+    #[On('suspects-updated')]
+    public function handleSuspectsUpdated($suspects)
+    {
+        // Update suspects array with the data from SuspectLinker
+        $this->suspects = [];
+        foreach ($suspects as $suspect) {
+            $this->suspects[$suspect['id']] = $suspect;
+        }
+    }
+
+    #[On('suspect-created-broadcast')]
+    public function handleNewSuspectCreated($suspectData)
+    {
+        // Add newly created suspect automatically
+        $this->suspects[$suspectData['id']] = $suspectData;
     }
 
     #[On('edit-complaint')]
@@ -102,17 +116,14 @@ class Edit extends Component
             ]];
         })->toArray();
 
-        $this->selectedSuspects = $this->complaint->suspects->map(function ($suspect) {
-            return [
+        $this->suspects = $this->complaint->suspects->mapWithKeys(function ($suspect) {
+            return [$suspect->id => [
                 'id' => $suspect->id,
                 'name' => $suspect->fullName(),
                 'status' => $suspect->status?->name,
                 'nationality' => $suspect->nationality,
-            ];
+            ]];
         })->toArray();
-
-        // Load available entities (excluding already selected ones)
-        $this->loadAvailableEntities();
 
         $this->showModal = true;
         // } catch (\Exception $e) {
@@ -129,27 +140,7 @@ class Edit extends Component
         $this->dispatch('reset');
     }
 
-    private function loadAvailableEntities(): void
-    {
-        $selectedSuspectIds = collect($this->selectedSuspects)->pluck('id')->toArray();
 
-
-
-        // Load available suspects (not already linked) using access control
-        $this->availableSuspects = $this->getSuspectsQuery()
-            ->with('status')
-            ->whereNotIn('id', $selectedSuspectIds)
-            ->get()
-            ->map(function ($suspect) {
-                return [
-                    'id' => $suspect->id,
-                    'name' => $suspect->fullName(),
-                    'status' => $suspect->status?->name,
-                    'nationality' => $suspect->nationality,
-                ];
-            })
-            ->toArray();
-    }
 
     #[On('new_victim_added')]
     public function addVictim($victim)
@@ -185,29 +176,7 @@ class Edit extends Component
         $this->witnesses = collect($this->witnesses)->forget($id)->toArray();
     }
 
-    public function addSuspect(int $suspectId): void
-    {
-        $suspect = collect($this->availableSuspects)->firstWhere('id', $suspectId);
-        if ($suspect) {
-            $this->selectedSuspects[] = $suspect;
-            $this->availableSuspects = collect($this->availableSuspects)
-                ->reject(fn($s) => $s['id'] === $suspectId)
-                ->values()
-                ->toArray();
-        }
-    }
 
-    public function removeSuspect(int $suspectId): void
-    {
-        $suspect = collect($this->selectedSuspects)->firstWhere('id', $suspectId);
-        if ($suspect) {
-            $this->availableSuspects[] = $suspect;
-            $this->selectedSuspects = collect($this->selectedSuspects)
-                ->reject(fn($s) => $s['id'] === $suspectId)
-                ->values()
-                ->toArray();
-        }
-    }
 
     public function updateComplaint(): void
     {
@@ -271,8 +240,7 @@ class Edit extends Component
         $this->complaint->witnesses()->sync(collect($this->witnesses)->pluck('id')->toArray());
 
         // Update suspects relationships
-        $selectedSuspectIds = collect($this->selectedSuspects)->pluck('id')->toArray();
-        $this->complaint->suspects()->sync($selectedSuspectIds);
+        $this->complaint->suspects()->sync(collect($this->suspects)->pluck('id'));
 
         $this->notification()->success('Success', 'Complaint updated successfully!');
         $this->closeModal();

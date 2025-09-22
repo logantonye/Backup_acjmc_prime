@@ -1,7 +1,7 @@
 @props(['name'])
 
 <div x-data="{
-    selected: @entangle($attributes->wire('model')),
+    selected: @entangle($name),
     showOther: false,
     init() {
         this.showOther = this.selected && this.selected !== 'Nigerian';

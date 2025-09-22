@@ -74,7 +74,7 @@
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
                                 Witnesses
                             </button>
-                            <button x-on:click="activeTab = 'suspects'"
+                            <button @click="activeTab = 'suspects'"
                                     :class="activeTab === 'suspects' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
@@ -291,7 +291,7 @@
                                 @foreach ($witnesses as $witness)
                                     <div class="group relative flex flex-col items-center gap-1">
                                         <button type="button"
-                                        x-on:click="$dispatch('show-edit-witness', {id: {{ $witness['id'] }}})"
+                                                x-on:click="$dispatch('show-edit-witness', {id: {{ $witness['id'] }}})"
                                                 class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950 hover:bg-blue-50">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                  viewBox="0 0 24 24"
@@ -342,76 +342,8 @@
                     <div x-show="activeTab === 'suspects'"
                          x-transition>
                         <div class="space-y-4">
-                            <p class="text-sm text-gray-600">
-                                Add or remove suspects linked to this complaint.
-                            </p>
-
-                            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                                <!-- Current Suspects -->
-                                <div>
-                                    <h4 class="mb-3 font-medium text-gray-900">Current Suspects
-                                        ({{ count($selectedSuspects) }})</h4>
-                                    <div class="max-h-40 space-y-2 overflow-y-auto">
-                                        @forelse ($selectedSuspects as $suspect)
-                                            <div class="flex items-center justify-between rounded-lg bg-orange-50 p-3">
-                                                <div class="flex-1">
-                                                    <p class="font-medium text-gray-900">{{ $suspect['name'] }}</p>
-                                                    <p class="text-sm text-gray-500">
-                                                        {{ $suspect['status'] ?: 'No status' }} •
-                                                        {{ $suspect['nationality'] ?: 'No nationality' }}</p>
-                                                </div>
-                                                <button wire:click="removeSuspect({{ $suspect['id'] }})"
-                                                        class="p-1 text-red-600 hover:text-red-800">
-                                                    <svg class="h-4 w-4"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        @empty
-                                            <p class="py-4 text-center text-gray-500">No suspects currently linked</p>
-                                        @endforelse
-                                    </div>
-                                </div>
-
-                                <!-- Available Suspects -->
-                                <div>
-                                    <h4 class="mb-3 font-medium text-gray-900">Available Suspects
-                                        ({{ count($availableSuspects) }})</h4>
-                                    <div class="max-h-40 space-y-2 overflow-y-auto">
-                                        @forelse ($availableSuspects as $suspect)
-                                            <div class="flex items-center justify-between rounded-lg bg-gray-50 p-3">
-                                                <div class="flex-1">
-                                                    <p class="font-medium text-gray-900">{{ $suspect['name'] }}</p>
-                                                    <p class="text-sm text-gray-500">
-                                                        {{ $suspect['status'] ?: 'No status' }} •
-                                                        {{ $suspect['nationality'] ?: 'No nationality' }}</p>
-                                                </div>
-                                                <button wire:click="addSuspect({{ $suspect['id'] }})"
-                                                        class="p-1 text-orange-600 hover:text-orange-800">
-                                                    <svg class="h-4 w-4"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        @empty
-                                            <p class="py-4 text-center text-gray-500">No available suspects to add</p>
-                                        @endforelse
-                                    </div>
-                                </div>
-                            </div>
+                            {{-- Use the same suspect-linker component as Create --}}
+                            <livewire:components.suspect-linker :suspects="$suspects" />
                         </div>
                     </div>
                 </div>
