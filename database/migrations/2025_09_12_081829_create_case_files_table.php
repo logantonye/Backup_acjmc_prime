@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('receivable_acknowledged')->nullable();
             $table->nullableMorphs('receivable');
             $table->string('remand_application_number');
-            $table->string('ccr_number');
+            $table->string('ccr_number')->nullable();
             $table->text('offences')->nullable();
             $table->text('section_of_law')->nullable();
             $table->string('magistrate_name');

@@ -60,7 +60,7 @@ class Create extends Component
         ]);
         $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new dpp case file from '.Auth::user()->profile->fullName(),
+            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
             'title' => 'Dpp Case file received',
             'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);
@@ -98,7 +98,7 @@ class Create extends Component
     {
         return [
             'remand_application_number' => 'required',
-            'ccr_number' => 'required',
+            'ccr_number' => 'nullable',
             'parties' => 'required|array|min:1',
             'offences' => 'required',
             'section_of_law' => 'required',

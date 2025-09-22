@@ -15,7 +15,7 @@ class PartyObserver
     {
         Auth::user()->profile->histories()->create([
             'history_category_id' => HistoryCategory::PARTY_MANAGEMENT->value,
-            'description' => "Created a convict with the name '{$party->fullName()}'.",
+            'description' => "Created a party with the name '{$party->fullName()}'.",
         ]);
     }
 
