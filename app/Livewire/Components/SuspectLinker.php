@@ -9,20 +9,24 @@ class SuspectLinker extends Component
 {
     public array $suspects = [];
 
-    public function mount(array $suspects = [])
+    public function mount($suspects = [])
     {
         $this->suspects = $suspects;
+    }
+
+    #[On('suspects-list')]
+    public function loadSuspects($suspects)
+    {
+        foreach ($suspects as $suspect) {
+            $this->suspects[$suspect['id']] = $suspect;
+        }
     }
 
     #[On('suspects-updated')]
     public function updateSuspects($suspects)
     {
-        // Add new suspects without duplicates
         foreach ($suspects as $suspect) {
-            $exists = collect($this->suspects)->contains('id', $suspect['id']);
-            if (! $exists) {
-                $this->suspects[] = $suspect;
-            }
+            $this->suspects[$suspect['id']] = $suspect;
         }
     }
 

@@ -206,7 +206,11 @@
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Investigation Police Officer(s)</h5>
                     <p class="text-base text-gray-600">
-                        {{ implode(', ', json_decode((string) $complaint->officers, true)) }}
+                        @if (is_null($complaint->officers))
+                            N/A
+                        @else
+                            {{ implode(', ', json_decode((string) $complaint->officers ?? '', true)) }}
+                        @endif
                     </p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">

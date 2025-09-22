@@ -51,7 +51,6 @@ class Edit extends Component
     #[On('suspects-updated')]
     public function handleSuspectsUpdated($suspects)
     {
-        // Update suspects array with the data from SuspectLinker
         $this->suspects = [];
         foreach ($suspects as $suspect) {
             $this->suspects[$suspect['id']] = $suspect;
@@ -66,11 +65,6 @@ class Edit extends Component
     }
 
     #[On('edit-complaint')]
-    public function handleEditComplaint($complaintId): void
-    {
-        $this->editComplaint((int) $complaintId);
-    }
-
     public function editComplaint(int $complaintId): void
     {
         // try {
@@ -97,33 +91,18 @@ class Edit extends Component
 
         // Load current relationships
         $this->victims = $this->complaint->victims->mapWithKeys(function ($victim) {
-            return [$victim->id => [
-                'id' => $victim->id,
-                'fname' => $victim->fname,
-                'lname' => $victim->lname,
-                'email' => $victim->email,
-                'phone' => $victim->phone,
-            ]];
+            return [$victim->id => $victim->toArray()];
         })->toArray();
 
         $this->witnesses = $this->complaint->witnesses->mapWithKeys(function ($witness) {
-            return [$witness->id => [
-                'id' => $witness->id,
-                'fname' => $witness->fname,
-                'lname' => $witness->lname,
-                'email' => $witness->email,
-                'phone' => $witness->phone,
-            ]];
+            return [$witness->id => $witness->toArray()];
         })->toArray();
 
         $this->suspects = $this->complaint->suspects->mapWithKeys(function ($suspect) {
-            return [$suspect->id => [
-                'id' => $suspect->id,
-                'name' => $suspect->fullName(),
-                'status' => $suspect->status?->name,
-                'nationality' => $suspect->nationality,
-            ]];
+            return [$suspect->id => $suspect->toArray()];
         })->toArray();
+
+        $this->dispatch('suspects-list', $this->suspects);
 
         $this->showModal = true;
         // } catch (\Exception $e) {
