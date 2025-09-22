@@ -235,7 +235,8 @@
                                 @foreach ($victims as $victim)
                                     <div class="group relative flex flex-col items-center gap-1">
                                         <button type="button"
-                                                class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950">
+                                                x-on:click="$dispatch('show-edit-victim', {id: {{ $victim['id'] }}})"
+                                                class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950 hover:bg-blue-50">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                  viewBox="0 0 24 24"
                                                  fill="currentColor"
@@ -290,7 +291,8 @@
                                 @foreach ($witnesses as $witness)
                                     <div class="group relative flex flex-col items-center gap-1">
                                         <button type="button"
-                                                class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950">
+                                                wire:click="editWitness({{ $witness['id'] }})"
+                                                class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950 hover:bg-blue-50">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                  viewBox="0 0 24 24"
                                                  fill="currentColor"

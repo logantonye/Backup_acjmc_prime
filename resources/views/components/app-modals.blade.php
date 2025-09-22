@@ -1,6 +1,8 @@
 <div x-data="{
     modalIsOpen: false,
     witness: false,
+    editVictim: false,
+    editWitness: false,
     suspect: false,
     selectSuspect: false,
     selectConvict: false,
@@ -35,6 +37,8 @@
 }"
      x-on:show-create-victim.window="modalIsOpen = true"
      x-on:show-create-witness.window="witness = true"
+     x-on:show-edit-victim.window="editVictim = true"
+     x-on:show-edit-witness.window="editWitness = true"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
      x-on:show-select-inmate.window="selectInmate = true"
@@ -97,6 +101,38 @@
              aria-labelledby="witnessModalTitle">
             <livewire:app.complaints.create.witness />
         </div>
+
+        <!-- Victim Edit Modal -->
+        <div x-cloak
+             x-show="editVictim"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editVictim"
+             x-on:keydown.esc.window="editVictim = false"
+             x-on:click.self="editVictim = false"
+             x-on:victim_updated="editVictim = false"
+             class="z-6 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editVictimModalTitle">
+            <livewire:app.complaints.edit.victim :victim="$editingVictim ?? null"
+                                                 :key="'edit-victim-' . ($editingVictim?->id ?? 'new')" />
+        </div>
+
+        <!-- Witness Edit Modal -->
+        {{-- <div x-cloak
+             x-show="editWitness"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editWitness"
+             x-on:keydown.esc.window="editWitness = false"
+             x-on:click.self="editWitness = false"
+             x-on:witness_updated="editWitness = false"
+             class="z-6 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editWitnessModalTitle">
+            <livewire:app.complaints.edit.witness :witness="$editingWitness ?? null"
+                                                  :key="'edit-witness-' . ($editingWitness?->id ?? 'new')" />
+        </div> --}}
     @endcan
 
     @if (auth()->user()->can('create suspect'))

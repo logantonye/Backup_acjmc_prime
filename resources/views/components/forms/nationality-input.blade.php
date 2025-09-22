@@ -1,18 +1,21 @@
 @props(['name'])
 
 <div x-data="{
-    selected: '',
-    showOther: false
+    selected: @entangle($attributes->wire('model')),
+    showOther: false,
+    init() {
+        this.showOther = this.selected && this.selected !== 'Nigerian';
+    }
 }"
+     x-init="$watch('selected', value => {
+         showOther = (value && value !== 'Nigerian' && value !== '');
+     })"
      class="flex flex-col gap-2">
     @if ($attributes->has('label'))
         <span>{{ $attributes->get('label') }}</span>
     @endif
     <select x-model="selected"
-            x-on:change="
-            showOther = (selected === 'Other');
-            if (!showOther) $wire.set('{{ $name }}', selected);
-        "
+            x-show="!showOther"
             class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
         <option value="">Select Nationality</option>
         <option value="Nigerian">Nigerian</option>
@@ -20,8 +23,16 @@
     </select>
 
     <input x-show="showOther"
+           x-model="selected"
            x-transition
            type="text"
            placeholder="Enter nationality"
-           class="mt-2 rounded border px-3 py-2">
+           class="rounded border px-3 py-2">
+
+    <button x-show="showOther"
+            x-on:click="selected = ''; showOther = false"
+            type="button"
+            class="mt-1 text-sm text-gray-500 hover:text-gray-700">
+        ← Back to selection
+    </button>
 </div>

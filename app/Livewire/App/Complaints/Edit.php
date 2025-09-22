@@ -35,6 +35,10 @@ class Edit extends Component
     // Witnesses management
     public array $witnesses = [];
 
+    // Editing properties for modals
+    public $editingVictim = null;
+    public $editingWitness = null;
+
     // Suspects management
     public array $availableSuspects = [];
 
@@ -162,6 +166,13 @@ class Edit extends Component
         $this->victims = collect($this->victims)->forget($id)->toArray();
     }
 
+    #[On('victim_updated')]
+    public function victimUpdated($victim)
+    {
+        $this->victims[$victim['id']] = $victim;
+        $this->editingVictim = null;
+    }
+
     #[On('new_witness_added')]
     public function addWitness($witness)
     {
@@ -171,6 +182,22 @@ class Edit extends Component
     public function removeWitness(int $id)
     {
         $this->witnesses = collect($this->witnesses)->forget($id)->toArray();
+    }
+
+    public function editWitness(int $id)
+    {
+        $witness = collect($this->witnesses)->firstWhere('id', $id);
+        if ($witness) {
+            $this->editingWitness = (object) $witness;
+            $this->dispatch('show-edit-witness');
+        }
+    }
+
+    #[On('witness_updated')]
+    public function witnessUpdated($witness)
+    {
+        $this->witnesses[$witness['id']] = $witness;
+        $this->editingWitness = null;
     }
 
     public function addSuspect(int $suspectId): void
