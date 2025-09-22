@@ -126,7 +126,7 @@
                     </div>
                 @endif
                 <div class="grid grid-cols-2 gap-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Registered By</h5>
+                    <h5 class="font-semibold text-blue-950">Convicted Court</h5>
                     <p class="text-base text-gray-600">
                         {{ $convict->convictable?->name ?? $convict->convictable?->fullName() }}</p>
                 </div>
