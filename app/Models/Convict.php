@@ -18,6 +18,7 @@ class Convict extends Model
         'mname',
         'lname',
         'phone_number',
+        'occupation',
         'state',
         'lga',
         'nationality',

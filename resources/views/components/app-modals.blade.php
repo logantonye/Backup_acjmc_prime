@@ -14,6 +14,7 @@
     caseSelect: false,
     editCase: false,
     editParty: false,
+    editConvict: false,
     inmate: false,
     selectInmate: false,
     nonCustodialConvict: false,
@@ -53,6 +54,7 @@
      x-on:show-select-case.window="caseSelect = true"
      x-on:show-edit-case.window="editCase = true"
      x-on:show-edit-party.window="editParty = true"
+     x-on:show-edit-convict.window="editConvict = true"
      x-on:show-create-inmate.window="inmate = true"
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
@@ -390,6 +392,23 @@
              aria-modal="true"
              aria-labelledby="editPartyModalTitle">
             <livewire:app.parties.edit />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('create convict'))
+        <!-- Convict Edit Modal -->
+        <div x-cloak
+             x-show="editConvict"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editConvict"
+             x-on:keydown.esc.window="editConvict = false"
+             x-on:click.self="editConvict = false"
+             x-on:convict-updated.window="editConvict = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editConvictModalTitle">
+            <livewire:app.convicts.edit />
         </div>
     @endif
 

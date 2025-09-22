@@ -31,6 +31,7 @@ return new class extends Migration
             $table->string('magistrate_judge')->nullable();
             $table->timestamp('convicted_at')->nullable();
             $table->string('court_name')->nullable();
+            $table->string('occupation')->nullable();
             $table->timestamps();
         });
     }
