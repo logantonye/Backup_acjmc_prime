@@ -222,6 +222,46 @@
                             </p>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Remand Applications Brought Forward</h5>
+                            <p class="value">{{ $return->remand_applications }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>DPP Cases Brought Forward</h5>
+                            <p class="value">{{ $return->dpp_cases }}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Private Complaints Brought Forward</h5>
+                            <p class="value">{{ $return->private_complaints }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Criminal Cases Brought Forward</h5>
+                            <p class="value">{{ $return->criminal_cases }}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Disposed Old DPP Cases</h5>
+                            <p class="value">{{ $return->d_old_dpp_cases }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Disposed Remand Applications</h5>
+                            <p class="value">{{ $return->d_remand_applications }}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Disposed Private Complaints</h5>
+                            <p class="value">{{ $return->d_private_complaints }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Disposed Criminal Cases</h5>
+                            <p class="value">{{ $return->d_criminal_cases }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 

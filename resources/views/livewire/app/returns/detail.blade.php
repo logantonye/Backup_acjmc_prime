@@ -59,6 +59,44 @@
                     <p class="whitespace-pre-wrap break-words text-base text-gray-600">{{ $return->bail_applications }}
                     </p>
                 </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Remand Applications Brought Forward</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">
+                        {{ $return->remand_applications }}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">DPP Cases Brought Forward</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">{{ $return->dpp_cases }}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Private Complaints Brought Forward</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">{{ $return->private_complaints }}
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Criminal Cases Brought Forward</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">{{ $return->criminal_cases }}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Disposed Old DPP Cases</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">{{ $return->d_old_dpp_cases }}
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Disposed Remand Applications</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">
+                        {{ $return->d_remand_applications }}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Disposed Private Complaints</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">
+                        {{ $return->d_private_complaints }}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 pt-3">
+                    <h5 class="font-semibold text-blue-950">Disposed Criminal Cases</h5>
+                    <p class="whitespace-pre-wrap break-words text-base text-gray-600">{{ $return->d_criminal_cases }}
+                    </p>
+                </div>
 
                 @if ($return->cases->isNotEmpty())
                     <div class="col-span-2 flex flex-col gap-4 pb-3 md:col-span-1">
@@ -69,7 +107,8 @@
                                    href="{{ route('case.detail', ['id' => $case->id]) }}"
                                    class="flex items-center gap-4 rounded-lg border border-gray-300 p-4">
                                     <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} - {{ $case->court_number }}
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}
                                         </p>
                                         <p class="text-sm text-gray-600">{{ $case->status->name }}</p>
                                     </div>
