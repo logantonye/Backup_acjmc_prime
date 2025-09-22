@@ -5,6 +5,7 @@ namespace App\Livewire\App;
 use App\Concerns\AccessControl;
 use App\Models\CaseCategory;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -89,6 +90,13 @@ class Cases extends Component
         $this->resetPage();
     }
 
+    #[On('case-updated')]
+    public function refreshCases(): void
+    {
+        // Simply refresh the component to show updated data
+        $this->dispatch('$refresh');
+    }
+
     #[Computed()]
     public function cases()
     {
@@ -96,10 +104,10 @@ class Cases extends Component
             ->with(['category', 'status', 'bailStatus'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('magistrate_name', 'like', '%'.$this->search.'%')
-                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
-                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
-                        ->orWhere('charge_number', 'like', '%'.$this->search.'%')
+                    $q->where('magistrate_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
+                        ->orWhere('charge_number', 'like', '%' . $this->search . '%')
                         ->orWhereJsonContains('offences', $this->search);
                 });
             })

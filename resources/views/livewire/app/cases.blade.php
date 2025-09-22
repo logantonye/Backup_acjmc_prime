@@ -254,6 +254,11 @@
                                                              href="{{ route('case.detail', ['id' => $case->id]) }}"
                                                              icon="eye"
                                                              label="View" />
+                                            @can('create case')
+                                                <x-dropdown.item x-on:click="$dispatch('show-edit-case', { caseId: {{ $case->id }} })"
+                                                                 icon="pencil"
+                                                                 label="Edit" />
+                                            @endcan
                                         </x-dropdown>
                                     </td>
                                 </tr>

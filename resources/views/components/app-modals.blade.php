@@ -12,6 +12,7 @@
     convict: false,
     returns: false,
     caseSelect: false,
+    editCase: false,
     inmate: false,
     selectInmate: false,
     nonCustodialConvict: false,
@@ -49,6 +50,7 @@
      x-on:show-create-convict.window="convict = true"
      x-on:show-create-return.window="returns = true"
      x-on:show-select-case.window="caseSelect = true"
+     x-on:show-edit-case.window="editCase = true"
      x-on:show-create-inmate.window="inmate = true"
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
@@ -352,6 +354,23 @@
             <div class="h-full w-full">
                 <livewire:app.case.create.cases event-prefix="currentquarter" />
             </div>
+        </div>
+    @endif
+
+    @if (auth()->user()->can('edit case'))
+        <!-- Case Edit Modal -->
+        <div x-cloak
+             x-show="editCase"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editCase"
+             x-on:keydown.esc.window="editCase = false"
+             x-on:click.self="editCase = false"
+             x-on:case-updated.window="editCase = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editCaseModalTitle">
+            <livewire:app.cases.edit />
         </div>
     @endif
 
