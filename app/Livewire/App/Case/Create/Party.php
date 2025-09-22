@@ -112,14 +112,14 @@ class Party extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => ['required'],
-            'nationality' => ['required'],
+            'state' => ['nullable'],
+            'nationality' => ['nullable'],
             'date_of_birth' => ['nullable'],
-            'gender' => ['required'],
+            'gender' => ['nullable'],
             'email' => ['nullable', 'email'],
-            'offences' => ['required'],
-            'lga' => ['required'],
-            'status' => ['required'],
+            'offences' => ['nullable'],
+            'lga' => ['nullable'],
+            'status' => ['nullable'],
         ];
     }
 }
