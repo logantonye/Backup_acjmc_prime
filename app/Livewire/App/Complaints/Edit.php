@@ -30,14 +30,10 @@ class Edit extends Component
     public $officers = [];
 
     // Victims management
-    public array $availableVictims = [];
-
-    public array $selectedVictims = [];
+    public array $victims = [];
 
     // Witnesses management
-    public array $availableWitnesses = [];
-
-    public array $selectedWitnesses = [];
+    public array $witnesses = [];
 
     // Suspects management
     public array $availableSuspects = [];
@@ -63,84 +59,71 @@ class Edit extends Component
 
     public function editComplaint(int $complaintId): void
     {
-        try {
-            $this->complaint = Complaint::with([
-                'status',
-                'victims',
-                'witnesses',
-                'suspects',
-                'offences',
-            ])->findOrFail($complaintId);
+        // try {
+        $this->complaint = Complaint::with([
+            'status',
+            'victims',
+            'witnesses',
+            'suspects',
+            'offences',
+        ])->findOrFail($complaintId);
 
-            // Load current status
-            $this->complaint_status_id = $this->complaint->complaint_status_id
-                ? (string) $this->complaint->complaint_status_id
-                : null;
+        // Load current status
+        $this->complaint_status_id = $this->complaint->complaint_status_id
+            ? (string) $this->complaint->complaint_status_id
+            : null;
 
-            // Load current editable fields
-            $this->charge_number = $this->complaint->charge_number;
-            $this->description = $this->complaint->description;
-            $this->department = $this->complaint->department;
-            $this->court_name = $this->complaint->court_name;
-            // $this->officers = json_encode($this->complaint->officers ?? []);  // Encode for multi-text-area
-            $this->offences = $this->complaint->offences->pluck('id')->toArray();
+        // Load current editable fields
+        $this->charge_number = $this->complaint->charge_number;
+        $this->description = $this->complaint->description;
+        $this->department = $this->complaint->department;
+        $this->court_name = $this->complaint->court_name;
+        // $this->officers = json_encode($this->complaint->officers ?? []);  // Encode for multi-text-area
+        $this->offences = $this->complaint->offences->pluck('id')->toArray();
 
-            // Load current relationships
-            $this->selectedVictims = $this->complaint->victims->map(function ($victim) {
-                return [
-                    'id' => $victim->id,
-                    'name' => $victim->fullName(),
-                    'email' => $victim->email,
-                    'phone' => $victim->phone,
-                ];
-            })->toArray();
+        // Load current relationships
+        $this->victims = $this->complaint->victims->mapWithKeys(function ($victim) {
+            return [$victim->id => [
+                'id' => $victim->id,
+                'fname' => $victim->fname,
+                'lname' => $victim->lname,
+                'email' => $victim->email,
+                'phone' => $victim->phone,
+            ]];
+        })->toArray();
 
-            $this->selectedWitnesses = $this->complaint->witnesses->map(function ($witness) {
-                return [
-                    'id' => $witness->id,
-                    'name' => $witness->fullName(),
-                    'email' => $witness->email,
-                    'phone' => $witness->phone,
-                ];
-            })->toArray();
+        $this->witnesses = $this->complaint->witnesses->mapWithKeys(function ($witness) {
+            return [$witness->id => [
+                'id' => $witness->id,
+                'fname' => $witness->fname,
+                'lname' => $witness->lname,
+                'email' => $witness->email,
+                'phone' => $witness->phone,
+            ]];
+        })->toArray();
 
-            $this->selectedSuspects = $this->complaint->suspects->map(function ($suspect) {
-                return [
-                    'id' => $suspect->id,
-                    'name' => $suspect->fullName(),
-                    'status' => $suspect->status?->name,
-                    'nationality' => $suspect->nationality,
-                ];
-            })->toArray();
+        $this->selectedSuspects = $this->complaint->suspects->map(function ($suspect) {
+            return [
+                'id' => $suspect->id,
+                'name' => $suspect->fullName(),
+                'status' => $suspect->status?->name,
+                'nationality' => $suspect->nationality,
+            ];
+        })->toArray();
 
-            // Load available entities (excluding already selected ones)
-            $this->loadAvailableEntities();
+        // Load available entities (excluding already selected ones)
+        $this->loadAvailableEntities();
 
-            $this->showModal = true;
-        } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load complaint: ' . $e->getMessage());
-        }
+        $this->showModal = true;
+        // } catch (\Exception $e) {
+        //     $this->notification()->error('Error', 'Failed to load complaint: ' . $e->getMessage());
+        // }
     }
 
     public function closeModal(): void
     {
         $this->showModal = false;
-        $this->reset([
-            'complaint',
-            'complaint_status_id',
-            'charge_number',
-            'description',
-            'department',
-            'court_name',
-            'offences',
-            'officers',
-            'selectedVictims',
-            'selectedWitnesses',
-            'selectedSuspects',
-            'availableVictims',
-            'availableWitnesses',
-            'availableSuspects',
-        ]);
+        $this->reset();
 
         // Trigger reset event for Alpine components
         $this->dispatch('reset');
@@ -148,37 +131,9 @@ class Edit extends Component
 
     private function loadAvailableEntities(): void
     {
-        $selectedVictimIds = collect($this->selectedVictims)->pluck('id')->toArray();
-        $selectedWitnessIds = collect($this->selectedWitnesses)->pluck('id')->toArray();
         $selectedSuspectIds = collect($this->selectedSuspects)->pluck('id')->toArray();
 
-        // Load available victims (not already linked) using access control
-        $this->availableVictims = $this->getVictimsQuery()
-            ->whereNotIn('id', $selectedVictimIds)
-            ->get()
-            ->map(function ($victim) {
-                return [
-                    'id' => $victim->id,
-                    'name' => $victim->fullName(),
-                    'email' => $victim->email,
-                    'phone' => $victim->phone,
-                ];
-            })
-            ->toArray();
 
-        // Load available witnesses (not already linked) using access control
-        $this->availableWitnesses = $this->getWitnessesQuery()
-            ->whereNotIn('id', $selectedWitnessIds)
-            ->get()
-            ->map(function ($witness) {
-                return [
-                    'id' => $witness->id,
-                    'name' => $witness->fullName(),
-                    'email' => $witness->email,
-                    'phone' => $witness->phone,
-                ];
-            })
-            ->toArray();
 
         // Load available suspects (not already linked) using access control
         $this->availableSuspects = $this->getSuspectsQuery()
@@ -196,52 +151,26 @@ class Edit extends Component
             ->toArray();
     }
 
-    public function addVictim(int $victimId): void
+    #[On('new_victim_added')]
+    public function addVictim($victim)
     {
-        $victim = collect($this->availableVictims)->firstWhere('id', $victimId);
-        if ($victim) {
-            $this->selectedVictims[] = $victim;
-            $this->availableVictims = collect($this->availableVictims)
-                ->reject(fn($v) => $v['id'] === $victimId)
-                ->values()
-                ->toArray();
-        }
+        $this->victims[$victim['id']] = $victim;
     }
 
-    public function removeVictim(int $victimId): void
+    public function removeVictim(int $id)
     {
-        $victim = collect($this->selectedVictims)->firstWhere('id', $victimId);
-        if ($victim) {
-            $this->availableVictims[] = $victim;
-            $this->selectedVictims = collect($this->selectedVictims)
-                ->reject(fn($v) => $v['id'] === $victimId)
-                ->values()
-                ->toArray();
-        }
+        $this->victims = collect($this->victims)->forget($id)->toArray();
     }
 
-    public function addWitness(int $witnessId): void
+    #[On('new_witness_added')]
+    public function addWitness($witness)
     {
-        $witness = collect($this->availableWitnesses)->firstWhere('id', $witnessId);
-        if ($witness) {
-            $this->selectedWitnesses[] = $witness;
-            $this->availableWitnesses = collect($this->availableWitnesses)
-                ->reject(fn($w) => $w['id'] === $witnessId)
-                ->values()
-                ->toArray();
-        }
+        $this->witnesses[$witness['id']] = $witness;
     }
 
-    public function removeWitness(int $witnessId): void
+    public function removeWitness(int $id)
     {
-        $witness = collect($this->selectedWitnesses)->firstWhere('id', $witnessId);
-        if ($witness) {
-            $this->availableWitnesses[] = $witness;
-            $this->selectedWitnesses = collect($this->selectedWitnesses)
-                ->reject(fn($w) => $w['id'] === $witnessId)
-                ->values()
-                ->toArray();
-        }
+        $this->witnesses = collect($this->witnesses)->forget($id)->toArray();
     }
 
     public function addSuspect(int $suspectId): void
@@ -278,81 +207,79 @@ class Edit extends Component
             return;
         }
 
-        try {
-            // Prepare update data
-            $updateData = [];
+        // try {
+        // Prepare update data
+        $updateData = [];
 
-            // Update complaint status if changed
-            if ($this->complaint_status_id && $this->complaint_status_id !== (string) $this->complaint->complaint_status_id) {
-                $updateData['complaint_status_id'] = $this->complaint_status_id;
-            }
-
-            // Update editable fields if changed
-            if ($this->charge_number !== $this->complaint->charge_number) {
-                $updateData['charge_number'] = $this->charge_number;
-            }
-
-            if ($this->description !== $this->complaint->description) {
-                $updateData['description'] = $this->description;
-            }
-
-            if ($this->department !== $this->complaint->department) {
-                $updateData['department'] = $this->department;
-            }
-
-            if ($this->court_name !== $this->complaint->court_name) {
-                $updateData['court_name'] = $this->court_name;
-            }
-
-            if (is_null($this->complaint->officers)) {
-                $updateData['officers'] = $this->officers;
-            } else {
-                if (is_string($this->officers)) {
-                    $this->officers = json_decode($this->officers, true);
-                }
-                $updateData['officers'] = array_merge(json_decode($this->complaint->officers, true), $this->officers);
-            }
-
-            // Update complaint if there are changes
-            if (!empty($updateData)) {
-                $this->complaint->update($updateData);
-            }
-
-            // Update offences relationship
-            if ($this->offences !== $this->complaint->offences->pluck('id')->toArray()) {
-                $this->complaint->offences()->sync($this->offences);
-            }
-
-            // Update victims relationships
-            $selectedVictimIds = collect($this->selectedVictims)->pluck('id')->toArray();
-            $this->complaint->victims()->sync($selectedVictimIds);
-
-            // Update witnesses relationships
-            $selectedWitnessIds = collect($this->selectedWitnesses)->pluck('id')->toArray();
-            $this->complaint->witnesses()->sync($selectedWitnessIds);
-
-            // Update suspects relationships
-            $selectedSuspectIds = collect($this->selectedSuspects)->pluck('id')->toArray();
-            $this->complaint->suspects()->sync($selectedSuspectIds);
-
-            $this->notification()->success('Success', 'Complaint updated successfully!');
-            $this->closeModal();
-
-            // Refresh the parent component
-            $this->dispatch('complaint-updated');
-        } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update complaint: ' . $e->getMessage());
+        // Update complaint status if changed
+        if ($this->complaint_status_id && $this->complaint_status_id !== (string) $this->complaint->complaint_status_id) {
+            $updateData['complaint_status_id'] = $this->complaint_status_id;
         }
+
+        // Update editable fields if changed
+        if ($this->charge_number !== $this->complaint->charge_number) {
+            $updateData['charge_number'] = $this->charge_number;
+        }
+
+        if ($this->description !== $this->complaint->description) {
+            $updateData['description'] = $this->description;
+        }
+
+        if ($this->department !== $this->complaint->department) {
+            $updateData['department'] = $this->department;
+        }
+
+        if ($this->court_name !== $this->complaint->court_name) {
+            $updateData['court_name'] = $this->court_name;
+        }
+
+        if (is_null($this->complaint->officers)) {
+            $updateData['officers'] = $this->officers;
+        } else {
+            if (is_string($this->officers)) {
+                $this->officers = json_decode($this->officers, true);
+            }
+            $updateData['officers'] = array_merge(json_decode($this->complaint->officers, true), $this->officers);
+        }
+
+        // Update complaint if there are changes
+        if (!empty($updateData)) {
+            $this->complaint->update($updateData);
+        }
+
+        // Update offences relationship
+        if ($this->offences !== $this->complaint->offences->pluck('id')->toArray()) {
+            $this->complaint->offences()->sync($this->offences);
+        }
+
+        // Update victims relationships
+        $this->complaint->victims()->sync(collect($this->victims)->pluck('id')->toArray());
+
+        // Update witnesses relationships
+        $this->complaint->witnesses()->sync(collect($this->witnesses)->pluck('id')->toArray());
+
+        // Update suspects relationships
+        $selectedSuspectIds = collect($this->selectedSuspects)->pluck('id')->toArray();
+        $this->complaint->suspects()->sync($selectedSuspectIds);
+
+        $this->notification()->success('Success', 'Complaint updated successfully!');
+        $this->closeModal();
+
+        // Refresh the parent component
+        $this->dispatch('complaint-updated');
+        // } catch (\Exception $e) {
+        //     $this->notification()->error('Error', 'Failed to update complaint: ' . $e->getMessage());
+        // }
     }
 
     #[Computed()]
     public function statuses()
     {
-        try {
-            return ComplaintStatus::all(['id', 'name', 'description']);
-        } catch (\Exception $e) {
-            return collect([]);
-        }
+        // try {
+        return ComplaintStatus::all(['id', 'name', 'description']);
+        // } catch (\Exception $e) {
+        //     return collect([]);
+        // }
     }
 
     public function render()

@@ -6,7 +6,7 @@
          x-trap.inert.noscroll="$wire.showModal"
          @keydown.esc.window="$wire.showModal = false"
          @click.self="$wire.showModal = false"
-         class="fixed inset-0 z-50 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+         class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
          role="dialog"
          aria-modal="true"
          aria-labelledby="editComplaintModalTitle">
@@ -56,29 +56,29 @@
                     <div class="border-b border-gray-200">
                         <nav class="-mb-px flex space-x-8"
                              aria-label="Tabs">
-                            <button @click="activeTab = 'status'"
+                            <button x-on:click="activeTab = 'status'"
                                     :class="activeTab === 'status' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
                                 Status & Info
                             </button>
-                            <button @click="activeTab = 'victims'"
+                            <button x-on:click="activeTab = 'victims'"
                                     :class="activeTab === 'victims' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
-                                Victims ({{ count($selectedVictims) }})
+                                Victims
                             </button>
-                            <button @click="activeTab = 'witnesses'"
+                            <button x-on:click="activeTab = 'witnesses'"
                                     :class="activeTab === 'witnesses' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
-                                Witnesses ({{ count($selectedWitnesses) }})
+                                Witnesses
                             </button>
-                            <button @click="activeTab = 'suspects'"
+                            <button x-on:click="activeTab = 'suspects'"
                                     :class="activeTab === 'suspects' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
-                                Suspects ({{ count($selectedSuspects) }})
+                                Suspects
                             </button>
                         </nav>
                     </div>
@@ -229,75 +229,53 @@
                     <div x-show="activeTab === 'victims'"
                          x-transition>
                         <div class="space-y-4">
-                            <p class="text-sm text-gray-600">
-                                Add or remove victims associated with this complaint.
-                            </p>
-
-                            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                                <!-- Current Victims -->
-                                <div>
-                                    <h4 class="mb-3 font-medium text-gray-900">Current Victims
-                                        ({{ count($selectedVictims) }})</h4>
-                                    <div class="max-h-40 space-y-2 overflow-y-auto">
-                                        @forelse ($selectedVictims as $victim)
-                                            <div class="flex items-center justify-between rounded-lg bg-blue-50 p-3">
-                                                <div class="flex-1">
-                                                    <p class="font-medium text-gray-900">{{ $victim['name'] }}</p>
-                                                    <p class="text-sm text-gray-500">
-                                                        {{ $victim['email'] ?: 'No email' }} •
-                                                        {{ $victim['phone'] ?: 'No phone' }}</p>
-                                                </div>
-                                                <button wire:click="removeVictim({{ $victim['id'] }})"
-                                                        class="p-1 text-red-600 hover:text-red-800">
-                                                    <svg class="h-4 w-4"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        @empty
-                                            <p class="py-4 text-center text-gray-500">No victims currently linked</p>
-                                        @endforelse
+                            <div
+                                 class="relative grid grid-cols-5 gap-4 border border-dashed border-gray-300 p-4 text-gray-400">
+                                <label class="col-span-5 text-gray-700">Victim(s) / Complainant(s)</label>
+                                @foreach ($victims as $victim)
+                                    <div class="group relative flex flex-col items-center gap-1">
+                                        <button type="button"
+                                                class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 data-slot="icon"
+                                                 class="h-6">
+                                                <path fill-rule="evenodd"
+                                                      d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                                                      clip-rule="evenodd" />
+                                            </svg>
+                                        </button>
+                                        <small class="text-xs">{{ $victim['fname'] }} {{ $victim['lname'] }}</small>
+                                        <button wire:click="removeVictim({{ $victim['id'] }})"
+                                                type="button"
+                                                class="absolute -right-2 -top-2 rounded-full bg-white text-red-500 opacity-100 transition-opacity duration-200"
+                                                title="Remove person">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 data-slot="icon"
+                                                 class="h-5 w-5">
+                                                <path fill-rule="evenodd"
+                                                      d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
+                                                      clip-rule="evenodd" />
+                                            </svg>
+                                        </button>
                                     </div>
-                                </div>
-
-                                <!-- Available Victims -->
-                                <div>
-                                    <h4 class="mb-3 font-medium text-gray-900">Available Victims
-                                        ({{ count($availableVictims) }})</h4>
-                                    <div class="max-h-40 space-y-2 overflow-y-auto">
-                                        @forelse ($availableVictims as $victim)
-                                            <div class="flex items-center justify-between rounded-lg bg-gray-50 p-3">
-                                                <div class="flex-1">
-                                                    <p class="font-medium text-gray-900">{{ $victim['name'] }}</p>
-                                                    <p class="text-sm text-gray-500">
-                                                        {{ $victim['email'] ?: 'No email' }} •
-                                                        {{ $victim['phone'] ?: 'No phone' }}</p>
-                                                </div>
-                                                <button wire:click="addVictim({{ $victim['id'] }})"
-                                                        class="p-1 text-blue-600 hover:text-blue-800">
-                                                    <svg class="h-4 w-4"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        @empty
-                                            <p class="py-4 text-center text-gray-500">No available victims to add</p>
-                                        @endforelse
-                                    </div>
-                                </div>
+                                @endforeach
+                                <button type="button"
+                                        x-on:click="$dispatch('show-create-victim')"
+                                        class="flex aspect-square h-max cursor-pointer items-center justify-center border">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         fill="currentColor"
+                                         data-slot="icon"
+                                         class="h-6">
+                                        <path fill-rule="evenodd"
+                                              d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
+                                              clip-rule="evenodd" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -306,75 +284,54 @@
                     <div x-show="activeTab === 'witnesses'"
                          x-transition>
                         <div class="space-y-4">
-                            <p class="text-sm text-gray-600">
-                                Add or remove witnesses associated with this complaint.
-                            </p>
-
-                            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                                <!-- Current Witnesses -->
-                                <div>
-                                    <h4 class="mb-3 font-medium text-gray-900">Current Witnesses
-                                        ({{ count($selectedWitnesses) }})</h4>
-                                    <div class="max-h-40 space-y-2 overflow-y-auto">
-                                        @forelse ($selectedWitnesses as $witness)
-                                            <div class="flex items-center justify-between rounded-lg bg-green-50 p-3">
-                                                <div class="flex-1">
-                                                    <p class="font-medium text-gray-900">{{ $witness['name'] }}</p>
-                                                    <p class="text-sm text-gray-500">
-                                                        {{ $witness['email'] ?: 'No email' }} •
-                                                        {{ $witness['phone'] ?: 'No phone' }}</p>
-                                                </div>
-                                                <button wire:click="removeWitness({{ $witness['id'] }})"
-                                                        class="p-1 text-red-600 hover:text-red-800">
-                                                    <svg class="h-4 w-4"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        @empty
-                                            <p class="py-4 text-center text-gray-500">No witnesses currently linked</p>
-                                        @endforelse
+                            <div
+                                 class="relative grid grid-cols-5 gap-4 border border-dashed border-gray-300 p-4 text-gray-400">
+                                <label class="col-span-5 text-gray-700">Witness(es)</label>
+                                @foreach ($witnesses as $witness)
+                                    <div class="group relative flex flex-col items-center gap-1">
+                                        <button type="button"
+                                                class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 data-slot="icon"
+                                                 class="h-6">
+                                                <path fill-rule="evenodd"
+                                                      d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                                                      clip-rule="evenodd" />
+                                            </svg>
+                                        </button>
+                                        <small class="text-xs">{{ $witness['fname'] }}
+                                            {{ $witness['lname'] }}</small>
+                                        <button wire:click="removeWitness({{ $witness['id'] }})"
+                                                type="button"
+                                                class="absolute -right-2 -top-2 rounded-full bg-white text-red-500 opacity-100 transition-opacity duration-200"
+                                                title="Remove person">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 data-slot="icon"
+                                                 class="h-5 w-5">
+                                                <path fill-rule="evenodd"
+                                                      d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
+                                                      clip-rule="evenodd" />
+                                            </svg>
+                                        </button>
                                     </div>
-                                </div>
-
-                                <!-- Available Witnesses -->
-                                <div>
-                                    <h4 class="mb-3 font-medium text-gray-900">Available Witnesses
-                                        ({{ count($availableWitnesses) }})</h4>
-                                    <div class="max-h-40 space-y-2 overflow-y-auto">
-                                        @forelse ($availableWitnesses as $witness)
-                                            <div class="flex items-center justify-between rounded-lg bg-gray-50 p-3">
-                                                <div class="flex-1">
-                                                    <p class="font-medium text-gray-900">{{ $witness['name'] }}</p>
-                                                    <p class="text-sm text-gray-500">
-                                                        {{ $witness['email'] ?: 'No email' }} •
-                                                        {{ $witness['phone'] ?: 'No phone' }}</p>
-                                                </div>
-                                                <button wire:click="addWitness({{ $witness['id'] }})"
-                                                        class="p-1 text-green-600 hover:text-green-800">
-                                                    <svg class="h-4 w-4"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        @empty
-                                            <p class="py-4 text-center text-gray-500">No available witnesses to add</p>
-                                        @endforelse
-                                    </div>
-                                </div>
+                                @endforeach
+                                <button type="button"
+                                        x-on:click="$dispatch('show-create-witness')"
+                                        class="flex aspect-square h-max cursor-pointer items-center justify-center border">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         fill="currentColor"
+                                         data-slot="icon"
+                                         class="h-6">
+                                        <path fill-rule="evenodd"
+                                              d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
+                                              clip-rule="evenodd" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     </div>

@@ -1,4 +1,6 @@
 <div x-data="{
+    modalIsOpen: false,
+    witness: false,
     suspect: false,
     selectSuspect: false,
     selectConvict: false,
@@ -31,6 +33,8 @@
     restorationInterventionScreeningForm: false,
     failureToObserveConditionForm: false,
 }"
+     x-on:show-create-victim.window="modalIsOpen = true"
+     x-on:show-create-witness.window="witness = true"
      x-on:show-create-suspect.window="suspect = true"
      x-on:show-select-suspect.window="selectSuspect = true"
      x-on:show-select-inmate.window="selectInmate = true"
@@ -62,6 +66,39 @@
      x-on:show-create-final-warning-of-breach-proceeding.window="finalWarningOfBreachProceeding = true"
      x-on:show-create-restoration-intervention-screening-form.window="restorationInterventionScreeningForm = true"
      x-on:show-create-failure-to-observe-condition-form.window="failureToObserveConditionForm = true">
+
+    @can('file complaints')
+        <!-- Victim Creation Modal -->
+        <div x-cloak
+             x-show="modalIsOpen"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="modalIsOpen"
+             x-on:keydown.esc.window="modalIsOpen = false"
+             x-on:click.self="modalIsOpen = false"
+             x-on:new_victim_added="modalIsOpen = false"
+             class="z-6 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="victimModalTitle">
+            <livewire:app.complaints.create.victim />
+        </div>
+
+        <!-- Witness Creation Modal -->
+        <div x-cloak
+             x-show="witness"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="witness"
+             x-on:keydown.esc.window="witness = false"
+             x-on:click.self="witness = false"
+             x-on:new_witness_added="witness = false"
+             class="z-6 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="witnessModalTitle">
+            <livewire:app.complaints.create.witness />
+        </div>
+    @endcan
+
     @if (auth()->user()->can('create suspect'))
         <div x-cloak
              x-show="suspect"
