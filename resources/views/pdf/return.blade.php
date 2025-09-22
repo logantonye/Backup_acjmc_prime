@@ -185,9 +185,9 @@
         </footer>
 
         <div class="main-content">
-            <!-- General Details Card -->
+            <!-- Part A Card -->
             <div class="card">
-                <h3>General Details</h3>
+                <h3>Part A</h3>
                 <div class="grid">
                     <div class="row">
                         <div class="cell">
@@ -198,28 +198,6 @@
                             <h5>Period</h5>
                             <p class="value">{{ $return->started_at->format('F jS, Y') }} -
                                 {{ $return->ended_at->format('F jS, Y') }}</p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Cases Forwarded</h5>
-                            <p class="value">{{ $return->cases_forwarded }}</p>
-                        </div>
-                        <div class="cell">
-                            <h5>Cases Disposed</h5>
-                            <p class="value">{{ $return->cases_disposed }}</p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Bail Applications</h5>
-                            <p class="value">{{ $return->bail_applications }}</p>
-                        </div>
-                        <div class="cell">
-                            <h5>Status</h5>
-                            <p class="status-badge status-{{ $return->status }}">
-                                {{ str($return->status)->replace('_', ' ')->title() }}
-                            </p>
                         </div>
                     </div>
                     <div class="row">
@@ -240,6 +218,35 @@
                         <div class="cell">
                             <h5>Criminal Cases Brought Forward</h5>
                             <p class="value">{{ $return->criminal_cases }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B Card -->
+            <div class="card">
+                <h3>Part B</h3>
+                <div class="grid">
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Cases/Applications Brought Forward</h5>
+                            <p class="value">{{ $return->cases_forwarded }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Cases Disposed During Quarter</h5>
+                            <p class="value">{{ $return->cases_disposed }}</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell">
+                            <h5>Bail Applications Disposed During Quarter</h5>
+                            <p class="value">{{ $return->bail_applications }}</p>
+                        </div>
+                        <div class="cell">
+                            <h5>Status</h5>
+                            <p class="status-badge status-{{ $return->status }}">
+                                {{ str($return->status)->replace('_', ' ')->title() }}
+                            </p>
                         </div>
                     </div>
                     <div class="row">
