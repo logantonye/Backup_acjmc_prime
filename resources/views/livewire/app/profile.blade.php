@@ -15,11 +15,11 @@
                                 clip-rule="evenodd"></path>
                         </svg>
                     </div>
-                    <div class="grid grid-cols-2 gap-4"><input type="text" placeholder="First Name" readonly=""
-                            value="{{ auth()->user()->fname }}"><input type="text" placeholder="Last Name" readonly=""
-                            value="{{ auth()->user()->lname }}"><input type="text" placeholder="Email" readonly=""
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="FullName" readonly=""
+                            value="{{ auth()->user()->profile->fullName() }}"><input type="text" placeholder="Email" readonly=""
                             value="{{ auth()->user()->email }}"><input type="text" placeholder="Phone" readonly=""
-                            value="{{ auth()->user()->phone }}">
+                            value="{{ auth()->user()->profile->phone }}">
                         {{-- <button
                             class="bg-blue-950 text-white font-semibold text-lg py-2 w-full col-span-2 md:col-span-1">Save</button>
                         --}}
@@ -33,12 +33,12 @@
                 <div class="h-full flex flex-col gap-6 p-4">
                     <div class="flex flex-col gap-2"><label for="inumber">ID Number</label><input type="text"
                             placeholder="ID Number" readonly="" class="border-2"
-                            value="{{ auth()->user()->id_number }}"></div>
+                            value="{{ auth()->user()->profile->id_number }}"></div>
                     <div class="flex flex-col gap-2"><label for="role">Role</label><input type="text" placeholder="Role"
-                            readonly="" class="border-2" value="{{ auth()->user()->role }}"></div>
+                            readonly="" class="border-2" value="{{ auth()->user()->roles->first()->name }}"></div>
                     <div class="flex flex-col gap-2"><label for="role">Location</label><input type="text"
                             placeholder="Office Location" readonly="" class="border-2"
-                            value="{{ auth()->user()->location }}"></div>
+                            value="{{ auth()->user()->profile->location }}"></div>
                 </div>
             </div>
         </div>

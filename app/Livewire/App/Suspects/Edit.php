@@ -104,7 +104,7 @@ class Edit extends Component
 
             $this->showModal = true;
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load suspect: '.$e->getMessage());
+            $this->notification()->error('Error', 'Failed to load suspect: ' . $e->getMessage());
         }
     }
 
@@ -184,7 +184,7 @@ class Edit extends Component
                 ];
 
                 // Remove null values
-                $suretyData = array_filter($suretyData, fn ($value) => $value !== null);
+                $suretyData = array_filter($suretyData, fn($value) => $value !== null);
 
                 if ($this->suspect->surety) {
                     $this->suspect->surety->update($suretyData);
@@ -197,7 +197,7 @@ class Edit extends Component
             $this->dispatch('suspect-updated');
             $this->closeModal();
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update suspect: '.$e->getMessage());
+            $this->notification()->error('Error', 'Failed to update suspect: ' . $e->getMessage());
         }
     }
 
