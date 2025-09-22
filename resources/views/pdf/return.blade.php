@@ -274,34 +274,278 @@
 
             <!-- Cases Information -->
             @if ($return->cases->isNotEmpty())
-                <div class="card">
-                    <h3>Cases</h3>
-                    <div class="cases-grid">
-                        @foreach ($return->cases as $case)
-                            <div class="case-row">
-                                <div class="case-cell case-title">{{ $case->court_name }} - {{ $case->court_number }}
+                <!-- Cases Brought Over from Previous Quarter -->
+                @php $broughtOverCases = $return->cases->filter(fn($case) => $case->pivot->additional == 'broughtOver') @endphp
+                @if ($broughtOverCases->isNotEmpty())
+                    <div class="card">
+                        <h3>Cases Brought Over from Previous Quarter</h3>
+                        <div class="cases-grid">
+                            @foreach ($broughtOverCases as $case)
+                                <div class="case-row">
+                                    <div class="case-cell case-title">{{ $case->charge_number }} -
+                                        {{ $case->court_number }}</div>
+                                    <div class="case-cell">{{ $case->status->name }}</div>
                                 </div>
-                                <div class="case-cell">{{ $case->status->name }}</div>
-                            </div>
-                        @endforeach
+                                @if ($case->parties->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Parties:</strong>
+                                            @foreach ($case->parties as $party)
+                                                {{ $party->fullName() }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                                @if ($case->offences->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Offences:</strong>
+                                            @foreach ($case->offences as $offence)
+                                                {{ $offence->name }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
                     </div>
-                </div>
+                @endif
+
+                <!-- Cases from Current Quarter -->
+                @php $currentQuarterCases = $return->cases->filter(fn($case) => $case->pivot->additional == 'currentQuarter') @endphp
+                @if ($currentQuarterCases->isNotEmpty())
+                    <div class="card">
+                        <h3>Cases from Current Quarter</h3>
+                        <div class="cases-grid">
+                            @foreach ($currentQuarterCases as $case)
+                                <div class="case-row">
+                                    <div class="case-cell case-title">{{ $case->charge_number }} -
+                                        {{ $case->court_number }}</div>
+                                    <div class="case-cell">{{ $case->status->name }}</div>
+                                </div>
+                                @if ($case->parties->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Parties:</strong>
+                                            @foreach ($case->parties as $party)
+                                                {{ $party->fullName() }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                                @if ($case->offences->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Offences:</strong>
+                                            @foreach ($case->offences as $offence)
+                                                {{ $offence->name }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                <!-- Criminal Cases Disposed Within the Quarter -->
+                @php $disposedCases = $return->cases->filter(fn($case) => $case->pivot->additional == 'disposed') @endphp
+                @if ($disposedCases->isNotEmpty())
+                    <div class="card">
+                        <h3>Criminal Cases Disposed Within the Quarter</h3>
+                        <div class="cases-grid">
+                            @foreach ($disposedCases as $case)
+                                <div class="case-row">
+                                    <div class="case-cell case-title">{{ $case->charge_number }} -
+                                        {{ $case->court_number }}</div>
+                                    <div class="case-cell">{{ $case->status->name }}</div>
+                                </div>
+                                @if ($case->parties->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Parties:</strong>
+                                            @foreach ($case->parties as $party)
+                                                {{ $party->fullName() }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                                @if ($case->offences->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Offences:</strong>
+                                            @foreach ($case->offences as $offence)
+                                                {{ $offence->name }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             @endif
 
             <!-- Court Cases Information -->
             @if ($return->courtCases->isNotEmpty())
-                <div class="card">
-                    <h3>Court Cases</h3>
-                    <div class="cases-grid">
-                        @foreach ($return->courtCases as $case)
-                            <div class="case-row">
-                                <div class="case-cell case-title">{{ $case->court_name }} - {{ $case->court_number }}
+                <!-- Court Cases Brought Over from Previous Quarter -->
+                @php $broughtOverCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->additional == 'broughtOver') @endphp
+                @if ($broughtOverCourtCases->isNotEmpty())
+                    <div class="card">
+                        <h3>Court Cases Brought Over from Previous Quarter</h3>
+                        <div class="cases-grid">
+                            @foreach ($broughtOverCourtCases as $case)
+                                <div class="case-row">
+                                    <div class="case-cell case-title">{{ $case->charge_number }} -
+                                        {{ $case->court_number }}</div>
+                                    <div class="case-cell">{{ $case->status->name }}</div>
                                 </div>
-                                <div class="case-cell">{{ $case->status->name }}</div>
-                            </div>
-                        @endforeach
+                                @if ($case->parties->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Parties:</strong>
+                                            @foreach ($case->parties as $party)
+                                                {{ $party->fullName() }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                                @if ($case->offences->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Offences:</strong>
+                                            @foreach ($case->offences as $offence)
+                                                {{ $offence->name }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
                     </div>
-                </div>
+                @endif
+
+                <!-- Court Cases from Current Quarter -->
+                @php $currentQuarterCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->additional == 'currentQuarter') @endphp
+                @if ($currentQuarterCourtCases->isNotEmpty())
+                    <div class="card">
+                        <h3>Court Cases from Current Quarter</h3>
+                        <div class="cases-grid">
+                            @foreach ($currentQuarterCourtCases as $case)
+                                <div class="case-row">
+                                    <div class="case-cell case-title">{{ $case->charge_number }} -
+                                        {{ $case->court_number }}</div>
+                                    <div class="case-cell">{{ $case->status->name }}</div>
+                                </div>
+                                @if ($case->parties->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Parties:</strong>
+                                            @foreach ($case->parties as $party)
+                                                {{ $party->fullName() }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                                @if ($case->offences->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Offences:</strong>
+                                            @foreach ($case->offences as $offence)
+                                                {{ $offence->name }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                <!-- Court Criminal Cases Disposed Within the Quarter -->
+                @php $disposedCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->additional == 'disposed') @endphp
+                @if ($disposedCourtCases->isNotEmpty())
+                    <div class="card">
+                        <h3>Court Criminal Cases Disposed Within the Quarter</h3>
+                        <div class="cases-grid">
+                            @foreach ($disposedCourtCases as $case)
+                                <div class="case-row">
+                                    <div class="case-cell case-title">{{ $case->charge_number }} -
+                                        {{ $case->court_number }}</div>
+                                    <div class="case-cell">{{ $case->status->name }}</div>
+                                </div>
+                                @if ($case->parties->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Parties:</strong>
+                                            @foreach ($case->parties as $party)
+                                                {{ $party->fullName() }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                                @if ($case->offences->isNotEmpty())
+                                    <div class="case-row">
+                                        <div class="case-cell"
+                                             style="padding-left: 20px;">
+                                            <strong>Offences:</strong>
+                                            @foreach ($case->offences as $offence)
+                                                {{ $offence->name }}@if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                        <div class="case-cell"></div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             @endif
 
             <!-- Files Relating to Return -->
