@@ -98,6 +98,7 @@
                             @foreach ($victims as $victim)
                                 <div class="group relative flex flex-col items-center gap-1">
                                     <button type="button"
+                                            x-on:click="$dispatch('show-edit-victim', {id: {{ $victim['id'] }}})"
                                             class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950"><svg
                                              xmlns="http://www.w3.org/2000/svg"
                                              viewBox="0 0 24 24"
@@ -180,6 +181,7 @@
                             @foreach ($witnesses as $witness)
                                 <div class="group relative flex flex-col items-center gap-1">
                                     <button type="button"
+                                            x-on:click="$dispatch('show-edit-witness', {id: {{ $witness['id'] }}})"
                                             class="relative flex aspect-square h-max w-full cursor-pointer flex-col items-center justify-center border text-blue-950"><svg
                                              xmlns="http://www.w3.org/2000/svg"
                                              viewBox="0 0 24 24"

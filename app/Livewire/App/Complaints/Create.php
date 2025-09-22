@@ -99,6 +99,18 @@ class Create extends Component
         $this->officers[] = $officer['id'];
     }
 
+    #[On('victim_updated')]
+    public function victimUpdated($victim)
+    {
+        $this->victims[$victim['id']] = $victim;
+    }
+
+    #[On('witness_updated')]
+    public function witnessUpdated($witness)
+    {
+        $this->witnesses[$witness['id']] = $witness;
+    }
+
     public function removeVictim(int $id)
     {
         $this->victims = collect($this->victims)->forget($id)->toArray();

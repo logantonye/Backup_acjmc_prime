@@ -2,12 +2,14 @@
 
 namespace App\Livewire\App\Complaints\Edit;
 
-use App\Concerns\WithTempUploadedFiles;
-use App\Models\Witness as WitnessModel;
+use Livewire\Component;
+use Livewire\Attributes\On;
+use Livewire\WithFileUploads;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
-use Livewire\Component;
-use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Auth;
+use App\Concerns\WithTempUploadedFiles;
+use App\Models\Witness as WitnessModel;
 
 class Witness extends Component
 {
@@ -31,16 +33,19 @@ class Witness extends Component
 
     public $image;
 
-    public function mount(WitnessModel $witness): void
+    #[On('show-edit-witness')]
+    public function setWitness($id)
     {
-        $this->witness = $witness;
-        $this->first_name = $witness->fname ?? '';
-        $this->last_name = $witness->lname ?? '';
-        $this->email = $witness->email ?? '';
-        $this->phone_number = $witness->phone ?? '';
-        $this->state = $witness->state ?? '';
-        $this->nationality = $witness->nationality ?? '';
-        $this->gender = $witness->gender ?? '';
+        $this->witness = Auth::user()->profile->witnesses()
+            ->with(['image'])
+            ->findOrFail($id);
+        $this->first_name = $this->witness->fname ?? '';
+        $this->last_name = $this->witness->lname ?? '';
+        $this->email = $this->witness->email ?? '';
+        $this->phone_number = $this->witness->phone ?? '';
+        $this->state = $this->witness->state ?? '';
+        $this->nationality = $this->witness->nationality ?? '';
+        $this->gender = $this->witness->gender ?? '';
     }
 
     public function update(): void
@@ -60,12 +65,14 @@ class Witness extends Component
         if ($this->image) {
             // Delete existing image if present
             if ($this->witness->image) {
-                $this->witness->image->delete();
+                $this->witness->image->update([
+                    'path' => $this->temporaryUploadedFile($this->image, true),
+                ]);
+            } else {
+                $this->witness->image()->create([
+                    'path' => $this->temporaryUploadedFile($this->image, true),
+                ]);
             }
-
-            $this->witness->image()->create([
-                'path' => $this->temporaryUploadedFile($this->image, true),
-            ]);
         }
 
         $this->dispatch('witness_updated', $this->witness->toArray());

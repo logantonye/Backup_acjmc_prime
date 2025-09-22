@@ -114,12 +114,11 @@
              role="dialog"
              aria-modal="true"
              aria-labelledby="editVictimModalTitle">
-            <livewire:app.complaints.edit.victim :victim="$editingVictim ?? null"
-                                                 :key="'edit-victim-' . ($editingVictim?->id ?? 'new')" />
+            <livewire:app.complaints.edit.victim />
         </div>
 
         <!-- Witness Edit Modal -->
-        {{-- <div x-cloak
+        <div x-cloak
              x-show="editWitness"
              x-transition.opacity.duration.200ms
              x-trap.inert.noscroll="editWitness"
@@ -130,9 +129,8 @@
              role="dialog"
              aria-modal="true"
              aria-labelledby="editWitnessModalTitle">
-            <livewire:app.complaints.edit.witness :witness="$editingWitness ?? null"
-                                                  :key="'edit-witness-' . ($editingWitness?->id ?? 'new')" />
-        </div> --}}
+            <livewire:app.complaints.edit.witness />
+        </div>
     @endcan
 
     @if (auth()->user()->can('create suspect'))

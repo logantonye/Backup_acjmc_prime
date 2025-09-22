@@ -7,9 +7,9 @@
         <div class="grid grid-cols-2 gap-2 p-4">
             <div class="col-span-2 mb-4 flex justify-center">
                 <x-forms.image-input name="image" />
-                @if ($witness->image)
+                @if ($witness?->image)
                     <div class="mt-2">
-                        <img src="{{ Storage::url($witness->image->path) }}"
+                        <img src="{{ $witness?->image?->file() }}"
                              alt="Current image"
                              class="h-20 w-20 rounded-full object-cover">
                     </div>
