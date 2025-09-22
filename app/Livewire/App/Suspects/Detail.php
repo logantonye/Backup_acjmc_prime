@@ -2,8 +2,9 @@
 
 namespace App\Livewire\App\Suspects;
 
-use App\Concerns\AccessControl;
 use Livewire\Component;
+use App\Concerns\AccessControl;
+use Illuminate\Support\Facades\Auth;
 
 class Detail extends Component
 {
@@ -13,13 +14,28 @@ class Detail extends Component
 
     public function mount(int $id)
     {
-        $this->suspect = $this->getSuspectsQuery()
-            ->with([
-                'surety',
-                'complaints',
-                'offenceCategory',
-            ])
-            ->findOrFail($id);
+        $this->authorize('view suspects');
+        try {
+            $this->suspect = $this->getSuspectsQuery()
+                ->with([
+                    'surety',
+                    'complaints',
+                    'offenceCategory',
+                ])
+                ->findOrFail($id);
+        } catch (\Throwable $th) {
+            if (Auth::user()->can('transfer complaints')) {
+                $this->suspect = Auth::user()->profile->transferredSuspect()
+                    ->with([
+                        'surety',
+                        'complaints',
+                        'offenceCategory',
+                    ])
+                    ->findOrFail($id);
+                return;
+            }
+            throw $th;
+        }
     }
 
     public function render()

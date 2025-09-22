@@ -39,6 +39,11 @@ class CivilDefence extends Model
         return $this->morphMany(Suspect::class, 'profile');
     }
 
+    public function transferredSuspect()
+    {
+        return $this->morphMany(Suspect::class, 'creator');
+    }
+
     public function victims()
     {
         return $this->morphMany(Victim::class, 'victimable');

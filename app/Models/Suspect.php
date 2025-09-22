@@ -11,6 +11,8 @@ class Suspect extends Model
         'suspect_status_id',
         'profile_id',
         'profile_type',
+        'creator_id',
+        'creator_type',
         'fname',
         'mname',
         'lname',
@@ -45,6 +47,11 @@ class Suspect extends Model
             'search_warrant' => 'boolean',
             'arrest_warrant' => 'boolean',
         ];
+    }
+
+    public function creator()
+    {
+        return $this->morphTo(__FUNCTION__, 'creator_type', 'creator_id');
     }
 
     public function profile()
@@ -87,7 +94,7 @@ class Suspect extends Model
         return collect([
             $this->fname,
             $this->lname,
-        ])->map(fn ($word) => Str::substr($word, 0, 1))
+        ])->map(fn($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 

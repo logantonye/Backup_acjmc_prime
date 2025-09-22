@@ -97,6 +97,8 @@ class Suspect extends Component
         $this->validate();
 
         $suspect = Auth::user()->profile->suspects()->create([
+            'creator_id' => Auth::user()->profile->id,
+            'creator_type' => Auth::user()->profileable_type,
             'suspect_status_id' => $this->status,
             'fname' => $this->first_name,
             'mname' => $this->middle_name,
