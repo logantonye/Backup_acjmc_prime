@@ -11,6 +11,8 @@ class Parties extends Component
 {
     use AccessControl, WithPagination;
 
+    protected $listeners = ['party-updated' => '$refresh'];
+
     public $search = '';
 
     public $selectedGender = 'all';

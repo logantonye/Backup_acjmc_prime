@@ -315,6 +315,11 @@
                                                              href="{{ route('parties.detail', ['id' => $party->id]) }}"
                                                              icon="eye"
                                                              label="View" />
+                                            @can('create party')
+                                                <x-dropdown.item x-on:click="$dispatch('show-edit-party', { partyId: {{ $party->id }} })"
+                                                                 icon="pencil"
+                                                                 label="Edit" />
+                                            @endcan
                                         </x-dropdown>
                                     </td>
                                 </tr>

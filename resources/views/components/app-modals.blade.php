@@ -13,6 +13,7 @@
     returns: false,
     caseSelect: false,
     editCase: false,
+    editParty: false,
     inmate: false,
     selectInmate: false,
     nonCustodialConvict: false,
@@ -51,6 +52,7 @@
      x-on:show-create-return.window="returns = true"
      x-on:show-select-case.window="caseSelect = true"
      x-on:show-edit-case.window="editCase = true"
+     x-on:show-edit-party.window="editParty = true"
      x-on:show-create-inmate.window="inmate = true"
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
@@ -357,7 +359,7 @@
         </div>
     @endif
 
-    @if (auth()->user()->can('edit case'))
+    @if (auth()->user()->can('create case'))
         <!-- Case Edit Modal -->
         <div x-cloak
              x-show="editCase"
@@ -371,6 +373,23 @@
              aria-modal="true"
              aria-labelledby="editCaseModalTitle">
             <livewire:app.cases.edit />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('create party'))
+        <!-- Party Edit Modal -->
+        <div x-cloak
+             x-show="editParty"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editParty"
+             x-on:keydown.esc.window="editParty = false"
+             x-on:click.self="editParty = false"
+             x-on:party-updated.window="editParty = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editPartyModalTitle">
+            <livewire:app.parties.edit />
         </div>
     @endif
 

@@ -16,8 +16,6 @@ class Edit extends Component
 
     public ?Cases $case = null;
 
-    public bool $showModal = false;
-
     // Editable case fields
     public ?string $court_name = null;
 
@@ -61,8 +59,6 @@ class Edit extends Component
             $this->next_adjourned_at = $this->case->next_adjourned_at?->format('Y-m-d');
             $this->disposed_at = $this->case->disposed_at?->format('Y-m-d');
             $this->case_status_id = $this->case->case_status_id ? (string) $this->case->case_status_id : null;
-
-            $this->showModal = true;
         } catch (\Exception $e) {
             $this->notification()->error('Error', 'Failed to load case: ' . $e->getMessage());
         }
@@ -70,16 +66,7 @@ class Edit extends Component
 
     public function closeModal(): void
     {
-        $this->showModal = false;
-        $this->reset([
-            'case',
-            'court_name',
-            'court_number',
-            'arraigned_at',
-            'next_adjourned_at',
-            'disposed_at',
-            'case_status_id',
-        ]);
+        $this->reset();
         $this->resetValidation();
     }
 
