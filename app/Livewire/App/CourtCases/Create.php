@@ -103,7 +103,7 @@ class Create extends Component
             'arraigned_at' => $this->date_of_arraignment,
             'next_adjourned_at' => $this->next_adjourn_date,
             'disposed_at' => $this->date_disposed,
-            'evidence' => ! empty($this->evidence) ? array_filter($this->evidence) : null,
+            'evidence' => ! empty($this->evidence) ? json_encode(array_filter($this->evidence)) : null,
             'judgement_outcome' => $this->judgement_outcome,
         ]);
         $case->offences()->attach($this->offences);
@@ -229,11 +229,12 @@ class Create extends Component
             'date_of_filling' => ['required', 'date'],
             'date_assigned' => ['required', 'date'],
             'date_of_arraignment' => ['required', 'date'],
-            'bail_status' => ['required'],
-            'place_of_detention' => ['required'],
+            'bail_status' => ['nullable'],
+            'place_of_detention' => ['nullable'],
             'status' => ['required'],
-            'date_disposed' => ['required', 'date'],
-            'next_adjourn_date' => ['required', 'date'],
+            'date_disposed' => ['nullable', 'date'],
+            'next_adjourn_date' => ['nullable', 'date'],
+
         ];
     }
 }

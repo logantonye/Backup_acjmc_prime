@@ -4,8 +4,7 @@
             <h3 class="text-xl font-semibold">Create Court Case</h3>
         </div>
         <x-layouts.errors />
-        <form wire:submit.prevent='create'
-              class="grid grid-cols-2 gap-4 p-4">
+        <div class="grid grid-cols-2 gap-4 p-4">
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-2">
                     <label for="magisterial_district"
@@ -137,7 +136,7 @@
                 <div class="flex flex-col gap-2">
                     <label for="case_category"
                            class="font-medium">Case Category</label>
-                    <select wire:model="case_category"
+                    <select wire:model="category"
                             class="rounded border border-gray-300 p-2"
                             required>
                         <option value="">Select category</option>
@@ -266,7 +265,7 @@
             <div class="col-span-2">
                 <button wire:loading.class='animate-pulse'
                         wire:target='create'
-                        type="submit"
+                        wire:click="create"
                         class="w-full rounded bg-blue-950 p-4 text-white transition-colors hover:bg-blue-900">
                     <span wire:loading.remove
                           wire:target='create'>Create Court Case</span>
@@ -274,6 +273,6 @@
                           wire:target='create'>Creating...</span>
                 </button>
             </div>
-        </form>
+        </div>
     </div>
 </div>
