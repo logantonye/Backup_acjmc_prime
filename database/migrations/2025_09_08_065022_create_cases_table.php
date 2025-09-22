@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('cases', function (Blueprint $table) {
             $table->id();
             $table->morphs('caseable');
-            $table->integer('bail_status_id');
+            $table->integer('bail_status_id')->nullable();
             $table->integer('case_category_id');
             $table->integer('case_status_id');
-            $table->integer('detention_center_id');
+            $table->integer('detention_center_id')->nullable();
             $table->integer('quarter_id');
             $table->string('magistrate_name');
             $table->string('magisterial_district');
@@ -31,6 +31,8 @@ return new class extends Migration
             $table->timestamp('arraigned_at')->nullable();
             $table->timestamp('next_adjourned_at')->nullable();
             $table->timestamp('disposed_at')->nullable();
+            $table->text('evidence')->nullable();
+            $table->string('judgement_outcome')->nullable();
             $table->timestamps();
         });
     }

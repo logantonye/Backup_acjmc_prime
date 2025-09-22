@@ -209,7 +209,7 @@
                         @if (is_null($complaint->officers))
                             N/A
                         @else
-                            {{ implode(', ', json_decode((string) $complaint->officers ?? '', true)) }}
+                            {{ implode(', ', json_decode((string) $complaint->officers ?? '', true) ?? []) }}
                         @endif
                     </p>
                 </div>

@@ -201,7 +201,7 @@
                                         <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
                                               :class="isSelected({{ $case->id }}) ? 'bg-white text-blue-950' :
                                                   'bg-blue-100 text-blue-700'">
-                                            {{ $case->category->name }}
+                                            {{ $case->category?->name }}
                                         </span>
                                     @endif
                                     @if ($case->status)
@@ -209,7 +209,7 @@
                                               :class="isSelected({{ $case->id }}) ? 'bg-white text-blue-950' :
                                                   ({{ $case->disposed_at ? 'true' : 'false' }} ?
                                                       'bg-red-100 text-red-700' : 'bg-green-100 text-green-700')">
-                                            {{ $case->status->name }}
+                                            {{ $case->status?->name }}
                                         </span>
                                     @endif
                                 </div>

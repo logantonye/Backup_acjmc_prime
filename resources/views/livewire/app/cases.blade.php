@@ -241,9 +241,9 @@
                                     <td class="whitespace-nowrap px-4 py-3">
                                         {{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->category->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->status->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->bailStatus->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->category?->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->status?->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->bailStatus?->name }}</td>
                                     <td class="whitespace-nowrap px-4 py-3">
                                         <x-dropdown>
                                             <x-slot name="trigger">

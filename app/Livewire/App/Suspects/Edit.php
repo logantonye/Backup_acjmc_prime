@@ -27,6 +27,28 @@ class Edit extends Component
 
     public ?string $released_at = null;
 
+    // Personal information fields
+    public ?string $mname = null;
+
+    public ?string $phone = null;
+
+    public ?string $state = null;
+
+    public ?string $lga = null;
+
+    public ?string $dob = null;
+
+    public ?string $occupation = null;
+
+    public ?string $religion = null;
+
+    public ?string $tribe = null;
+
+    // Evidence fields
+    public ?string $items = null;
+
+    public ?string $exhibits = null;
+
     // Surety fields
     public ?string $surety_name = null;
 
@@ -53,6 +75,20 @@ class Edit extends Component
             'location_of_arrest' => 'nullable|string|max:255',
             'detained_at' => 'nullable|date|before_or_equal:today',
             'released_at' => 'nullable|date|after_or_equal:detained_at|before_or_equal:today',
+
+            // Personal information validation
+            'mname' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:20',
+            'state' => 'nullable|string|max:255',
+            'lga' => 'nullable|string|max:255',
+            'dob' => 'nullable|date|before:today',
+            'occupation' => 'nullable|string|max:255',
+            'religion' => 'nullable|string|max:255',
+            'tribe' => 'nullable|string|max:255',
+
+            // Evidence validation
+            'items' => 'nullable|string|max:1000',
+            'exhibits' => 'nullable|string|max:1000',
 
             // Surety validation rules
             'surety_name' => 'nullable|string|max:255',
@@ -89,6 +125,20 @@ class Edit extends Component
             $this->detained_at = $this->suspect->detained_at?->format('Y-m-d');
             $this->released_at = $this->suspect->released_at?->format('Y-m-d');
 
+            // Load personal information
+            $this->mname = $this->suspect->mname;
+            $this->phone = $this->suspect->phone;
+            $this->state = $this->suspect->state;
+            $this->lga = $this->suspect->lga;
+            $this->dob = $this->suspect->dob?->format('Y-m-d');
+            $this->occupation = $this->suspect->occupation;
+            $this->religion = $this->suspect->religion;
+            $this->tribe = $this->suspect->tribe;
+
+            // Load evidence fields
+            $this->items = $this->suspect->items;
+            $this->exhibits = $this->suspect->exhibits;
+
             // Load surety data if exists
             if ($this->suspect->surety) {
                 $this->surety_name = $this->suspect->surety->name;
@@ -117,6 +167,16 @@ class Edit extends Component
             'location_of_arrest',
             'detained_at',
             'released_at',
+            'mname',
+            'phone',
+            'state',
+            'lga',
+            'dob',
+            'occupation',
+            'religion',
+            'tribe',
+            'items',
+            'exhibits',
             'surety_name',
             'surety_gender',
             'surety_nationality',
@@ -158,6 +218,48 @@ class Edit extends Component
 
             if ($this->released_at && ! $this->suspect->released_at) {
                 $suspectData['released_at'] = $this->released_at;
+            }
+
+            // Personal information fields (allow updates)
+            if ($this->mname !== null && $this->mname !== $this->suspect->mname) {
+                $suspectData['mname'] = $this->mname;
+            }
+
+            if ($this->phone !== null && $this->phone !== $this->suspect->phone) {
+                $suspectData['phone'] = $this->phone;
+            }
+
+            if ($this->state !== null && $this->state !== $this->suspect->state) {
+                $suspectData['state'] = $this->state;
+            }
+
+            if ($this->lga !== null && $this->lga !== $this->suspect->lga) {
+                $suspectData['lga'] = $this->lga;
+            }
+
+            if ($this->dob !== null && $this->dob !== $this->suspect->dob?->format('Y-m-d')) {
+                $suspectData['dob'] = $this->dob;
+            }
+
+            if ($this->occupation !== null && $this->occupation !== $this->suspect->occupation) {
+                $suspectData['occupation'] = $this->occupation;
+            }
+
+            if ($this->religion !== null && $this->religion !== $this->suspect->religion) {
+                $suspectData['religion'] = $this->religion;
+            }
+
+            if ($this->tribe !== null && $this->tribe !== $this->suspect->tribe) {
+                $suspectData['tribe'] = $this->tribe;
+            }
+
+            // Evidence fields (allow updates)
+            if ($this->items !== null && $this->items !== $this->suspect->items) {
+                $suspectData['items'] = $this->items;
+            }
+
+            if ($this->exhibits !== null && $this->exhibits !== $this->suspect->exhibits) {
+                $suspectData['exhibits'] = $this->exhibits;
             }
 
             if (! empty($suspectData)) {

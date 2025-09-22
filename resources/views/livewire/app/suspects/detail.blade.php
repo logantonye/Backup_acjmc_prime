@@ -194,7 +194,7 @@
                     <h5 class="font-semibold text-blue-950">Date Of Release</h5>
                     <p class="text-base text-gray-600">
                         @if ($suspect->released_at)
-                            {{ $suspect->released_at->format('F jS, Y') }}
+                            {{ $suspect->released_at?->format('F jS, Y') }}
                         @elseif ($suspect->arrested_at)
                             Not Released
                         @else
@@ -238,16 +238,16 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Items Recovered From Suspect</h5>
-                    @if ($suspect->items)
-                        <p class="text-lg">{{ implode(', ', json_decode($suspect->items, true)) }}</p>
+                    @if (!is_null($suspect->items))
+                        <p class="text-lg">{{ implode(', ', json_decode($suspect->items, true) ?? []) }}</p>
                     @else
                         <p class="text-lg">No Items Recovered.</p>
                     @endif
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Exhibits Recovered</h5>
-                    @if ($suspect->exhibits)
-                        <p class="text-lg">{{ implode(', ', json_decode($suspect->exhibits, true)) }}</p>
+                    @if (!is_null($suspect->exhibits))
+                        <p class="text-lg">{{ implode(', ', json_decode($suspect->exhibits, true) ?? []) }}</p>
                     @else
                         <p class="text-lg">No Exhibits Recovered</p>
                     @endif

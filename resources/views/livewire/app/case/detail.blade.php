@@ -85,11 +85,11 @@
             <div class="flex h-full flex-col gap-3 divide-y-2 divide-gray-300 p-4">
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Status of Matter</h5>
-                    <p class="text-base text-gray-600">{{ $case->status->name }}</p>
+                    <p class="text-base text-gray-600">{{ $case->status?->name }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Bail Status</h5>
-                    <p class="text-base text-gray-600">{{ $case->bailStatus->name }}</p>
+                    <p class="text-base text-gray-600">{{ $case->bailStatus?->name }}</p>
                 </div>
                 {{-- <div class="grid grid-cols-2 pt-3">
             <h5 class="text-blue-950 font-semibold">Process</h5>
@@ -102,7 +102,7 @@
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Place of Detention</h5>
                     <p class="text-base text-gray-600">
-                        {{ $case->detentionCenter->name }}
+                        {{ $case->detentionCenter?->name }}
                     </p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">

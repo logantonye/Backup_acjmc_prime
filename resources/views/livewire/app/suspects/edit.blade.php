@@ -62,6 +62,18 @@
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
                                 Basic Information
                             </button>
+                            <button @click="activeTab = 'personal'"
+                                    :class="activeTab === 'personal' ? 'border-blue-500 text-blue-600' :
+                                        'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                                    class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
+                                Personal Details
+                            </button>
+                            <button @click="activeTab = 'evidence'"
+                                    :class="activeTab === 'evidence' ? 'border-blue-500 text-blue-600' :
+                                        'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                                    class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
+                                Evidence & Items
+                            </button>
                             <button @click="activeTab = 'surety'"
                                     :class="activeTab === 'surety' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
@@ -141,6 +153,144 @@
                                 @error('released_at')
                                     <p class="text-sm text-red-600">{{ $message }}</p>
                                 @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Details Tab -->
+                    <div x-show="activeTab === 'personal'"
+                         x-transition>
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <!-- Other Names (Middle Name) -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Other Names</label>
+                                <input type="text"
+                                       wire:model="mname"
+                                       placeholder="Enter other names"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('mname')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Phone Number</label>
+                                <input type="tel"
+                                       wire:model="phone"
+                                       placeholder="Enter phone number"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('phone')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- State -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">State</label>
+                                <input type="text"
+                                       wire:model="state"
+                                       placeholder="Enter state"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('state')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- LGA -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">LGA</label>
+                                <input type="text"
+                                       wire:model="lga"
+                                       placeholder="Enter LGA"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('lga')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Date of Birth</label>
+                                <input type="date"
+                                       wire:model="dob"
+                                       max="{{ now()->format('Y-m-d') }}"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('dob')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- Occupation -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Occupation</label>
+                                <input type="text"
+                                       wire:model="occupation"
+                                       placeholder="Enter occupation"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('occupation')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- Religion -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Religion</label>
+                                <input type="text"
+                                       wire:model="religion"
+                                       placeholder="Enter religion"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('religion')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <!-- Tribe -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Tribe</label>
+                                <input type="text"
+                                       wire:model="tribe"
+                                       placeholder="Enter tribe"
+                                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                                @error('tribe')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evidence & Items Tab -->
+                    <div x-show="activeTab === 'evidence'"
+                         x-transition>
+                        <div class="space-y-4">
+                            <p class="text-sm text-gray-600">
+                                Add or update evidence and items found with the suspect.
+                            </p>
+
+                            <div class="grid grid-cols-1 gap-6">
+                                <!-- Items -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700">Items Found</label>
+                                    <textarea wire:model="items"
+                                              rows="4"
+                                              placeholder="Describe items found with the suspect..."
+                                              class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                                    @error('items')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Exhibits -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700">Exhibits</label>
+                                    <textarea wire:model="exhibits"
+                                              rows="4"
+                                              placeholder="Describe exhibits collected..."
+                                              class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                                    @error('exhibits')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
                             </div>
                         </div>
                     </div>

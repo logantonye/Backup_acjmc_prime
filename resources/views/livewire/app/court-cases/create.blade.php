@@ -45,13 +45,16 @@
                            value="" />
                 </div>
                 <div class="flex flex-col gap-2">
-                    <x-select required
-                              label="Quarter Covered"
-                              placeholder="Select Quarter"
-                              :options="$this->quarters"
-                              option-label="name"
-                              option-value="id"
-                              wire:model='quarter' />
+                    <label for="quarter"
+                           class="font-medium">Quarter Covered</label>
+                    <select wire:model="quarter"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Quarter</option>
+                        @foreach ($this->quarters as $quarter)
+                            <option value="{{ $quarter->id }}">{{ $quarter->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="case_number"
@@ -120,31 +123,40 @@
                            value="" />
                 </div>
                 <div class="flex flex-col gap-2">
-                    <x-select required
-                              label="Bail Status"
-                              placeholder="Select Bail Status"
-                              :options="$this->bailStatuses"
-                              option-label="name"
-                              option-value="id"
-                              wire:model='bail_status' />
+                    <label for="bail_status"
+                           class="font-medium">Bail Status</label>
+                    <select wire:model="bail_status"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Bail Status</option>
+                        @foreach ($this->bailStatuses as $status)
+                            <option value="{{ $status->id }}">{{ $status->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <x-select required
-                              label="Case Category"
-                              placeholder="Select category"
-                              :options="$this->categories"
-                              option-label="name"
-                              option-value="id"
-                              wire:model='category' />
+                    <label for="case_category"
+                           class="font-medium">Case Category</label>
+                    <select wire:model="case_category"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select category</option>
+                        @foreach ($this->categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
-                <div class="relative flex flex-col gap-2">
-                    <x-select required
-                              label="Place of Detention"
-                              placeholder="Select of Detention"
-                              :options="$this->detentionCenters"
-                              option-label="name"
-                              option-value="id"
-                              wire:model='place_of_detention' />
+                <div class="flex flex-col gap-2">
+                    <label for="place_of_detention"
+                           class="font-medium">Place of Detention</label>
+                    <select wire:model="place_of_detention"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Place of Detention</option>
+                        @foreach ($this->detentionCenters as $center)
+                            <option value="{{ $center->id }}">{{ $center->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="place_of_detention"
@@ -156,13 +168,16 @@
                            value="" />
                 </div>
                 <div class="flex flex-col gap-2">
-                    <x-select required
-                              label="Status"
-                              placeholder="Select Status"
-                              :options="$this->statuses"
-                              option-label="name"
-                              option-value="id"
-                              wire:model.live='status' />
+                    <label for="status"
+                           class="font-medium">Status</label>
+                    <select wire:model.live="status"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Status</option>
+                        @foreach ($this->statuses as $status)
+                            <option value="{{ $status->id }}">{{ $status->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <!-- Evidence Section (Hearing/Defence Status) -->
@@ -223,11 +238,18 @@
                 <!-- Judgement Section (Judgement/Sentence Status) -->
                 @if ($this->needsJudgement)
                     <div class="flex flex-col gap-2">
-                        <x-select required
-                                  label="Judgement Outcome"
-                                  placeholder="Select Judgement Outcome"
-                                  :options="$this->judgementOptions"
-                                  wire:model='judgement_outcome' />
+                        <div>
+                            <label for="judgement_outcome"
+                                   class="font-medium">Judgement Outcome</label>
+                            <select wire:model="judgement_outcome"
+                                    class="w-full rounded border border-gray-300 p-2"
+                                    required>
+                                <option value="">Select Judgement Outcome</option>
+                                @foreach ($this->judgementOptions as $option)
+                                    <option value="{{ $option }}">{{ $option }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
                 @endif
                 <div class="flex flex-col gap-2">
