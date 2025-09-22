@@ -27,6 +27,10 @@ return new class extends Migration
             $table->string('religion')->nullable();
             $table->string('tribe')->nullable();
             $table->string('gender')->nullable();
+            $table->string('court_number')->nullable();
+            $table->string('magistrate_judge')->nullable();
+            $table->timestamp('convicted_at')->nullable();
+            $table->string('court_name')->nullable();
             $table->timestamps();
         });
     }

@@ -25,12 +25,17 @@ class Convict extends Model
         'religion',
         'tribe',
         'gender',
+        'magistrate_judge',
+        'convicted_at',
+        'court_name',
+        'court_number',
     ];
 
     protected function casts()
     {
         return [
             'dob' => 'datetime',
+            'convicted_at' => 'datetime',
         ];
     }
 

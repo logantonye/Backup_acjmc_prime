@@ -31,6 +31,8 @@ return new class extends Migration
             $table->timestamp('arraigned_at')->nullable();
             $table->timestamp('next_adjourned_at')->nullable();
             $table->timestamp('disposed_at')->nullable();
+            $table->text('evidence')->nullable();
+            $table->string('judgement_outcome')->nullable();
             $table->timestamps();
         });
     }

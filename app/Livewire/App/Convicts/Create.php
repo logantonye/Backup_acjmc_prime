@@ -3,9 +3,11 @@
 namespace App\Livewire\App\Convicts;
 
 use App\Concerns\WithTempUploadedFiles;
+use App\ConvictCategory as AppConvictCategory;
 use App\Models\ConvictCategory;
 use App\Models\ConvictStatus;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -49,14 +51,27 @@ class Create extends Component
 
     public $category;
 
+    public $magistrate_judge;
+
+    public $date_of_conviction = null;
+
+    public $court_name;
+
+    public $court_number;
+
+    public $role;
+
     public function mount()
     {
         $this->authorize('create convict');
+        $this->role = Auth::user()->roles->first()->name;
     }
 
     public function submit()
     {
-        $this->validate();
+        $this->validate(attributes: [
+            'magistrate_judge' => str_contains($this->role, 'high-court') ? 'Judge Name' : 'Magistrate Name'
+        ]);
         $convict = Auth::user()->profile->convicts()->create([
             'fname' => $this->first_name,
             'mname' => $this->middle_name,
@@ -73,6 +88,10 @@ class Create extends Component
             'tribe' => $this->tribe,
             'status_id' => $this->status,
             'category_id' => $this->category,
+            'magistrate_judge' => $this->magistrate_judge,
+            'convicted_at' => $this->date_of_conviction,
+            'court_name' => $this->court_name,
+            'court_number' => $this->court_number,
         ]);
         if ($this->passport) {
             $convict->image()->create([
@@ -129,6 +148,10 @@ class Create extends Component
             'lga' => ['required'],
             'status' => ['required'],
             'category' => ['required'],
+            'magistrate_judge' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'date_of_conviction' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'court_name' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'court_number' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
         ];
     }
 }

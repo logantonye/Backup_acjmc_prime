@@ -96,7 +96,8 @@
             </select>
         </div>
         <div class="flex flex-col gap-2">
-            <label>Date of Birth</label><input wire:model='date_of_birth'
+            <label>Date of Birth</label>
+            <input wire:model='date_of_birth'
                    type="date"
                    required=""
                    max="{{ now()->toDateString() }}"
@@ -192,6 +193,38 @@
                     @endforeach
                 </select>
             </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <input wire:model='court_name'
+                   type="text"
+                   placeholder="Court Name"
+                   required=""
+                   value="" />
+        </div>
+        <div class="flex flex-col gap-2">
+            <input wire:model='court_number'
+                   type="text"
+                   placeholder="Court Number"
+                   required=""
+                   value="" />
+        </div>
+        <div class="flex flex-col gap-2">
+            <input wire:model='magistrate_judge'
+                   type="text"
+                   @if (str_contains($role, 'high-court')) placeholder="Judge Name"
+                       @else
+                       placeholder="Magistrate Name" @endif
+                   required=""
+                   value="" />
+        </div>
+        <div class="flex flex-col gap-2">
+            <label for="status">Date of Conviction</label>
+            <input wire:model='date_of_conviction'
+                   type="date"
+                   placeholder="Date of Conviction"
+                   required=""
+                   max="{{ now()->toDateString() }}"
+                   value="" />
         </div>
         <button type="button"
                 wire:click='submit'

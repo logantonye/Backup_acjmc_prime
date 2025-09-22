@@ -19,7 +19,7 @@
             class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
         <option value="">Select Nationality</option>
         <option value="Nigerian">Nigerian</option>
-        <option value="Other">Other</option>
+        <option value=" ">Other</option>
     </select>
 
     <input x-show="showOther"

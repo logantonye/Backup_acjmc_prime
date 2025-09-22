@@ -157,114 +157,110 @@
                         </div>
                     </div>
                 </div>
-                <div class="relative overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200 text-sm">
-                        <thead class="">
-                            <tr>
-                                {{-- <th class="px-4 py-3 text-left font-semibold text-gray-700 whitespace-nowrap w-12">S/N
-                                </th> --}}
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                                    <button wire:click="sortBy('magistrate_name')"
-                                            class="flex items-center gap-1 hover:text-blue-600">
-                                        Magistrate Name
-                                        @if ($sortBy === 'magistrate_name')
-                                            <svg class="h-4 w-4"
-                                                 fill="none"
-                                                 stroke="currentColor"
-                                                 viewBox="0 0 24 24">
-                                                <path stroke-linecap="round"
-                                                      stroke-linejoin="round"
-                                                      stroke-width="2"
-                                                      d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                                </path>
-                                            </svg>
-                                        @endif
-                                    </button>
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Alleged
-                                    Offence(s)</th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                                    <button wire:click="sortBy('filled_at')"
-                                            class="flex items-center gap-1 hover:text-blue-600">
-                                        Date of Filing
-                                        @if ($sortBy === 'filled_at')
-                                            <svg class="h-4 w-4"
-                                                 fill="none"
-                                                 stroke="currentColor"
-                                                 viewBox="0 0 24 24">
-                                                <path stroke-linecap="round"
-                                                      stroke-linejoin="round"
-                                                      stroke-width="2"
-                                                      d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                                </path>
-                                            </svg>
-                                        @endif
-                                    </button>
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Category
-                                </th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Case
-                                    Status</th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Bail
-                                    Status</th>
-                                <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100 bg-white">
-                            @foreach ($this->cases as $case)
-                                <tr class="transition-colors hover:bg-gray-50">
-                                    {{-- <td class="px-4 py-3 whitespace-nowrap text-gray-700">1</td> --}}
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
-                                           wire:navigate
-                                           href="{{ route('case.detail', ['id' => $case->id]) }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                 viewBox="0 0 24 24"
-                                                 fill="currentColor"
-                                                 aria-hidden="true"
-                                                 data-slot="icon"
-                                                 class="h-5">
-                                                <path
-                                                      d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z">
-                                                </path>
-                                                <path
-                                                      d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z">
-                                                </path>
-                                            </svg>
-                                        </a>
-                                    </td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->magistrate_name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
-                                    </td>
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        {{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}
-                                    </td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->category?->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->status?->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->bailStatus?->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">
-                                        <x-dropdown>
-                                            <x-slot name="trigger">
-                                                <x-icon name="ellipsis-vertical"
-                                                        size="10" />
-                                            </x-slot>
-                                            <x-dropdown.item wire:navigate
-                                                             href="{{ route('case.detail', ['id' => $case->id]) }}"
-                                                             icon="eye"
-                                                             label="View" />
-                                            @can('create case')
-                                                <x-dropdown.item x-on:click="$dispatch('show-edit-case', { caseId: {{ $case->id }} })"
-                                                                 icon="pencil"
-                                                                 label="Edit" />
-                                            @endcan
-                                        </x-dropdown>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                <div class="relative">
+                    <!-- Header Row -->
+                    <div class="grid grid-cols-8 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
+                        <div class="flex items-center justify-center">
+                            <!-- Icon column -->
+                        </div>
+                        <div class="flex items-center">
+                            <button wire:click="sortBy('magistrate_name')"
+                                    class="flex items-center gap-1 hover:text-blue-600">
+                                Magistrate Name
+                                @if ($sortBy === 'magistrate_name')
+                                    <svg class="h-4 w-4"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                        </path>
+                                    </svg>
+                                @endif
+                            </button>
+                        </div>
+                        <div>Alleged Offence(s)</div>
+                        <div class="flex items-center">
+                            <button wire:click="sortBy('filled_at')"
+                                    class="flex items-center gap-1 hover:text-blue-600">
+                                Date of Filing
+                                @if ($sortBy === 'filled_at')
+                                    <svg class="h-4 w-4"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                        </path>
+                                    </svg>
+                                @endif
+                            </button>
+                        </div>
+                        <div>Category</div>
+                        <div>Case Status</div>
+                        <div>Bail Status</div>
+                        <div class="flex items-center justify-center">
+                            <!-- Actions column -->
+                        </div>
+                    </div>
+
+                    <!-- Data Rows -->
+                    <div class="divide-y divide-gray-100 bg-white">
+                        @foreach ($this->cases as $case)
+                            <div class="grid grid-cols-8 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
+                                <div class="flex items-center justify-center">
+                                    <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                       wire:navigate
+                                       href="{{ route('case.detail', ['id' => $case->id]) }}">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 24 24"
+                                             fill="currentColor"
+                                             aria-hidden="true"
+                                             data-slot="icon"
+                                             class="h-5">
+                                            <path
+                                                  d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z">
+                                            </path>
+                                            <path
+                                                  d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z">
+                                            </path>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="flex items-center">{{ $case->magistrate_name }}</div>
+                                <div class="flex items-center">
+                                    {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
+                                </div>
+                                <div class="flex items-center">
+                                    {{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}
+                                </div>
+                                <div class="flex items-center">{{ $case->category?->name }}</div>
+                                <div class="flex items-center">{{ $case->status?->name }}</div>
+                                <div class="flex items-center">{{ $case->bailStatus?->name }}</div>
+                                <div class="flex items-center justify-center">
+                                    <x-dropdown>
+                                        <x-slot name="trigger">
+                                            <x-icon name="ellipsis-vertical"
+                                                    size="10" />
+                                        </x-slot>
+                                        <x-dropdown.item wire:navigate
+                                                         href="{{ route('case.detail', ['id' => $case->id]) }}"
+                                                         icon="eye"
+                                                         label="View" />
+                                        @can('create case')
+                                            <x-dropdown.item x-on:click="$dispatch('show-edit-case', { caseId: {{ $case->id }} })"
+                                                             icon="pencil"
+                                                             label="Edit" />
+                                        @endcan
+                                    </x-dropdown>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
                 <!-- Pagination -->
