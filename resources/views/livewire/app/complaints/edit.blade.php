@@ -109,6 +109,31 @@
                                     @enderror
                                 </div>
 
+                                <!-- Alleged Offences -->
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700">Alleged Offence(s)</label>
+                                    <div class="relative">
+                                        <x-select wire:model='offences'
+                                                  placeholder="Search or Select offence(s)"
+                                                  :async-data="route('api.offences')"
+                                                  option-label="name"
+                                                  option-value="id"
+                                                  option-description="section"
+                                                  multiselect>
+                                            <x-slot name="afterOptions"
+                                                    class="flex flex-col justify-center p-2"
+                                                    x-show="displayOptions.length === 0">
+                                                <span class="mb-1 text-sm"
+                                                      x-html="`Create Offence <b>${search}</b>?`"></span>
+                                                <livewire:app.offences.create x-bind:name="search" />
+                                            </x-slot>
+                                        </x-select>
+                                    </div>
+                                    @error('offences')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
                                 <!-- Charge Number -->
                                 <div class="space-y-2">
                                     <label class="block text-sm font-medium text-gray-700">Charge Number</label>
@@ -129,6 +154,29 @@
                                            placeholder="Enter department"
                                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                                     @error('department')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Court Name -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700">Court Name</label>
+                                    <input type="text"
+                                           wire:model="court_name"
+                                           placeholder="Enter court name"
+                                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    @error('court_name')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Officers -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700">Officers</label>
+                                    <x-forms.multi-text-area :name="'officers'"
+                                                             placeholder="Investigating Police Officer/Teams Name"
+                                                             button="Add Officer/Team" />
+                                    @error('officers')
                                         <p class="text-sm text-red-600">{{ $message }}</p>
                                     @enderror
                                 </div>
@@ -157,7 +205,8 @@
                                     </div>
 
                                     <div class="space-y-2">
-                                        <label class="block text-sm font-medium text-gray-700">Date of Complaint</label>
+                                        <label class="block text-sm font-medium text-gray-700">Date of
+                                            Complaint</label>
                                         <input type="text"
                                                value="{{ $complaint->complaint_at?->format('F j, Y') }}"
                                                disabled

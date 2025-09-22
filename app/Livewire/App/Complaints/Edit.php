@@ -25,6 +25,9 @@ class Edit extends Component
     public ?string $charge_number = null;
     public ?string $description = null;
     public ?string $department = null;
+    public ?string $court_name = null;
+    public $offences = [];
+    public $officers = [];
 
     // Victims management
     public array $availableVictims = [];
@@ -46,6 +49,12 @@ class Edit extends Component
         $this->authorize('file complaints');
     }
 
+    #[On('offence_created')]
+    public function addOffence($offence)
+    {
+        $this->offences[] = $offence['id'];
+    }
+
     #[On('edit-complaint')]
     public function handleEditComplaint($complaintId): void
     {
@@ -60,6 +69,7 @@ class Edit extends Component
                 'victims',
                 'witnesses',
                 'suspects',
+                'offences',
             ])->findOrFail($complaintId);
 
             // Load current status
@@ -71,6 +81,9 @@ class Edit extends Component
             $this->charge_number = $this->complaint->charge_number;
             $this->description = $this->complaint->description;
             $this->department = $this->complaint->department;
+            $this->court_name = $this->complaint->court_name;
+            // $this->officers = json_encode($this->complaint->officers ?? []);  // Encode for multi-text-area
+            $this->offences = $this->complaint->offences->pluck('id')->toArray();
 
             // Load current relationships
             $this->selectedVictims = $this->complaint->victims->map(function ($victim) {
@@ -118,6 +131,9 @@ class Edit extends Component
             'charge_number',
             'description',
             'department',
+            'court_name',
+            'offences',
+            'officers',
             'selectedVictims',
             'selectedWitnesses',
             'selectedSuspects',
@@ -125,6 +141,9 @@ class Edit extends Component
             'availableWitnesses',
             'availableSuspects',
         ]);
+
+        // Trigger reset event for Alpine components
+        $this->dispatch('reset');
     }
 
     private function loadAvailableEntities(): void
@@ -281,9 +300,27 @@ class Edit extends Component
                 $updateData['department'] = $this->department;
             }
 
+            if ($this->court_name !== $this->complaint->court_name) {
+                $updateData['court_name'] = $this->court_name;
+            }
+
+            if (is_null($this->complaint->officers)) {
+                $updateData['officers'] = $this->officers;
+            } else {
+                if (is_string($this->officers)) {
+                    $this->officers = json_decode($this->officers, true);
+                }
+                $updateData['officers'] = array_merge(json_decode($this->complaint->officers, true), $this->officers);
+            }
+
             // Update complaint if there are changes
             if (!empty($updateData)) {
                 $this->complaint->update($updateData);
+            }
+
+            // Update offences relationship
+            if ($this->offences !== $this->complaint->offences->pluck('id')->toArray()) {
+                $this->complaint->offences()->sync($this->offences);
             }
 
             // Update victims relationships

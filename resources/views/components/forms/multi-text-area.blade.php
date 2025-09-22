@@ -3,6 +3,14 @@
 <div x-data="{
     inputs: [],
     inputValue: '',
+    init() {
+        // Listen for Livewire reset
+        Livewire.on('reset', () => {
+            this.inputs = [];
+            this.inputValue = '';
+            this.sync();
+        });
+    },
     addInput() {
         if (this.inputValue.trim()) {
             this.inputs.push(this.inputValue.trim());
