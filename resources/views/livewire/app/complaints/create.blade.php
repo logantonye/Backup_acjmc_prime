@@ -54,7 +54,8 @@
                                         x-show="displayOptions.length === 0">
                                     <span class="mb-1 text-sm"
                                           x-html="`Create Offence <b>${search}</b>?`"></span>
-                                    <livewire:app.offences.create x-bind:name="search" />
+                                    <livewire:app.offences.create wire:key='offences'
+                                                                  x-bind:name="search" />
                                 </x-slot>
                             </x-select>
                         </div>
@@ -256,7 +257,8 @@
                  class="flex grid-cols-2 flex-col gap-4 p-4 md:grid">
                 <div class="flex flex-col gap-4 border-r-2 pr-4">
                     {{-- Option 1: Livewire Component (Reactive) --}}
-                    <livewire:components.suspect-linker :suspects="$suspects" />
+                    <livewire:components.suspect-linker wire:key='suspectsLinker'
+                                                        :suspects="$suspects" />
 
                     {{-- Option 2: Blade Component (Simpler, but less reactive) --}}
                     {{--
@@ -389,7 +391,7 @@
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
-            <livewire:app.complaints.create.victim />
+            <livewire:app.complaints.create.victim wire:key='victims' />
         </div>
         <div x-cloak
              x-show="witness"
@@ -402,7 +404,7 @@
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
-            <livewire:app.complaints.create.witness />
+            <livewire:app.complaints.create.witness wire:key='witnesses' />
         </div>
     </div>
 </div>
