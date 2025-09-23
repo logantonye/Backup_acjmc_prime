@@ -4,6 +4,7 @@ namespace App\Livewire\App\Returns;
 
 use App\Concerns\AccessControl;
 use App\Concerns\WithTempUploadedFiles;
+use App\Models\Quarter;
 use App\Models\ReturnType;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -57,6 +58,8 @@ class Create extends Component
     public $disposed_private_complaints;
 
     public $disposed_criminal_cases;
+
+    public $quarter;
 
     public function mount()
     {
@@ -143,6 +146,7 @@ class Create extends Component
             'd_remand_applications' => $this->disposed_remand_applications,
             'd_private_complaints' => $this->disposed_private_complaints,
             'd_criminal_cases' => $this->disposed_criminal_cases,
+            'quarter_id' => $this->quarter,
         ]);
         if (str_contains($this->role, 'high-court')) {
             $query = $return->courtCases();
@@ -192,6 +196,12 @@ class Create extends Component
         return ReturnType::all(['id', 'name']);
     }
 
+    #[Computed()]
+    public function quarters()
+    {
+        return Quarter::all(['id', 'name']);
+    }
+
     public function render()
     {
         return view('livewire.app.returns.create');
@@ -215,7 +225,8 @@ class Create extends Component
             'disposed_old_dpp_cases' => ['required'],
             'disposed_remand_applications' => ['required'],
             'disposed_private_complaints' => ['required'],
-            'disposed_criminal_cases' => ['required']
+            'disposed_criminal_cases' => ['required'],
+            'quarter' => ['required'],
         ];
     }
 }

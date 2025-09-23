@@ -12,6 +12,7 @@ class Returns extends Model
     protected $fillable = [
         'returnable_id',
         'returnable_type',
+        'quarter_id',
         'title',
         'status',
         'recipient_id',
@@ -44,6 +45,11 @@ class Returns extends Model
         return $this->morphTo();
     }
 
+    public function quarter()
+    {
+        return $this->belongsTo(Quarter::class);
+    }
+
     public function type()
     {
         return $this->belongsTo(ReturnType::class, 'return_type_id');
@@ -56,12 +62,12 @@ class Returns extends Model
 
     public function cases()
     {
-        return $this->belongsToMany(Cases::class);
+        return $this->belongsToMany(Cases::class, 'cases_returns', 'returns_id', 'cases_id');
     }
 
     public function courtCases()
     {
-        return $this->belongsToMany(CourtCase::class, 'court_case_returns', 'court_case_id', 'returns_id');
+        return $this->belongsToMany(CourtCase::class, 'court_case_returns', 'returns_id', 'court_case_id');
     }
 
     public function recipient()

@@ -43,6 +43,18 @@
                     @endforeach
                 </select>
             </div>
+            <div class="flex flex-col gap-2">
+                <label for="quarter"
+                       class="font-medium">Quarter Covered</label>
+                <select wire:model="quarter"
+                        class="rounded border border-gray-300 p-2"
+                        required>
+                    <option value="">Select Quarter</option>
+                    @foreach ($this->quarters as $quarter)
+                        <option value="{{ $quarter->id }}">{{ $quarter->name }}</option>
+                    @endforeach
+                </select>
+            </div>
             <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
                 <livewire:components.case-linker :cases="$broughtOver"
                                                  label="Criminal Case(s) Brought Over from Previous Quarter"
@@ -112,7 +124,7 @@
                           placeholder="Select Recipient" />
             </div>
             <div class="flex flex-col gap-2">
-                <label for="">Period Of Report (Start and End Date)</label>
+                <label for="">Period Of Return (Start and End Date)</label>
                 <input wire:model='start_date'
                        type="date"
                        name="report_start"

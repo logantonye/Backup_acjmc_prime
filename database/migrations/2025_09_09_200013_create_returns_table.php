@@ -17,6 +17,7 @@ return new class extends Migration
             $table->morphs('returnable');
             $table->string('title');
             $table->integer('return_type_id');
+            $table->integer('quarter_id')->nullable();
             $table->timestamp('started_at')->nullable();
             $table->timestamp('ended_at')->nullable();
             $table->integer('cases_forwarded');
