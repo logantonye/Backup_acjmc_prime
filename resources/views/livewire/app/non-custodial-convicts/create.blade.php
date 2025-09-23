@@ -120,7 +120,7 @@
             </select><span class="text-xs text-red-500">Leave blank if not applicable</span>
         </div>
         <div class="flex flex-col gap-2"><label for="nationality">Surety Nationality</label>
-            <x-forms.nationality-input wire:model.live='surety_nationality' name='surety_nationality' />
+            <x-forms.nationality-input name='surety_nationality' />
         </div>
         @if ($surety_nationality === 'Nigerian')
             <div class="flex flex-col gap-2">

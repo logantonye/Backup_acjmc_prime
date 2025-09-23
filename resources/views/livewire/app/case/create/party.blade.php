@@ -103,7 +103,6 @@
             </div>
         @endif
         <x-forms.nationality-input 
-                                   wire:model.live="nationality"
                                    name="nationality" 
                                    label="Nationality" />
         <div class="flex flex-col gap-2">

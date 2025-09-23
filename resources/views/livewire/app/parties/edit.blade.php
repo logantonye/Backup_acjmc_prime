@@ -186,7 +186,7 @@
                     <!-- Nationality -->
                     <div class="space-y-2 md:col-span-2">
                         <label class="block text-sm font-medium text-gray-700">Nationality</label>
-                        <x-forms.nationality-input wire:model.live="nationality" name="nationality" />
+                        <x-forms.nationality-input name="nationality" />
                         @error('nationality')
                             <p class="text-sm text-red-600">{{ $message }}</p>
                         @enderror

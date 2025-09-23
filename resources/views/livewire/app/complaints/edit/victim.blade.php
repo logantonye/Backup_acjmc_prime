@@ -72,7 +72,7 @@
             @endif
             <div class="{{ $nationality === 'Nigerian' ? '' : 'col-span-2' }} flex flex-col gap-2">
                 <label for="nationality">Nationality</label>
-                <x-forms.nationality-input wire:model.live="nationality"
+                <x-forms.nationality-input 
                                            name="nationality" />
             </div>
             <div class="flex flex-col gap-2">
