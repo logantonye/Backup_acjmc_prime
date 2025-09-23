@@ -31,7 +31,7 @@
                 <div class="flex flex-col gap-2">
                     <label>State of Origin</label>
                     <select wire:model='state'
-                            name="gender"
+                            name="state"
                             required
                             class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                         <option value="">Select State</option>
@@ -39,10 +39,29 @@
                             <option value="{{ $sta }}">{{ $sta }}</option>
                         @endforeach
                     </select>
-                    {{-- <x-select wire:model='state'
-                              name="stateOfOrigin"
-                              placeholder='Select state'
-                              :options="$this->states" /> --}}
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>Local Government Area (LGA)</label>
+                    <input wire:model='lga'
+                           type="text"
+                           placeholder="Enter LGA"
+                           required
+                           class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                </div>
+            @elseif ($nationality && $nationality !== '')
+                <div class="flex flex-col gap-2">
+                    <label>State/Province</label>
+                    <input wire:model='state'
+                           type="text"
+                           placeholder="Enter state or province"
+                           class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>City/District</label>
+                    <input wire:model='lga'
+                           type="text"
+                           placeholder="Enter city or district"
+                           class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                 </div>
             @endif
             <div class="{{ $nationality === 'Nigerian' ? '' : 'col-span-2' }} flex flex-col gap-2"><label
