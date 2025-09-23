@@ -15,7 +15,13 @@ class Detail extends Component
 
     public $advice;
 
-    public $status;
+    public $status = null;
+
+    public $date_filed;
+
+    public $court_filed;
+
+    public $charge_number;
 
     public function mount(int $id)
     {
@@ -46,10 +52,18 @@ class Detail extends Component
             return;
         }
         if ($this->status == AppLegalAdviceStatus::INDICTED->value) {
+            $this->validate([
+                'date_filed' => ['required'],
+                'court_filed' => ['required'],
+                'charge_number' => ['required'],
+            ]);
             $informationFiled = Auth::user()->profile->dppInformationFiles()->create([
                 'ccr_number' => $this->advice->ccr_number,
                 'complainant' => $this->advice->complainant,
                 'ipo' => $this->advice->ipo,
+                'filed_at' => $this->date_filed,
+                'court_filed' => $this->court_filed,
+                'charge_number' => $this->charge_number,
             ]);
             $informationFiled->suspects()->attach($this->advice->suspects->pluck('id'));
             $this->advice->update([

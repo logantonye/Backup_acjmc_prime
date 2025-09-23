@@ -20,8 +20,7 @@
         </div>
     </div>
     <x-layouts.errors />
-    <form wire:submit.prevent='create'
-          class="grid gap-4 p-4 md:grid-cols-2">
+    <div class="grid gap-4 p-4 md:grid-cols-2">
         <div class="flex flex-col gap-4 border-r-2 border-gray-300 pr-4">
             <div class="flex flex-col gap-2">
                 <label for="ccr_number">CCR Number</label>
@@ -55,7 +54,8 @@
             <div class="flex flex-col gap-2">
                 <livewire:components.suspect-linker :suspects="$suspects" />
             </div>
-            <button type="submit"
+            <button type="button"
+                    wire:click='create'
                     wire:loading.class='animate-pulse'
                     wire:target='create'
                     class="btn2 md:w-full">
@@ -65,5 +65,5 @@
                       wire:target='create'>Sending...</span>
             </button>
         </div>
-    </form>
+    </div>
 </div>

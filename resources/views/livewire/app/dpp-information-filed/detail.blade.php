@@ -23,9 +23,18 @@
                             <p class="text-base font-medium">{{ $information->ipo }}</p>
                         </div>
                         <div>
+                            <p class="text-sm text-gray-600">Court Filed</p>
+                            <p class="text-base font-medium">{{ $information->court_filed }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Charge Number</p>
+                            <p class="text-base font-medium">{{ $information->charge_number }}</p>
+                        </div>
+                        <div>
                             <p class="text-sm text-gray-600">Date Filed</p>
                             <p class="text-base font-medium">
-                                {{ $information->created_at?->format('F jS, Y \a\t g:i A') }}</p>
+                                {{ $information->filed_at?->format('F jS, Y') ?? ($information->created_at?->format('F jS, Y \a\t g:i A') ?? 'Not specified') }}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -64,6 +73,11 @@
                 @endif
                 <div class="flex flex-col gap-2">
                     <h5 class="text-zinc-500">Filed At</h5>
+                    <p class="text-base font-medium">
+                        {{ $information->filed_at?->format('F jS, Y') ?? 'Not specified' }}</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h5 class="text-zinc-500">Created At</h5>
                     <p class="text-base font-medium">{{ $information->created_at->format('F jS, Y, H:i A') }}</p>
                 </div>
                 <div class="flex flex-col gap-2">
