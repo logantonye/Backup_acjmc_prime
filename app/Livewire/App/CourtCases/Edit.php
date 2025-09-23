@@ -21,27 +21,7 @@ class Edit extends Component
 
     public ?CourtCase $case = null;
 
-    // Editable court case fields
-    public ?string $judicial_division = null;
-
-    public ?string $judge_name = null;
-
-    public ?string $court_name = null;
-
-    public ?string $court_number = null;
-
-    public ?string $charge_number = null;
-
-    public ?string $sections_of_law = null;
-
-    public ?string $filled_at = null;
-
-    public ?string $assigned_at = null;
-
-    public ?string $arraigned_at = null;
-
-    public ?string $next_adjourned_at = null;
-
+    // Editable court case fields (only specific fields based on business rules)
     public ?string $disposed_at = null;
 
     public ?string $judgement_outcome = null;
@@ -50,34 +30,18 @@ class Edit extends Component
 
     public ?string $case_status_id = null;
 
-    public ?string $court_case_category_id = null;
-
     public ?string $detention_center_id = null;
-
-    public ?string $quarter_id = null;
 
     public ?array $evidence = [];
 
     protected function rules(): array
     {
         return [
-            'judicial_division' => 'nullable|string|max:255',
-            'judge_name' => 'nullable|string|max:255',
-            'court_name' => 'nullable|string|max:255',
-            'court_number' => 'nullable|string|max:100',
-            'charge_number' => 'nullable|string|max:100',
-            'sections_of_law' => 'nullable|string',
-            'filled_at' => 'nullable|date|before_or_equal:today',
-            'assigned_at' => 'nullable|date|before_or_equal:today',
-            'arraigned_at' => 'nullable|date|before_or_equal:today',
-            'next_adjourned_at' => 'nullable|date|after_or_equal:arraigned_at',
-            'disposed_at' => 'nullable|date|after_or_equal:arraigned_at|before_or_equal:today',
+            'disposed_at' => 'nullable|date|before_or_equal:today',
             'judgement_outcome' => 'nullable|string|max:255',
             'bail_status_id' => 'nullable|exists:bail_statuses,id',
             'case_status_id' => 'nullable|exists:case_statuses,id',
-            'court_case_category_id' => 'nullable|exists:court_case_categories,id',
             'detention_center_id' => 'nullable|exists:detention_centers,id',
-            'quarter_id' => 'nullable|exists:quarters,id',
             'evidence' => 'array',
             'evidence.*' => 'string|max:1000',
         ];
@@ -91,38 +55,33 @@ class Edit extends Component
     #[On('show-edit-court-case')]
     public function editCase(int $id): void
     {
-        // try {
-        $this->case = Auth::user()->profile->courtCases()->with([
-            'status',
-            'bailStatus',
-            'category',
-            'quarter',
-            'detentionCenter'
-        ])
-            ->findOrFail($id);
+        try {
+            $this->case = Auth::user()->profile->courtCases()->with([
+                'status',
+                'bailStatus',
+                'detentionCenter',
+            ])
+                ->findOrFail($id);
 
-        // Load case data
-        // $this->judicial_division = $this->case->judicial_division;
-        // $this->judge_name = $this->case->judge_name;
-        // $this->court_name = $this->case->court_name;
-        // $this->court_number = $this->case->court_number;
-        // $this->charge_number = $this->case->charge_number;
-        // $this->sections_of_law = $this->case->sections_of_law;
-        // $this->filled_at = $this->case->filled_at?->format('Y-m-d');
-        // $this->assigned_at = $this->case->assigned_at?->format('Y-m-d');
-        // $this->arraigned_at = $this->case->arraigned_at?->format('Y-m-d');
-        // $this->next_adjourned_at = $this->case->next_adjourned_at?->format('Y-m-d');
-        $this->disposed_at = $this->case->disposed_at?->format('Y-m-d');
-        $this->judgement_outcome = $this->case->judgement_outcome;
-        $this->bail_status_id = $this->case->bail_status_id ? (string) $this->case->bail_status_id : null;
-        $this->case_status_id = $this->case->case_status_id ? (string) $this->case->case_status_id : null;
-        // $this->court_case_category_id = $this->case->court_case_category_id ? (string) $this->case->court_case_category_id : null;
-        $this->detention_center_id = $this->case->detention_center_id ? (string) $this->case->detention_center_id : null;
-        // $this->quarter_id = $this->case->quarter_id ? (string) $this->case->quarter_id : null;
-        $this->evidence = is_array($this->case->evidence) ? $this->case->evidence : json_decode($this->case->evidence);
-        // } catch (\Exception $e) {
-        //     $this->notification()->error('Error', 'Failed to load case: ' . $e->getMessage());
-        // }
+            // Load only editable case data
+            $this->disposed_at = $this->case->disposed_at?->format('Y-m-d');
+            $this->judgement_outcome = $this->case->judgement_outcome;
+            $this->bail_status_id = $this->case->bail_status_id ? (string) $this->case->bail_status_id : null;
+            $this->case_status_id = $this->case->case_status_id ? (string) $this->case->case_status_id : null;
+            $this->detention_center_id = $this->case->detention_center_id ? (string) $this->case->detention_center_id : null;
+
+            // Handle evidence - ensure it's always an array
+            $evidenceData = $this->case->evidence;
+            if (is_string($evidenceData)) {
+                $this->evidence = json_decode($evidenceData, true) ?: [];
+            } elseif (is_array($evidenceData)) {
+                $this->evidence = $evidenceData;
+            } else {
+                $this->evidence = [];
+            }
+        } catch (\Exception $e) {
+            $this->notification()->error('Error', 'Failed to load case: '.$e->getMessage());
+        }
     }
 
     public function closeModal(): void
@@ -153,48 +112,8 @@ class Edit extends Component
         }
 
         try {
-            // Update case fields
+            // Update only editable case fields
             $caseData = [];
-
-            if ($this->judicial_division !== null && $this->judicial_division !== $this->case->judicial_division) {
-                $caseData['judicial_division'] = $this->judicial_division;
-            }
-
-            if ($this->judge_name !== null && $this->judge_name !== $this->case->judge_name) {
-                $caseData['judge_name'] = $this->judge_name;
-            }
-
-            if ($this->court_name !== null && $this->court_name !== $this->case->court_name) {
-                $caseData['court_name'] = $this->court_name;
-            }
-
-            if ($this->court_number !== null && $this->court_number !== $this->case->court_number) {
-                $caseData['court_number'] = $this->court_number;
-            }
-
-            if ($this->charge_number !== null && $this->charge_number !== $this->case->charge_number) {
-                $caseData['charge_number'] = $this->charge_number;
-            }
-
-            if ($this->sections_of_law !== null && $this->sections_of_law !== $this->case->sections_of_law) {
-                $caseData['sections_of_law'] = $this->sections_of_law;
-            }
-
-            if ($this->filled_at !== null && $this->filled_at !== $this->case->filled_at?->format('Y-m-d')) {
-                $caseData['filled_at'] = $this->filled_at;
-            }
-
-            if ($this->assigned_at !== null && $this->assigned_at !== $this->case->assigned_at?->format('Y-m-d')) {
-                $caseData['assigned_at'] = $this->assigned_at;
-            }
-
-            if ($this->arraigned_at !== null && $this->arraigned_at !== $this->case->arraigned_at?->format('Y-m-d')) {
-                $caseData['arraigned_at'] = $this->arraigned_at;
-            }
-
-            if ($this->next_adjourned_at !== null && $this->next_adjourned_at !== $this->case->next_adjourned_at?->format('Y-m-d')) {
-                $caseData['next_adjourned_at'] = $this->next_adjourned_at;
-            }
 
             if ($this->disposed_at !== null && $this->disposed_at !== $this->case->disposed_at?->format('Y-m-d')) {
                 $caseData['disposed_at'] = $this->disposed_at;
@@ -212,21 +131,13 @@ class Edit extends Component
                 $caseData['case_status_id'] = $this->case_status_id;
             }
 
-            if ($this->court_case_category_id !== null && $this->court_case_category_id !== (string) $this->case->court_case_category_id) {
-                $caseData['court_case_category_id'] = $this->court_case_category_id;
-            }
-
             if ($this->detention_center_id !== null && $this->detention_center_id !== (string) $this->case->detention_center_id) {
                 $caseData['detention_center_id'] = $this->detention_center_id;
             }
 
-            if ($this->quarter_id !== null && $this->quarter_id !== (string) $this->case->quarter_id) {
-                $caseData['quarter_id'] = $this->quarter_id;
-            }
-
             // Handle evidence array comparison
             $currentEvidence = is_array($this->case->evidence) ? $this->case->evidence : [];
-            $filteredEvidence = array_filter($this->evidence, fn($item) => ! empty(trim($item)));
+            $filteredEvidence = array_filter($this->evidence, fn ($item) => ! empty(trim($item)));
 
             if ($filteredEvidence !== $currentEvidence) {
                 $caseData['evidence'] = $filteredEvidence;
@@ -242,7 +153,7 @@ class Edit extends Component
 
             $this->closeModal();
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update court case: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to update court case: '.$e->getMessage());
         }
     }
 
@@ -307,6 +218,46 @@ class Edit extends Component
             'Struck Out',
             'Dismissed',
         ];
+    }
+
+    #[Computed]
+    public function selectedStatusName()
+    {
+        if (! $this->case_status_id) {
+            return null;
+        }
+        $status = $this->statuses->firstWhere('id', $this->case_status_id);
+
+        return $status ? $status->name : null;
+    }
+
+    #[Computed]
+    public function needsEvidence()
+    {
+        $statusName = $this->selectedStatusName;
+
+        return in_array($statusName, ['Hearing', 'Defence']);
+    }
+
+    #[Computed]
+    public function needsJudgement()
+    {
+        $statusName = $this->selectedStatusName;
+
+        return $statusName === 'Judgement/Sentence';
+    }
+
+    #[Computed]
+    public function evidencePrefix()
+    {
+        $statusName = $this->selectedStatusName;
+        if ($statusName === 'Hearing') {
+            return 'PW'; // Prosecution Witness
+        } elseif ($statusName === 'Defence') {
+            return 'DW'; // Defence Witness
+        }
+
+        return 'Evidence';
     }
 
     public function render()
