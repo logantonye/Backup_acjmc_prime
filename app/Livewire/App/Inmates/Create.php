@@ -131,10 +131,10 @@ class Create extends Component
     public function courts()
     {
         return User::query()->where('profileable_type', 'like', '%court%')
-            ->get()->map(fn ($user) => [
+            ->get()->map(fn($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
-                'description' => Str::of($user->profileable_type)->explode('\\')->last(),
+                'description' => split_by_capitals(Str::of($user->profileable_type)->explode('\\')->last()),
             ])->toArray();
     }
 

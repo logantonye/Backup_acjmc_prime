@@ -1,8 +1,7 @@
-<form x-data="{
+<div x-data="{
     inmateStep: 1,
 }"
-      wire:submit.prevent='create'
-      class="max-h-[95%] w-full max-w-4xl overflow-y-auto bg-white">
+     class="max-h-[95%] w-full max-w-4xl overflow-y-auto bg-white">
     <div class="sticky top-0 grid grid-cols-3 border-b-2 border-gray-300 bg-white p-4">
         <h3>Create Inmate</h3>
         <div class="flex items-center justify-center gap-2">
@@ -228,7 +227,7 @@
         <button x-on:click="inmateStep = 2"
                 type="button"
                 class="col-start-1 mt-auto h-max w-full border-2 border-blue-950 bg-white py-2 text-lg font-semibold text-blue-950">Previous</button>
-        <button type="submit"
+        <button wire:click='create'
                 wire:loading.class='animate-pulse'
                 wire:target='create'
                 class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
@@ -238,4 +237,4 @@
                   wire:target='create'>Creating...</span>
         </button>
     </section>
-</form>
+</div>
