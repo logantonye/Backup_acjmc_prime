@@ -603,8 +603,6 @@
             {
                 "name": "view history",
                 "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtDivision",
                     "App\\Models\\Profiles\\MagistrateCourt",
                     "App\\Models\\Profiles\\MagistrateCourtDivision"
                 ]
@@ -612,8 +610,6 @@
             {
                 "name": "view convicts",
                 "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtDivision",
                     "App\\Models\\Profiles\\MagistrateCourt",
                     "App\\Models\\Profiles\\MagistrateCourtDivision"
                 ]
@@ -621,8 +617,6 @@
             {
                 "name": "view divisions",
                 "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtDivision",
                     "App\\Models\\Profiles\\MagistrateCourt",
                     "App\\Models\\Profiles\\MagistrateCourtDivision"
                 ]
@@ -644,8 +638,6 @@
             {
                 "name": "view reports",
                 "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtDivision",
                     "App\\Models\\Profiles\\MagistrateCourt",
                     "App\\Models\\Profiles\\MagistrateCourtDivision"
                 ]

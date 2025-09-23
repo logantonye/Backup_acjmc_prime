@@ -82,7 +82,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -122,8 +122,8 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
-                'link' => route('reports.detail', $report->id),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
+                'link' => route('pod-reports.detail', $report->id),
             ]);
         }
         sweetalert()->success('Report created successfully');
@@ -141,7 +141,7 @@ class Create extends Component
             'facility_name' => ['required', 'string', 'max:255'],
             'report_start_date' => ['required', 'date'],
             'report_end_date' => ['required', 'date', 'after_or_equal:report_start_date'],
-            'detention_place' => ['required', 'string', 'max:255'],
+            'detention_place' => ['nullable', 'string', 'max:255'],
             'number_of_arrests' => ['required', 'integer', 'min:0'],
             'number_of_bail_granted' => ['required', 'integer', 'min:0'],
             'number_of_cases_charged' => ['required', 'integer', 'min:0'],

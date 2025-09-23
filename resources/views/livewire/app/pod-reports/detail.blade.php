@@ -22,7 +22,7 @@
                     <h4 x-on:click="selectedTab = 'inspection'"
                         :class="selectedTab == 'inspection' ? 'text-blue-950' : 'text-gray-400'"
                         class="cursor-pointer whitespace-nowrap">
-                        Police Inspection</h4>
+                        Officers Remark</h4>
                 </div>
                 {{-- <button onclick="window.print()"
                         class="hidden-print ml-auto mt-auto flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:py-3 md:pl-4 md:pr-8">
@@ -238,7 +238,7 @@
              class="h-max bg-white shadow md:col-span-2">
             <div class="flex justify-between border-b-2 border-gray-300 p-4">
                 <div class="">
-                    <h3 class="print:text-xl print:font-semibold">Police Inspection Details</h3>
+                    <h3 class="print:text-xl print:font-semibold">Officers Remark</h3>
                 </div>
             </div>
             <div class="p-4">

@@ -75,7 +75,7 @@
                        placeholder="Date of Visit">
             </div>
             <div class="flex flex-col gap-2">
-                <label for="facility_name">Name of Facility Visit</label>
+                <label for="facility_name">Name of Facility Visited</label>
                 <input required
                        type="text"
                        wire:model="facility_name"
@@ -92,14 +92,14 @@
                        wire:model="report_end_date"
                        max="2025-09-19">
             </div>
-            <div class="flex flex-col gap-2">
+            {{-- <div class="flex flex-col gap-2">
                 <label for="detention_place">Detention Place</label>
                 <input required
                        wire:model="detention_place"
                        placeholder="Enter Place of Detention"
                        class="rounded border p-2"
                        type="text">
-            </div>
+            </div> --}}
             <div class="flex flex-col gap-2">
                 <label for="number_of_arrests">Number of Arrests</label>
                 <input required
