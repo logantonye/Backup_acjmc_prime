@@ -1,7 +1,18 @@
 @props(['name'])
 
+@php
+    $wireModel = null;
+    foreach ($attributes->getAttributes() as $key => $value) {
+        if (str_starts_with($key, 'wire:model')) {
+            $wireModel = $value;
+            break;
+        }
+    }
+    $modelProperty = $wireModel ?: $name;
+@endphp
+
 <div x-data="{
-    selected: @entangle($name),
+    selected: @entangle($modelProperty).live,
     showOther: false,
     init() {
         this.showOther = this.selected && this.selected !== 'Nigerian';
