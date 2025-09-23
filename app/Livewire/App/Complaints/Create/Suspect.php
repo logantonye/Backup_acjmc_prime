@@ -165,6 +165,15 @@ class Suspect extends Component
         $this->passports = collect($this->passports)->forget($key)->toArray();
     }
 
+    public function updatedNationality(): void
+    {
+        // Reset state and lga when nationality changes to non-Nigerian
+        if ($this->nationality !== 'Nigerian') {
+            $this->state = '';
+            $this->lga = '';
+        }
+    }
+
     #[Computed()]
     public function states()
     {
@@ -193,7 +202,8 @@ class Suspect extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => ['required'],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'date_of_birth' => ['nullable'],
             'gender' => ['required'],

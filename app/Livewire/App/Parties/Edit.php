@@ -9,6 +9,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use WireUi\Traits\WireUiActions;
+use Illuminate\Validation\Rule;
 
 class Edit extends Component
 {
@@ -48,8 +49,8 @@ class Edit extends Component
             'phone' => 'nullable|string|max:20',
             'email' => 'nullable|email|max:255',
             'nationality' => 'nullable|string|max:255',
-            'state' => 'nullable|string|max:255',
-            'lga' => 'nullable|string|max:255',
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'dob' => 'nullable|date|before:today',
             'occupation' => 'nullable|string|max:255',
             'gender' => 'nullable|in:Male,Female,Other',
@@ -167,6 +168,15 @@ class Edit extends Component
             $this->closeModal();
         } catch (\Exception $e) {
             $this->notification()->error('Error', 'Failed to update party: '.$e->getMessage());
+        }
+    }
+
+    public function updatedNationality(): void
+    {
+        // Reset state and lga when nationality changes to non-Nigerian
+        if ($this->nationality !== 'Nigerian') {
+            $this->state = '';
+            $this->lga = '';
         }
     }
 

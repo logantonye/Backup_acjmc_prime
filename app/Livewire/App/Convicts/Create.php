@@ -105,6 +105,15 @@ class Create extends Component
         sweetalert()->success('Convict added successfully');
     }
 
+    public function updatedNationality(): void
+    {
+        // Reset state and lga when nationality changes to non-Nigerian
+        if ($this->nationality !== 'Nigerian') {
+            $this->state = '';
+            $this->lga = '';
+        }
+    }
+
     #[On('offence_created')]
     public function addOffence($offence)
     {
@@ -139,13 +148,13 @@ class Create extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => ['required'],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'date_of_birth' => ['nullable'],
             'gender' => ['required'],
             'email' => ['nullable', 'email'],
             'offences' => ['required'],
-            'lga' => ['required'],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'status' => ['required'],
             'category' => ['required'],
             'magistrate_judge' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),

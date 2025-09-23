@@ -184,41 +184,65 @@
                     </div>
 
                     <!-- Nationality -->
-                    <div class="space-y-2">
+                    <div class="space-y-2 md:col-span-2">
                         <label class="block text-sm font-medium text-gray-700">Nationality</label>
-                        <input type="text"
-                               wire:model="nationality"
-                               placeholder="Enter nationality"
-                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        <x-forms.nationality-input name="nationality" />
                         @error('nationality')
                             <p class="text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <!-- State -->
-                    <div class="space-y-2">
-                        <label class="block text-sm font-medium text-gray-700">State</label>
-                        <input type="text"
-                               wire:model="state"
-                               placeholder="Enter state"
-                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
-                        @error('state')
-                            <p class="text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
+                    @if ($nationality === 'Nigerian')
+                        <!-- State -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">State of Origin</label>
+                            <select wire:model="state"
+                                    class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="">Select State</option>
+                                <!-- You would need to add states data here -->
+                            </select>
+                            @error('state')
+                                <p class="text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                    <!-- LGA -->
-                    <div class="space-y-2 md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700">Local Government Area
-                            (LGA)</label>
-                        <input type="text"
-                               wire:model="lga"
-                               placeholder="Enter LGA"
-                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
-                        @error('lga')
-                            <p class="text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
+                        <!-- LGA -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">Local Government Area
+                                (LGA)</label>
+                            <input type="text"
+                                   wire:model="lga"
+                                   placeholder="Enter LGA"
+                                   class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                            @error('lga')
+                                <p class="text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @elseif ($nationality && $nationality !== '')
+                        <!-- State -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">State/Province</label>
+                            <input type="text"
+                                   wire:model="state"
+                                   placeholder="Enter state or province"
+                                   class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                            @error('state')
+                                <p class="text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- LGA -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">City/District</label>
+                            <input type="text"
+                                   wire:model="lga"
+                                   placeholder="Enter city or district"
+                                   class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                            @error('lga')
+                                <p class="text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @endif
                 </div>
             </div>
 

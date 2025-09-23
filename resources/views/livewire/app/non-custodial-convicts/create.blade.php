@@ -122,31 +122,52 @@
         <div class="flex flex-col gap-2"><label for="nationality">Surety Nationality</label>
             <x-forms.nationality-input name='surety_nationality' />
         </div>
-        <div class="flex flex-col gap-2">
-            <select x-model="selectedSuretyState"
-                    @change="updateSuretyLgas()"
-                    class="rounded border bg-gray-200 px-3 py-1 text-gray-700 hover:bg-gray-300">
-                <option value="">Select Surety state</option>
-                <template x-for="state in states()"
-                          :key="state">
-                    <option :value="state"
-                            x-text="state"></option>
-                </template>
-            </select>
-            <span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
-        <div class="flex flex-col gap-2">
-            <select wire:model="surety_lga"
-                    class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
-                <option value="">Select Local Government</option>
-                <template x-for="lga in suretyLgas"
-                          :key="lga">
-                    <option :value="lga"
-                            x-text="lga"></option>
-                </template>
-            </select>
-            <span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
+        @if ($surety_nationality === 'Nigerian')
+            <div class="flex flex-col gap-2">
+                <label>Surety State of Origin</label>
+                <select x-model="selectedSuretyState"
+                        @change="updateSuretyLgas()"
+                        class="rounded border bg-gray-200 px-3 py-1 text-gray-700 hover:bg-gray-300">
+                    <option value="">Select Surety state</option>
+                    <template x-for="state in states()"
+                              :key="state">
+                        <option :value="state"
+                                x-text="state"></option>
+                    </template>
+                </select>
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+            <div class="flex flex-col gap-2">
+                <label>Surety Local Government Area (LGA)</label>
+                <select wire:model="surety_lga"
+                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                    <option value="">Select Local Government</option>
+                    <template x-for="lga in suretyLgas"
+                              :key="lga">
+                        <option :value="lga"
+                                x-text="lga"></option>
+                    </template>
+                </select>
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+        @elseif ($surety_nationality && $surety_nationality !== '')
+            <div class="flex flex-col gap-2">
+                <label>Surety State/Province</label>
+                <input wire:model='surety_state'
+                       type="text"
+                       placeholder="Enter state or province"
+                       class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+            <div class="flex flex-col gap-2">
+                <label>Surety City/District</label>
+                <input wire:model='surety_lga'
+                       type="text"
+                       placeholder="Enter city or district"
+                       class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+        @endif
         <div class="flex flex-col gap-2">
             <x-datetime-picker wire:model='surety_dob'
                                label="Surety Date Of Birth"

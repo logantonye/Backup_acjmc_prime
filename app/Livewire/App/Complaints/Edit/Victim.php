@@ -27,6 +27,8 @@ class Victim extends Component
 
     public string $state = '';
 
+    public string $lga = '';
+
     public string $nationality = '';
 
     public string $gender = '';
@@ -44,6 +46,7 @@ class Victim extends Component
         $this->email = $this->victim->email ?? '';
         $this->phone_number = $this->victim->phone ?? '';
         $this->state = $this->victim->state ?? '';
+        $this->lga = $this->victim->lga ?? '';
         $this->nationality = $this->victim->nationality ?? '';
         $this->gender = $this->victim->gender ?? '';
     }
@@ -58,6 +61,7 @@ class Victim extends Component
             'email' => $this->email,
             'phone' => $this->phone_number,
             'state' => $this->state,
+            'lga' => $this->lga,
             'gender' => $this->gender,
             'nationality' => $this->nationality,
         ]);
@@ -82,9 +86,10 @@ class Victim extends Component
 
     public function updatedNationality(): void
     {
-        // Reset state when nationality changes to non-Nigerian
+        // Reset state and lga when nationality changes to non-Nigerian
         if ($this->nationality !== 'Nigerian') {
             $this->state = '';
+            $this->lga = '';
         }
     }
 
@@ -107,6 +112,7 @@ class Victim extends Component
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
             'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

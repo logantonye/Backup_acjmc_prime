@@ -59,34 +59,52 @@
                    value="" /><span class="text-xs text-red-500">Leave blank if not applicable</span>
         </div>
         <hr class="col-span-2" />
-        <div class="flex flex-col gap-2">
-            <label for="">State of Origin</label>
-            <select wire:model='state'
-                    x-model="selectedState"
-                    @change="updateLgas()"
-                    class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
-                <option value="">Select state</option>
-                <template x-for="state in states()"
-                          :key="state">
-                    <option :value="state"
-                            x-text="state"></option>
-                </template>
-            </select>
-        </div>
-        <div class="flex flex-col gap-2">
-            <label for="">Local Government Area (L.G.A)</label>
-            <select wire:model="lga"
-                    class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
-                <option value="">Select Local Government</option>
-                <template x-for="lga in lgas"
-                          :key="lga">
-                    <option :value="lga"
-                            x-text="lga"></option>
-                </template>
-            </select>
-        </div>
-        <x-forms.nationality-input label="Nationality"
-                                   name="nationality" />
+        @if ($nationality === 'Nigerian')
+            <div class="flex flex-col gap-2">
+                <label for="">State of Origin</label>
+                <select wire:model='state'
+                        x-model="selectedState"
+                        @change="updateLgas()"
+                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                    <option value="">Select state</option>
+                    <template x-for="state in states()"
+                              :key="state">
+                        <option :value="state"
+                                x-text="state"></option>
+                    </template>
+                </select>
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="">Local Government Area (L.G.A)</label>
+                <select wire:model="lga"
+                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                    <option value="">Select Local Government</option>
+                    <template x-for="lga in lgas"
+                              :key="lga">
+                        <option :value="lga"
+                                x-text="lga"></option>
+                    </template>
+                </select>
+            </div>
+        @elseif ($nationality && $nationality !== '')
+            <div class="flex flex-col gap-2">
+                <label for="">State/Province</label>
+                <input wire:model='state'
+                       type="text"
+                       placeholder="Enter state or province"
+                       class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="">City/District</label>
+                <input wire:model='lga'
+                       type="text"
+                       placeholder="Enter city or district"
+                       class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+            </div>
+        @endif
+        <x-forms.nationality-input 
+                                   name="nationality" 
+                                   label="Nationality" />
         <div class="flex flex-col gap-2">
             <label for="">Gender</label><select wire:model='gender'
                     required="">

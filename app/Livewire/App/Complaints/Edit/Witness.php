@@ -27,6 +27,8 @@ class Witness extends Component
 
     public string $state = '';
 
+    public string $lga = '';
+
     public string $nationality = '';
 
     public string $gender = '';
@@ -44,6 +46,7 @@ class Witness extends Component
         $this->email = $this->witness->email ?? '';
         $this->phone_number = $this->witness->phone ?? '';
         $this->state = $this->witness->state ?? '';
+        $this->lga = $this->witness->lga ?? '';
         $this->nationality = $this->witness->nationality ?? '';
         $this->gender = $this->witness->gender ?? '';
     }
@@ -58,6 +61,7 @@ class Witness extends Component
             'email' => $this->email,
             'phone' => $this->phone_number,
             'state' => $this->state,
+            'lga' => $this->lga,
             'gender' => $this->gender,
             'nationality' => $this->nationality,
         ]);
@@ -81,9 +85,10 @@ class Witness extends Component
 
     public function updatedNationality(): void
     {
-        // Reset state when nationality changes to non-Nigerian
+        // Reset state and lga when nationality changes to non-Nigerian
         if ($this->nationality !== 'Nigerian') {
             $this->state = '';
+            $this->lga = '';
         }
     }
 
@@ -106,6 +111,7 @@ class Witness extends Component
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
             'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

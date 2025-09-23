@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Illuminate\Validation\Rule;
 
 class Create extends Component
 {
@@ -154,6 +155,15 @@ class Create extends Component
         $this->redirect(route('non-custodial-convicts.detail', ['id' => $convict->id]));
     }
 
+    public function updatedSuretyNationality(): void
+    {
+        // Reset surety state and lga when nationality changes to non-Nigerian
+        if ($this->surety_nationality !== 'Nigerian') {
+            $this->surety_state = '';
+            $this->surety_lga = '';
+        }
+    }
+
     #[On('offence_created')]
     public function addOffence($offence)
     {
@@ -224,8 +234,8 @@ class Create extends Component
             'prosecuting_agency' => 'nullable',
             'surety_name' => 'nullable|string',
             'surety_gender' => 'nullable|string|required_with:surety_name',
-            // 'surety_state' => 'nullable|string|required_with:surety_name',
-            // 'surety_lga' => 'nullable|string|required_with:surety_name',
+            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_lga' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
             'surety_nationality' => 'nullable|string|required_with:surety_name',
             'surety_dob' => 'nullable|date|required_with:surety_name',
             'surety_occupation' => 'nullable|string|required_with:surety_name',
