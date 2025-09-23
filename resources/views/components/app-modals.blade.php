@@ -13,6 +13,7 @@
     returns: false,
     caseSelect: false,
     editCase: false,
+    editCourtCase: false,
     editParty: false,
     editConvict: false,
     inmate: false,
@@ -54,6 +55,7 @@
      x-on:show-create-return.window="returns = true"
      x-on:show-select-case.window="caseSelect = true"
      x-on:show-edit-case.window="editCase = true"
+     x-on:show-edit-court-case.window="editCourtCase = true"
      x-on:show-edit-party.window="editParty = true"
      x-on:show-edit-convict.window="editConvict = true"
      x-on:show-create-inmate.window="inmate = true"
@@ -390,6 +392,23 @@
              aria-modal="true"
              aria-labelledby="editCaseModalTitle">
             <livewire:app.cases.edit />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('create court case'))
+        <!-- Court Case Edit Modal -->
+        <div x-cloak
+             x-show="editCourtCase"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="editCourtCase"
+             x-on:keydown.esc.window="editCourtCase = false"
+             x-on:click.self="editCourtCase = false"
+             x-on:court-case-updated.window="editCourtCase = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editCourtCaseModalTitle">
+            <livewire:app.court-cases.edit />
         </div>
     @endif
 
