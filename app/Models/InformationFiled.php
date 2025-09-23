@@ -17,7 +17,17 @@ class InformationFiled extends Model
         'court_name',
         'court_number',
         'magisterial_district',
+        'filed_at',
+        'court_filed',
+        'charge_number',
     ];
+
+    protected function casts()
+    {
+        return [
+            'filed_at' => 'datetime',
+        ];
+    }
 
     public function fileable()
     {

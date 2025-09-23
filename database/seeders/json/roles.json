@@ -640,6 +640,15 @@
                 "models": [
                     "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
                 ]
+            },
+            {
+                "name": "view reports",
+                "models": [
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                ]
             }
         ]
     },

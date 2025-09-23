@@ -15,6 +15,12 @@ class Detail extends Component
 
     public $advice;
 
+    public $date_filed;
+
+    public $court_filed;
+
+    public $charge_number;
+
     public $status = null;
 
     public function mount(int $id)
@@ -48,6 +54,11 @@ class Detail extends Component
             return;
         }
         if ($this->status == AppLegalAdviceStatus::INDICTED->value) {
+            $this->validate([
+                'date_filed' => ['required'],
+                'court_filed' => ['required'],
+                'charge_number' => ['required'],
+            ]);
             $informationFiled = Auth::user()->profile->informationFiles()->create([
                 'remand_application_number' => $this->advice->remand_application_number,
                 'ccr_number' => $this->advice->ccr_number,
@@ -57,6 +68,9 @@ class Detail extends Component
                 'court_name' => $this->advice->court_name,
                 'court_number' => $this->advice->court_number,
                 'magisterial_district' => $this->advice->magisterial_district,
+                'filed_at' => $this->date_filed,
+                'court_filed' => $this->court_filed,
+                'charge_number' => $this->charge_number,
             ]);
             $informationFiled->parties()->attach($this->advice->parties->pluck('id'));
             $this->advice->update([

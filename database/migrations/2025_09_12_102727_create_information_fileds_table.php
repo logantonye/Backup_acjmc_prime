@@ -22,6 +22,9 @@ return new class extends Migration
             $table->string('court_name');
             $table->string('court_number');
             $table->string('magisterial_district');
+            $table->timestamp('filed_at')->nullable();
+            $table->string('court_filed')->nullable();
+            $table->string('charge_number')->nullable();
             $table->timestamps();
         });
     }

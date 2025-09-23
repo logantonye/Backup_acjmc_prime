@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('ccr_number');
             $table->string('complainant');
             $table->string('ipo');
+            $table->timestamp('filed_at')->nullable();
+            $table->string('court_filed')->nullable();
+            $table->string('charge_number')->nullable();
             $table->timestamps();
         });
     }

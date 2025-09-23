@@ -255,20 +255,50 @@
                                   align="center"
                                   id="custom">
                             <x-select placeholder="Legal Advice Status"
-                                      wire:model='status'
+                                      wire:model.live='status'
                                       :options="$this->statuses"
                                       option-value="id"
                                       option-label="name" />
+
+                            @if ($status == 1)
+                                <div class="mt-4 space-y-4">
+                                    <h5 class="text-sm font-medium text-gray-700">Information Filing Details</h5>
+
+                                    <x-input label="Date Filed"
+                                             wire:model.live="date_filed"
+                                             type="date"
+                                             max="{{ now()->toDateString() }}"
+                                             placeholder="Select filing date" />
+
+                                    <x-input label="Court Filed"
+                                             wire:model.live="court_filed"
+                                             placeholder="Enter court where filed" />
+
+                                    <x-input label="Charge Number"
+                                             wire:model.live="charge_number"
+                                             placeholder="Enter charge number" />
+                                </div>
+                            @endif
+                            @isset($status)
+                                <div class="mt-4 w-full">
+                                    <x-button primary
+                                              spinner='send'
+                                              full
+                                              wire:click='send'
+                                              label="Confirm" />
+                                </div>
+                            @endisset
                         </x-dialog>
                         <div class="mt-4 flex flex-col gap-4 border-t border-gray-300 pt-4">
+                            <x-layouts.errors />
                             <div class="flex flex-col gap-2">
                                 <h5 class="text-black-500 font-bold">Update Status</h5>
                                 {{-- <p class="text-sm text-red-600">By clicking this button, you are
                                         forward the legal advice to the {{ $advice->forwardable->fullName() }}.</p> --}}
                                 <button x-on:click="$wireui.dialog({
                                             id: 'custom',
-                                             accept: {
-                                                label: 'Yes, Confirmed',
+                                            accept: {
+                                                label: 'Yes, Confirm',
                                                 execute: () => $wire.call('send')
                                             },
                                             reject: {

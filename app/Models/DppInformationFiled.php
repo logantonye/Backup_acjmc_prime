@@ -12,7 +12,17 @@ class DppInformationFiled extends Model
         'ccr_number',
         'complainant',
         'ipo',
+        'filed_at',
+        'court_filed',
+        'charge_number',
     ];
+
+    protected function casts()
+    {
+        return [
+            'filed_at' => 'datetime',
+        ];
+    }
 
     public function fileable()
     {
