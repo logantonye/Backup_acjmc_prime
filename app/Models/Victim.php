@@ -14,6 +14,7 @@ class Victim extends Model
         'email',
         'phone',
         'state',
+        'lga',
         'gender',
         'nationality',
     ];
