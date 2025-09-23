@@ -29,6 +29,10 @@ class Edit extends Component
 
     public ?string $case_status_id = null;
 
+    public ?array $evidence = [];
+
+    public ?string $judgement_outcome = null;
+
     protected function rules(): array
     {
         return [
@@ -38,6 +42,9 @@ class Edit extends Component
             'next_adjourned_at' => 'nullable|date|after_or_equal:arraigned_at',
             'disposed_at' => 'nullable|date|after_or_equal:arraigned_at|before_or_equal:today',
             'case_status_id' => 'nullable|exists:case_statuses,id',
+            'evidence' => 'array',
+            'evidence.*' => 'string|max:1000',
+            'judgement_outcome' => 'nullable|string|max:255',
         ];
     }
 
@@ -59,6 +66,18 @@ class Edit extends Component
             $this->next_adjourned_at = $this->case->next_adjourned_at?->format('Y-m-d');
             $this->disposed_at = $this->case->disposed_at?->format('Y-m-d');
             $this->case_status_id = $this->case->case_status_id ? (string) $this->case->case_status_id : null;
+
+            // Handle evidence - ensure it's always an array
+            $evidenceData = $this->case->evidence;
+            if (is_string($evidenceData)) {
+                $this->evidence = json_decode($evidenceData, true) ?: [];
+            } elseif (is_array($evidenceData)) {
+                $this->evidence = $evidenceData;
+            } else {
+                $this->evidence = [];
+            }
+
+            $this->judgement_outcome = $this->case->judgement_outcome;
         } catch (\Exception $e) {
             $this->notification()->error('Error', 'Failed to load case: ' . $e->getMessage());
         }
@@ -68,6 +87,17 @@ class Edit extends Component
     {
         $this->reset();
         $this->resetValidation();
+    }
+
+    public function addEvidence(): void
+    {
+        $this->evidence[] = '';
+    }
+
+    public function removeEvidence(int $index): void
+    {
+        unset($this->evidence[$index]);
+        $this->evidence = array_values($this->evidence); // Re-index array
     }
 
     public function updateCase(): void
@@ -108,6 +138,18 @@ class Edit extends Component
                 $caseData['case_status_id'] = $this->case_status_id;
             }
 
+            if ($this->judgement_outcome !== null && $this->judgement_outcome !== $this->case->judgement_outcome) {
+                $caseData['judgement_outcome'] = $this->judgement_outcome;
+            }
+
+            // Handle evidence array comparison
+            $currentEvidence = is_array($this->case->evidence) ? $this->case->evidence : [];
+            $filteredEvidence = array_filter($this->evidence, fn($item) => ! empty(trim($item)));
+
+            if ($filteredEvidence !== $currentEvidence) {
+                $caseData['evidence'] = $filteredEvidence;
+            }
+
             if (! empty($caseData)) {
                 $this->case->update($caseData);
                 $this->notification()->success('Success', 'Case updated successfully');
@@ -130,6 +172,59 @@ class Edit extends Component
         } catch (\Exception $e) {
             return collect([]);
         }
+    }
+
+    #[Computed()]
+    public function judgementOptions()
+    {
+        return [
+            'Discharged & Acquitted',
+            'Cautioned & Discharged',
+            'Non-Custodial Orders',
+            'Convicted',
+            'Struck Out',
+            'Dismissed',
+        ];
+    }
+
+    #[Computed]
+    public function selectedStatusName()
+    {
+        if (! $this->case_status_id) {
+            return null;
+        }
+        $status = $this->statuses->firstWhere('id', $this->case_status_id);
+
+        return $status ? $status->name : null;
+    }
+
+    #[Computed]
+    public function needsEvidence()
+    {
+        $statusName = $this->selectedStatusName;
+
+        return in_array($statusName, ['Hearing', 'Defence']);
+    }
+
+    #[Computed]
+    public function needsJudgement()
+    {
+        $statusName = $this->selectedStatusName;
+
+        return $statusName === 'Judgement/Sentence';
+    }
+
+    #[Computed]
+    public function evidencePrefix()
+    {
+        $statusName = $this->selectedStatusName;
+        if ($statusName === 'Hearing') {
+            return 'PW'; // Prosecution Witness
+        } elseif ($statusName === 'Defence') {
+            return 'DW'; // Defence Witness
+        }
+
+        return 'Evidence';
     }
 
     public function render()
