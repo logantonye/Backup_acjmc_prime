@@ -14,10 +14,10 @@ class Detail extends Component
 
     public function mount(int $id)
     {
-        abort_if(Auth::user()->cannot('view dpp case file')
-            && Auth::user()->cannot('receive case file'), 403);
+        abort_if(Auth::user()->cannot('view dpp legal advice')
+            && Auth::user()->cannot('send dpp legal advice'), 403);
 
-        if (Auth::user()->can('receive dpp legal advice')) {
+        if (Auth::user()->can('send dpp legal advice')) {
             $query = Auth::user()->profile->dppInformationFiles();
         } else {
             $query = $this->getDppInformationFiledQuery();

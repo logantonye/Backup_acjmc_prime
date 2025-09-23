@@ -20,7 +20,7 @@ class DppInformationFiled extends Component
     {
         // Check for existing permissions - using similar logic to other DPP components
         abort_if(Auth::user()->cannot('view dpp legal advice')
-            && Auth::user()->cannot('receive dpp legal advice'), 403);
+            && Auth::user()->cannot('send dpp legal advice'), 403);
     }
 
     public function updatedSearch()
@@ -31,7 +31,7 @@ class DppInformationFiled extends Component
     #[Computed()]
     public function dppInformation()
     {
-        if (Auth::user()->can('receive dpp legal advice')) {
+        if (Auth::user()->can('send dpp legal advice')) {
             $query = Auth::user()->profile->dppInformationFiles();
         } else {
             $query = $this->getDppInformationFiledQuery();

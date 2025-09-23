@@ -96,27 +96,60 @@
                 padding: 20px 0;
             }
 
-            /* Suspects section */
-            .suspects-grid {
-                display: table;
-                width: 100%;
-                margin-top: 10px;
+            /* Linked entities section (suspects, convicts, inmates) */
+            \n .entities-grid {
+                \n display: table;
+                \n width: 100%;
+                \n margin-top: 10px;
+                \n
             }
 
-            .suspect-row {
-                display: table-row;
+            \n\n .entity-row {
+                \n display: table-row;
+                \n
             }
 
-            .suspect-cell {
-                display: table-cell;
-                padding: 5px 10px;
-                border-bottom: 1px solid #e5e7eb;
-                vertical-align: middle;
+            \n\n .entity-cell {
+                \n display: table-cell;
+                \n padding: 5px 10px;
+                \n border-bottom: 1px solid #e5e7eb;
+                \n vertical-align: middle;
+                \n
             }
 
-            .suspect-name {
-                font-weight: bold;
-                color: #1e3a8a;
+            \n\n .entity-name {
+                \n font-weight: bold;
+                \n color: #1e3a8a;
+                \n
+            }
+
+            \n\n
+
+            /* Legacy support for existing suspects styling */
+            \n .suspects-grid {
+                \n display: table;
+                \n width: 100%;
+                \n margin-top: 10px;
+                \n
+            }
+
+            \n\n .suspect-row {
+                \n display: table-row;
+                \n
+            }
+
+            \n\n .suspect-cell {
+                \n display: table-cell;
+                \n padding: 5px 10px;
+                \n border-bottom: 1px solid #e5e7eb;
+                \n vertical-align: middle;
+                \n
+            }
+
+            \n\n .suspect-name {
+                \n font-weight: bold;
+                \n color: #1e3a8a;
+                \n
             }
 
             /* Files/Images section */
@@ -295,9 +328,10 @@
             </div>
 
             <!-- Linked Suspects Card -->
-            <div class="card">
-                <h3>Linked Suspects</h3>
-                @if ($report->suspects->isNotEmpty())
+
+            @if ($report->suspects->isNotEmpty())
+                <div class="card">
+                    <h3>Linked Suspects</h3>
                     <div class="suspects-grid">
                         <div class="suspect-row">
                             <div class="suspect-cell label">Name</div>
@@ -310,14 +344,60 @@
                                 <div class="suspect-cell suspect-name">{{ $suspect->fullName() }}</div>
                                 <div class="suspect-cell value">{{ $suspect->gender ?? 'Not specified' }}</div>
                                 <div class="suspect-cell value">{{ $suspect->phone ?? 'Not specified' }}</div>
-                                <div class="suspect-cell value">{{ $suspect->status->name ?? 'Not specified' }}</div>
+                                <div class="suspect-cell value">{{ $suspect->status?->name ?? 'Not specified' }}</div>
                             </div>
                         @endforeach
                     </div>
-                @else
-                    <p class="value">No linked suspects.</p>
-                @endif
-            </div>
+                </div>
+            @endif
+
+
+            <!-- Linked Convicts Card -->
+            @if ($report->convicts->isNotEmpty())
+                <div class="card">
+                    <h3>Linked Convicts</h3>
+                    <div class="suspects-grid">
+                        <div class="suspect-row">
+                            <div class="suspect-cell label">Name</div>
+                            <div class="suspect-cell label">Gender</div>
+                            <div class="suspect-cell label">Phone</div>
+                            <div class="suspect-cell label">Category</div>
+                        </div>
+                        @foreach ($report->convicts as $convict)
+                            <div class="suspect-row">
+                                <div class="suspect-cell suspect-name">{{ $convict->fullName() }}</div>
+                                <div class="suspect-cell value">{{ $convict->gender ?? 'Not specified' }}</div>
+                                <div class="suspect-cell value">{{ $convict->phone_number ?? 'Not specified' }}</div>
+                                <div class="suspect-cell value">{{ $convict->category?->name ?? 'Not specified' }}
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <!-- Linked Inmates Card -->
+            @if ($report->inmates->isNotEmpty())
+                <div class="card">
+                    <h3>Linked Inmates</h3>
+                    <div class="suspects-grid">
+                        <div class="suspect-row">
+                            <div class="suspect-cell label">Name</div>
+                            <div class="suspect-cell label">Gender</div>
+                            <div class="suspect-cell label">Phone</div>
+                            <div class="suspect-cell label">Category</div>
+                        </div>
+                        @foreach ($report->inmates as $inmate)
+                            <div class="suspect-row">
+                                <div class="suspect-cell suspect-name">{{ $inmate->name }}</div>
+                                <div class="suspect-cell value">{{ $inmate->gender ?? 'Not specified' }}</div>
+                                <div class="suspect-cell value">{{ $inmate->phone_email ?? 'Not specified' }}</div>
+                                <div class="suspect-cell value">{{ $inmate->category?->name ?? 'Not specified' }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
 
             {{-- <!-- Files Relating to Report -->
             @if ($report->files->isNotEmpty())

@@ -22,6 +22,8 @@ class ReportController extends Controller
         $report = $this->getReportsQuery()
             ->with([
                 'suspects',
+                'convicts',
+                'inmates',
                 'type',
                 'files',
                 'reportable',
