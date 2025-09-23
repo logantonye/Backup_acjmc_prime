@@ -45,6 +45,10 @@
                     <p class="text-base text-gray-600">{{ $case->court_number }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Charge Number</h5>
+                    <p class="text-base text-gray-600">{{ $case->charge_number }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Judge Name</h5>
                     <p class="text-base text-gray-600">{{ $case->judge_name }}</p>
                 </div>
@@ -72,6 +76,15 @@
                     <p class="text-base text-gray-600">{{ implode(' ,', json_decode($case->sections_of_law, true)) }}
                     </p>
                 </div>
+                @if ($case->caseable)
+                    <div class="grid grid-cols-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Related To</h5>
+                        <p class="text-base text-gray-600">
+                            {{ class_basename($case->caseable_type) }}:
+                            {{ $case->caseable->name ?? ($case->caseable->fullName() ?? ($case->caseable->title ?? 'N/A')) }}
+                        </p>
+                    </div>
+                @endif
             </ul>
         </div>
 
@@ -119,9 +132,47 @@
                     </h5>
                     <p class="text-base text-gray-600">{{ $case->arraigned_at?->format('F jS, Y') }}</p>
                 </div>
+                @if ($case->next_adjourned_at)
+                    <div class="grid grid-cols-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Next Adjourned Date</h5>
+                        <p class="text-base text-gray-600">{{ $case->next_adjourned_at?->format('F jS, Y') }}</p>
+                    </div>
+                @endif
+                @if ($case->disposed_at)
+                    <div class="grid grid-cols-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Date Disposed</h5>
+                        <p class="text-base text-gray-600">{{ $case->disposed_at?->format('F jS, Y') }}</p>
+                    </div>
+                @endif
+                @if ($case->judgement_outcome)
+                    <div class="grid grid-cols-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Judgement Outcome</h5>
+                        <p class="text-base text-gray-600">{{ $case->judgement_outcome }}</p>
+                    </div>
+                @endif
+                @if ($case->evidence)
+                    <div class="grid grid-cols-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Evidence</h5>
+                        <div class="text-base text-gray-600">
+                            @if (is_array($case->evidence))
+                                <ul class="list-inside list-disc">
+                                    @foreach ($case->evidence as $item)
+                                        <li>{{ $item }}</li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                {{ $case->evidence }}
+                            @endif
+                        </div>
+                    </div>
+                @endif
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date Created</h5>
-                    <p class="text-base text-gray-600">{{ $case->created_at?->format('F jS, Y') }}8</p>
+                    <p class="text-base text-gray-600">{{ $case->created_at?->format('F jS, Y') }}</p>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Last Updated</h5>
+                    <p class="text-base text-gray-600">{{ $case->updated_at?->format('F jS, Y') }}</p>
                 </div>
             </div>
         </div>

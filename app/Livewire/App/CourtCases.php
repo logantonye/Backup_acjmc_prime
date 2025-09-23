@@ -89,8 +89,7 @@ class CourtCases extends Component
                     $q->where('judge_name', 'like', '%'.$this->search.'%')
                         ->orWhere('court_name', 'like', '%'.$this->search.'%')
                         ->orWhere('court_number', 'like', '%'.$this->search.'%')
-                        ->orWhere('charge_number', 'like', '%'.$this->search.'%')
-                        ->orWhereJsonContains('offences', $this->search);
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%');
                 });
             })
             ->when($this->selectedStatus !== 'all', function ($query) {

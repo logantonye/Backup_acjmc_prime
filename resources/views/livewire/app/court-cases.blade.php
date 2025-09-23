@@ -135,7 +135,7 @@
                             </a>
                         @endif
                     </div>
-                    <div class="mt-4 flex flex-col gap-4">
+                    {{-- <div class="mt-4 flex flex-col gap-4">
                         <!-- Results Summary -->
                         <div class="text-sm text-gray-600">
                             Showing {{ $this->cases->count() }} of {{ $this->cases->total() }} cases
@@ -143,7 +143,7 @@
                                 (filtered by: "{{ $this->search }}")
                             @endif
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="relative overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
@@ -229,9 +229,9 @@
                                     <td class="whitespace-nowrap px-4 py-3">
                                         {{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->category->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->status->name }}</td>
-                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->bailStatus->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->category?->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->status?->name }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3">{{ $case->bailStatus?->name }}</td>
                                     <td class="whitespace-nowrap px-4 py-3">
                                         <x-dropdown>
                                             <x-slot name="trigger">
