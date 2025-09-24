@@ -41,14 +41,14 @@
 
     @if (auth()->user()->can('view cases'))
         <x-sidebar.nav-item icon="clipboard-document-list"
-                            label="Cases"
+                            label="Magistrate Court Cases"
                             route="cases" />
     @endif
 
 
     @if (auth()->user()->can('view court cases'))
         <x-sidebar.nav-item icon="clipboard-document-list"
-                            label="Court Cases"
+                            label="High Court Cases"
                             route="cases.court" />
     @endif
 
@@ -103,7 +103,7 @@
     @if (auth()->user()->can('create pod report') || auth()->user()->can('view pod reports'))
         <x-sidebar.nav-item route="pod-reports"
                             icon="clipboard-document-list"
-                            label="Reports" />
+                            label="Place of Detention Reports" />
     @endif
 
     @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
@@ -112,7 +112,7 @@
                             route="old-cases" />
     @endif
 
-    @can('create non custodial report')
+    {{-- @can('create non custodial report')
         <x-sidebar.nav-item icon="clipboard-document-list"
                             label="Pre-Sentence Supervision Intake"
                             route="non-custodial-reports.pre-sentence-supervision-intake-form.list" />
@@ -164,7 +164,7 @@
         <x-sidebar.nav-item icon="clipboard-document-list"
                             label="Failure to Observe Condition"
                             route="non-custodial-reports.failure-to-observe-condition-form.list" />
-    @endcan
+    @endcan --}}
 
     @if (auth()->user()->can('send dpp case file'))
         <x-sidebar.nav-item icon="folder"

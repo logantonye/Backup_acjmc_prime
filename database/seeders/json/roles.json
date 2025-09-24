@@ -639,7 +639,8 @@
                 "name": "view reports",
                 "models": [
                     "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                    "App\\Models\\Profiles\\MagistrateCourtDivision",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
                 ]
             }
         ]
@@ -1290,6 +1291,13 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\Acjmc"]
+            },
+            {
+                "name": "view reports",
+                "models": [
+                    "App\\Models\\Profiles\\ChiefRegistrar",
+                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+                ]
             }
         ]
     }
