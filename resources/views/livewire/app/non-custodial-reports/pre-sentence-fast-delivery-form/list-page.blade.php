@@ -3,7 +3,7 @@
         <div class="border-b-2 p-4">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <h3 class="text-xl font-semibold text-blue-950">Pre-Sentence (Fast Delivery)</h3>
+                    <h3 class="text-xl font-semibold text-blue-950">Pre-Sentence Fast Delivery Form</h3>
                 </div>
             </div>
             <div class="flex justify-between gap-4">
@@ -12,7 +12,7 @@
                         <input type="text"
                                wire:model.live.debounce.300ms="search"
                                class="w-full rounded-lg border-2 border-gray-300 px-4 py-2 pr-10 focus:border-blue-900 focus:outline-none md:w-80"
-                               placeholder="Search Pre-Sentence (Fast Delivery)..."
+                               placeholder="Search Pre-Sentence Fast Delivery Forms..."
                                value="">
                         <div class="absolute right-3 top-0 flex h-full items-center">
                             <div wire:loading
@@ -104,7 +104,7 @@
                                 {{ $loop->iteration + ($this->reports->currentPage() - 1) * $this->reports->perPage() }}
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-900">
-                                @if($report->reportable)
+                                @if ($report->reportable)
                                     {{ $report->reportable->fname }} {{ $report->reportable->lname }}
                                 @else
                                     <span class="text-gray-500">No Profile</span>
