@@ -224,7 +224,7 @@ class Create extends Component
             // 'alleged_offence' => ['required'],
             'offences' => ['required'],
             'section_of_law' => ['required'],
-            'date_of_filling' => ['required', 'date'],
+            'date_of_filling' => ['nullable', 'date'],
             'date_assigned' => ['required', 'date'],
             'date_of_arraignment' => ['required', 'date'],
             'bail_status' => ['nullable'],

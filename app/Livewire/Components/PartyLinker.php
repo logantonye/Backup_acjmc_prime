@@ -14,6 +14,15 @@ class PartyLinker extends Component
         $this->parties = $parties;
     }
 
+    #[On('parties-list')]
+    public function partiesLoaded($parties)
+    {
+        $this->parties = [];
+        foreach ($parties as $party) {
+            $this->parties[$party['id']] = $party;
+        }
+    }
+
     #[On('parties-updated')]
     public function updateParties($parties)
     {

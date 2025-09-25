@@ -40,7 +40,7 @@
         <div class="space-y-6">
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <!-- Court Name -->
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <label class="block text-sm font-medium text-gray-700">Court Name</label>
                     <input type="text"
                            wire:model="court_name"
@@ -61,19 +61,20 @@
                     @error('court_number')
                         <p class="text-sm text-red-600">{{ $message }}</p>
                     @enderror
-                </div>
+                </div> --}}
 
                 <!-- Date of Arraignment -->
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <label class="block text-sm font-medium text-gray-700">Date of Arraignment</label>
                     <input type="date"
+                           x-bind:disabled="$wire.arraigned_at != null"
                            wire:model="arraigned_at"
                            max="{{ now()->format('Y-m-d') }}"
                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
                     @error('arraigned_at')
                         <p class="text-sm text-red-600">{{ $message }}</p>
                     @enderror
-                </div>
+                </div> --}}
 
                 <!-- Next Adjournment Date -->
                 <div class="space-y-2">
@@ -92,12 +93,17 @@
                     <label class="block text-sm font-medium text-gray-700">Date Disposed</label>
                     <input type="date"
                            wire:model="disposed_at"
+                           x-bind:disabled="$wire.disposed_at != null"
                            x-bind:min="$wire.arraigned_at"
                            max="{{ now()->format('Y-m-d') }}"
                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
                     @error('disposed_at')
                         <p class="text-sm text-red-600">{{ $message }}</p>
                     @enderror
+                </div>
+
+                <div class="space-y-2">
+                    <livewire:components.party-linker :parties="$parties" />
                 </div>
 
                 <!-- Case Status -->

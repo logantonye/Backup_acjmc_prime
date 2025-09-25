@@ -33,6 +33,28 @@ class Edit extends Component
 
     public ?string $judgement_outcome = null;
 
+    public $parties = [];
+
+    #[On('parties-updated')]
+    public function handlePartiesUpdated($parties)
+    {
+        // Update parties array with the data from party Linker
+        $this->parties = [];
+        foreach ($parties as $party) {
+            $this->parties[$party['id']] = $party;
+        }
+    }
+
+    #[On('party-created-broadcast')]
+    public function addParty($party)
+    {
+        // Avoid duplicates
+        if (! isset($this->parties[$party['id']])) {
+            $this->parties[$party['id']] = $party;
+            $this->dispatch('parties-updated', $this->parties);
+        }
+    }
+
     protected function rules(): array
     {
         return [
@@ -57,7 +79,7 @@ class Edit extends Component
     public function editCase(int $caseId): void
     {
         try {
-            $this->case = Cases::with('status')->findOrFail($caseId);
+            $this->case = Cases::with(['status', 'parties'])->findOrFail($caseId);
 
             // Load case data
             $this->court_name = $this->case->court_name;
@@ -76,6 +98,9 @@ class Edit extends Component
             } else {
                 $this->evidence = [];
             }
+
+            $this->parties = $this->case->parties->mapWithKeys(fn($party) => [$party->id => $party->toArray()]);
+            $this->dispatch('parties-list', $this->parties);
 
             $this->judgement_outcome = $this->case->judgement_outcome;
         } catch (\Exception $e) {
@@ -150,13 +175,16 @@ class Edit extends Component
                 $caseData['evidence'] = $filteredEvidence;
             }
 
-            if (! empty($caseData)) {
-                $this->case->update($caseData);
-                $this->notification()->success('Success', 'Case updated successfully');
-                $this->dispatch('case-updated');
-            } else {
-                $this->notification()->info('Info', 'No changes detected');
-            }
+            $this->case->parties()->sync(collect($this->parties)->pluck('id'));
+
+            // if (! empty($caseData)) {
+            $this->case->update($caseData);
+            $this->notification()->success('Success', 'Case updated successfully');
+            $this->dispatch('case-updated');
+            $this->dispatch('parties->updated', []);
+            // } else {
+            //     $this->notification()->info('Info', 'No changes detected');
+            // }
 
             $this->closeModal();
         } catch (\Exception $e) {

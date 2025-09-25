@@ -387,7 +387,7 @@
              x-on:keydown.esc.window="editCase = false"
              x-on:click.self="editCase = false"
              x-on:case-updated.window="editCase = false"
-             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             class="z-3 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
              role="dialog"
              aria-modal="true"
              aria-labelledby="editCaseModalTitle">

@@ -147,7 +147,7 @@
                             </a>
                         @endif
                     </div>
-                    <div class="mt-4 flex flex-col gap-4">
+                    {{-- <div class="mt-4 flex flex-col gap-4">
                         <!-- Results Summary -->
                         <div class="text-sm text-gray-600">
                             Showing {{ $this->cases->count() }} of {{ $this->cases->total() }} cases
@@ -155,18 +155,18 @@
                                 (filtered by: "{{ $this->search }}")
                             @endif
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="relative">
                     <!-- Header Row -->
-                    <div class="grid grid-cols-8 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
+                    <div class="grid grid-cols-9 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
                         <div class="flex items-center justify-center">
                             <!-- Icon column -->
                         </div>
                         <div class="flex items-center">
                             <button wire:click="sortBy('magistrate_name')"
                                     class="flex items-center gap-1 hover:text-blue-600">
-                                Magistrate Name
+                                Charge Number
                                 @if ($sortBy === 'magistrate_name')
                                     <svg class="h-4 w-4"
                                          fill="none"
@@ -181,11 +181,11 @@
                                 @endif
                             </button>
                         </div>
-                        <div>Alleged Offence(s)</div>
+                        <div>Parties(s)</div>
                         <div class="flex items-center">
                             <button wire:click="sortBy('filled_at')"
                                     class="flex items-center gap-1 hover:text-blue-600">
-                                Date of Filing
+                                Alleged Offences
                                 @if ($sortBy === 'filled_at')
                                     <svg class="h-4 w-4"
                                          fill="none"
@@ -203,6 +203,7 @@
                         <div>Category</div>
                         <div>Case Status</div>
                         <div>Bail Status</div>
+                        <div>Quarter Covered</div>
                         <div class="flex items-center justify-center">
                             <!-- Actions column -->
                         </div>
@@ -211,7 +212,7 @@
                     <!-- Data Rows -->
                     <div class="divide-y divide-gray-100 bg-white">
                         @foreach ($this->cases as $case)
-                            <div class="grid grid-cols-8 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
+                            <div class="grid grid-cols-9 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
                                 <div class="flex items-center justify-center">
                                     <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
                                        wire:navigate
@@ -231,16 +232,19 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="flex items-center">{{ $case->magistrate_name }}</div>
+                                <div class="flex items-center">{{ $case->charge_number }}</div>
                                 <div class="flex items-center">
-                                    {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
+                                    {{ Str::of($case->parties->pluck('fname')->implode(', '))->substr(0, 30) }}...
                                 </div>
                                 <div class="flex items-center">
-                                    {{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}
+                                    {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
                                 </div>
                                 <div class="flex items-center">{{ $case->category?->name }}</div>
                                 <div class="flex items-center">{{ $case->status?->name }}</div>
                                 <div class="flex items-center">{{ $case->bailStatus?->name }}</div>
+                                <div class="flex items-center">
+                                    {{ $case->quarter?->name }}
+                                </div>
                                 <div class="flex items-center justify-center">
                                     <x-dropdown>
                                         <x-slot name="trigger">

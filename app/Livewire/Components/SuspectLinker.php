@@ -17,6 +17,7 @@ class SuspectLinker extends Component
     #[On('suspects-list')]
     public function loadSuspects($suspects)
     {
+        $this->suspects = [];
         foreach ($suspects as $suspect) {
             $this->suspects[$suspect['id']] = $suspect;
         }

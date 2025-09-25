@@ -45,7 +45,7 @@
                     <p class="text-base text-gray-600">{{ $case->court_number }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Charge Number</h5>
+                    <h5 class="font-semibold text-blue-950">Charge/Application Number</h5>
                     <p class="text-base text-gray-600">{{ $case->charge_number }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
@@ -67,7 +67,7 @@
                     <p class="text-base text-gray-600">{{ $case->quarter->name }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Alleged Offence</h5>
+                    <h5 class="font-semibold text-blue-950">Alleged Offences</h5>
                     <p class="text-base text-gray-600">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}
                     </p>
                 </div>
@@ -122,10 +122,10 @@
                     <h5 class="font-semibold text-blue-950">Date Assigned To Court</h5>
                     <p class="text-base text-gray-600">{{ $case->assigned_at?->format('F jS, Y') }}</p>
                 </div>
-                <div class="grid grid-cols-2 pt-3">
+                {{-- <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date of Filing</h5>
                     <p class="text-base text-gray-600">{{ $case->filled_at?->format('F jS, Y') }}</p>
-                </div>
+                </div> --}}
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">
                         Date of Arraignment / First Appearance

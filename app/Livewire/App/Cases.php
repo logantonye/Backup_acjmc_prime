@@ -101,8 +101,13 @@ class Cases extends Component
     public function cases()
     {
         return $this->getCasesQuery()
-            ->with(['category', 'status', 'bailStatus'])
-            ->when($this->search, function ($query) {
+            ->with([
+                'category',
+                'status',
+                'bailStatus',
+                'parties' => fn($query) => $query->limit(2),
+                'quarter',
+            ])->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('magistrate_name', 'like', '%' . $this->search . '%')
                         ->orWhere('court_name', 'like', '%' . $this->search . '%')

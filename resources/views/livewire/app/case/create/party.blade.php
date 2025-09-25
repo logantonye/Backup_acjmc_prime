@@ -3,7 +3,7 @@
     <div class="sticky top-0 grid grid-cols-3 border-b-2 border-gray-300 bg-white p-4">
         <h3>Party Info</h3>
         <div class="flex items-center justify-center gap-2">
-            <template x-for="i in 3"
+            <template x-for="i in 2"
                       :key="i">
                 <button x-on:click="levelStep = i"
                         class="h-4 w-4 rounded-full"
@@ -102,8 +102,7 @@
                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
             </div>
         @endif
-        <x-forms.nationality-input 
-                                   name="nationality" 
+        <x-forms.nationality-input name="nationality"
                                    label="Nationality" />
         <div class="flex flex-col gap-2">
             <label for="">Gender</label><select wire:model='gender'
@@ -132,7 +131,7 @@
                    type="text"
                    value="" />
         </div>
-        <div class="flex flex-col gap-2">
+        {{-- <div class="flex flex-col gap-2">
             <label for="alleged_offence">Alleged Offence(s)</label>
             <div class="z-4 relative">
                 <x-select wire:model='offences'
@@ -151,7 +150,7 @@
                     </x-slot>
                 </x-select>
             </div>
-        </div>
+        </div> --}}
         <button type="button"
                 x-on:click="levelStep = 2"
                 class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
@@ -178,22 +177,32 @@
                                    name="passport"
                                    class="col-span-2"
                                    accept="image/*" />
-        <button type="button"
+        {{-- <button type="button"
                 x-on:click="levelStep = 3"
                 class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
             Next
+        </button> --}}
+        <button type="button"
+                wire:click='submit'
+                wire:loading.class='animate-pulse'
+                wire:target='submit'
+                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
+            <span wire:loading.remove
+                  wire:target='submit'>Create Party</span>
+            <span wire:loading
+                  wire:target='submit'>Creating...</span>
         </button>
     </div>
 
-    <div x-cloak
+    {{-- <div x-cloak
          x-show="levelStep === 3"
          class="grid gap-4 p-4 md:grid-cols-2"
          novalidate="">
         <div class="inline-block">
             <div class="flex flex-col gap-2">
-                <label for="status">Status of Party</label><select wire:model='status'
+                <label for="status">Detention Status of Party</label><select wire:model='status'
                         class="disabled:bg-gray-300">
-                    <option value="">Select Status of Party</option>
+                    <option value="">Select Detention Status</option>
                     @foreach ($this->statuses as $s)
                         <option value="{{ $s->id }}">{{ $s->name }}</option>
                     @endforeach
@@ -210,7 +219,7 @@
             <span wire:loading
                   wire:target='submit'>Creating...</span>
         </button>
-    </div>
+    </div> --}}
 
 
 </div>

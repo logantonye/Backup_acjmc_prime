@@ -57,9 +57,9 @@
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="case_number"
-                           class="font-medium">Charge Number</label><input type="text"
+                           class="font-medium">Charge/Application Number</label><input type="text"
                            wire:model="charge_number"
-                           placeholder="Enter Charge number"
+                           placeholder="Enter Charge/Application number"
                            class="rounded border border-gray-300 p-2"
                            required=""
                            value="" />
@@ -94,7 +94,7 @@
                 <x-forms.multi-input name="section_of_law"
                                      placeholder="Full Name of Sections"
                                      label="Section(s) of The Law" />
-                <div class="flex flex-col gap-2">
+                {{-- <div class="flex flex-col gap-2">
                     <label for="date_of_filing"
                            class="font-medium">Date of Filing</label><input type="date"
                            max="{{ date('Y-m-d') }}"
@@ -102,7 +102,7 @@
                            class="rounded border border-gray-300 p-2"
                            required=""
                            value="" />
-                </div>
+                </div> --}}
                 <div class="flex flex-col gap-2">
                     <label for="date_assigned"
                            class="font-medium">Date Assigned To Court</label><input type="date"

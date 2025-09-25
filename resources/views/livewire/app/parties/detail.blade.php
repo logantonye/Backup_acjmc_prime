@@ -119,7 +119,7 @@
                     <h5 class="font-semibold text-blue-950">Status</h5>
                     <p class="text-base text-gray-600">{{ $party->status?->name }}</p>
                 </div>
-                @if ($party->offences->isNotEmpty())
+                {{-- @if ($party->offences->isNotEmpty())
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="font-semibold text-blue-950">Offences</h5>
                         <div class="flex flex-col gap-2">
@@ -130,7 +130,7 @@
                             </ul>
                         </div>
                     </div>
-                @endif
+                @endif --}}
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Date Added</h5>
                     <p class="text-base text-gray-600">{{ $party->created_at->format('F jS, Y') }}</p>

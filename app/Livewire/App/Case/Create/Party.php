@@ -41,7 +41,7 @@ class Party extends Component
 
     public string $tribe = '';
 
-    public $offences;
+    public $offences = [];
 
     public $passport;
 
@@ -127,7 +127,7 @@ class Party extends Component
             'date_of_birth' => ['nullable'],
             'gender' => ['nullable'],
             'email' => ['nullable', 'email'],
-            'offences' => ['nullable'],
+            // 'offences' => ['nullable'],
             'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
         ];
