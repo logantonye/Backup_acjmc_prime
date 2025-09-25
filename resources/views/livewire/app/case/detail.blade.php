@@ -41,12 +41,17 @@
             </div>
             <ul class="flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Court Number</h5>
-                    <p class="text-base text-gray-600">{{ $case->court_number }}</p>
+                    <h5 class="font-semibold text-blue-950">Charge/Application Number</h5>
+                    <ul>
+                        <li class="list-disc text-base text-gray-600">{{ $case->charge_number }}</li>
+                        @foreach ($case->chargeNumbers as $number)
+                            <li class="list-disc text-base text-gray-600">{{ $number->name }}</li>
+                        @endforeach
+                    </ul>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Charge/Application Number</h5>
-                    <p class="text-base text-gray-600">{{ $case->charge_number }}</p>
+                    <h5 class="font-semibold text-blue-950">Court Number</h5>
+                    <p class="text-base text-gray-600">{{ $case->court_number }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Magistrate Name</h5>

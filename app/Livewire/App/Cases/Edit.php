@@ -3,8 +3,10 @@
 namespace App\Livewire\App\Cases;
 
 use App\Concerns\AccessControl;
+use App\Models\BailStatus;
 use App\Models\Cases;
 use App\Models\CaseStatus;
+use App\Models\DetentionCenter;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -32,6 +34,12 @@ class Edit extends Component
     public ?array $evidence = [];
 
     public ?string $judgement_outcome = null;
+
+    public $bail_status = null;
+
+    public $place_of_detention = null;
+
+    public $charge_number = null;
 
     public $parties = [];
 
@@ -75,11 +83,28 @@ class Edit extends Component
         $this->authorize('create case');
     }
 
+    #[Computed()]
+    public function bailStatuses()
+    {
+        return BailStatus::all(['id', 'name']);
+    }
+
+    #[Computed()]
+    public function detentionCenters()
+    {
+        return DetentionCenter::all(['id', 'name']);
+    }
+
     #[On('show-edit-case')]
     public function editCase(int $caseId): void
     {
         try {
-            $this->case = Cases::with(['status', 'parties'])->findOrFail($caseId);
+            $this->case = Cases::with([
+                'status',
+                'parties',
+                'detentionCenter',
+                'bailStatus',
+            ])->findOrFail($caseId);
 
             // Load case data
             $this->court_name = $this->case->court_name;
@@ -88,6 +113,8 @@ class Edit extends Component
             $this->next_adjourned_at = $this->case->next_adjourned_at?->format('Y-m-d');
             $this->disposed_at = $this->case->disposed_at?->format('Y-m-d');
             $this->case_status_id = $this->case->case_status_id ? (string) $this->case->case_status_id : null;
+            $this->bail_status = $this->case->bail_status_id;
+            $this->place_of_detention = $this->case->detention_center_id;
 
             // Handle evidence - ensure it's always an array
             $evidenceData = $this->case->evidence;
@@ -166,6 +193,21 @@ class Edit extends Component
             if ($this->judgement_outcome !== null && $this->judgement_outcome !== $this->case->judgement_outcome) {
                 $caseData['judgement_outcome'] = $this->judgement_outcome;
             }
+
+            if ($this->bail_status !== null && $this->bail_status !== $this->case->bail_status_id) {
+                $caseData['bail_status_id'] = $this->bail_status;
+            }
+
+            if ($this->place_of_detention !== null && $this->place_of_detention !== $this->case->detention_center_id) {
+                $caseData['detention_center_id'] = $this->place_of_detention;
+            }
+
+            if (!is_null($this->charge_number)) {
+                $this->case->chargeNumbers()->create([
+                    'name' => $this->charge_number,
+                ]);
+            }
+
 
             // Handle evidence array comparison
             $currentEvidence = is_array($this->case->evidence) ? $this->case->evidence : [];

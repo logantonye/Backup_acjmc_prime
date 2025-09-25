@@ -39,6 +39,41 @@
     <div class="max-h-96 overflow-y-auto p-6">
         <div class="space-y-6">
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                <div class="flex flex-col gap-2">
+                    <label for="bail_status"
+                           class="font-medium">Bail Status</label>
+                    <select wire:model="bail_status"
+                            class="rounded border border-gray-300 p-2">
+                        <option value="">Select Bail Status</option>
+                        @foreach ($this->bailStatuses as $status)
+                            <option value="{{ $status->id }}">{{ $status->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="place_of_detention"
+                           class="font-medium">Place of Detention</label>
+                    <select wire:model="place_of_detention"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Place of Detention</option>
+                        @foreach ($this->detentionCenters as $center)
+                            <option value="{{ $center->id }}">{{ $center->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">New Charge/Application Number</label>
+                    <input type="text"
+                           wire:model="charge_number"
+                           placeholder="Enter Charge/Application Number"
+                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                    @error('court_name')
+                        <p class="text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
                 <!-- Court Name -->
                 {{-- <div class="space-y-2">
                     <label class="block text-sm font-medium text-gray-700">Court Name</label>

@@ -21,6 +21,7 @@ class Detail extends Component
                 'category',
                 'quarter',
                 'detentionCenter',
+                'chargeNumbers'
             ])
             ->findOrFail($id);
     }

@@ -89,4 +89,9 @@ class Cases extends Model
     {
         return $this->belongsToMany(Offence::class, 'cases_offence', 'offence_id', 'cases_id');
     }
+
+    public function chargeNumbers()
+    {
+        return $this->morphMany(ChargeNumber::class, 'chargeable');
+    }
 }
