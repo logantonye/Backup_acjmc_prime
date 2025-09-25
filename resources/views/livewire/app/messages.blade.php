@@ -197,8 +197,7 @@
                             <!-- Messages Area -->
                             <div class="flex-1 space-y-4 overflow-y-auto bg-gray-50 p-4"
                                  style="height: calc(100vh - 220px);"
-                                 id="messages-container"
-                                 wire:poll.5s="pollMessages">
+                                 id="messages-container">
                                 @forelse ($messages as $message)
                                     @php
                                         $message = (object) $message; // Convert array to object for easier access
@@ -390,10 +389,31 @@
                 scrollToBottom();
             });
 
-            // Clear input on successful send
+            // Clear input on successful send and scroll for new messages
             window.addEventListener('message-sent', () => {
                 scrollToBottom();
             });
+
+            // Scroll when new message is received
+            window.addEventListener('message-received', () => {
+                scrollToBottom();
+            });
+
+            // Subscribe to WebSocket channels for the current user
+            if (window.Echo && @auth) {
+                const currentProfileType = '{{ Auth::user()->profileable_type }}';
+                const currentProfileId = '{{ Auth::user()->profileable_id }}';
+                const channelName = `messages.${currentProfileType}.${currentProfileId}`;
+                
+                window.Echo.private(channelName)
+                    .listen('.message.sent', (e) => {
+                        // Only handle if it's not from the current user (to avoid duplication)
+                        if (e.message.sender_id != currentProfileId || e.message.sender_type != currentProfileType) {
+                            Livewire.dispatch('messageReceived', e);
+                        }
+                    });
+            }
+            @endauth
         });
 
         // Handle Enter key to send message

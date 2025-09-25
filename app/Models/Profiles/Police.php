@@ -11,11 +11,13 @@ use App\Models\Report;
 use App\Models\Suspect;
 use App\Models\Victim;
 use App\Models\Witness;
+use Database\Factories\PoliceFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Police extends Model
 {
-    use ProfileNameTrait, SharedRelations;
+    use HasFactory, ProfileNameTrait, SharedRelations;
 
     protected $fillable = [
         'name',
@@ -23,6 +25,11 @@ class Police extends Model
         'id_number',
         'location',
     ];
+
+    protected static function newFactory(): PoliceFactory
+    {
+        return PoliceFactory::new();
+    }
 
     public function complaints()
     {

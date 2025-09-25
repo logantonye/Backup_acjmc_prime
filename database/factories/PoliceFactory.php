@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Profiles\Police;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class PoliceFactory extends Factory
 {
+    protected $model = Police::class;
+
     /**
      * Define the model's default state.
      *
