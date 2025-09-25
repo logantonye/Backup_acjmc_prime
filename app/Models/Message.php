@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\MessageSent;
 use Illuminate\Database\Eloquent\Model;
 
 class Message extends Model
@@ -18,6 +19,13 @@ class Message extends Model
     protected $casts = [
         'read_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::created(function (Message $message) {
+            MessageSent::dispatch($message);
+        });
+    }
 
     public function sender()
     {

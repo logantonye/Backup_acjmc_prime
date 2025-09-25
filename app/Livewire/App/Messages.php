@@ -6,6 +6,7 @@ use App\Concerns\AccessControl;
 use App\Models\Message;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Messages extends Component
@@ -21,8 +22,6 @@ class Messages extends Component
     public $newMessage = '';
 
     public $messages = [];
-
-    public $lastPolled = null;
 
     public function mount()
     {
@@ -136,9 +135,6 @@ class Messages extends Component
         $messageArray['is_read'] = ! is_null($message->read_at);
         $this->messages[] = $messageArray;
 
-        // Update lastPolled to this message's timestamp string to prevent re-fetching it
-        $this->lastPolled = $message->created_at->toDateTimeString();
-
         // Refresh the profiles list to update last message
         $this->resetProfiles();
 
@@ -146,12 +142,46 @@ class Messages extends Component
         $this->dispatch('message-sent');
     }
 
+    #[On('echo-private:messages.{profileType}.{profileId},message.sent')]
+    public function messageReceived($event)
+    {
+        // Only handle if we're in the right conversation and it's not our own message
+        if ($this->selectedProfileId && $this->selectedProfileType && 
+            $event['message']['sender_id'] != Auth::user()->profileable_id) {
+            
+            // Check if this message is for the current conversation
+            $isForCurrentConversation = (
+                $event['message']['sender_id'] == $this->selectedProfileId &&
+                $event['message']['sender_type'] == $this->selectedProfileType &&
+                $event['message']['receiver_id'] == Auth::user()->profileable_id &&
+                $event['message']['receiver_type'] == Auth::user()->profileable_type
+            );
+
+            if ($isForCurrentConversation) {
+                $this->messages[] = $event['message'];
+                
+                // Mark the message as read since user is viewing the conversation
+                Message::find($event['message']['id'])->markAsRead();
+                
+                // Update the read status in the array
+                $lastIndex = count($this->messages) - 1;
+                $this->messages[$lastIndex]['read_at'] = now()->toISOString();
+                $this->messages[$lastIndex]['is_read'] = true;
+
+                // Refresh profiles list and dispatch scroll event
+                $this->resetProfiles();
+                $this->dispatch('message-received');
+            }
+        }
+
+        // Always refresh profiles to update unread counts and last messages
+        $this->resetProfiles();
+    }
+
     public function loadMessages()
     {
         if (! $this->selectedProfileId || ! $this->selectedProfileType) {
             $this->messages = [];
-            $this->lastPolled = null;
-
             return;
         }
 
@@ -204,78 +234,7 @@ class Messages extends Component
             $this->dispatch('message-read');
         }
 
-        // Set lastPolled to the timestamp string of the most recent message
-        $this->lastPolled = $messages->isNotEmpty()
-            ? $messages->last()->created_at->toDateTimeString()
-            : now()->toDateTimeString();
         $this->dispatch('message-sent');
-    }
-
-    public function pollMessages()
-    {
-        if (! $this->selectedProfileId || ! $this->selectedProfileType || ! $this->lastPolled) {
-            return;
-        }
-
-        $newMessages = Message::where(function ($query) {
-            $query->where(function ($q) {
-                $q->where('sender_id', Auth::user()->profileable_id)
-                    ->where('sender_type', Auth::user()->profileable_type)
-                    ->where('receiver_id', $this->selectedProfileId)
-                    ->where('receiver_type', $this->selectedProfileType);
-            })->orWhere(function ($q) {
-                $q->where('sender_id', $this->selectedProfileId)
-                    ->where('sender_type', $this->selectedProfileType)
-                    ->where('receiver_id', Auth::user()->profileable_id)
-                    ->where('receiver_type', Auth::user()->profileable_type);
-            });
-        })->where('created_at', '>', $this->lastPolled)
-            ->orderBy('created_at', 'asc')->get();
-
-        if ($newMessages->count() > 0) {
-            // Convert new messages to array format with read status
-            $newMessagesArray = $newMessages->map(function ($message) {
-                $messageArray = $message->toArray();
-                $messageArray['read_at'] = $message->read_at?->toISOString();
-                $messageArray['is_read'] = ! is_null($message->read_at);
-
-                return $messageArray;
-            })->toArray();
-
-            $this->messages = array_merge($this->messages, $newMessagesArray);
-
-            // Check if any of the new messages are incoming (not sent by current user)
-            $incomingMessages = $newMessages->filter(function ($message) {
-                return $message->sender_id == $this->selectedProfileId &&
-                    $message->sender_type == $this->selectedProfileType &&
-                    $message->receiver_id == Auth::user()->profileable_id &&
-                    $message->receiver_type == Auth::user()->profileable_type;
-            });
-
-            // Mark incoming messages as read since the user is viewing the conversation
-            if ($incomingMessages->count() > 0) {
-                Message::whereIn('id', $incomingMessages->pluck('id'))
-                    ->update(['read_at' => now()]);
-
-                // Update the read status in the messages array
-                foreach ($this->messages as $key => $messageArray) {
-                    if (in_array($messageArray['id'], $incomingMessages->pluck('id')->toArray())) {
-                        $this->messages[$key]['read_at'] = now()->toISOString();
-                        $this->messages[$key]['is_read'] = true;
-                    }
-                }
-
-                // Dispatch event to update message badge
-                $this->dispatch('message-read');
-            }
-
-            // Update lastPolled to the timestamp string of the most recent new message
-            $this->lastPolled = $newMessages->last()->created_at->toDateTimeString();
-
-            // Refresh the profiles list to update last message
-            $this->resetProfiles();
-            $this->dispatch('message-sent');
-        }
     }
 
     private function resetProfiles()
