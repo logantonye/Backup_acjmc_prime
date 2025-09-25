@@ -399,21 +399,6 @@
                 scrollToBottom();
             });
 
-            // Subscribe to WebSocket channels for the current user
-            if (window.Echo && @auth) {
-                const currentProfileType = '{{ Auth::user()->profileable_type }}';
-                const currentProfileId = '{{ Auth::user()->profileable_id }}';
-                const channelName = `messages.${currentProfileType}.${currentProfileId}`;
-                
-                window.Echo.private(channelName)
-                    .listen('.message.sent', (e) => {
-                        // Only handle if it's not from the current user (to avoid duplication)
-                        if (e.message.sender_id != currentProfileId || e.message.sender_type != currentProfileType) {
-                            Livewire.dispatch('messageReceived', e);
-                        }
-                    });
-            }
-            @endauth
         });
 
         // Handle Enter key to send message

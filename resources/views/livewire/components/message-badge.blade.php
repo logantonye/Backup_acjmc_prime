@@ -1,4 +1,4 @@
-<div wire:poll.30s="pollForNewMessages">
+<div>
     @if ($count > 0)
         <x-mini-badge sm
                       negative

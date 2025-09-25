@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
-use App\Events\MessageSent;
+use App\Observers\MessageObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 
+#[ObservedBy(MessageObserver::class)]
 class Message extends Model
 {
     protected $fillable = [
@@ -19,13 +21,6 @@ class Message extends Model
     protected $casts = [
         'read_at' => 'datetime',
     ];
-
-    protected static function booted(): void
-    {
-        static::created(function (Message $message) {
-            MessageSent::dispatch($message);
-        });
-    }
 
     public function sender()
     {

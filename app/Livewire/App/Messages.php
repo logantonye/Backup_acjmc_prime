@@ -3,14 +3,18 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Livewire\Components\MessageBadge;
 use App\Models\Message;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Messages extends Component
 {
     use AccessControl;
+
+    public $userId;
 
     public $search = '';
 
@@ -25,6 +29,7 @@ class Messages extends Component
     public function mount()
     {
         $this->authorize('message');
+        $this->userId = Auth::id();
     }
 
     #[Computed]
@@ -34,9 +39,9 @@ class Messages extends Component
 
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('profileable_type', 'like', '%'.$this->search.'%')
+                $q->where('profileable_type', 'like', '%' . $this->search . '%')
                     ->orWhereHas('profile', function ($subQ) {
-                        $subQ->where('name', 'like', '%'.$this->search.'%');
+                        $subQ->where('name', 'like', '%' . $this->search . '%');
                     });
             });
         }
@@ -85,10 +90,10 @@ class Messages extends Component
             // Calculate unread count for messages from this user to current user
             $user->unreadCount = $userMessages->filter(function ($message) use ($user, $currentUserProfileId, $currentUserProfileType) {
                 return $message->sender_id == $user->profileable_id &&
-                       $message->sender_type == $user->profileable_type &&
-                       $message->receiver_id == $currentUserProfileId &&
-                       $message->receiver_type == $currentUserProfileType &&
-                       is_null($message->read_at);
+                    $message->sender_type == $user->profileable_type &&
+                    $message->receiver_id == $currentUserProfileId &&
+                    $message->receiver_type == $currentUserProfileType &&
+                    is_null($message->read_at);
             })->count();
         });
 
@@ -141,45 +146,29 @@ class Messages extends Component
         $this->dispatch('message-sent');
     }
 
-    public function getListeners(): array
-    {
-        $currentUserType = Auth::user()->profileable_type;
-        $currentUserId = Auth::user()->profileable_id;
-
-        return [
-            "echo-private:messages.{$currentUserType}.{$currentUserId},message.sent" => 'messageReceived',
-        ];
-    }
-
+    #[On('incoming-message')]
     public function messageReceived($event)
     {
-        // Only handle if we're in the right conversation and it's not our own message
-        if ($this->selectedProfileId && $this->selectedProfileType &&
-            $event['message']['sender_id'] != Auth::user()->profileable_id) {
+        // Check if this message is for the current conversation
+        $isForCurrentConversation = (
+            $event['message']['sender_id'] == $this->selectedProfileId &&
+            $event['message']['sender_type'] == $this->selectedProfileType &&
+            $event['message']['receiver_id'] == Auth::user()->profileable_id &&
+            $event['message']['receiver_type'] == Auth::user()->profileable_type
+        );
 
-            // Check if this message is for the current conversation
-            $isForCurrentConversation = (
-                $event['message']['sender_id'] == $this->selectedProfileId &&
-                $event['message']['sender_type'] == $this->selectedProfileType &&
-                $event['message']['receiver_id'] == Auth::user()->profileable_id &&
-                $event['message']['receiver_type'] == Auth::user()->profileable_type
-            );
+        if ($isForCurrentConversation) {
+            $this->messages[] = $event['message'];
 
-            if ($isForCurrentConversation) {
-                $this->messages[] = $event['message'];
+            // Mark the message as read since user is viewing the conversation
+            Message::find($event['message']['id'])->markAsRead();
 
-                // Mark the message as read since user is viewing the conversation
-                Message::find($event['message']['id'])->markAsRead();
+            // Update the read status in the array
+            $lastIndex = count($this->messages) - 1;
+            $this->messages[$lastIndex]['read_at'] = now()->toISOString();
+            $this->messages[$lastIndex]['is_read'] = true;
 
-                // Update the read status in the array
-                $lastIndex = count($this->messages) - 1;
-                $this->messages[$lastIndex]['read_at'] = now()->toISOString();
-                $this->messages[$lastIndex]['is_read'] = true;
-
-                // Refresh profiles list and dispatch scroll event
-                $this->resetProfiles();
-                $this->dispatch('message-received');
-            }
+            $this->dispatch('message-received');
         }
 
         // Always refresh profiles to update unread counts and last messages

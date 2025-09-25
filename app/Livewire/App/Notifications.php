@@ -2,58 +2,40 @@
 
 namespace App\Livewire\App;
 
+use App\Models\Notification;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Notifications extends Component
 {
     public $notifications;
 
-    public $lastNotificationCount = 0;
+    public $userId = '';
 
     public function mount()
     {
         $this->loadNotifications();
-        $this->lastNotificationCount = $this->getUnreadCount();
+        $this->userId = Auth::id();
     }
 
     public function loadNotifications()
     {
-        $this->notifications = Auth::user()->profile->notifications()->orderBy('created_at', 'desc')->get();
+        $this->notifications = collect(Auth::user()->profile->notifications()->orderBy('created_at', 'desc')->get());
     }
 
-    public function pollNotifications()
+    #[On('echo-private:notifications.{userId},NotificationEvent')]
+    public function incomingNotification($event)
     {
-        $previousUnreadCount = $this->lastNotificationCount;
-        $this->loadNotifications();
-        $currentUnreadCount = $this->getUnreadCount();
-
-        // Check if there are new unread notifications
-        if ($currentUnreadCount > $previousUnreadCount) {
-            // Get the newest unread notifications
-            $newNotificationsCount = $currentUnreadCount - $previousUnreadCount;
-            $newNotifications = $this->notifications
-                ->where('is_read', false)
-                ->take($newNotificationsCount);
-
-            // Flash each new notification individually
-            foreach ($newNotifications as $notification) {
-                flash()->info(
-                    title: $notification->title,
-                    message: $notification->message
-                );
-            }
-
-            // Dispatch event to update the notification badge
-            $this->dispatch('new-notification');
-        }
-
-        $this->lastNotificationCount = $currentUnreadCount;
-    }
-
-    private function getUnreadCount(): int
-    {
-        return $this->notifications->where('is_read', false)->count();
+        $notification = new Notification($event['notification']);
+        flash()->info(
+            title: $notification->title,
+            message: $notification->message
+        );
+        $notification->created_at = Carbon::parse($notification->created_at);
+        $this->notifications->prepend($notification);
+        $this->dispatch('new-notification');
     }
 
     public function markAsRead(int $id)

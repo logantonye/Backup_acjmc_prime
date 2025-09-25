@@ -34,8 +34,7 @@
                     </svg>
                 </button>
             </div>
-            <ul class="relative flex h-full w-full cursor-pointer flex-col overflow-y-auto rounded bg-white shadow"
-                wire:poll.10s="pollNotifications">
+            <ul class="relative flex h-full w-full cursor-pointer flex-col overflow-y-auto rounded bg-white shadow">
                 @forelse ($notifications as $notification)
                     <x-notification-card :notification="$notification" />
                 @empty
