@@ -102,8 +102,7 @@
                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
             </div>
         @endif
-        <x-forms.nationality-input 
-                                   name="nationality" 
+        <x-forms.nationality-input name="nationality"
                                    label="Nationality" />
         <div class="flex flex-col gap-2">
             <label for="">Gender</label><select wire:model='gender'
@@ -191,7 +190,7 @@
          class="grid gap-4 p-4 md:grid-cols-2"
          novalidate="">
         <div class="inline-block">
-            <div class="flex flex-col gap-2">
+            {{-- <div class="flex flex-col gap-2">
                 <label for="status">Status of Convict</label><select wire:model='status'
                         class="disabled:bg-gray-300">
                     <option value="">Select Status of Convict</option>
@@ -199,6 +198,14 @@
                         <option value="{{ $s->id }}">{{ $s->name }}</option>
                     @endforeach
                 </select>
+            </div> --}}
+            <div class="flex flex-col gap-2">
+                {{-- <label for="status">Sentence Information</label> --}}
+                <input wire:model='sentence'
+                       type="text"
+                       placeholder="Sentence Information"
+                       class="mt-auto"
+                       value="" />
             </div>
         </div>
         <div class="inline-block">

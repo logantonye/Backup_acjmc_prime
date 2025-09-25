@@ -61,6 +61,8 @@ class Create extends Component
 
     public $role;
 
+    public $sentence;
+
     public function mount()
     {
         $this->authorize('create convict');
@@ -92,6 +94,7 @@ class Create extends Component
             'convicted_at' => $this->date_of_conviction,
             'court_name' => $this->court_name,
             'court_number' => $this->court_number,
+            'sentence' => $this->sentence,
         ]);
         if ($this->passport) {
             $convict->image()->create([
@@ -155,7 +158,7 @@ class Create extends Component
             'email' => ['nullable', 'email'],
             'offences' => ['required'],
             'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
-            'status' => ['required'],
+            'status' => ['nullable'],
             'category' => ['required'],
             'magistrate_judge' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
             'date_of_conviction' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),

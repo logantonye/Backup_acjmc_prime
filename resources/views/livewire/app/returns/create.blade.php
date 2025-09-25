@@ -111,9 +111,9 @@
         <div class="flex flex-col gap-6">
             <h3>Part B</h3>
             <div class="flex flex-col gap-2">
-                <x-forms.image-multi-input wire:model='files'
-                                           :multiple="true"
-                                           label='Upload files (Optional)' />
+                <x-forms.file-multi-input wire:model='files'
+                                          :multiple="true"
+                                          label='Upload files (Optional)' />
             </div>
             <div class="flex flex-col gap-2">
                 <label for="reportStatus">Receiving Agency</label>
