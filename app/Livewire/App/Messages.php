@@ -6,7 +6,6 @@ use App\Concerns\AccessControl;
 use App\Models\Message;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Messages extends Component
@@ -142,13 +141,22 @@ class Messages extends Component
         $this->dispatch('message-sent');
     }
 
-    #[On('echo-private:messages.{profileType}.{profileId},message.sent')]
+    public function getListeners(): array
+    {
+        $currentUserType = Auth::user()->profileable_type;
+        $currentUserId = Auth::user()->profileable_id;
+
+        return [
+            "echo-private:messages.{$currentUserType}.{$currentUserId},message.sent" => 'messageReceived',
+        ];
+    }
+
     public function messageReceived($event)
     {
         // Only handle if we're in the right conversation and it's not our own message
-        if ($this->selectedProfileId && $this->selectedProfileType && 
+        if ($this->selectedProfileId && $this->selectedProfileType &&
             $event['message']['sender_id'] != Auth::user()->profileable_id) {
-            
+
             // Check if this message is for the current conversation
             $isForCurrentConversation = (
                 $event['message']['sender_id'] == $this->selectedProfileId &&
@@ -159,10 +167,10 @@ class Messages extends Component
 
             if ($isForCurrentConversation) {
                 $this->messages[] = $event['message'];
-                
+
                 // Mark the message as read since user is viewing the conversation
                 Message::find($event['message']['id'])->markAsRead();
-                
+
                 // Update the read status in the array
                 $lastIndex = count($this->messages) - 1;
                 $this->messages[$lastIndex]['read_at'] = now()->toISOString();
@@ -182,6 +190,7 @@ class Messages extends Component
     {
         if (! $this->selectedProfileId || ! $this->selectedProfileType) {
             $this->messages = [];
+
             return;
         }
 
