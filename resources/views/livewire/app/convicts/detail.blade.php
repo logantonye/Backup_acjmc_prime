@@ -157,7 +157,13 @@
                 @endif
                 @if ($convict->magistrate_judge)
                     <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Magistrate/Judge</h5>
+                        <h5 class="font-semibold text-blue-950">
+                            @if (str_contains($convict->convictable->user->roles->first()->name, 'hight-court'))
+                                Judge Name
+                            @else
+                                Magistrate Name
+                            @endif
+                        </h5>
                         <p class="text-base text-gray-600">{{ $convict->magistrate_judge }}</p>
                     </div>
                 @endif
