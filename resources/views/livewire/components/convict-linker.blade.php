@@ -7,7 +7,9 @@
             Linked Convicts: {{ count($convicts) }}
         </div>
 
-        <div class="mb-2 flex flex-col space-y-3" x-data="{ showViewMore: {{ count($convicts) > 5 ? 'true' : 'false' }}, viewMoreModal: false }">
+        <div class="mb-2 flex flex-col space-y-3"
+             x-data="{ showViewMore: {{ count($convicts) > 5 ? 'true' : 'false' }}, viewMoreModal: false }"
+             x-on:convicts-updated.window="showViewMore = ($event.detail[0].length)">
             @foreach (array_slice($convicts, 0, 5) as $key => $convict)
                 <div
                      class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
@@ -41,11 +43,14 @@
             @endforeach
 
             <!-- View More Button -->
-            <div x-show="showViewMore" class="mt-3">
+            <div x-cloak
+                 x-show="showViewMore"
+                 class="mt-3">
                 <button type="button"
                         x-on:click="viewMoreModal = true"
                         class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-gray-50 px-4 py-2 text-sm font-medium tracking-wide text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800">
-                    <x-icon name='eye' class="h-4 w-4" />
+                    <x-icon name='eye'
+                            class="h-4 w-4" />
                     View More ({{ count($convicts) - 5 }} additional)
                 </button>
             </div>
@@ -64,26 +69,30 @@
                 <div class="max-h-[80vh] w-full max-w-4xl overflow-hidden rounded-lg bg-white shadow-xl">
                     <!-- Modal Header -->
                     <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-                        <h3 id="convictViewMoreModalTitle" class="text-lg font-semibold text-gray-900">
+                        <h3 id="convictViewMoreModalTitle"
+                            class="text-lg font-semibold text-gray-900">
                             All Linked Convicts ({{ count($convicts) }})
                         </h3>
                         <button type="button"
                                 x-on:click="viewMoreModal = false"
                                 class="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
-                            <x-icon name='x-mark' class="h-5 w-5" />
+                            <x-icon name='x-mark'
+                                    class="h-5 w-5" />
                         </button>
                     </div>
-                    
+
                     <!-- Modal Body -->
                     <div class="max-h-96 overflow-y-auto p-6">
                         <div class="flex flex-col space-y-3">
                             @foreach ($convicts as $key => $convict)
-                                <div class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
+                                <div
+                                     class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
                                     <div class="flex items-center justify-between">
                                         <div class="flex w-full items-center justify-between gap-3">
                                             <div>
                                                 <p class="font-medium leading-tight">
-                                                    {{ $convict['fname'] }} {{ $convict['mname'] }} {{ $convict['lname'] }}
+                                                    {{ $convict['fname'] }} {{ $convict['mname'] }}
+                                                    {{ $convict['lname'] }}
                                                 </p>
                                                 @if (isset($convict['status']) && $convict['status'])
                                                     <p class="text-xs opacity-75">
