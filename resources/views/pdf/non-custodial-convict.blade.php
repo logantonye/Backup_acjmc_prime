@@ -161,7 +161,7 @@
 
         <!-- Fixed Header -->
         <header>
-            Non-Custodial Convict Information: {{ $convict->name }}
+            {{ config('app.name') }} | Non-Custodial Convict Information: {{ $convict->name }}
         </header>
 
         <!-- Fixed Footer -->

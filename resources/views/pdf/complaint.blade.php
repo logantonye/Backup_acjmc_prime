@@ -315,7 +315,7 @@
 
         <!-- Fixed Header -->
         <header>
-            Complaint Information: {{ $complaint->title }}
+            {{ config('app.name') }} | Complaint Information: {{ $complaint->title }}
         </header>
 
         <!-- Fixed Footer -->
@@ -384,7 +384,7 @@
                                 <div class="cell value">
                                     {{ $complaint->complaint_at?->format('F jS, Y') ??
                                         'Not
-                                                                                                                                                                                                                    specified' }}
+                                                                                                                                                                                                                                                        specified' }}
                                 </div>
                             </div>
                         </div>

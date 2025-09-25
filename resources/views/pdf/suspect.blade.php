@@ -186,7 +186,7 @@
 
         <!-- Fixed Header -->
         <header>
-            Suspect Information: {{ $suspect->fullname() }}
+            {{ config('app.name') }} | Suspect Information: {{ $suspect->fullname() }}
         </header>
 
         <!-- Fixed Footer -->

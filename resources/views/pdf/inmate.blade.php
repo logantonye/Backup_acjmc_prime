@@ -161,7 +161,7 @@
 
         <!-- Fixed Header -->
         <header>
-            Inmate Information: {{ $inmate->name }}
+            {{ config('app.name') }} | Inmate Information: {{ $inmate->name }}
         </header>
 
         <!-- Fixed Footer -->

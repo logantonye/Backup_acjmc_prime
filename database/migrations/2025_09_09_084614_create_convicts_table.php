@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('convicts', function (Blueprint $table) {
             $table->id();
             $table->morphs('convictable');
-            $table->integer('status_id');
+            $table->integer('status_id')->nullable();
             $table->integer('category_id');
             $table->string('fname');
             $table->string('mname')->nullable();
@@ -32,6 +32,7 @@ return new class extends Migration
             $table->timestamp('convicted_at')->nullable();
             $table->string('court_name')->nullable();
             $table->string('occupation')->nullable();
+            $table->text('sentence')->nullable();
             $table->timestamps();
         });
     }

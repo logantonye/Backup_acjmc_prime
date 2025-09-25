@@ -175,7 +175,8 @@
     <body>
         <!-- Fixed Header -->
         <header>
-            Return Information: {{ $return->type?->name }} ({{ $return->started_at->format('M Y') }} -
+            {{ config('app.name') }} | Return Information: {{ $return->type?->name }}
+            ({{ $return->started_at->format('M Y') }} -
             {{ $return->ended_at->format('M Y') }})
         </header>
 

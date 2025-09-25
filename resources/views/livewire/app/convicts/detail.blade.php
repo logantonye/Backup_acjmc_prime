@@ -119,10 +119,10 @@
                 <h3>Convict Info</h3>
             </div>
             <div class="flex h-full flex-col gap-3 divide-y-2 divide-gray-300 p-4">
-                <div class="grid grid-cols-2 gap-2 pt-3">
+                {{-- <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Status</h5>
                     <p class="text-base text-gray-600">{{ $convict->status?->name }}</p>
-                </div>
+                </div> --}}
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Category</h5>
                     <p class="text-base text-gray-600">{{ $convict->category?->name }}</p>

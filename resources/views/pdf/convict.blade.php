@@ -145,7 +145,7 @@
     <body>
         <!-- Fixed Header -->
         <header>
-            Convict Information: {{ $convict->fullName() }}
+            {{ config('app.name') }} | Convict Information: {{ $convict->fullName() }}
         </header>
 
         <!-- Fixed Footer -->
@@ -259,10 +259,10 @@
                 <h3>Convict Information</h3>
                 <div class="grid">
                     <div class="row">
-                        <div class="cell">
+                        {{-- <div class="cell">
                             <h5>Status</h5>
                             <p class="value">{{ $convict->status?->name }}</p>
-                        </div>
+                        </div> --}}
                         <div class="cell">
                             <h5>Category</h5>
                             <p class="value">{{ $convict->category?->name }}</p>

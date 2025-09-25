@@ -145,7 +145,7 @@
     <body>
         <!-- Fixed Header -->
         <header>
-            Party Information: {{ $party->fullName() }}
+            {{ config('app.name') }} | Party Information: {{ $party->fullName() }}
         </header>
 
         <!-- Fixed Footer -->

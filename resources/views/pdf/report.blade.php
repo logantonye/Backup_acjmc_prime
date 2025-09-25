@@ -258,7 +258,7 @@
 
         <!-- Fixed Header -->
         <header>
-            Report Information: {{ $report->title }}
+            {{ config('app.name') }} | Report Information: {{ $report->title }}
         </header>
 
         <!-- Fixed Footer -->
