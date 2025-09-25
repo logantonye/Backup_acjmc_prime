@@ -84,7 +84,7 @@
 
     @if (auth()->user()->can('view parties'))
         <x-sidebar.nav-item icon="users"
-                            label="Parties"
+                            label="Parties / Suspects"
                             route="parties" />
     @endif
 
@@ -175,7 +175,7 @@
 
     @if (auth()->user()->can('receive dpp case file'))
         <x-sidebar.nav-item icon="folder"
-                            label="Received Case File"
+                            label="Police Case File"
                             route="dpp-case-files"
                             routeParams='received' />
     @endif

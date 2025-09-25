@@ -73,12 +73,6 @@ class Detail extends Component
                 'charge_number' => $this->charge_number,
             ]);
             $informationFiled->parties()->attach($this->advice->parties->pluck('id'));
-            $this->advice->update([
-                'status_id' => $this->status,
-            ]);
-            flash()->success('Information Filed Successfully');
-
-            return;
         }
         $this->advice->update([
             'sent_at' => now(),

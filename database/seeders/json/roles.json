@@ -611,7 +611,9 @@
                 "name": "view convicts",
                 "models": [
                     "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateCourtDivision"
+                    "App\\Models\\Profiles\\MagistrateCourtDivision",
+                    "App\\Models\\Profiles\\HighCourtDivision",
+                    "App\\Models\\Profiles\\HighCourt"
                 ]
             },
             {
