@@ -113,7 +113,7 @@ Route::prefix('api')->middleware('auth:web')->group(function () {
     Route::get('officers', OfficerController::class)->name('api.officers');
 });
 
-Route::middleware('auth:web')->prefix('app')->group(function () {
+Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
     Route::get('complaints', Complaints::class)->name('complaints');
