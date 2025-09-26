@@ -32,10 +32,10 @@
         </div>
     </div>
     <div class="col-span-3 mt-2 flex items-center justify-between gap-6 md:mt-0">
-        <div class="hidden flex-col md:flex">
+        {{-- <div class="hidden flex-col md:flex">
             <h3 class="text-xs font-semibold">Status</h3>
-            <div class="text-sm text-amber-700">{{ $convict->status->name }}</div>
-        </div>
+            <div class="text-sm text-amber-700">{{ $convict->status?->name }}</div>
+        </div> --}}
         <x-dropdown>
             <x-slot name="trigger">
                 <x-icon name="ellipsis-vertical"

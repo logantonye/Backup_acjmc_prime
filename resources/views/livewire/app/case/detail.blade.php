@@ -50,6 +50,14 @@
                     </ul>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">New Charge/Application Number</h5>
+                    <ul>
+                        @foreach ($case->chargeNumbers as $number)
+                            <li class="list-disc text-base text-gray-600">{{ $number->name }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Court Number</h5>
                     <p class="text-base text-gray-600">{{ $case->court_number }}</p>
                 </div>
@@ -72,7 +80,7 @@
                     <p class="text-base text-gray-600">{{ $case->quarter->name }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Alleged Offences</h5>
+                    <h5 class="font-semibold text-blue-950">Alleged Offence(s)</h5>
                     <p class="text-base text-gray-600">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}
                     </p>
                 </div>
