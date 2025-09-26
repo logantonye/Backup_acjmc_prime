@@ -38,7 +38,7 @@ class MessageBadge extends Component
     {
         $this->updateCount();
         $this->dispatch('incoming-message', $event)->to(Messages::class);
-        if (!$this->routeIsMessages) {
+        if (! $this->routeIsMessages) {
             flash()->info("You have {$this->count} unread messages");
         }
     }

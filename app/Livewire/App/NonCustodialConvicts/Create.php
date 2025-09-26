@@ -8,10 +8,10 @@ use App\Models\NonCustodialConvictStatus;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
-use Illuminate\Validation\Rule;
 
 class Create extends Component
 {
@@ -234,8 +234,8 @@ class Create extends Component
             'prosecuting_agency' => 'nullable',
             'surety_name' => 'nullable|string',
             'surety_gender' => 'nullable|string|required_with:surety_name',
-            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
-            'surety_lga' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_lga' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
             'surety_nationality' => 'nullable|string|required_with:surety_name',
             'surety_dob' => 'nullable|date|required_with:surety_name',
             'surety_occupation' => 'nullable|string|required_with:surety_name',

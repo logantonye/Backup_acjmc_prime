@@ -1,9 +1,6 @@
 <?php
 
-use App\ConvictCategory;
 use App\Livewire\App\Convicts\Edit;
-use App\Models\Convict;
-use App\Models\ConvictCategory as ConvictCategoryModel;
 use App\Models\User;
 use Livewire\Livewire;
 
@@ -31,6 +28,6 @@ it('requires proper authorization', function () {
     ]);
     $this->actingAs($user);
 
-    expect(fn() => Livewire::test(Edit::class))
+    expect(fn () => Livewire::test(Edit::class))
         ->toThrow(\Illuminate\Auth\Access\AuthorizationException::class);
 });

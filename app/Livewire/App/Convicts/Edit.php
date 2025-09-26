@@ -78,7 +78,7 @@ class Edit extends Component
                 $this->convicted_at = $this->convict->convicted_at?->format('Y-m-d');
             }
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load convict: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to load convict: '.$e->getMessage());
         }
     }
 
@@ -147,7 +147,7 @@ class Edit extends Component
 
             $this->closeModal();
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update convict: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to update convict: '.$e->getMessage());
         }
     }
 

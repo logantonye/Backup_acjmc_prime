@@ -5,11 +5,11 @@ namespace App\Livewire\App\Parties;
 use App\Concerns\AccessControl;
 use App\Models\Party;
 use App\Models\PartyStatus;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use WireUi\Traits\WireUiActions;
-use Illuminate\Validation\Rule;
 
 class Edit extends Component
 {
@@ -49,8 +49,8 @@ class Edit extends Component
             'phone' => 'nullable|string|max:20',
             'email' => 'nullable|email|max:255',
             'nationality' => 'nullable|string|max:255',
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'dob' => 'nullable|date|before:today',
             'occupation' => 'nullable|string|max:255',
             'gender' => 'nullable|in:Male,Female,Other',

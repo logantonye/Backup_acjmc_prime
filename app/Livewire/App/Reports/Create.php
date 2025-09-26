@@ -134,7 +134,7 @@ class Create extends Component
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
                 'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
-                'link' => route('reports.detail', $report->id),
+                'link' => route('reports.detail', ['id' => $report->id]),
             ]);
         }
         $this->reset();

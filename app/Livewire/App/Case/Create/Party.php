@@ -5,11 +5,11 @@ namespace App\Livewire\App\Case\Create;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\PartyStatus;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
-use Illuminate\Validation\Rule;
 
 class Party extends Component
 {
@@ -122,13 +122,13 @@ class Party extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['nullable'],
             'date_of_birth' => ['nullable'],
             'gender' => ['nullable'],
             'email' => ['nullable', 'email'],
             // 'offences' => ['nullable'],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
         ];
     }

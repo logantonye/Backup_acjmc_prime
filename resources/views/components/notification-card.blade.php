@@ -1,18 +1,20 @@
 @props(['notification'])
 
-<div wire:click="markAsRead({{ $notification->id }})"
-    class="border-b border-gray-300 @if (!$notification->is_read) bg-gray-200 @endif hover:bg-gray-100 p-4 flex flex-col">
+<div x-data="{ notification: @js($notification) }"
+     wire:click="markAsRead(notification.id)"
+     class="@if (!$notification->is_read) bg-blue-100 @endif flex flex-col border-b border-gray-300 p-4 hover:bg-gray-100">
     <div class="flex gap-2">
-        <div class="h-8 w-8 rounded-full bg-blue-950 text-white flex justify-center items-center shrink-0">
-            <x-icon name="bell" class="h-5" />
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-white">
+            <x-icon name="bell"
+                    class="h-5" />
         </div>
         <div class="flex flex-col gap-2">
             <div class="flex flex-col">
                 <p class="text-md font-medium">{{ $notification->title }}</p>
                 <p class="text-xs text-gray-600">{{ $notification->message }}</p>
             </div>
-            <div class="text-xs text-gray-400 shrink-0">
-                {{ $notification->created_at->diffForHumans() }}
+            <div class="shrink-0 text-xs text-gray-400">
+                {{ $notification->created_at?->diffForHumans() }}
             </div>
         </div>
     </div>

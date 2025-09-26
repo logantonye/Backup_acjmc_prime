@@ -80,7 +80,7 @@ class Edit extends Component
                 $this->evidence = [];
             }
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load case: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to load case: '.$e->getMessage());
         }
     }
 
@@ -137,7 +137,7 @@ class Edit extends Component
 
             // Handle evidence array comparison
             $currentEvidence = is_array($this->case->evidence) ? $this->case->evidence : [];
-            $filteredEvidence = array_filter($this->evidence, fn($item) => ! empty(trim($item)));
+            $filteredEvidence = array_filter($this->evidence, fn ($item) => ! empty(trim($item)));
 
             if ($filteredEvidence !== $currentEvidence) {
                 $caseData['evidence'] = $filteredEvidence;
@@ -153,7 +153,7 @@ class Edit extends Component
 
             $this->closeModal();
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update court case: ' . $e->getMessage());
+            $this->notification()->error('Error', 'Failed to update court case: '.$e->getMessage());
         }
     }
 

@@ -72,7 +72,7 @@ class Create extends Component
     public function submit()
     {
         $this->validate(attributes: [
-            'magistrate_judge' => str_contains($this->role, 'high-court') ? 'Judge Name' : 'Magistrate Name'
+            'magistrate_judge' => str_contains($this->role, 'high-court') ? 'Judge Name' : 'Magistrate Name',
         ]);
         $convict = Auth::user()->profile->convicts()->create([
             'fname' => $this->first_name,
@@ -151,19 +151,19 @@ class Create extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'date_of_birth' => ['nullable'],
             'gender' => ['required'],
             'email' => ['nullable', 'email'],
             'offences' => ['required'],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
             'category' => ['required'],
-            'magistrate_judge' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
-            'date_of_conviction' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
-            'court_name' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
-            'court_number' => Rule::requiredIf(fn() => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'magistrate_judge' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'date_of_conviction' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'court_name' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'court_number' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
         ];
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Livewire\Components\MessageBadge;
 use App\Models\Message;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -39,9 +38,9 @@ class Messages extends Component
 
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('profileable_type', 'like', '%' . $this->search . '%')
+                $q->where('profileable_type', 'like', '%'.$this->search.'%')
                     ->orWhereHas('profile', function ($subQ) {
-                        $subQ->where('name', 'like', '%' . $this->search . '%');
+                        $subQ->where('name', 'like', '%'.$this->search.'%');
                     });
             });
         }

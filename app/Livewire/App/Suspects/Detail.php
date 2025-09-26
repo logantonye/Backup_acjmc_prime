@@ -2,9 +2,9 @@
 
 namespace App\Livewire\App\Suspects;
 
-use Livewire\Component;
 use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
 
 class Detail extends Component
 {
@@ -32,6 +32,7 @@ class Detail extends Component
                         'offenceCategory',
                     ])
                     ->findOrFail($id);
+
                 return;
             }
             throw $th;

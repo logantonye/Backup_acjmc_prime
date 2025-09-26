@@ -12,39 +12,64 @@ class Create extends Component
 
     // Court and Officer Information
     public string $court_name = '';
+
     public string $officer_name = '';
+
     public string $officer_rank = '';
+
     public string $office_address = '';
+
     public string $information_sources = '';
 
     // Defendant Information
     public string $defendant_name = '';
+
     public string $residential_address = '';
 
     // Personal and Case Information
     public string $date_of_birth = '';
+
     public int $age = 0;
+
     public string $gender = '';
+
     public string $charge_number = '';
+
     public string $arresting_agency = '';
+
     public string $previous_conviction = '';
+
     public string $conviction_details = '';
+
     public string $accepts_responsibility = '';
+
     public string $offence_summary = '';
 
     // Analysis and Recommendations
     public string $offending_pattern = '';
+
     public string $motivated_to_comply = '';
+
     public string $victim_issues = '';
+
     public string $offending_analysis = '';
+
     public string $employment_status = '';
+
     public string $employment_details = '';
+
     public string $marital_status = '';
+
     public int $children_count = 0;
+
     public string $background_info = '';
+
     public string $support_factors = '';
+
     public string $officer_conclusion = '';
+
     public string $adjournment_details = '';
+
     public string $submission_date = '';
 
     public function mount()

@@ -120,7 +120,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn($user) => [
+        return $query->get()->map(fn ($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -173,14 +173,14 @@ class Create extends Component
         if ($this->files) {
             $return->files()->createMany(
                 collect($this->files)
-                    ->map(fn($file) => ['path' => $this->temporaryUploadedFile($file)])->toArray()
+                    ->map(fn ($file) => ['path' => $this->temporaryUploadedFile($file)])->toArray()
             );
         }
         $recipient = User::find($this->recipient);
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
                 'link' => route('returns.detail', ['id' => $return->id]),
             ]);
         }

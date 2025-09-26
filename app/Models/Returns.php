@@ -29,7 +29,7 @@ class Returns extends Model
         'd_old_dpp_cases',
         'd_remand_applications',
         'd_private_complaints',
-        'd_criminal_cases'
+        'd_criminal_cases',
     ];
 
     protected function casts()

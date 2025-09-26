@@ -34,7 +34,7 @@
                     </svg>
                 </button>
             </div>
-            <ul class="relative flex h-full w-full cursor-pointer flex-col overflow-y-auto rounded bg-white shadow">
+            <ul class="relative flex h-full w-full cursor-pointer flex-col overflow-y-scroll rounded bg-white shadow">
                 @forelse ($notifications as $notification)
                     <x-notification-card :notification="$notification" />
                 @empty

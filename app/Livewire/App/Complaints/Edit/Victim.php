@@ -3,7 +3,6 @@
 namespace App\Livewire\App\Complaints\Edit;
 
 use App\Concerns\WithTempUploadedFiles;
-use App\Models\Victim as VictimModel;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -111,8 +110,8 @@ class Victim extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

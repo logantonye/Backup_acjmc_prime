@@ -2,14 +2,13 @@
 
 namespace App\Livewire\App\Complaints\Edit;
 
-use Livewire\Component;
-use Livewire\Attributes\On;
-use Livewire\WithFileUploads;
+use App\Concerns\WithTempUploadedFiles;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
-use Illuminate\Support\Facades\Auth;
-use App\Concerns\WithTempUploadedFiles;
-use App\Models\Witness as WitnessModel;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Witness extends Component
 {
@@ -110,8 +109,8 @@ class Witness extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

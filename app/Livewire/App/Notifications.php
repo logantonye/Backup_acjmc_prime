@@ -38,9 +38,13 @@ class Notifications extends Component
         $this->dispatch('new-notification');
     }
 
-    public function markAsRead(int $id)
+    public function markAsRead($id)
     {
-        $notification = Auth::user()->profile->notifications()->findOrFail($id);
+        if (is_null($id)) {
+            $notification = Auth::user()->profile->notifications()->latest()->limit(1)->get()->first();
+        } else {
+            $notification = Auth::user()->profile->notifications()->findOrFail($id);
+        }
         if (! $notification->is_read) {
             $notification->update(['is_read' => true]);
             $this->dispatch('notification-read');

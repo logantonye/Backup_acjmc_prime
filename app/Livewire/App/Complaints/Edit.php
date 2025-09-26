@@ -23,10 +23,15 @@ class Edit extends Component
 
     // Editable complaint fields
     public ?string $charge_number = null;
+
     public ?string $description = null;
+
     public ?string $department = null;
+
     public ?string $court_name = null;
+
     public $offences = [];
+
     public $officers = [];
 
     // Victims management
@@ -119,8 +124,6 @@ class Edit extends Component
         $this->dispatch('reset');
     }
 
-
-
     #[On('new_victim_added')]
     public function addVictim($victim)
     {
@@ -154,8 +157,6 @@ class Edit extends Component
     {
         $this->witnesses = collect($this->witnesses)->forget($id)->toArray();
     }
-
-
 
     public function updateComplaint(): void
     {
@@ -203,7 +204,7 @@ class Edit extends Component
         }
 
         // Update complaint if there are changes
-        if (!empty($updateData)) {
+        if (! empty($updateData)) {
             $this->complaint->update($updateData);
         }
 
