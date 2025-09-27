@@ -1,0 +1,332 @@
+email: cps-division@riversstateacjmc.org
+password: password
+
+email: borikiri-division@riversstateacjmc.org
+password: password
+
+email: oldgra-division@riversstateacjmc.org
+password: password
+
+email: abali-division@riversstateacjmc.org
+password: password
+
+email: diobu-division@riversstateacjmc.org
+password: password
+
+email: azikiwe-division@riversstateacjmc.org
+password: password
+
+email: oluobasanjo-division@riversstateacjmc.org
+password: password
+
+email: nkpolu-division@riversstateacjmc.org
+password: password
+
+email: abuloma-division@riversstateacjmc.org
+password: password
+
+email: saniabacha-division@riversstateacjmc.org
+password: password
+
+email: environental-division@riversstateacjmc.org
+password: password
+
+email: miniokoro-division@riversstateacjmc.org
+password: password
+
+email: transamadi-division@riversstateacjmc.org
+password: password
+
+email: woji-division@riversstateacjmc.org
+password: password
+
+email: okporo-division@riversstateacjmc.org
+password: password
+
+email: elekahia-division@riversstateacjmc.org
+password: password
+
+email: oyigbo-division@riversstateacjmc.org
+password: password
+
+email: elimgbu-division@riversstateacjmc.org
+password: password
+
+email: elelenwo-division@riversstateacjmc.org
+password: password
+
+email: eneka-division@riversstateacjmc.org
+password: password
+
+email: afam-division@riversstateacjmc.org
+password: password
+
+email: eberiomuma-division@riversstateacjmc.org
+password: password
+
+email: umuebule-division@riversstateacjmc.org
+password: password
+
+email: choba-division@riversstateacjmc.org
+password: password
+
+email: rumukpakani-division@riversstateacjmc.org
+password: password
+
+email: special-area-division@riversstateacjmc.org
+password: password
+
+email: ozuoba-division@riversstateacjmc.org
+password: password
+
+email: eliparanwo-division@riversstateacjmc.org
+password: password
+
+email: aluu-division@riversstateacjmc.org
+password: password
+
+email: agip-division@riversstateacjmc.org
+password: password
+
+email: onne-division@riversstateacjmc.org
+password: password
+
+email: ogubolo-division@riversstateacjmc.org
+password: password
+
+email: eleme@riversstateacjmc.org
+password: password
+
+email: okrika-division@riversstateacjmc.org
+password: password
+
+email: akpajo-division@riversstateacjmc.org
+password: password
+
+email: refinery-division@riversstateacjmc.org
+password: password
+
+email: elele-division@riversstateacjmc.org
+password: password
+
+email: isiokpo-division@riversstateacjmc.org
+password: password
+
+email: ubima-division@riversstateacjmc.org
+password: password
+
+email: igwuruta@riversstateacjmc.org
+password: password
+
+email: ozuzu-division@riversstateacjmc.org
+password: password
+
+email: omagwa-division@riversstateacjmc.org
+password: password
+
+email: okehi-division@riversstateacjmc.org
+password: password
+
+email: egbeda-division@riversstateacjmc.org
+password: password
+
+email: bonny-division@riversstateacjmc.org
+password: password
+
+email: finima-division@riversstateacjmc.org
+password: password
+
+email: bori-division@riversstateacjmc.org
+password: password
+
+email: ngo@riversstateacjmc.org
+password: password
+
+email: asarama-division@riversstateacjmc.org
+password: password
+
+email: koroma-division@riversstateacjmc.org
+password: password
+
+email: kpor-division@riversstateacjmc.org
+password: password
+
+email: unyeada-division@riversstateacjmc.org
+password: password
+
+email: tai-division@riversstateacjmc.org
+password: password
+
+email: opobo-nkoro-division@riversstateacjmc.org
+password: password
+
+email: obrikom-division@riversstateacjmc.org
+password: password
+
+email: egi-division@riversstateacjmc.org
+password: password
+
+email: ndoni-division@riversstateacjmc.org
+password: password
+
+email: omoku@riversstateacjmc.org
+password: password
+
+email: okwuzi-division@riversstateacjmc.org
+password: password
+
+email: ahoada-division@riversstateacjmc.org
+password: password
+
+email: akinima-division@riversstateacjmc.org
+password: password
+
+email: rumuji-division@riversstateacjmc.org
+password: password
+
+email: mbiama@riversstateacjmc.org
+password: password
+
+email: abonnema-division@riversstateacjmc.org
+password: password
+
+email: degema-division@riversstateacjmc.org
+password: password
+
+email: buguma-division@riversstateacjmc.org
+password: password
+
+email: abua-odual@riversstateacjmc.org
+password: password
+
+email: commissionerofpolice@riversstateacjmc.org
+password: password
+
+email: ccrr@riversstateacjmc.org
+password: password
+
+email: dpp@riversstateacjmc.org
+password: password
+
+email: chief-registrar@riversstateacjmc.org
+password: password
+
+email: non-custodial@riversstateacjmc.org
+password: password
+
+email: custodial@riversstateacjmc.org
+password: password
+
+email: attorney-general@riversstateacjmc.org
+password: password
+
+email: ict@riversstateacjmc.org
+password: password
+
+email: acjmc@riversstateacjmc.org
+password: password
+
+email: dss@riversstateacjmc.org
+password: password
+
+email: ndlea@riversstateacjmc.org
+password: password
+
+email: naptip@riversstateacjmc.org
+password: password
+
+email: civildefence@riversstateacjmc.org
+password: password
+
+email: efcc@riversstateacjmc.org
+password: password
+
+email: chief-judge@riversstateacjmc.org
+password: password
+
+email: state-intelligent-depatment@riversstateacjmc.org
+password: password
+
+email: anti-cultism@riversstateacjmc.org
+password: password
+
+email: c4i-intelligent@riversstateacjmc.org
+password: password
+
+email: c.p-unit-monitoring@riversstateacjmc.org
+password: password
+
+email: intelligent-surveillance@riversstateacjmc.org
+password: password
+
+email: c4i@riversstateacjmc.org
+password: password
+
+email: operation-sting@riversstateacjmc.org
+password: password
+
+email: anti-kidnapping@riversstateacjmc.org
+password: password
+
+email: c4i-strike-force@riversstateacjmc.org
+password: password
+
+email: cp-x-squard@riversstateacjmc.org
+password: password
+
+email: operation-restore-hope@riversstateacjmc.org
+password: password
+
+email: oc-marine@riversstateacjmc.org
+password: password
+
+email: sttae-traffic@riversstateacjmc.org
+password: password
+
+email: rapid-response-squad@riversstateacjmc.org
+password: password
+
+email: cp-strike-force@riversstateacjmc.org
+password: password
+
+email: explosive-ordinance-device@riversstateacjmc.org
+password: password
+
+email: special-operation-intelligent@riversstateacjmc.org
+password: password
+
+email: commander-tiger@riversstateacjmc.org
+password: password
+
+email: commander-hawk@riversstateacjmc.org
+password: password
+
+email: safer-highway@riversstateacjmc.org
+password: password
+
+email: portharcourt-custodial@riversstateacjmc.org
+password: password
+
+email: ahoada-judicial@riversstateacjmc.org
+password: password
+
+email: bori-judicial@riversstateacjmc.org
+password: password
+
+email: andoni-judicial@riversstateacjmc.org
+password: password
+
+email: kogi-judicial@riversstateacjmc.org
+password: password
+
+email: abua@riversstateacjmc.org
+password: password
+
+email: abuloma@riversstateacjmc.org
+password: password
+
+email: andoni@riversstateacjmc.org
+password: password
+
+email: jane@riversstateacjmc.org
+password: password

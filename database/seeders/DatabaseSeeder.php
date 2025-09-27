@@ -51,6 +51,30 @@ use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
+
+    protected array $rolesMap = [
+        'police' => Police::class,
+        'commissioner' => Commissioner::class,
+        'ccrr' => CentralCriminalRecordRegistry::class,
+        'dpp' => Dpp::class,
+        'chief-registrar' => ChiefRegistrar::class,
+        'non-custodial' => NonCustodial::class,
+        'custodial' => Custodial::class,
+        'attorney-general' => AttorneyGeneral::class,
+        'admin' => Acjmc::class,
+        'dss' => Dss::class,
+        'ndlea' => Ndlea::class,
+        'naptip' => Naptip::class,
+        'civil-defence' => CivilDefence::class,
+        'efcc' => Efcc::class,
+        'chief-judge' => ChiefJudge::class,
+        'tactical-division' => TacticalDivision::class,
+        'high-court' => HighCourt::class,
+        'high-court-division' => HighCourtDivision::class,
+        'magistrate-court' => MagistrateCourt::class,
+        'magistrate-court-division' => MagistrateCourtDivision::class,
+        'pod' => PlaceOfDetention::class,
+    ];
     /**
      * Seed the application's database.
      */
@@ -392,180 +416,17 @@ class DatabaseSeeder extends Seeder
         if (User::count() === 0) {
             $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
             $this->command->newLine(1);
-            $collection = collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true));
-            $this->command->info('🌱 Seeding police divisions...');
             $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'police')->toArray(),
-                callback: function (array $user) {
-                    $profile = new Police([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Police::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding tactical divisions...');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] === 'tactical-division')->toArray(),
-                callback: function (array $user) {
-                    $profile = new TacticalDivision([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => TacticalDivision::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding commissioner ...');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'commissioner')->toArray(),
-                callback: function (array $user) {
-                    $profile = new Commissioner([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Commissioner::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $magistrates = collect(json_decode(file_get_contents(database_path('seeders/json/magisterial_districts.json')), associative: true));
-            $this->command->info('🌱 Seeding magisterial districts....');
-            $this->command->withProgressBar(
-                totalSteps: $magistrates->filter(fn ($district) => $district['role'] == 'magistrate-court'),
-                callback: function (array $district) {
-                    $profile = new MagistrateCourt([
-                        'name' => $district['name'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $district['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => MagistrateCourt::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($district['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding magisterial family districts....');
-            $this->command->withProgressBar(
-                totalSteps: $magistrates->filter(fn ($district) => $district['role'] == 'magistrate-court-division'),
-                callback: function (array $district) {
-                    $profile = new MagistrateCourtDivision([
-                        'name' => $district['name'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $district['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => MagistrateCourtDivision::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($district['role']);
-                }
-            );
-            $this->command->newLine();
-            $courts = collect(json_decode(file_get_contents(database_path('seeders/json/high_courts.json')), associative: true));
-            $this->command->info('🌱 Seeding high courts....');
-            $this->command->withProgressBar(
-                totalSteps: $courts->filter(fn ($court) => $court['role'] == 'high-court'),
-                callback: function (array $court) {
-                    $profile = new HighCourt([
-                        'name' => $court['name'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $court['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => HighCourt::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($court['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding high courts divisions....');
-            $this->command->withProgressBar(
-                totalSteps: $courts->filter(fn ($court) => $court['role'] == 'high-court-division'),
-                callback: function (array $court) {
-                    $profile = new HighCourtDivision([
-                        'name' => $court['name'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $court['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => HighCourtDivision::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($court['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding custodials....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'custodial'),
+                totalSteps: json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true),
                 callback: function ($user) {
-                    $profile = new Custodial([
+                    $profile = new $this->rolesMap[$user['role']]([
                         'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
                     ]);
                     $profile->save();
                     $model = new User([
                         'email' => $user['email'],
                         'profileable_id' => $profile->id,
-                        'profileable_type' => Custodial::class,
+                        'profileable_type' => $this->rolesMap[$user['role']],
                         'status' => 'active',
                     ]);
                     $model->password = Hash::make('1');
@@ -574,317 +435,6 @@ class DatabaseSeeder extends Seeder
                     $model->assignRole($user['role']);
                 }
             );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding non custodials....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'non-custodial'),
-                callback: function ($user) {
-                    $profile = new NonCustodial([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => NonCustodial::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding ministry members....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'attorney-general'),
-                callback: function ($user) {
-                    $profile = new AttorneyGeneral([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => AttorneyGeneral::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding chief judge....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'chief-judge'),
-                callback: function ($user) {
-                    $profile = new ChiefJudge([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => ChiefJudge::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding chief registrar....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'chief-registrar'),
-                callback: function ($user) {
-                    $profile = new ChiefRegistrar([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => ChiefRegistrar::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding dpps....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'dpp'),
-                callback: function ($user) {
-                    $profile = new Dpp([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Dpp::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding dss....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'dss'),
-                callback: function ($user) {
-                    $profile = new Dss([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Dss::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding efcc....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'efcc'),
-                callback: function ($user) {
-                    $profile = new Efcc([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Efcc::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding ndlea....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'ndlea'),
-                callback: function ($user) {
-                    $profile = new Ndlea([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Ndlea::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding naptip....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'naptip'),
-                callback: function ($user) {
-                    $profile = new Naptip([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Naptip::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding civil defence....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'civil-defence'),
-                callback: function ($user) {
-                    $profile = new CivilDefence([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => CivilDefence::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding pods....');
-            $this->command->withProgressBar(
-                totalSteps: json_decode(file_get_contents(database_path('seeders/json/pod.json')), associative: true),
-                callback: function ($pod) {
-                    $profile = new PlaceOfDetention([
-                        'name' => $pod['name'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $pod['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => PlaceOfDetention::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($pod['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding central criminal record registry....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'ccrr'),
-                callback: function ($user) {
-                    $profile = new CentralCriminalRecordRegistry([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => CentralCriminalRecordRegistry::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-            $this->command->info('🌱 Seeding admin....');
-            $this->command->withProgressBar(
-                totalSteps: $collection->filter(fn ($user) => $user['role'] == 'admin'),
-                callback: function ($user) {
-                    $profile = new Acjmc([
-                        'name' => $user['name'],
-                        'phone' => $user['phone'],
-                        'id_number' => $user['id_number'],
-                        'location' => $user['location'],
-                    ]);
-                    $profile->save();
-                    $model = new User([
-                        'email' => $user['email'],
-                        'profileable_id' => $profile->id,
-                        'profileable_type' => Acjmc::class,
-                        'status' => 'active',
-                    ]);
-                    $model->password = Hash::make('1');
-                    $model->email_verified_at = now();
-                    $model->save();
-                    $model->assignRole($user['role']);
-                }
-            );
-            $this->command->newLine();
-
             // End of seeder run
             $this->command->newLine(2);
             $this->command->info('✅ Seeder ran successfully, Congratulations the application is ready!');

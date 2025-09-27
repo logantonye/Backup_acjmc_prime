@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'mail_server_key' => env('MAIL_SERVER_API_KEY', null)
+
 ];
