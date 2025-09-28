@@ -209,10 +209,22 @@
     @endif
 
     @if (auth()->user()->can('send legal advice'))
-        <x-sidebar.nav-item icon="light-bulb"
+        <li class="flex flex-col gap-2">
+            <div class="flex flex-row space-x-2">
+                <a class="{{ request()->routeIs('legal-advice') ? 'text-blue-950 border-blue-950' : '' }} relative flex items-center gap-3 border-l-4 border-transparent p-4 text-gray-500"
+                   wire:navigate
+                   href="{{ route('legal-advice', ['type' => 'sent']) }}">
+                    <x-icon name="light-bulb"
+                            class="h-6" />
+                    Legal Advice
+                </a>
+                <livewire:components.legal-advice-badge />
+            </div>
+        </li>
+        {{-- <x-sidebar.nav-item icon="light-bulb"
                             label="Legal Advice"
                             route="legal-advice"
-                            routeParams='sent' />
+                            routeParams='sent' /> --}}
     @endif
 
     @if (auth()->user()->can('view legal advice'))

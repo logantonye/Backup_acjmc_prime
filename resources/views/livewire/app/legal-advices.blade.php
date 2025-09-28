@@ -13,6 +13,12 @@
                        href="{{ route('dpp-legal-advice', 'sent') }}"
                        class="whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
                         For Other Divisions
+                        @if ($count = auth()->user()->profile->dppLegalAdvices()->whereNull('sent_at')->whereNull('status_id')->count() > 0)
+                            <x-mini-badge sm
+                                          negative
+                                          rounded
+                                          label="{{ $count }}" />
+                        @endif
                     </a>
                 </nav>
             </div>
