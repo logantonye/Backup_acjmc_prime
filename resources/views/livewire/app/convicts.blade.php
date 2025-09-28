@@ -294,22 +294,22 @@
                                               clip-rule="evenodd"></path>
                                     </svg></a>
                             </div>
-                            <div class="whitespace-nowrap px-4 py-3">
+                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
                                 {{ $convict->fname }}
                             </div>
-                            <div class="whitespace-nowrap px-4 py-3">
+                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
                                 {{ $convict->lname }}
                             </div>
-                            <div class="whitespace-nowrap px-4 py-3">
+                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
                                 {{ $convict->mname }}
                             </div>
-                            <div class="whitespace-nowrap px-4 py-3">
+                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
                                 {{ $convict->gender }}
                             </div>
-                            <div class="whitespace-nowrap px-4 py-3">
+                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
                                 {{ $convict->dob?->format('F jS, Y') }}
                             </div>
-                            <div class="whitespace-nowrap px-4 py-3">
+                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
                                 {{ $convict->category->name }}
                             </div>
                             <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">

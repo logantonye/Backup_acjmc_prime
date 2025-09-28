@@ -4,6 +4,7 @@ namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
+use App\Models\Convict;
 use App\Models\Report;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,6 +22,14 @@ class CentralCriminalRecordRegistry extends Model
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');
+    }
+
+    public function convicts()
+    {
+        return Convict::query()
+            ->whereHas('reports', function ($query) {
+                $query->where('recipient_id', $this->user->insteadOf);
+            });
     }
 
     public function user()
