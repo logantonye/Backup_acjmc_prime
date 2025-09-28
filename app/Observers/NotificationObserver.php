@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Events\NotificationEvent;
 use App\HistoryCategory;
 use App\Models\Notification;
+use App\Notifications\MailNotification;
 
 class NotificationObserver
 {
@@ -13,11 +14,12 @@ class NotificationObserver
      */
     public function created(Notification $notification): void
     {
+        event(new NotificationEvent(notification: $notification));
         $notification->notifiable->histories()->create([
             'history_category_id' => HistoryCategory::NOTIFICATION->value,
             'description' => $notification->message,
         ]);
-        event(new NotificationEvent(notification: $notification));
+        $notification->notifiable->user->notify(new MailNotification(notification: $notification));
     }
 
     /**
