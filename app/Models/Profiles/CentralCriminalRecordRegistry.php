@@ -28,7 +28,7 @@ class CentralCriminalRecordRegistry extends Model
     {
         return Convict::query()
             ->whereHas('reports', function ($query) {
-                $query->where('recipient_id', $this->user->insteadOf);
+                $query->where('recipient_id', $this->user->id);
             });
     }
 
