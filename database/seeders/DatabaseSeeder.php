@@ -52,7 +52,7 @@ use Spatie\Permission\Models\Role;
 class DatabaseSeeder extends Seeder
 {
 
-    protected array $rolesMap = [
+    public static array $rolesMap = [
         'police' => Police::class,
         'commissioner' => Commissioner::class,
         'ccrr' => CentralCriminalRecordRegistry::class,
@@ -419,14 +419,14 @@ class DatabaseSeeder extends Seeder
             $this->command->withProgressBar(
                 totalSteps: json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true),
                 callback: function ($user) {
-                    $profile = new $this->rolesMap[$user['role']]([
+                    $profile = new static::$rolesMap[$user['role']]([
                         'name' => $user['name'],
                     ]);
                     $profile->save();
                     $model = new User([
                         'email' => $user['email'],
                         'profileable_id' => $profile->id,
-                        'profileable_type' => $this->rolesMap[$user['role']],
+                        'profileable_type' => static::$rolesMap[$user['role']],
                         'status' => 'active',
                     ]);
                     $model->password = Hash::make('1');

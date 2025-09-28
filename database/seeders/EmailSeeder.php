@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
+use stdClass;
 use GuzzleHttp\Client;
 use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
-use stdClass;
 
 class EmailSeeder extends Seeder
 {
@@ -20,12 +20,12 @@ class EmailSeeder extends Seeder
     public function run(): void
     {
         $this->command->info('🌱 Starting Email Creation....');
-        $this->client = new Client(config: [
-            'headers' => [
-                'Content-Type' => 'application/json',
-                'X-API-Key' => config('app.mail_server_key'),
-            ]
-        ]);
+        // $this->client = new Client(config: [
+        //     'headers' => [
+        //         'Content-Type' => 'application/json',
+        //         'X-API-Key' => config('app.mail_server_key'),
+        //     ]
+        // ]);
         // $this->command->withProgressBar(
         //     totalSteps: json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: false),
         //     callback: function ($user) {
@@ -46,14 +46,24 @@ class EmailSeeder extends Seeder
         //         logger()->info($response->getBody()->getContents());
         //     }
         // );
-        file_put_contents(database_path('seeders/json/emails.json'), json_encode(collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: false))
-            ->map(function ($user) {
-                $class = new stdClass;
-                $class->email = $user->email;
-                $class->password = 'password';
-                $class->name = $user->name;
-                return $class;
-            }), JSON_PRETTY_PRINT));
+        // file_put_contents(database_path('seeders/json/account_details.json'), json_encode(collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: false))
+        //     ->map(function ($user) {
+        //         $class = new stdClass;
+        //         $class->email = $user->email;
+        //         $class->password = '1';
+        //         $class->name = Str::of($user->name)->title()->explode('-')->implode(' ');
+        //         $class->role = split_by_capitals(Str::of(DatabaseSeeder::$rolesMap[$user->role])->explode("\\")->last());
+        //         return $class;
+        //     }), JSON_PRETTY_PRINT));
+        // file_put_contents(database_path('seeders/json/users_1.json'), json_encode(collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: false))
+        //     ->map(function ($user) {
+        //         $class = new stdClass;
+        //         $class->email = $user->email;
+        //         $class->name = Str::of($user->name)->title()->explode('-')->implode(' ');
+        //         $class->role = $user->role;
+        //         return $class;
+        //     }), JSON_PRETTY_PRINT));
+        // file_put_contents(database_path('seeders/json/account_details.txt'), str_replace(['"', '{', '}', ',', '[', ']'], '', file_get_contents(database_path('seeders/json/account_details.json'))));
         $this->command->info('🌱 Done....');
     }
 }

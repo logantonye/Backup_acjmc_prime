@@ -1,7 +1,7 @@
 [
     {
         "email": "cps-division@riversstateacjmc.org",
-        "name": "CPS Division",
+        "name": "Cps Division",
         "role": "police"
     },
     {
@@ -11,7 +11,7 @@
     },
     {
         "email": "oldgra-division@riversstateacjmc.org",
-        "name": "Old GRA Division",
+        "name": "Old Gra Division",
         "role": "police"
     },
     {
@@ -31,7 +31,7 @@
     },
     {
         "email": "oluobasanjo-division@riversstateacjmc.org",
-        "name": "Olu-Obasanjo Division",
+        "name": "Olu Obasanjo Division",
         "role": "police"
     },
     {
@@ -61,7 +61,7 @@
     },
     {
         "email": "transamadi-division@riversstateacjmc.org",
-        "name": "Trans-Amadi Division",
+        "name": "Trans Amadi Division",
         "role": "police"
     },
     {
@@ -126,7 +126,7 @@
     },
     {
         "email": "special-area-division@riversstateacjmc.org",
-        "name": "Special-area Division",
+        "name": "Special Area Division",
         "role": "police"
     },
     {
@@ -266,7 +266,7 @@
     },
     {
         "email": "opobo-nkoro-division@riversstateacjmc.org",
-        "name": "Opobo-nkoro Division",
+        "name": "Opobo Nkoro Division",
         "role": "police"
     },
     {
@@ -331,7 +331,7 @@
     },
     {
         "email": "abua-odual@riversstateacjmc.org",
-        "name": "Abua-odual Division",
+        "name": "Abua Odual Division",
         "role": "police"
     },
     {
@@ -346,7 +346,7 @@
     },
     {
         "email": "dpp@riversstateacjmc.org",
-        "name": "DPP Department",
+        "name": "Dpp Department",
         "role": "dpp"
     },
     {
@@ -371,33 +371,37 @@
     },
     {
         "email": "ict@riversstateacjmc.org",
-        "name": "ICT ACJMC",
+        "name": "Ict Acjmc",
         "role": "admin"
     },
     {
         "email": "acjmc@riversstateacjmc.org",
-        "name": "Admin ACJMC",
+        "name": "Admin Acjmc",
         "role": "admin"
     },
-    { "email": "dss@riversstateacjmc.org", "name": "dss ACJMC", "role": "dss" },
+    {
+        "email": "dss@riversstateacjmc.org",
+        "name": "Dss Acjmc",
+        "role": "dss"
+    },
     {
         "email": "ndlea@riversstateacjmc.org",
-        "name": "ndlea ACJMC",
+        "name": "Ndlea Acjmc",
         "role": "ndlea"
     },
     {
         "email": "naptip@riversstateacjmc.org",
-        "name": "naptip ACJMC",
+        "name": "Naptip Acjmc",
         "role": "naptip"
     },
     {
         "email": "civildefence@riversstateacjmc.org",
-        "name": "civil-defence ACJMC",
+        "name": "Civil Defence Acjmc",
         "role": "civil-defence"
     },
     {
         "email": "efcc@riversstateacjmc.org",
-        "name": "efcc ACJMC",
+        "name": "Efcc Acjmc",
         "role": "efcc"
     },
     {
@@ -407,107 +411,107 @@
     },
     {
         "email": "state-intelligent-depatment@riversstateacjmc.org",
-        "name": "state-intelligent-depatment tactical-division",
+        "name": "State Intelligent Department Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "anti-cultism@riversstateacjmc.org",
-        "name": "anti-cultism tactical-division",
+        "name": "Anti Cultism Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "c4i-intelligent@riversstateacjmc.org",
-        "name": "c4i-intelligent tactical-division",
+        "name": "C4I Intelligent Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "c.p-unit-monitoring@riversstateacjmc.org",
-        "name": "c.p-unit-monitoring tactical-division",
+        "name": "C.p Unit Monitoring Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "intelligent-surveillance@riversstateacjmc.org",
-        "name": "intelligent-surveillance tactical-division",
+        "name": "Intelligent Surveillance Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "c4i@riversstateacjmc.org",
-        "name": "C4I tactical-division",
+        "name": "C4I Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "operation-sting@riversstateacjmc.org",
-        "name": "operation-sting tactical-division",
+        "name": "Operation Sting Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "anti-kidnapping@riversstateacjmc.org",
-        "name": "anti-kidnapping tactical-division",
+        "name": "Anti Kidnapping Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "c4i-strike-force@riversstateacjmc.org",
-        "name": "c4i-strike-force tactical-division",
+        "name": "C4I Strike Force Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "cp-x-squard@riversstateacjmc.org",
-        "name": "cp-x-squard tactical-division",
+        "name": "Cp X Squad Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "operation-restore-hope@riversstateacjmc.org",
-        "name": "operation-restore-hope tactical-division",
+        "name": "Operation Restore Hope Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "oc-marine@riversstateacjmc.org",
-        "name": "oc-marine tactical-division",
+        "name": "Oc Marine Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "sttae-traffic@riversstateacjmc.org",
-        "name": "sttae-traffic tactical-division",
+        "name": "State Traffic Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "rapid-response-squad@riversstateacjmc.org",
-        "name": "rapid-response-squad tactical-division",
+        "name": "Rapid Response Squad Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "cp-strike-force@riversstateacjmc.org",
-        "name": "cp-strike-force tactical-division",
+        "name": "Cp Strike Force Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "explosive-ordinance-device@riversstateacjmc.org",
-        "name": "explosive-ordinance-device tactical-division",
+        "name": "Explosive Ordinance Device Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "special-operation-intelligent@riversstateacjmc.org",
-        "name": "special-operation-intelligent tactical-division",
+        "name": "Special Operation Intelligent Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "commander-tiger@riversstateacjmc.org",
-        "name": "commander-tiger tactical-division",
+        "name": "Commander Tiger Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "commander-hawk@riversstateacjmc.org",
-        "name": "commander-hawk tactical-division",
+        "name": "Commander Hawk Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "safer-highway@riversstateacjmc.org",
-        "name": "safer-highway tactical-division",
+        "name": "Safer Highway Tactical Division",
         "role": "tactical-division"
     },
     {
         "email": "portharcourt-custodial@riversstateacjmc.org",
-        "name": "Portharcourt Custodial Service",
+        "name": "Porthacourt Custodial Service",
         "role": "custodial"
     },
     {
@@ -547,7 +551,7 @@
     },
     {
         "email": "jane@riversstateacjmc.org",
-        "name": "Places of Detention",
+        "name": "Place Of Detention",
         "role": "pod"
     }
 ]
