@@ -8,23 +8,30 @@
               content="width=device-width, initial-scale=1">
         <meta name="csrf-token"
               content="{{ csrf_token() }}">
+
         <title>{{ config('app.name') }}</title>
+
+        <!-- Favicon -->
         <link rel="icon"
-              type="image/svg+xml"
+              type="image/png"
               href="{{ asset('assets/logo.png') }}">
+
+        <!-- Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles()
     </head>
 
     <body>
         <div x-data="{
-            mobileNav: window.innerWidth < 1024 ? false : true,
-            updateMobileNav() {
-                this.mobileNav = window.innerWidth < 1024 ? false : true;
+            mobileNav: window.innerWidth >= 1024,
+            init() {
+                this.handleResize();
+                window.addEventListener('resize', this.handleResize.bind(this), { passive: true });
+            },
+            handleResize() {
+                this.mobileNav = window.innerWidth >= 1024;
             }
         }"
-             x-init="updateMobileNav();
-             window.addEventListener('resize', updateMobileNav)"
              class="grid bg-white lg:grid-cols-5">
             <x-dialog />
             <x-notifications />
