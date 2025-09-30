@@ -12,10 +12,10 @@
         <link rel="icon"
               type="image/svg+xml"
               href="{{ asset('assets/logo.png') }}">
-        <link rel="preconnect"
+        {{-- <link rel="preconnect"
               href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=montserrat:400,500,600"
-              rel="stylesheet" />
+              rel="stylesheet" /> --}}
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles()
     </head>
