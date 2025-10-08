@@ -203,133 +203,242 @@
                 </div>
             </div>
             <div class="relative">
-                <!-- Header Row -->
-                <div class="grid grid-cols-9 divide-y divide-gray-200 border-b border-gray-200 bg-gray-50 text-sm">
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        <button wire:click="sortBy('fname')"
-                                class="flex items-center gap-1 hover:text-blue-600">
-                            First Name
-                            @if ($sortBy === 'fname')
-                                <svg class="h-4 w-4"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     viewBox="0 0 24 24">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          stroke-width="2"
-                                          d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                    </path>
-                                </svg>
-                            @endif
-                        </button>
+                <!-- Desktop Table View (hidden on mobile) -->
+                <div class="hidden md:block">
+                    <!-- Header Row -->
+                    <div class="grid grid-cols-9 divide-y divide-gray-200 border-b border-gray-200 bg-gray-50 text-sm">
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            <button wire:click="sortBy('fname')"
+                                    class="flex items-center gap-1 hover:text-blue-600">
+                                First Name
+                                @if ($sortBy === 'fname')
+                                    <svg class="h-4 w-4"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                        </path>
+                                    </svg>
+                                @endif
+                            </button>
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            <button wire:click="sortBy('lname')"
+                                    class="flex items-center gap-1 hover:text-blue-600">
+                                Last Name
+                                @if ($sortBy === 'lname')
+                                    <svg class="h-4 w-4"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                        </path>
+                                    </svg>
+                                @endif
+                            </button>
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            Other Name(s)
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            Gender
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            <button wire:click="sortBy('dob')"
+                                    class="flex items-center gap-1 hover:text-blue-600">
+                                Date of Birth
+                                @if ($sortBy === 'dob')
+                                    <svg class="h-4 w-4"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                        </path>
+                                    </svg>
+                                @endif
+                            </button>
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            Category
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+                            Offence(s)
+                        </div>
+                        <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></div>
                     </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        <button wire:click="sortBy('lname')"
-                                class="flex items-center gap-1 hover:text-blue-600">
-                            Last Name
-                            @if ($sortBy === 'lname')
-                                <svg class="h-4 w-4"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     viewBox="0 0 24 24">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          stroke-width="2"
-                                          d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                    </path>
-                                </svg>
-                            @endif
-                        </button>
+
+                    <!-- Data Rows -->
+                    <div class="divide-y divide-gray-100 bg-white">
+                        @foreach ($this->convicts as $convict)
+                            <div class="grid grid-cols-9 transition-colors hover:bg-gray-50">
+                                <div class="whitespace-nowrap px-4 py-3">
+                                    <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                       wire:navigate
+                                       href="{{ route('convicts.detail', ['id' => $convict->id]) }}"><svg
+                                             xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 24 24"
+                                             fill="currentColor"
+                                             aria-hidden="true"
+                                             data-slot="icon"
+                                             class="h-5">
+                                            <path fill-rule="evenodd"
+                                                  d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                                                  clip-rule="evenodd"></path>
+                                        </svg></a>
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    {{ $convict->fname }}
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    {{ $convict->lname }}
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    {{ $convict->mname }}
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    {{ $convict->gender }}
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    {{ $convict->dob?->format('F jS, Y') }}
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    {{ $convict->category->name }}
+                                </div>
+                                <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
+                                    @if ($convict->offences->count() > 0)
+                                        <span title="{{ $convict->offences->pluck('name')->implode(', ') }}">
+                                            {{ substr($convict->offences->pluck('name')->implode(', '), 0, 25) }}
+                                            @if (strlen($convict->offences->pluck('name')->implode(', ')) > 25)
+                                                ...
+                                            @endif
+                                        </span>
+                                    @else
+                                        -
+                                    @endif
+                                </div>
+                                <div class="whitespace-nowrap px-4 py-3">
+                                    <div class="flex items-center justify-center">
+                                        <x-dropdown>
+                                            <x-slot name="trigger">
+                                                <x-icon name="ellipsis-vertical"
+                                                        size="10" />
+                                            </x-slot>
+                                            <x-dropdown.item wire:navigate
+                                                             href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
+                                                             icon="eye"
+                                                             label="View" />
+                                            @can('create convict')
+                                                <x-dropdown.item x-on:click="$dispatch('show-edit-convict', { convictId: {{ $convict->id }} })"
+                                                                 icon="pencil"
+                                                                 label="Edit" />
+                                            @endcan
+                                        </x-dropdown>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        Other Name(s)
-                    </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        Gender
-                    </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        <button wire:click="sortBy('dob')"
-                                class="flex items-center gap-1 hover:text-blue-600">
-                            Date of Birth
-                            @if ($sortBy === 'dob')
-                                <svg class="h-4 w-4"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     viewBox="0 0 24 24">
-                                    <path stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          stroke-width="2"
-                                          d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                    </path>
-                                </svg>
-                            @endif
-                        </button>
-                    </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        Category
-                    </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
-                        Offence(s)
-                    </div>
-                    <div class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></div>
                 </div>
 
-                <!-- Data Rows -->
-                <div class="divide-y divide-gray-100 bg-white">
+                <!-- Mobile Card View (visible on mobile) -->
+                <div class="divide-y divide-gray-200 md:hidden">
                     @foreach ($this->convicts as $convict)
-                        <div class="grid grid-cols-9 transition-colors hover:bg-gray-50">
-                            <div class="whitespace-nowrap px-4 py-3">
-                                <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
-                                   wire:navigate
-                                   href="{{ route('convicts.detail', ['id' => $convict->id]) }}"><svg
-                                         xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         fill="currentColor"
-                                         aria-hidden="true"
-                                         data-slot="icon"
-                                         class="h-5">
-                                        <path fill-rule="evenodd"
-                                              d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
-                                              clip-rule="evenodd"></path>
-                                    </svg></a>
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                {{ $convict->fname }}
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                {{ $convict->lname }}
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                {{ $convict->mname }}
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                {{ $convict->gender }}
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                {{ $convict->dob?->format('F jS, Y') }}
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                {{ $convict->category->name }}
-                            </div>
-                            <div class="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3">
-                                @if ($convict->offences->count() > 0)
-                                    <span title="{{ $convict->offences->pluck('name')->implode(', ') }}">
-                                        {{ substr($convict->offences->pluck('name')->implode(', '), 0, 25) }}
-                                        @if (strlen($convict->offences->pluck('name')->implode(', ')) > 25)
-                                            ...
-                                        @endif
-                                    </span>
-                                @else
-                                    -
-                                @endif
-                            </div>
-                            <div class="whitespace-nowrap px-4 py-3">
-                                <div class="flex items-center justify-center">
+                        <div class="p-4 transition-colors hover:bg-gray-50">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-start space-x-3">
+                                    <!-- Avatar -->
+                                    <a class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                       wire:navigate
+                                       href="{{ route('convicts.detail', ['id' => $convict->id]) }}">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 24 24"
+                                             fill="currentColor"
+                                             aria-hidden="true"
+                                             data-slot="icon"
+                                             class="h-6">
+                                            <path fill-rule="evenodd"
+                                                  d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                                                  clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+
+                                    <!-- Main Info -->
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-sm font-semibold text-gray-900">
+                                            {{ $convict->fname }} {{ $convict->lname }}
+                                            @if ($convict->mname)
+                                                {{ $convict->mname }}
+                                            @endif
+                                        </p>
+
+                                        <div class="mt-2 space-y-1">
+                                            <div class="flex items-center text-xs text-gray-500">
+                                                <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                </svg>
+                                                {{ $convict->gender }}
+                                            </div>
+
+                                            @if ($convict->dob)
+                                                <div class="flex items-center text-xs text-gray-500">
+                                                    <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                         fill="none"
+                                                         stroke="currentColor"
+                                                         viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round"
+                                                              stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                    </svg>
+                                                    Born {{ $convict->dob->format('M j, Y') }}
+                                                </div>
+                                            @endif
+
+                                            <div class="mt-2 flex flex-wrap gap-1">
+                                                <span
+                                                      class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800">
+                                                    {{ $convict->category->name }}
+                                                </span>
+                                            </div>
+
+                                            @if ($convict->offences->count() > 0)
+                                                <div class="mt-2 text-xs text-gray-600">
+                                                    <span class="font-medium">Offences:</span>
+                                                    {{ substr($convict->offences->pluck('name')->implode(', '), 0, 50) }}
+                                                    @if (strlen($convict->offences->pluck('name')->implode(', ')) > 50)
+                                                        ...
+                                                    @endif
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="ml-2">
                                     <x-dropdown>
                                         <x-slot name="trigger">
-                                            <x-icon name="ellipsis-vertical"
-                                                    size="10" />
+                                            <button
+                                                    class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                                <x-icon name="ellipsis-vertical"
+                                                        size="5" />
+                                            </button>
                                         </x-slot>
                                         <x-dropdown.item wire:navigate
                                                          href="{{ route('convicts.detail', ['id' => $convict->id]) }}"

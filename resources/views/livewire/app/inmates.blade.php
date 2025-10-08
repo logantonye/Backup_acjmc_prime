@@ -189,132 +189,265 @@
                 </div>
             </div>
 
-            <!-- Table Header (Fixed) -->
-            <div class="border-b border-gray-200 bg-gray-50">
-                <div class="grid grid-cols-12 gap-4 px-4 py-3 text-left text-sm font-semibold text-gray-700">
-                    <div class="col-span-1">S/N</div>
-                    <div class="col-span-1">Photo</div>
-                    <div class="col-span-2">Full Name</div>
-                    <div class="col-span-1">Gender</div>
-                    <div class="col-span-1">Admission</div>
-                    <div class="col-span-2">Offence(s)</div>
-                    <div class="col-span-1">Release</div>
-                    <div class="col-span-1">Category</div>
-                    <div class="col-span-1">Status</div>
-                    <div class="col-span-1">Actions</div>
+            <!-- Desktop Table View (hidden on mobile) -->
+            <div class="hidden md:block">
+                <!-- Table Header (Fixed) -->
+                <div class="border-b border-gray-200 bg-gray-50">
+                    <div class="grid grid-cols-12 gap-4 px-4 py-3 text-left text-sm font-semibold text-gray-700">
+                        <div class="col-span-1">S/N</div>
+                        <div class="col-span-1">Photo</div>
+                        <div class="col-span-2">Full Name</div>
+                        <div class="col-span-1">Gender</div>
+                        <div class="col-span-1">Admission</div>
+                        <div class="col-span-2">Offence(s)</div>
+                        <div class="col-span-1">Release</div>
+                        <div class="col-span-1">Category</div>
+                        <div class="col-span-1">Status</div>
+                        <div class="col-span-1">Actions</div>
+                    </div>
+                </div>
+
+                <!-- Table Body (Card-based but looks like table) -->
+                <div class="divide-y divide-gray-100"
+                     wire:loading.class="opacity-50"
+                     wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter">
+                    @forelse ($this->inmates as $inmate)
+                        <div class="grid grid-cols-12 gap-4 px-4 py-3 transition-colors hover:bg-gray-50">
+                            <!-- S/N -->
+                            <div class="col-span-1 flex items-center text-sm">
+                                {{ $inmate->id }}
+                            </div>
+
+                            <!-- Photo -->
+                            <div class="col-span-1 flex items-center">
+                                <a class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                   wire:navigate
+                                   href="{{ route('inmates.detail', ['id' => $inmate->id]) }}">
+                                    @if ($inmate->image)
+                                        <x-avatar sm
+                                                  primary
+                                                  :src="$inmate->image->file()" />
+                                    @else
+                                        <x-avatar sm
+                                                  :label="$inmate->initials()" />
+                                    @endif
+                                </a>
+                            </div>
+
+                            <!-- Full Name -->
+                            <div class="col-span-2 flex flex-col justify-center">
+                                <div class="text-sm font-medium text-gray-900">{{ $inmate->name }}</div>
+                                <div class="text-xs text-gray-500">{{ $inmate->custody_number }}</div>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="col-span-1 flex items-center text-sm text-gray-700">
+                                {{ ucfirst($inmate->gender ?? 'N/A') }}
+                            </div>
+
+                            <!-- Admission Date -->
+                            <div class="col-span-1 flex items-center text-sm text-gray-700">
+                                {{ $inmate->admitted_at?->format('M j, Y') ?? 'N/A' }}
+                            </div>
+
+                            <!-- Offences -->
+                            <div class="col-span-2 flex items-center">
+                                @if ($inmate->offences->count() > 0)
+                                    <div class="max-w-full truncate text-sm text-gray-700"
+                                         title="{{ $inmate->offences->pluck('name')->implode(', ') }}">
+                                        {{ substr($inmate->offences->pluck('name')->implode(', '), 0, 40) }}
+                                        @if (strlen($inmate->offences->pluck('name')->implode(', ')) > 40)
+                                            ...
+                                        @endif
+                                    </div>
+                                @else
+                                    <span class="text-sm text-gray-500">No offences</span>
+                                @endif
+                            </div>
+
+                            <!-- Release Date -->
+                            <div class="col-span-1 flex items-center">
+                                @if ($inmate->released_at)
+                                    <span
+                                          class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
+                                        {{ $inmate->released_at->format('M j, Y') }}
+                                    </span>
+                                @else
+                                    <span
+                                          class="inline-flex rounded-full bg-orange-100 px-2 py-1 text-xs font-medium text-orange-800">
+                                        Still Incarcerated
+                                    </span>
+                                @endif
+                            </div>
+
+                            <!-- Category -->
+                            <div class="col-span-1 flex items-center">
+                                <span
+                                      class="inline-flex rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">
+                                    {{ $inmate->category->name }}
+                                </span>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-span-1 flex items-center">
+                                <span
+                                      class="inline-flex rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800">
+                                    {{ $inmate->status->name }}
+                                </span>
+                            </div>
+
+                            <!-- Actions Dropdown -->
+                            <div class="col-span-1 flex items-center">
+                                <x-dropdown>
+                                    <x-slot name="trigger">
+                                        <x-icon name="ellipsis-vertical"
+                                                size="10" />
+                                    </x-slot>
+                                    <x-dropdown.item wire:navigate
+                                                     href="{{ route('inmates.detail', ['id' => $inmate->id]) }}"
+                                                     icon="eye"
+                                                     label="View Details" />
+                                    @if (auth()->user()->can('create inmate'))
+                                        <x-dropdown.item wire:click="$dispatch('edit-inmate', {inmateId: {{ $inmate->id }}})"
+                                                         icon="pencil-square"
+                                                         label="Edit Inmate" />
+                                    @endif
+                                </x-dropdown>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="px-4 py-8 text-center text-gray-500">
+                            @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                                No inmates found matching your filters.
+                            @else
+                                No inmates found.
+                            @endif
+                        </div>
+                    @endforelse
                 </div>
             </div>
 
-            <!-- Table Body (Card-based but looks like table) -->
-            <div class="divide-y divide-gray-100"
+            <!-- Mobile Card View (visible on mobile) -->
+            <div class="divide-y divide-gray-200 md:hidden"
                  wire:loading.class="opacity-50"
                  wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter">
                 @forelse ($this->inmates as $inmate)
-                    <div class="grid grid-cols-12 gap-4 px-4 py-3 transition-colors hover:bg-gray-50">
-                        <!-- S/N -->
-                        <div class="col-span-1 flex items-center text-sm">
-                            {{ $inmate->id }}
-                        </div>
+                    <div class="p-4 transition-colors hover:bg-gray-50">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-start space-x-3">
+                                <!-- Avatar -->
+                                <a class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                   wire:navigate
+                                   href="{{ route('inmates.detail', ['id' => $inmate->id]) }}">
+                                    @if ($inmate->image)
+                                        <x-avatar md
+                                                  primary
+                                                  :src="$inmate->image->file()" />
+                                    @else
+                                        <x-avatar md
+                                                  :label="$inmate->initials()" />
+                                    @endif
+                                </a>
 
-                        <!-- Photo -->
-                        <div class="col-span-1 flex items-center">
-                            <a class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
-                               wire:navigate
-                               href="{{ route('inmates.detail', ['id' => $inmate->id]) }}">
-                                @if ($inmate->image)
-                                    <x-avatar sm
-                                              primary
-                                              :src="$inmate->image->file()" />
-                                @else
-                                    <x-avatar sm
-                                              :label="$inmate->initials()" />
-                                @endif
-                            </a>
-                        </div>
+                                <!-- Main Info -->
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center space-x-2">
+                                        <p class="text-sm font-semibold text-gray-900">
+                                            {{ $inmate->name }}
+                                        </p>
+                                    </div>
 
-                        <!-- Full Name -->
-                        <div class="col-span-2 flex flex-col justify-center">
-                            <div class="text-sm font-medium text-gray-900">{{ $inmate->name }}</div>
-                            <div class="text-xs text-gray-500">{{ $inmate->custody_number }}</div>
-                        </div>
+                                    <p class="mt-1 text-xs text-gray-500">{{ $inmate->custody_number }}</p>
 
-                        <!-- Gender -->
-                        <div class="col-span-1 flex items-center text-sm text-gray-700">
-                            {{ ucfirst($inmate->gender ?? 'N/A') }}
-                        </div>
+                                    <div class="mt-2 space-y-1">
+                                        <div class="flex items-center text-xs text-gray-500">
+                                            <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                            </svg>
+                                            {{ ucfirst($inmate->gender ?? 'N/A') }}
+                                        </div>
 
-                        <!-- Admission Date -->
-                        <div class="col-span-1 flex items-center text-sm text-gray-700">
-                            {{ $inmate->admitted_at?->format('M j, Y') ?? 'N/A' }}
-                        </div>
+                                        @if ($inmate->admitted_at)
+                                            <div class="flex items-center text-xs text-gray-500">
+                                                <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                </svg>
+                                                Admitted {{ $inmate->admitted_at->format('M j, Y') }}
+                                            </div>
+                                        @endif
+                                    </div>
 
-                        <!-- Offences -->
-                        <div class="col-span-2 flex items-center">
-                            @if ($inmate->offences->count() > 0)
-                                <div class="max-w-full truncate text-sm text-gray-700"
-                                     title="{{ $inmate->offences->pluck('name')->implode(', ') }}">
-                                    {{ substr($inmate->offences->pluck('name')->implode(', '), 0, 40) }}
-                                    @if (strlen($inmate->offences->pluck('name')->implode(', ')) > 40)
-                                        ...
+                                    <div class="mt-2 flex flex-wrap gap-1">
+                                        <span
+                                              class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800">
+                                            {{ $inmate->category->name }}
+                                        </span>
+                                        <span
+                                              class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-800">
+                                            {{ $inmate->status->name }}
+                                        </span>
+                                        @if ($inmate->released_at)
+                                            <span
+                                                  class="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">
+                                                Released {{ $inmate->released_at->format('M j, Y') }}
+                                            </span>
+                                        @else
+                                            <span
+                                                  class="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-800">
+                                                Incarcerated
+                                            </span>
+                                        @endif
+                                    </div>
+
+                                    @if ($inmate->offences->count() > 0)
+                                        <div class="mt-2 text-xs text-gray-600">
+                                            <span class="font-medium">Offences:</span>
+                                            {{ substr($inmate->offences->pluck('name')->implode(', '), 0, 50) }}
+                                            @if (strlen($inmate->offences->pluck('name')->implode(', ')) > 50)
+                                                ...
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
-                            @else
-                                <span class="text-sm text-gray-500">No offences</span>
-                            @endif
-                        </div>
+                            </div>
 
-                        <!-- Release Date -->
-                        <div class="col-span-1 flex items-center">
-                            @if ($inmate->released_at)
-                                <span
-                                      class="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
-                                    {{ $inmate->released_at->format('M j, Y') }}
-                                </span>
-                            @else
-                                <span
-                                      class="inline-flex rounded-full bg-orange-100 px-2 py-1 text-xs font-medium text-orange-800">
-                                    Still Incarcerated
-                                </span>
-                            @endif
-                        </div>
-
-                        <!-- Category -->
-                        <div class="col-span-1 flex items-center">
-                            <span
-                                  class="inline-flex rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">
-                                {{ $inmate->category->name }}
-                            </span>
-                        </div>
-
-                        <!-- Status -->
-                        <div class="col-span-1 flex items-center">
-                            <span
-                                  class="inline-flex rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800">
-                                {{ $inmate->status->name }}
-                            </span>
-                        </div>
-
-                        <!-- Actions Dropdown -->
-                        <div class="col-span-1 flex items-center">
-                            <x-dropdown>
-                                <x-slot name="trigger">
-                                    <x-icon name="ellipsis-vertical"
-                                            size="10" />
-                                </x-slot>
-                                <x-dropdown.item wire:navigate
-                                                 href="{{ route('inmates.detail', ['id' => $inmate->id]) }}"
-                                                 icon="eye"
-                                                 label="View Details" />
-                                @if (auth()->user()->can('create inmate'))
-                                    <x-dropdown.item wire:click="$dispatch('edit-inmate', {inmateId: {{ $inmate->id }}})"
-                                                     icon="pencil-square"
-                                                     label="Edit Inmate" />
-                                @endif
-                            </x-dropdown>
+                            <!-- Actions -->
+                            <div class="ml-2">
+                                <x-dropdown>
+                                    <x-slot name="trigger">
+                                        <button
+                                                class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                            <x-icon name="ellipsis-vertical"
+                                                    size="5" />
+                                        </button>
+                                    </x-slot>
+                                    <x-dropdown.item wire:navigate
+                                                     href="{{ route('inmates.detail', ['id' => $inmate->id]) }}"
+                                                     icon="eye"
+                                                     label="View Details" />
+                                    @if (auth()->user()->can('create inmate'))
+                                        <x-dropdown.item wire:click="$dispatch('edit-inmate', {inmateId: {{ $inmate->id }}})"
+                                                         icon="pencil-square"
+                                                         label="Edit Inmate" />
+                                    @endif
+                                </x-dropdown>
+                            </div>
                         </div>
                     </div>
                 @empty
-                    <div class="px-4 py-8 text-center text-gray-500">
+                    <div class="p-8 text-center text-gray-500">
                         @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
                             No inmates found matching your filters.
                         @else
