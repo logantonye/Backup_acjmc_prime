@@ -262,9 +262,15 @@
     @endif
 
     @if (auth()->user()->can('view divisions'))
+        @php
+            $label = match (auth()->user()->roles->first()->name) {
+           'chief-registrar' => "Magisterial Districts",
+         default => "Divisions / Department"
+       }
+        @endphp
         <x-sidebar.nav-item route="divisions"
                             icon="building-office-2"
-                            label="Divisions / Departments" />
+                            label="{{ $label }}" />
     @endif
 
     @if (auth()->user()->can('receive case file') || auth()->user()->can('view case file'))

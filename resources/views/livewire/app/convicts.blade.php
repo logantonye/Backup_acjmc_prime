@@ -4,22 +4,24 @@
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex items-center justify-between">
                     <h3>All Convicts</h3>
-                    <button
-                            class="flex items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-white md:hidden md:gap-3 md:rounded-none md:pl-4 md:pr-8 md:font-semibold">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             fill="none"
-                             viewBox="0 0 24 24"
-                             stroke-width="1.5"
-                             stroke="currentColor"
-                             aria-hidden="true"
-                             data-slot="icon"
-                             class="h-6">
-                            <path stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z">
-                            </path>
-                        </svg>
-                    </button>
+                    @can('create convict')
+                        <button x-on:click="$dispatch('show-create-convict')"
+                                class="flex items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-white md:hidden md:gap-3 md:rounded-none md:pl-4 md:pr-8 md:font-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.5"
+                                 stroke="currentColor"
+                                 aria-hidden="true"
+                                 data-slot="icon"
+                                 class="h-6">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z">
+                                </path>
+                            </svg>
+                        </button>
+                    @endcan
                 </div>
                 <div class="mt-4 flex justify-between">
                     <div class="flex items-center justify-center gap-4">
@@ -434,8 +436,7 @@
                                 <div class="ml-2">
                                     <x-dropdown>
                                         <x-slot name="trigger">
-                                            <button
-                                                    class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                            <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
                                                 <x-icon name="ellipsis-vertical"
                                                         size="5" />
                                             </button>

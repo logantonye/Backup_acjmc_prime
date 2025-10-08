@@ -5,7 +5,8 @@
                 <div class="border-b-2 p-4">
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
                         <div class="flex w-full items-center justify-between md:w-max">
-                            <h3 class="text-xl">All Suspects</h3><button
+                            <h3 class="text-xl">All Suspects</h3>
+                            <button
                                     class="flex items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-white md:hidden md:gap-3 md:rounded-none md:pl-4 md:pr-8 md:font-semibold"><svg
                                      xmlns="http://www.w3.org/2000/svg"
                                      fill="none"
@@ -68,20 +69,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            {{-- <div data-headlessui-state="">
-                                <button
-                                    class="block text-sm/6 font-semibold p-2 rounded-lg border-2 data-active:border-blue-900 hover:border-blue-900 border-gray-300 text-gray-500 data-active:text-blue-900 hover:text-blue-900"
-                                    type="button" aria-expanded="false" data-headlessui-state=""
-                                    id="headlessui-popover-button-:r6i:">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon"
-                                        class="h-6">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75">
-                                        </path>
-                                    </svg>
-                                </button>
-                            </div> --}}
+
                         </div>
                         <div class="flex items-center gap-4 overflow-x-auto">
                             <div class="flex items-center">
@@ -89,11 +77,7 @@
                                     class="{{ $filter === 'all' ? 'text-black' : 'text-gray-400' }} cursor-pointer whitespace-nowrap">
                                     All</h4><span class="mx-2 text-gray-400">|</span>
                             </div>
-                            {{-- <div class="flex items-center">
-                                <h4 wire:click="setFilter('defendant')"
-                                    class="cursor-pointer whitespace-nowrap {{ $filter === 'defendant' ? 'text-black' : 'text-gray-400' }}">
-                                    Defendant</h4><span class="mx-2 text-gray-400">|</span>
-                            </div> --}}
+
                             <div class="flex items-center">
                                 <h4 wire:click="setFilter('with_warrant')"
                                     class="{{ $filter === 'with_warrant' ? 'text-black' : 'text-gray-400' }} cursor-pointer whitespace-nowrap">

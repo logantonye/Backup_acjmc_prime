@@ -17,7 +17,6 @@ class MessageSent implements ShouldBroadcast
         public Message $message
     ) {
         //
-        // dd($this->message->receiver->user->id);
     }
 
     /**
