@@ -36,7 +36,7 @@
                 </button>
             </div>
         </div>
-        <div class="inline-flex rounded-lg border border-gray-200 bg-white p-1">
+        {{-- <div class="inline-flex rounded-lg border border-gray-200 bg-white p-1">
             <button wire:click="toggleFilter('all')"
                     type="button"
                     @class([
@@ -66,7 +66,7 @@
                     ])>
                 Without Status
             </button>
-        </div>
+        </div> --}}
         <div class="relative w-full">
             <input type="text"
                    wire:model.live.debounce.300ms="search"
