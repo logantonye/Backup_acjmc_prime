@@ -68,6 +68,66 @@
                                         </svg>
                                     </button>
                                 </div> --}}
+
+                                <!-- Owner Filter Dropdown -->
+                                <div x-data="{ showFilters: false }"
+                                     class="relative">
+                                    <button @click="showFilters = !showFilters"
+                                            class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <svg class="h-4 w-4"
+                                             xmlns="http://www.w3.org/2000/svg"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="2"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                        </svg>
+                                        Owner
+                                        <svg class="h-4 w-4 transition-transform"
+                                             :class="{ 'rotate-180': showFilters }"
+                                             xmlns="http://www.w3.org/2000/svg"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke-width="2"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                        @if ($selectedOwner !== 'all')
+                                            <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
+                                        @endif
+                                    </button>
+
+                                    <div x-show="showFilters"
+                                         x-transition:enter="transition ease-out duration-100"
+                                         x-transition:enter-start="transform opacity-0 scale-95"
+                                         x-transition:enter-end="transform opacity-100 scale-100"
+                                         x-transition:leave="transition ease-in duration-75"
+                                         x-transition:leave-start="transform opacity-100 scale-100"
+                                         x-transition:leave-end="transform opacity-0 scale-95"
+                                         @click.away="showFilters = false"
+                                         class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                                         style="display: none;">
+                                        <div class="p-2">
+                                            <div class="mb-2 px-2 text-xs font-semibold uppercase text-gray-500">Filter
+                                                by
+                                                Owner</div>
+                                            <button wire:click="setOwner('all')"
+                                                    class="{{ $selectedOwner === 'all' ? 'bg-blue-50 font-medium text-blue-600' : 'text-gray-700' }} block w-full rounded px-3 py-2 text-left text-sm hover:bg-gray-100">
+                                                All Owners
+                                            </button>
+                                            @foreach ($this->owners as $owner)
+                                                <button wire:click="setOwner('{{ $owner['value'] }}')"
+                                                        class="{{ $selectedOwner === $owner['value'] ? 'bg-blue-50 font-medium text-blue-600' : 'text-gray-700' }} block w-full rounded px-3 py-2 text-left text-sm hover:bg-gray-100">
+                                                    {{ $owner['label'] }}
+                                                </button>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             @if (auth()->user()->can('file complaints'))
                                 <a class="flex items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-white md:gap-3 md:rounded-none md:pl-4 md:pr-8 md:font-semibold"

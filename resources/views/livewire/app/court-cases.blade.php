@@ -59,7 +59,7 @@
                                               stroke-width="2"
                                               d="M19 9l-7 7-7-7"></path>
                                     </svg>
-                                    @if ($selectedStatus !== 'all' || $selectedBailStatus !== 'all')
+                                    @if ($selectedStatus !== 'all' || $selectedBailStatus !== 'all' || $selectedOwner !== 'all')
                                         <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
                                     @endif
                                 </button>
@@ -98,6 +98,19 @@
                                                 @foreach ($this->bailStatuses as $bailStatus)
                                                     <option value="{{ $bailStatus->name }}">{{ $bailStatus->name }}
                                                     </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        <!-- Owner Filter -->
+                                        <div>
+                                            <label
+                                                   class="mb-1 block text-sm font-medium text-gray-700">Owner/Creator</label>
+                                            <select wire:model.live="selectedOwner"
+                                                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                                                <option value="all">All Owners</option>
+                                                @foreach ($this->owners as $owner)
+                                                    <option value="{{ $owner['value'] }}">{{ $owner['label'] }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -200,7 +213,8 @@
                         <!-- Rows -->
                         <div class="divide-y divide-gray-100 bg-white">
                             @foreach ($this->cases as $case)
-                                <div class="grid grid-cols-8 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
+                                <div
+                                     class="grid grid-cols-8 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
                                     <!-- Icon -->
                                     <div class="flex items-center justify-center">
                                         <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
@@ -320,7 +334,8 @@
                                                                   stroke-width="2"
                                                                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                                         </svg>
-                                                        <span class="break-words">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}</span>
+                                                        <span
+                                                              class="break-words">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}</span>
                                                     </div>
                                                 @endif
 
@@ -335,7 +350,8 @@
                                                                   stroke-width="2"
                                                                   d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                         </svg>
-                                                        Filed {{ $case->filled_at?->format('M j, Y') ?: $case->created_at?->format('M j, Y') }}
+                                                        Filed
+                                                        {{ $case->filled_at?->format('M j, Y') ?: $case->created_at?->format('M j, Y') }}
                                                     </div>
                                                 @endif
 
@@ -367,7 +383,8 @@
                                     <div class="ml-2">
                                         <x-dropdown>
                                             <x-slot name="trigger">
-                                                <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                                <button
+                                                        class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
                                                     <x-icon name="ellipsis-vertical"
                                                             size="5" />
                                                 </button>

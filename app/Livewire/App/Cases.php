@@ -21,6 +21,8 @@ class Cases extends Component
 
     public string $selectedBailStatus = 'all';
 
+    public string $selectedOwner = 'all';
+
     public string $sortBy = 'created_at';
 
     public string $sortDirection = 'desc';
@@ -50,6 +52,11 @@ class Cases extends Component
         $this->resetPage();
     }
 
+    public function updatedSelectedOwner()
+    {
+        $this->resetPage();
+    }
+
     public function setCategory($category)
     {
         $this->selectedCategory = $category;
@@ -65,6 +72,12 @@ class Cases extends Component
     public function setBailStatus($bailStatus)
     {
         $this->selectedBailStatus = $bailStatus;
+        $this->resetPage();
+    }
+
+    public function setOwner($owner)
+    {
+        $this->selectedOwner = $owner;
         $this->resetPage();
     }
 
@@ -85,6 +98,7 @@ class Cases extends Component
         $this->selectedCategory = 'all';
         $this->selectedStatus = 'all';
         $this->selectedBailStatus = 'all';
+        $this->selectedOwner = 'all';
         $this->sortBy = 'created_at';
         $this->sortDirection = 'desc';
         $this->resetPage();
@@ -105,14 +119,14 @@ class Cases extends Component
                 'category',
                 'status',
                 'bailStatus',
-                'parties' => fn ($query) => $query->limit(2),
+                'parties' => fn($query) => $query->limit(2),
                 'quarter',
             ])->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('magistrate_name', 'like', '%'.$this->search.'%')
-                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
-                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
-                        ->orWhere('charge_number', 'like', '%'.$this->search.'%');
+                    $q->where('magistrate_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
+                        ->orWhere('charge_number', 'like', '%' . $this->search . '%');
                 });
             })
             ->when($this->selectedCategory !== 'all', function ($query) {
@@ -130,8 +144,28 @@ class Cases extends Component
                     $q->where('name', $this->selectedBailStatus);
                 });
             })
+            ->when($this->selectedOwner !== 'all', function ($query) {
+                $query->where('caseable_type', $this->selectedOwner);
+            })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(15);
+    }
+
+    #[Computed()]
+    public function owners()
+    {
+        return $this->getCasesQuery()
+            ->select('caseable_type')
+            ->distinct()
+            ->pluck('caseable_type')
+            ->map(function ($type) {
+                $parts = explode('\\', $type);
+                return [
+                    'value' => $type,
+                    'label' => end($parts),
+                ];
+            })
+            ->toArray();
     }
 
     #[Computed()]

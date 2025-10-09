@@ -18,6 +18,9 @@ class Complaints extends Component
     #[Url]
     public string $filter = 'all';
 
+    #[Url]
+    public string $selectedOwner = 'all';
+
     public function mount()
     {
         $this->authorize('view complaints');
@@ -33,9 +36,20 @@ class Complaints extends Component
         $this->resetPage();
     }
 
+    public function updatedSelectedOwner(): void
+    {
+        $this->resetPage();
+    }
+
     public function setFilter(string $filter): void
     {
         $this->filter = $filter;
+        $this->resetPage();
+    }
+
+    public function setOwner(string $owner): void
+    {
+        $this->selectedOwner = $owner;
         $this->resetPage();
     }
 
@@ -46,7 +60,7 @@ class Complaints extends Component
             ->with(['status', 'offences', 'creator'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('crime_number', 'like', $searchTerm)
@@ -91,8 +105,29 @@ class Complaints extends Component
                         ->orWhere('name', 'like', '%resolved%');
                 });
             })
+            ->when($this->selectedOwner !== 'all', function ($query) {
+                $query->where('complaint_type', $this->selectedOwner);
+            })
             ->orderBy('created_at', 'asc')
             ->paginate(15);
+    }
+
+    #[Computed()]
+    public function owners()
+    {
+        return $this->getComplaintsQuery()
+            ->select('complaint_type')
+            ->distinct()
+            ->pluck('complaint_type')
+            ->map(function ($type) {
+                // Convert class name to readable format
+                $parts = explode('\\', $type);
+                return [
+                    'value' => $type,
+                    'label' => end($parts),
+                ];
+            })
+            ->toArray();
     }
 
     public function render()

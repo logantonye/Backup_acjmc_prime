@@ -59,7 +59,11 @@
                                               stroke-width="2"
                                               d="M19 9l-7 7-7-7"></path>
                                     </svg>
-                                    @if ($selectedCategory !== 'all' || $selectedStatus !== 'all' || $selectedBailStatus !== 'all')
+                                    @if (
+                                        $selectedCategory !== 'all' ||
+                                            $selectedStatus !== 'all' ||
+                                            $selectedBailStatus !== 'all' ||
+                                            $selectedOwner !== 'all')
                                         <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
                                     @endif
                                 </button>
@@ -110,6 +114,19 @@
                                                 @foreach ($this->bailStatuses as $bailStatus)
                                                     <option value="{{ $bailStatus->name }}">{{ $bailStatus->name }}
                                                     </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        <!-- Owner Filter -->
+                                        <div>
+                                            <label
+                                                   class="mb-1 block text-sm font-medium text-gray-700">Owner/Creator</label>
+                                            <select wire:model.live="selectedOwner"
+                                                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                                                <option value="all">All Owners</option>
+                                                @foreach ($this->owners as $owner)
+                                                    <option value="{{ $owner['value'] }}">{{ $owner['label'] }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -214,7 +231,8 @@
                         <!-- Data Rows -->
                         <div class="divide-y divide-gray-100 bg-white">
                             @foreach ($this->cases as $case)
-                                <div class="grid grid-cols-9 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
+                                <div
+                                     class="grid grid-cols-9 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
                                     <div class="flex items-center justify-center">
                                         <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
                                            wire:navigate
@@ -312,7 +330,8 @@
                                                                   stroke-width="2"
                                                                   d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                                                         </svg>
-                                                        <span class="break-words">{{ $case->parties->pluck('fname')->implode(', ') }}</span>
+                                                        <span
+                                                              class="break-words">{{ $case->parties->pluck('fname')->implode(', ') }}</span>
                                                     </div>
                                                 @endif
 
@@ -327,7 +346,8 @@
                                                                   stroke-width="2"
                                                                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                                         </svg>
-                                                        <span class="break-words">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}</span>
+                                                        <span
+                                                              class="break-words">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}</span>
                                                     </div>
                                                 @endif
 
@@ -374,7 +394,8 @@
                                     <div class="ml-2">
                                         <x-dropdown>
                                             <x-slot name="trigger">
-                                                <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                                <button
+                                                        class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
                                                     <x-icon name="ellipsis-vertical"
                                                             size="5" />
                                                 </button>
