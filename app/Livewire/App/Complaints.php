@@ -106,7 +106,12 @@ class Complaints extends Component
                 });
             })
             ->when($this->selectedOwner !== 'all', function ($query) {
-                $query->where('complaint_type', $this->selectedOwner);
+                // Parse the selectedOwner which is in format "type:id"
+                $parts = explode(':', $this->selectedOwner);
+                if (count($parts) === 2) {
+                    $query->where('complaint_type', $parts[0])
+                        ->where('complaint_id', $parts[1]);
+                }
             })
             ->orderBy('created_at', 'asc')
             ->paginate(15);
@@ -116,17 +121,23 @@ class Complaints extends Component
     public function owners()
     {
         return $this->getComplaintsQuery()
-            ->select('complaint_type')
-            ->distinct()
-            ->pluck('complaint_type')
-            ->map(function ($type) {
-                // Convert class name to readable format
-                $parts = explode('\\', $type);
-                return [
-                    'value' => $type,
-                    'label' => end($parts),
-                ];
+            ->with('owner')
+            ->get()
+            ->map(function ($complaint) {
+                if ($complaint->owner) {
+                    return [
+                        'value' => $complaint->complaint_type . ':' . $complaint->complaint_id,
+                        'label' => method_exists($complaint->owner, 'fullName')
+                            ? $complaint->owner->fullName()
+                            : ($complaint->owner->name ?? 'Unknown'),
+                    ];
+                }
+
+                return null;
             })
+            ->filter()
+            ->unique('value')
+            ->values()
             ->toArray();
     }
 

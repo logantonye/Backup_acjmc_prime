@@ -117,7 +117,12 @@ class CourtCases extends Component
                 });
             })
             ->when($this->selectedOwner !== 'all', function ($query) {
-                $query->where('caseable_type', $this->selectedOwner);
+                // Parse the selectedOwner which is in format "type:id"
+                $parts = explode(':', $this->selectedOwner);
+                if (count($parts) === 2) {
+                    $query->where('caseable_type', $parts[0])
+                        ->where('caseable_id', $parts[1]);
+                }
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(15);
@@ -127,16 +132,23 @@ class CourtCases extends Component
     public function owners()
     {
         return $this->getCourtCasesQuery()
-            ->select('caseable_type')
-            ->distinct()
-            ->pluck('caseable_type')
-            ->map(function ($type) {
-                $parts = explode('\\', $type);
-                return [
-                    'value' => $type,
-                    'label' => end($parts),
-                ];
+            ->with('caseable')
+            ->get()
+            ->map(function ($courtCase) {
+                if ($courtCase->caseable) {
+                    return [
+                        'value' => $courtCase->caseable_type . ':' . $courtCase->caseable_id,
+                        'label' => method_exists($courtCase->caseable, 'fullName')
+                            ? $courtCase->caseable->fullName()
+                            : ($courtCase->caseable->name ?? 'Unknown'),
+                    ];
+                }
+
+                return null;
             })
+            ->filter()
+            ->unique('value')
+            ->values()
             ->toArray();
     }
 
