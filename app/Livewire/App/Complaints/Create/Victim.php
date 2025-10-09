@@ -69,7 +69,7 @@ class Victim extends Component
     #[Computed()]
     public function states()
     {
-        return collect(json_decode(file_get_contents(database_path('seeders/json/states.json')), associative: true))->pluck('state')->toArray();
+        return json_decode(file_get_contents(database_path('seeders/json/states.json')), associative: true);
     }
 
     public function render()
@@ -84,8 +84,8 @@ class Victim extends Component
             'last_name' => ['required', 'string'],
             'email' => ['nullable', 'email:rfc'],
             'phone_number' => ['nullable'],
-            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
-            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'gender' => ['required'],
             // 'image' => ['nullable', 'mimes:png,jpg,jpeg', 'max:5120'],

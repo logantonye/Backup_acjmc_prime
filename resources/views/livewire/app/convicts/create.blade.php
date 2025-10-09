@@ -67,8 +67,8 @@
                         @change="updateLgas()"
                         class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                     <option value="">Select state</option>
-                    <template x-for="state in states()"
-                              :key="state">
+                    <template x-for="(state, index) in states()"
+                              :key="index">
                         <option :value="state"
                                 x-text="state"></option>
                     </template>
@@ -79,8 +79,8 @@
                 <select wire:model="lga"
                         class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                     <option value="">Select Local Government</option>
-                    <template x-for="lga in lgas"
-                              :key="lga">
+                    <template x-for="(lga, index) in lgas"
+                              :key="index">
                         <option :value="lga"
                                 x-text="lga"></option>
                     </template>

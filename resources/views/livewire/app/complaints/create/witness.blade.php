@@ -4,7 +4,8 @@
             <h3>Witness(es) Details</h3>
         </div>
         <x-layouts.errors />
-        <div class="grid grid-cols-2 gap-2 p-4">
+        <div x-data="partyForm(@js($this->states))"
+             class="grid grid-cols-2 gap-2 p-4">
             <div class="col-span-2 mb-4 flex justify-center">
                 <x-forms.image-input name="image" />
             </div>
@@ -29,24 +30,30 @@
             <hr class="col-span-2">
             @if ($nationality === 'Nigerian')
                 <div class="flex flex-col gap-2">
-                    <label>State of Origin</label>
+                    <label for="state">State of Origin</label>
                     <select wire:model='state'
-                            name="state"
-                            required
+                            x-model="selectedState"
+                            @change="updateLgas()"
                             class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
-                        <option value="">Select State</option>
-                        @foreach ($this->states as $sta)
-                            <option value="{{ $sta }}">{{ $sta }}</option>
-                        @endforeach
+                        <option value="">Select state</option>
+                        <template x-for="(state, index) in states()"
+                                  :key="index">
+                            <option :value="state"
+                                    x-text="state"></option>
+                        </template>
                     </select>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label>Local Government Area (LGA)</label>
-                    <input wire:model='lga'
-                           type="text"
-                           placeholder="Enter LGA"
-                           required
-                           class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                    <label for="lga">Local Government Area (L.G.A)</label>
+                    <select wire:model="lga"
+                            class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                        <option value="">Select Local Government</option>
+                        <template x-for="(lga, index) in lgas"
+                                  :key="index">
+                            <option :value="lga"
+                                    x-text="lga"></option>
+                        </template>
+                    </select>
                 </div>
             @elseif ($nationality && $nationality !== '')
                 <div class="flex flex-col gap-2">
@@ -66,8 +73,7 @@
             @endif
             <div class="{{ $nationality === 'Nigerian' ? '' : 'col-span-2' }} flex flex-col gap-2"><label
                        for="nationality">Nationality</label>
-                <x-forms.nationality-input 
-                                           name="nationality" />
+                <x-forms.nationality-input name="nationality" />
             </div>
             <div class="flex flex-col gap-2"><label for="">Gender</label>
                 <select wire:model='gender'
