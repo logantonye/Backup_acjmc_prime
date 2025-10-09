@@ -258,7 +258,16 @@
 
         <!-- Fixed Header -->
         <header>
-            {{ config('app.name') }} | Report Information: {{ $report->title }}
+            <table width="100%" style="margin: 0 auto; text-align: center;">
+                <tr>
+                    <td style="text-align: center; vertical-align: middle;">
+                        <img src="{{ public_path('assets/logo.png') }}" alt="Logo" style="height:40px; display:inline-block; vertical-align:middle;">
+                        <span style="font-size:16px; font-weight:bold; color:#1e3a8a; vertical-align:middle; margin-left:12px;">
+                            {{ config('app.name') }} | Report Information: {{ $report->title }}
+                        </span>
+                    </td>
+                </tr>
+            </table>
         </header>
 
         <!-- Fixed Footer -->
