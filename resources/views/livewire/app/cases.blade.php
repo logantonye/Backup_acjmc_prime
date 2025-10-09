@@ -158,109 +158,238 @@
                     </div> --}}
                 </div>
                 <div class="relative">
-                    <!-- Header Row -->
-                    <div class="grid grid-cols-9 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
-                        <div class="flex items-center justify-center">
-                            <!-- Icon column -->
+                    <!-- Desktop Table View (hidden on mobile) -->
+                    <div class="hidden md:block">
+                        <!-- Header Row -->
+                        <div class="grid grid-cols-9 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
+                            <div class="flex items-center justify-center">
+                                <!-- Icon column -->
+                            </div>
+                            <div class="flex items-center">
+                                <button wire:click="sortBy('magistrate_name')"
+                                        class="flex items-center gap-1 hover:text-blue-600">
+                                    Charge Number
+                                    @if ($sortBy === 'magistrate_name')
+                                        <svg class="h-4 w-4"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                            </path>
+                                        </svg>
+                                    @endif
+                                </button>
+                            </div>
+                            <div>Parties(s)</div>
+                            <div class="flex items-center">
+                                <button wire:click="sortBy('filled_at')"
+                                        class="flex items-center gap-1 hover:text-blue-600">
+                                    Alleged Offences
+                                    @if ($sortBy === 'filled_at')
+                                        <svg class="h-4 w-4"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                            </path>
+                                        </svg>
+                                    @endif
+                                </button>
+                            </div>
+                            <div>Category</div>
+                            <div>Case Status</div>
+                            <div>Bail Status</div>
+                            <div>Quarter Covered</div>
+                            <div class="flex items-center justify-center">
+                                <!-- Actions column -->
+                            </div>
                         </div>
-                        <div class="flex items-center">
-                            <button wire:click="sortBy('magistrate_name')"
-                                    class="flex items-center gap-1 hover:text-blue-600">
-                                Charge Number
-                                @if ($sortBy === 'magistrate_name')
-                                    <svg class="h-4 w-4"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         viewBox="0 0 24 24">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              stroke-width="2"
-                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                        </path>
-                                    </svg>
-                                @endif
-                            </button>
-                        </div>
-                        <div>Parties(s)</div>
-                        <div class="flex items-center">
-                            <button wire:click="sortBy('filled_at')"
-                                    class="flex items-center gap-1 hover:text-blue-600">
-                                Alleged Offences
-                                @if ($sortBy === 'filled_at')
-                                    <svg class="h-4 w-4"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         viewBox="0 0 24 24">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              stroke-width="2"
-                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
-                                        </path>
-                                    </svg>
-                                @endif
-                            </button>
-                        </div>
-                        <div>Category</div>
-                        <div>Case Status</div>
-                        <div>Bail Status</div>
-                        <div>Quarter Covered</div>
-                        <div class="flex items-center justify-center">
-                            <!-- Actions column -->
+
+                        <!-- Data Rows -->
+                        <div class="divide-y divide-gray-100 bg-white">
+                            @foreach ($this->cases as $case)
+                                <div class="grid grid-cols-9 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
+                                    <div class="flex items-center justify-center">
+                                        <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                           wire:navigate
+                                           href="{{ route('case.detail', ['id' => $case->id]) }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 aria-hidden="true"
+                                                 data-slot="icon"
+                                                 class="h-5">
+                                                <path
+                                                      d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z">
+                                                </path>
+                                                <path
+                                                      d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="flex items-center">{{ $case->charge_number }}</div>
+                                    <div class="flex items-center">
+                                        {{ Str::of($case->parties->pluck('fname')->implode(', '))->substr(0, 30) }}...
+                                    </div>
+                                    <div class="flex items-center">
+                                        {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
+                                    </div>
+                                    <div class="flex items-center">{{ $case->category?->name }}</div>
+                                    <div class="flex items-center">{{ $case->status?->name }}</div>
+                                    <div class="flex items-center">{{ $case->bailStatus?->name }}</div>
+                                    <div class="flex items-center">
+                                        {{ $case->quarter?->name }}
+                                    </div>
+                                    <div class="flex items-center justify-center">
+                                        <x-dropdown>
+                                            <x-slot name="trigger">
+                                                <x-icon name="ellipsis-vertical"
+                                                        size="10" />
+                                            </x-slot>
+                                            <x-dropdown.item wire:navigate
+                                                             href="{{ route('case.detail', ['id' => $case->id]) }}"
+                                                             icon="eye"
+                                                             label="View" />
+                                            @can('create case')
+                                                <x-dropdown.item x-on:click="$dispatch('show-edit-case', { caseId: {{ $case->id }} })"
+                                                                 icon="pencil"
+                                                                 label="Edit" />
+                                            @endcan
+                                        </x-dropdown>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
 
-                    <!-- Data Rows -->
-                    <div class="divide-y divide-gray-100 bg-white">
+                    <!-- Mobile Card View (visible on mobile) -->
+                    <div class="divide-y divide-gray-200 md:hidden">
                         @foreach ($this->cases as $case)
-                            <div class="grid grid-cols-9 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
-                                <div class="flex items-center justify-center">
-                                    <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
-                                       wire:navigate
-                                       href="{{ route('case.detail', ['id' => $case->id]) }}">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 24 24"
-                                             fill="currentColor"
-                                             aria-hidden="true"
-                                             data-slot="icon"
-                                             class="h-5">
-                                            <path
-                                                  d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z">
-                                            </path>
-                                            <path
-                                                  d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z">
-                                            </path>
-                                        </svg>
-                                    </a>
-                                </div>
-                                <div class="flex items-center">{{ $case->charge_number }}</div>
-                                <div class="flex items-center">
-                                    {{ Str::of($case->parties->pluck('fname')->implode(', '))->substr(0, 30) }}...
-                                </div>
-                                <div class="flex items-center">
-                                    {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
-                                </div>
-                                <div class="flex items-center">{{ $case->category?->name }}</div>
-                                <div class="flex items-center">{{ $case->status?->name }}</div>
-                                <div class="flex items-center">{{ $case->bailStatus?->name }}</div>
-                                <div class="flex items-center">
-                                    {{ $case->quarter?->name }}
-                                </div>
-                                <div class="flex items-center justify-center">
-                                    <x-dropdown>
-                                        <x-slot name="trigger">
-                                            <x-icon name="ellipsis-vertical"
-                                                    size="10" />
-                                        </x-slot>
-                                        <x-dropdown.item wire:navigate
-                                                         href="{{ route('case.detail', ['id' => $case->id]) }}"
-                                                         icon="eye"
-                                                         label="View" />
-                                        @can('create case')
-                                            <x-dropdown.item x-on:click="$dispatch('show-edit-case', { caseId: {{ $case->id }} })"
-                                                             icon="pencil"
-                                                             label="Edit" />
-                                        @endcan
-                                    </x-dropdown>
+                            <div class="p-4 transition-colors hover:bg-gray-50">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex items-start space-x-3">
+                                        <!-- Icon -->
+                                        <a class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900"
+                                           wire:navigate
+                                           href="{{ route('case.detail', ['id' => $case->id]) }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24"
+                                                 fill="currentColor"
+                                                 aria-hidden="true"
+                                                 data-slot="icon"
+                                                 class="h-6">
+                                                <path
+                                                      d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z">
+                                                </path>
+                                                <path
+                                                      d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z">
+                                                </path>
+                                            </svg>
+                                        </a>
+
+                                        <!-- Main Info -->
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-sm font-semibold text-gray-900">
+                                                {{ $case->charge_number }}
+                                            </p>
+
+                                            <div class="mt-2 space-y-1">
+                                                @if ($case->parties->count() > 0)
+                                                    <div class="flex items-start text-xs text-gray-500">
+                                                        <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                             fill="none"
+                                                             stroke="currentColor"
+                                                             viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round"
+                                                                  stroke-linejoin="round"
+                                                                  stroke-width="2"
+                                                                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                        </svg>
+                                                        <span class="break-words">{{ $case->parties->pluck('fname')->implode(', ') }}</span>
+                                                    </div>
+                                                @endif
+
+                                                @if ($case->offences->count() > 0)
+                                                    <div class="flex items-start text-xs text-gray-500">
+                                                        <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                             fill="none"
+                                                             stroke="currentColor"
+                                                             viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round"
+                                                                  stroke-linejoin="round"
+                                                                  stroke-width="2"
+                                                                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                        </svg>
+                                                        <span class="break-words">{{ implode(', ', $case->offences->pluck('name')->toArray()) }}</span>
+                                                    </div>
+                                                @endif
+
+                                                @if ($case->quarter?->name)
+                                                    <div class="flex items-center text-xs text-gray-500">
+                                                        <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                             fill="none"
+                                                             stroke="currentColor"
+                                                             viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round"
+                                                                  stroke-linejoin="round"
+                                                                  stroke-width="2"
+                                                                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                        </svg>
+                                                        {{ $case->quarter->name }}
+                                                    </div>
+                                                @endif
+
+                                                <div class="mt-2 flex flex-wrap gap-1">
+                                                    @if ($case->category?->name)
+                                                        <span
+                                                              class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800">
+                                                            {{ $case->category->name }}
+                                                        </span>
+                                                    @endif
+                                                    @if ($case->status?->name)
+                                                        <span
+                                                              class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-800">
+                                                            {{ $case->status->name }}
+                                                        </span>
+                                                    @endif
+                                                    @if ($case->bailStatus?->name)
+                                                        <span
+                                                              class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+                                                            {{ $case->bailStatus->name }}
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Actions -->
+                                    <div class="ml-2">
+                                        <x-dropdown>
+                                            <x-slot name="trigger">
+                                                <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                                    <x-icon name="ellipsis-vertical"
+                                                            size="5" />
+                                                </button>
+                                            </x-slot>
+                                            <x-dropdown.item wire:navigate
+                                                             href="{{ route('case.detail', ['id' => $case->id]) }}"
+                                                             icon="eye"
+                                                             label="View" />
+                                            @can('create case')
+                                                <x-dropdown.item x-on:click="$dispatch('show-edit-case', { caseId: {{ $case->id }} })"
+                                                                 icon="pencil"
+                                                                 label="Edit" />
+                                            @endcan
+                                        </x-dropdown>
+                                    </div>
                                 </div>
                             </div>
                         @endforeach
