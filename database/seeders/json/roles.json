@@ -143,7 +143,10 @@
             },
             {
                 "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
+                "models": [
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\AttorneyGeneral"
+                ]
             },
             {
                 "name": "view reports",
@@ -167,7 +170,8 @@
                     "App\\Models\\Profiles\\Acjmc",
                     "App\\Models\\Profiles\\AttorneyGeneral",
                     "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
+                    "App\\Models\\Profiles\\ChiefRegistrar",
+                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
                 ]
             }
         ]
@@ -415,7 +419,8 @@
                 "models": [
                     "App\\Models\\Profiles\\Dpp",
                     "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\AttorneyGeneral"
+                    "App\\Models\\Profiles\\AttorneyGeneral",
+                    "App\\Models\\Profiles\\Commissioner"
                 ]
             },
             {
@@ -1262,6 +1267,30 @@
             {
                 "name": "view pod reports",
                 "models": ["App\\Models\\Profiles\\PlaceOfDetention"]
+            },
+            {
+                "name": "view divisions",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view old case files",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view dpp case file",
+                "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "view dpp legal advice",
+                "models": ["App\\Models\\Profiles\\Dpp"]
             }
         ]
     },
@@ -1278,7 +1307,8 @@
                 "name": "message",
                 "models": [
                     "App\\Models\\Profiles\\CentralCriminalRecordRegistry",
-                    "App\\Models\\Profiles\\Acjmc"
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\Commissioner"
                 ]
             },
             {
