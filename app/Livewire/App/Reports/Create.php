@@ -7,7 +7,6 @@ use App\Concerns\WithTempUploadedFiles;
 use App\Models\ReportType;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -103,7 +102,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -125,7 +124,7 @@ class Create extends Component
         $report->convicts()->attach(collect($this->convicts)->pluck('id'));
         $report->inmates()->attach(collect($this->inmates)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -133,7 +132,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
                 'link' => route('reports.detail', ['id' => $report->id]),
             ]);
         }

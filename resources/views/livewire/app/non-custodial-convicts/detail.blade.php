@@ -18,7 +18,7 @@
                         <h4 x-on:click="selectedTab = 'surety'"
                             :class="selectedTab === 'surety' ? 'text-black' : 'text-gray-400'"
                             class="cursor-pointer whitespace-nowrap font-medium">
-                            Surety Details</h4><span class="text-gray-400">|</span>
+                            Guarantor Details</h4><span class="text-gray-400">|</span>
                     @endif
                     <h4 x-on:click="selectedTab = 'status'"
                         :class="selectedTab === 'status' ? 'text-black' : 'text-gray-400'"
@@ -51,7 +51,8 @@
             <div class="flex items-center justify-between border-b-2 border-gray-300 p-4">
                 <div>
                     <h3>Personal Details</h3>
-                    <p>{{ $convict->name }} - Custody Number: {{ $convict->custody_number }}</p>
+                    <p>{{ $convict->name }}</p>
+                    {{-- <p>{{ $convict->name }} - Custody Number: {{ $convict->custody_number }}</p> --}}
                 </div>
             </div>
             <ul class="flex grid-cols-3 flex-col gap-6 p-4 md:grid">
@@ -97,7 +98,7 @@
                         <p class="text-base text-gray-600">{{ $convict->phone_email ?? 'N/A' }}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Date of Admission</h5>
+                        <h5 class="font-semibold text-blue-950">Date of Conviction</h5>
                         <p class="text-base text-gray-600">{{ $convict->admitted_at?->format('F jS, Y') ?? 'N/A' }}</p>
                     </div>
                 </div>
@@ -183,19 +184,19 @@
             </div>
         </div>
 
-        {{-- Surety Tab --}}
+        {{-- Guarantor Tab --}}
         @if ($convict->surety)
             <div x-cloak
                  x-show="selectedTab == 'surety'"
                  class="h-max bg-white shadow md:col-span-2 print:break-after-page">
                 <div class="flex items-center justify-between border-b-2 border-gray-300 p-4">
                     <div>
-                        <h3>Surety Details</h3>
+                        <h3>Guarantor Details</h3>
                     </div>
                 </div>
                 <ul class="flex flex-col gap-3 divide-y-2 divide-gray-300 p-4">
                     <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Surety Name</h5>
+                        <h5 class="font-semibold text-blue-950">Guarantor Name</h5>
                         <p class="text-base text-gray-600">{{ $convict->surety->name ?? 'N/A' }}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-3">

@@ -34,18 +34,18 @@
              x-show="convictStep == 1"
              class="flex flex-col gap-4 p-4">
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <input type="text"
+            {{-- <input type="text"
                    placeholder="Convict Custody Number"
                    wire:model="custody_number"
                    required=""
-                   value="">
+                   value=""> --}}
             <input type="text"
                    placeholder="Name of Convict"
                    wire:model="name"
                    required=""
                    value="">
             <div class="flex flex-col gap-1">
-                <label>Date of Admission</label>
+                <label>Date of Conviction</label>
                 <input type="date"
                        wire:model="date_of_admission"
                        max="{{ now()->toDateString() }}"
@@ -101,34 +101,34 @@
     <section x-cloak
              x-show="convictStep == 2"
              class="flex flex-col gap-4 p-4">
-        <h3>Surety Information</h3>
+        <h3>Guarantor Information</h3>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="flex flex-col gap-2">
                 <input type="text"
-                       placeholder="Surety Name"
+                       placeholder="Guarantor Name"
                        wire:model="surety_name"
                        value="">
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2">
                 <select wire:model="surety_gender">
-                    <option value="">Select Surety Gender</option>
+                    <option value="">Select Guarantor Gender</option>
                     <option value="male">Male</option>
                     <option value="female">Female</option>
                 </select>
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2">
-                <label for="nationality">Surety Nationality</label>
+                <label for="nationality">Guarantor Nationality</label>
                 <x-forms.nationality-input name='surety_nationality' />
             </div>
             @if ($surety_nationality === 'Nigerian')
                 <div class="flex flex-col gap-2">
-                    <label>Surety State of Origin</label>
+                    <label>Guarantor State of Origin</label>
                     <select x-model="selectedSuretyState"
                             @change="updateSuretyLgas()"
                             class="rounded border bg-gray-200 px-3 py-1 text-gray-700 hover:bg-gray-300">
-                        <option value="">Select Surety state</option>
+                        <option value="">Select Guarantor state</option>
                         <template x-for="state in states()"
                                   :key="state">
                             <option :value="state"
@@ -138,7 +138,7 @@
                     <span class="text-xs text-red-500">Leave blank if not applicable</span>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label>Surety Local Government Area (LGA)</label>
+                    <label>Guarantor Local Government Area (LGA)</label>
                     <select wire:model="surety_lga"
                             class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                         <option value="">Select Local Government</option>
@@ -152,7 +152,7 @@
                 </div>
             @elseif ($surety_nationality && $surety_nationality !== '')
                 <div class="flex flex-col gap-2">
-                    <label>Surety State/Province</label>
+                    <label>Guarantor State/Province</label>
                     <input wire:model='surety_state'
                            type="text"
                            placeholder="Enter state or province"
@@ -160,7 +160,7 @@
                     <span class="text-xs text-red-500">Leave blank if not applicable</span>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label>Surety City/District</label>
+                    <label>Guarantor City/District</label>
                     <input wire:model='surety_lga'
                            type="text"
                            placeholder="Enter city or district"
@@ -170,15 +170,15 @@
             @endif
             <div class="flex flex-col gap-2">
                 <x-datetime-picker wire:model='surety_dob'
-                                   label="Surety Date Of Birth"
-                                   placeholder="Surety Date Of Birth"
+                                   label="Guarantor Date Of Birth"
+                                   placeholder="Guarantor Date Of Birth"
                                    :max="now()"
                                    without-time />
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2">
                 <input type="text"
-                       placeholder="Surety Occupation"
+                       placeholder="Guarantor Occupation"
                        wire:model="surety_occupation"
                        value="">
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
@@ -193,14 +193,14 @@
             </div>
         </div>
         <div class="flex flex-col gap-2">
-            <x-forms.image-multi-input label="Upload Surety Passport Photo"
+            <x-forms.image-multi-input label="Upload Guarantor Passport Photo"
                                        name="surety_image"
                                        accept="image/*" />
             <span class="text-xs text-red-500">Leave blank if not applicable</span>
         </div>
         <div class="flex flex-col gap-2">
             <input type="text"
-                   placeholder="Surety Address"
+                   placeholder="Guarantor Address"
                    wire:model="surety_address"
                    value="">
             <span class="text-xs text-red-500">Leave blank if not applicable</span>

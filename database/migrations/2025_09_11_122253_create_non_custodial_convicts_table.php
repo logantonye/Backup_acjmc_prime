@@ -16,7 +16,7 @@ return new class extends Migration
             $table->morphs('convictable');
             $table->integer('convict_status_id');
             $table->integer('convict_category_id');
-            $table->string('custody_number');
+            $table->string('custody_number')->nullable();
             $table->string('name');
             $table->timestamp('admitted_at')->nullable();
             $table->string('gender')->nullable();

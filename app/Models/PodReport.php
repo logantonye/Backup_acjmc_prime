@@ -48,6 +48,11 @@ class PodReport extends Model
         ];
     }
 
+    public function files()
+    {
+        return $this->morphMany(File::class, 'file');
+    }
+
     public function recipient()
     {
         return $this->belongsTo(User::class, 'recipient_id');

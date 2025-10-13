@@ -101,7 +101,7 @@ class NonCustodialConvicts extends Component
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('name', 'like', '%' . $this->search . '%')
-                        ->orWhere('custody_number', 'like', '%' . $this->search . '%')
+                        // ->orWhere('custody_number', 'like', '%' . $this->search . '%')
                         ->orWhere('charge_number', 'like', '%' . $this->search . '%')
                         ->orWhere('prosecuting_agency', 'like', '%' . $this->search . '%');
                 });

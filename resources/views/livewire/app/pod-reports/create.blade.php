@@ -220,6 +220,9 @@
                 <textarea wire:model="general_comments"
                           placeholder="General Comments and Observations"></textarea>
             </div>
+            <x-forms.file-multi-input name='files'
+                                      label="Files Relating To Report"
+                                      multiple />
             <button type="submit"
                     class="btn2 md:w-full">Next <svg xmlns="http://www.w3.org/2000/svg"
                      viewBox="0 0 24 24"

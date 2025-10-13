@@ -12,7 +12,7 @@ class NonCustodialConvict extends Model
         'convictable_type',
         'convict_status_id',
         'convict_category_id',
-        'custody_number',
+        // 'custody_number',
         'name',
         'admitted_at',
         'gender',
