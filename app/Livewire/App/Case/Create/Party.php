@@ -3,6 +3,7 @@
 namespace App\Livewire\App\Case\Create;
 
 use App\Concerns\WithTempUploadedFiles;
+use App\Models\PartyCategory;
 use App\Models\PartyStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -47,6 +48,12 @@ class Party extends Component
 
     public $status;
 
+    public $category;
+
+    public $prosecutor = null;
+
+    public $division = null;
+
     public function mount()
     {
         $this->authorize('create party');
@@ -70,6 +77,8 @@ class Party extends Component
             'religion' => $this->religion,
             'tribe' => $this->tribe,
             'status_id' => $this->status,
+            'prosecutor' => $this->prosecutor,
+            'division' => $this->division,
         ]);
         if ($this->passport) {
             $party->image()->create([
@@ -112,6 +121,12 @@ class Party extends Component
         return PartyStatus::all(['id', 'name']);
     }
 
+    #[Computed()]
+    public function categories()
+    {
+        return PartyCategory::all(['id', 'name']);
+    }
+
     public function render()
     {
         return view('livewire.app.case.create.party');
@@ -122,14 +137,15 @@ class Party extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['nullable'],
             'date_of_birth' => ['nullable'],
             'gender' => ['nullable'],
             'email' => ['nullable', 'email'],
             // 'offences' => ['nullable'],
-            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
+            'category' => ['required'],
         ];
     }
 }

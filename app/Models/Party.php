@@ -12,6 +12,7 @@ class Party extends Model
     protected $fillable = [
         'partyable_type',
         'partyable_id',
+        'party_category_id',
         'status_id',
         'fname',
         'mname',
@@ -33,6 +34,11 @@ class Party extends Model
         return [
             'dob' => 'datetime',
         ];
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(PartyCategory::class, 'party_category_id');
     }
 
     public function offences()

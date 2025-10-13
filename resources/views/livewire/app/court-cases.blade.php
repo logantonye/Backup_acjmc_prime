@@ -104,11 +104,11 @@
 
                                         <!-- Owner Filter -->
                                         <div>
-                                            <label
-                                                   class="mb-1 block text-sm font-medium text-gray-700">Owner/Creator</label>
+                                            <label class="mb-1 block text-sm font-medium text-gray-700">Court
+                                                Name</label>
                                             <select wire:model.live="selectedOwner"
                                                     class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
-                                                <option value="all">All Owners</option>
+                                                <option value="all">All Courts</option>
                                                 @foreach ($this->owners as $owner)
                                                     <option value="{{ $owner['value'] }}">{{ $owner['label'] }}</option>
                                                 @endforeach

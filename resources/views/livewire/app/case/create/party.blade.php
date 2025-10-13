@@ -107,8 +107,10 @@
                            class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                 </div>
             @endif
-            <x-forms.nationality-input name="nationality"
-                                       label="Nationality" />
+            @if ($category != 2)
+                <x-forms.nationality-input name="nationality"
+                                           label="Nationality" />
+            @endif
             <div class="flex flex-col gap-2">
                 <label for="">Gender</label>
                 <select wire:model='gender'
@@ -118,14 +120,16 @@
                     <option value="Female">Female</option>
                 </select>
             </div>
-            <div class="flex flex-col gap-2">
-                <label>Date of Birth</label>
-                <input wire:model='date_of_birth'
-                       type="date"
-                       required=""
-                       max="{{ now()->toDateString() }}"
-                       value="" />
-            </div>
+            @if ($category != 2)
+                <div class="flex flex-col gap-2">
+                    <label>Date of Birth</label>
+                    <input wire:model='date_of_birth'
+                           type="date"
+                           required=""
+                           max="{{ now()->toDateString() }}"
+                           value="" />
+                </div>
+            @endif
             <div class="flex flex-col gap-2">
                 <label>Date of Party Creation</label>
                 <input type="date"
@@ -133,12 +137,38 @@
                        max="{{ now()->toDateString() }}"
                        value="" />
             </div>
+            @if ($category != 2)
+                <div class="flex flex-col gap-2">
+                    <label>Occupation</label>
+                    <input wire:model='occupation'
+                           type="text"
+                           value="" />
+                </div>
+            @endif
             <div class="flex flex-col gap-2">
-                <label>Occupation</label>
-                <input wire:model='occupation'
-                       type="text"
-                       value="" />
+                <label for="">Category</label>
+                <select wire:model.live='category'
+                        required="">
+                    <option value="">Select Category</option>
+                    @foreach ($this->categories as $cat)
+                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                    @endforeach
+                </select>
             </div>
+            @if ($category == 1)
+                <div class="flex flex-col gap-2">
+                    <label>Prosecuting Institution/Individual</label>
+                    <input wire:model='prosecutor'
+                           type="text"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>Division/Tactical Team</label>
+                    <input wire:model='division'
+                           type="text"
+                           value="" />
+                </div>
+            @endif
         </div>
         <button type="button"
                 x-on:click="levelStep = 2"

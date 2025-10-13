@@ -17,6 +17,7 @@ use App\Models\LegalAdviceStatus;
 use App\Models\NonCustodialConvictStatus;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
+use App\Models\PartyCategory;
 use App\Models\PartyStatus;
 use App\Models\Permission;
 use App\Models\Profiles\Acjmc;
@@ -51,6 +52,7 @@ use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
+
     public static array $rolesMap = [
         'police' => Police::class,
         'commissioner' => Commissioner::class,
@@ -74,7 +76,6 @@ class DatabaseSeeder extends Seeder
         'magistrate-court-division' => MagistrateFamilyCourt::class,
         'pod' => PlaceOfDetention::class,
     ];
-
     /**
      * Seed the application's database.
      */
@@ -125,6 +126,23 @@ class DatabaseSeeder extends Seeder
                 ],
                 callback: function ($category) {
                     $category = new OffenceCategory([
+                        'name' => $category,
+                    ]);
+                    $category->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (PartyCategory::count() === 0) {
+            $this->command->info('🌱 Seeding party categories....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Prosecutor',
+                    'Defendant',
+                    'Complainant',
+                ],
+                callback: function ($category) {
+                    $category = new PartyCategory([
                         'name' => $category,
                     ]);
                     $category->save();
