@@ -83,4 +83,14 @@ class NonCustodialConvict extends Model
     {
         return Str::substr($this->name, 0, 1);
     }
+
+    public function fullName()
+    {
+        return $this->name;
+    }
+
+    public function reports()
+    {
+        return $this->belongsToMany(Report::class, 'non_custodial_convict_report', 'non_custodial_convict_id', 'report_id');
+    }
 }

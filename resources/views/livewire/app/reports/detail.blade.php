@@ -94,6 +94,47 @@
                     </div>
                 @endif
 
+                @if ($report->nonCustodialConvicts->isNotEmpty())
+                    <div class="col-span-2 flex flex-col gap-4 pb-3 md:col-span-1">
+                        <h5 class="pt-3 font-semibold text-blue-950">Linked Convict(s)</h5>
+                        <div class="grid grid-cols-1 justify-start gap-6 md:grid-cols-2">
+                            @forelse ($report->nonCustodialConvicts as $convict)
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             width="24"
+                                             height="24"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round"
+                                             class="lucide lucide-user h-6 w-6 text-gray-400">
+                                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12"
+                                                    cy="7"
+                                                    r="4"></circle>
+                                        </svg>
+                                    </div>
+                                    <a wire:navigate
+                                       href="{{ route('non-custodial-convicts.detail', ['id' => $convict->id]) }}"
+                                       class="no-underline">
+                                        <div class="flex items-center gap-2 text-base font-medium text-gray-600">
+                                            <div>
+                                                <h4 class="font-medium text-blue-950">{{ $convict->fullName() }}</h4>
+                                                <p class="text-sm text-gray-500"></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            @empty
+                                <p class="text-base text-gray-600">No linked non custodial convicts.</p>
+                            @endforelse
+                        </div>
+                    </div>
+                @endif
+
                 @if ($report->convicts->isNotEmpty())
                     <div class="col-span-2 flex flex-col gap-4 pb-3 md:col-span-1">
                         <h5 class="pt-3 font-semibold text-blue-950">Linked Convict(s)</h5>

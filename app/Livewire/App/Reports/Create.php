@@ -22,6 +22,8 @@ class Create extends Component
 
     public $inmates = [];
 
+    public $non_custodial_convicts = [];
+
     public $title = '';
 
     public $summary = '';
@@ -64,6 +66,15 @@ class Create extends Component
         $this->convicts = [];
         foreach ($convicts as $convict) {
             $this->convicts[$convict['id']] = $convict;
+        }
+    }
+
+    #[On('non-custodial-convicts-updated')]
+    public function handleNonCustodialConvictsUpdated($non_custodial_convicts)
+    {
+        $this->non_custodial_convicts = [];
+        foreach ($non_custodial_convicts as $convict) {
+            $this->non_custodial_convicts[$convict['id']] = $convict;
         }
     }
 
@@ -123,6 +134,7 @@ class Create extends Component
         $report->suspects()->attach(collect($this->suspects)->pluck('id'));
         $report->convicts()->attach(collect($this->convicts)->pluck('id'));
         $report->inmates()->attach(collect($this->inmates)->pluck('id'));
+        $report->nonCustodialConvicts()->attach(collect($this->non_custodial_convicts)->pluck('id'));
         if ($this->files) {
             $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),

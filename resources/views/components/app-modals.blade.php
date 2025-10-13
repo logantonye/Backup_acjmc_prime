@@ -6,6 +6,7 @@
     suspect: false,
     selectSuspect: false,
     selectConvict: false,
+    selectNonCustodialConvict: false,
     report: false,
     party: false,
     partySelect: false,
@@ -48,6 +49,7 @@
      x-on:show-select-suspect.window="selectSuspect = true"
      x-on:show-select-inmate.window="selectInmate = true"
      x-on:show-select-convict.window="selectConvict = true"
+     x-on:show-select-non-custodial-convict.window="selectNonCustodialConvict = true"
      x-on:show-create-report.window="report = true"
      x-on:show-create-party.window="party = true"
      x-on:show-select-party.window="partySelect = true"
@@ -201,6 +203,21 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <livewire:app.reports.create.convicts />
+        </div>
+    @endif
+
+    @if (auth()->user()->can('view non custodial convicts'))
+        <div x-cloak
+             x-show="selectNonCustodialConvict"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="selectNonCustodialConvict"
+             x-on:keydown.esc.window="selectNonCustodialConvict = false"
+             x-on:click.self="selectNonCustodialConvict = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <livewire:app.reports.create.non-custodial-convicts />
         </div>
     @endif
 
