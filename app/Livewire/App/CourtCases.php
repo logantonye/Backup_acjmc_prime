@@ -4,6 +4,7 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -18,6 +19,9 @@ class CourtCases extends Component
     public string $selectedBailStatus = 'all';
 
     public string $selectedOwner = 'all';
+
+    #[Url]
+    public ?string $division = null;
 
     public string $sortBy = 'created_at';
 
@@ -123,6 +127,13 @@ class CourtCases extends Component
                     $query->where('caseable_type', $parts[0])
                         ->where('caseable_id', $parts[1]);
                 }
+            })
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('caseable', '*', function ($caseableQuery) {
+                    $caseableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(15);

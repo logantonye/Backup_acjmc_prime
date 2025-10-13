@@ -19,6 +19,9 @@ class Suspects extends Component
     #[Url]
     public string $filter = 'all';
 
+    #[Url]
+    public ?string $division = null;
+
     public function mount()
     {
         $this->authorize('view suspects');
@@ -62,7 +65,7 @@ class Suspects extends Component
             ->with(['status', 'images'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('fname', 'like', $searchTerm)
                         ->orWhere('lname', 'like', $searchTerm)
                         ->orWhere('mname', 'like', $searchTerm)
@@ -80,6 +83,13 @@ class Suspects extends Component
             })
             ->when($this->filter === 'without_warrant', function ($query) {
                 $query->where('arrest_warrant', false);
+            })
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('profile', '*', function ($profileQuery) {
+                    $profileQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
             })
             ->orderBy('created_at', 'desc')
             ->paginate(15);

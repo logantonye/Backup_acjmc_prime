@@ -21,6 +21,9 @@ class Complaints extends Component
     #[Url]
     public string $selectedOwner = 'all';
 
+    #[Url]
+    public ?string $division = null;
+
     public function mount()
     {
         $this->authorize('view complaints');
@@ -112,6 +115,16 @@ class Complaints extends Component
                     $query->where('complaint_type', $parts[0])
                         ->where('complaint_id', $parts[1]);
                 }
+            })
+            ->when($this->division, function ($query) {
+                // Filter by division - check owner's profile relationship
+                $query->where(function ($q) {
+                    $q->whereHasMorph('owner', '*', function ($ownerQuery) {
+                        $ownerQuery->whereHas('user', function ($userQuery) {
+                            $userQuery->where('id', $this->division);
+                        });
+                    });
+                });
             })
             ->orderBy('created_at', 'asc')
             ->paginate(15);

@@ -26,9 +26,9 @@ class Detail extends Component
         // Get complaints related to this profile
         if (method_exists($this->division->profile, 'complaints')) {
             return $this->division->profile->complaints()
-                ->with(['status'])
+                ->with(['status', 'owner'])
                 ->latest()
-                ->take(10)
+                ->take(5)
                 ->get();
         }
 
@@ -41,9 +41,9 @@ class Detail extends Component
         // Get reports related to this profile
         if (method_exists($this->division->profile, 'reports')) {
             return $this->division->profile->reports()
-                ->with(['type'])
+                ->with(['type', 'reportable'])
                 ->latest()
-                ->take(10)
+                ->take(5)
                 ->get();
         }
 
@@ -56,9 +56,9 @@ class Detail extends Component
         // Get suspects related to this profile
         if (method_exists($this->division->profile, 'suspects')) {
             return $this->division->profile->suspects()
-                ->with(['status'])
+                ->with(['status', 'profile'])
                 ->latest()
-                ->take(10)
+                ->take(5)
                 ->get();
         }
 
@@ -68,39 +68,31 @@ class Detail extends Component
     #[Computed]
     public function cases()
     {
-        // Get cases related to this profile (various types)
-        $cases = collect();
-
+        // Get magistrate cases related to this profile
         if (method_exists($this->division->profile, 'cases')) {
-            $cases = $cases->merge(
-                $this->division->profile->cases()
-                    ->with(['status', 'category'])
-                    ->latest()
-                    ->take(5)
-                    ->get()
-            );
+            return $this->division->profile->cases()
+                ->with(['status', 'category', 'caseable'])
+                ->latest()
+                ->take(5)
+                ->get();
         }
 
+        return collect();
+    }
+
+    #[Computed]
+    public function courtCases()
+    {
+        // Get high court cases related to this profile
         if (method_exists($this->division->profile, 'courtCases')) {
-            $cases = $cases->merge(
-                $this->division->profile->courtCases()
-                    ->with(['category'])
-                    ->latest()
-                    ->take(5)
-                    ->get()
-            );
+            return $this->division->profile->courtCases()
+                ->with(['category', 'caseable'])
+                ->latest()
+                ->take(5)
+                ->get();
         }
 
-        // if (method_exists($this->division->profile, 'caseFiles')) {
-        //     $cases = $cases->merge(
-        //         $this->division->profile->caseFiles()
-        //             ->latest()
-        //             ->take(5)
-        //             ->get()
-        //     );
-        // }
-
-        return $cases;
+        return collect();
     }
 
     #[Computed]
@@ -109,8 +101,54 @@ class Detail extends Component
         // Get convicts related to this profile
         if (method_exists($this->division->profile, 'convicts')) {
             return $this->division->profile->convicts()
+                ->with(['category', 'convictable'])
                 ->latest()
-                ->take(10)
+                ->take(5)
+                ->get();
+        }
+
+        return collect();
+    }
+
+    #[Computed]
+    public function parties()
+    {
+        // Get parties related to this profile
+        if (method_exists($this->division->profile, 'parties')) {
+            return $this->division->profile->parties()
+                ->with(['partyable'])
+                ->latest()
+                ->take(5)
+                ->get();
+        }
+
+        return collect();
+    }
+
+    #[Computed]
+    public function inmates()
+    {
+        // Get inmates related to this profile
+        if (method_exists($this->division->profile, 'inmates')) {
+            return $this->division->profile->inmates()
+                ->with(['inmateable', 'category'])
+                ->latest()
+                ->take(5)
+                ->get();
+        }
+
+        return collect();
+    }
+
+    #[Computed]
+    public function returns()
+    {
+        // Get returns related to this profile
+        if (method_exists($this->division->profile, 'returns')) {
+            return $this->division->profile->returns()
+                ->with(['returnable'])
+                ->latest()
+                ->take(5)
                 ->get();
         }
 
@@ -120,13 +158,54 @@ class Detail extends Component
     #[Computed]
     public function profileStats()
     {
-        return [
-            'complaints_count' => $this->complaints->count(),
-            'reports_count' => $this->reports->count(),
-            'suspects_count' => $this->suspects->count(),
-            'cases_count' => $this->cases->count(),
-            'convicts_count' => $this->convicts->count(),
-        ];
+        $stats = [];
+
+        // Count complaints
+        if (method_exists($this->division->profile, 'complaints')) {
+            $stats['complaints_count'] = $this->division->profile->complaints()->count();
+        }
+
+        // Count reports
+        if (method_exists($this->division->profile, 'reports')) {
+            $stats['reports_count'] = $this->division->profile->reports()->count();
+        }
+
+        // Count suspects
+        if (method_exists($this->division->profile, 'suspects')) {
+            $stats['suspects_count'] = $this->division->profile->suspects()->count();
+        }
+
+        // Count magistrate cases
+        if (method_exists($this->division->profile, 'cases')) {
+            $stats['cases_count'] = $this->division->profile->cases()->count();
+        }
+
+        // Count high court cases
+        if (method_exists($this->division->profile, 'courtCases')) {
+            $stats['court_cases_count'] = $this->division->profile->courtCases()->count();
+        }
+
+        // Count convicts
+        if (method_exists($this->division->profile, 'convicts')) {
+            $stats['convicts_count'] = $this->division->profile->convicts()->count();
+        }
+
+        // Count parties
+        if (method_exists($this->division->profile, 'parties')) {
+            $stats['parties_count'] = $this->division->profile->parties()->count();
+        }
+
+        // Count inmates
+        if (method_exists($this->division->profile, 'inmates')) {
+            $stats['inmates_count'] = $this->division->profile->inmates()->count();
+        }
+
+        // Count returns
+        if (method_exists($this->division->profile, 'returns')) {
+            $stats['returns_count'] = $this->division->profile->returns()->count();
+        }
+
+        return $stats;
     }
 
     public function render()

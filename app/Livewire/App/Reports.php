@@ -16,6 +16,9 @@ class Reports extends Component
     #[Url]
     public string $search = '';
 
+    #[Url]
+    public ?string $division = null;
+
     public function mount()
     {
         if (Auth::user()->cannot('view reports') && Auth::user()->cannot('create report')) {
@@ -35,7 +38,7 @@ class Reports extends Component
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -49,6 +52,13 @@ class Reports extends Component
                         });
                 });
             })
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('reportable', '*', function ($reportableQuery) {
+                    $reportableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            })
             ->selectRaw("*, 'received' as report_direction")
             ->get();
         $sentReports = new Collection;
@@ -57,7 +67,7 @@ class Reports extends Component
                 ->with(['type', 'recipient'])
                 ->when($this->search, function ($query) {
                     $query->where(function ($q) {
-                        $searchTerm = '%'.$this->search.'%';
+                        $searchTerm = '%' . $this->search . '%';
                         $q->where('title', 'like', $searchTerm)
                             ->orWhere('description', 'like', $searchTerm)
                             ->orWhere('status', 'like', $searchTerm)
@@ -92,7 +102,7 @@ class Reports extends Component
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -117,7 +127,7 @@ class Reports extends Component
             ->with(['type', 'recipient'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -125,6 +135,20 @@ class Reports extends Component
                             $typeQuery->where('name', 'like', $searchTerm);
                         });
                 });
+            })
+            ->when($this->division, function ($query) {
+                $query->where('reportable_id', function ($subQuery) {
+                    $subQuery->select('profileable_id')
+                        ->from('users')
+                        ->where('id', $this->division)
+                        ->limit(1);
+                })
+                    ->where('reportable_type', function ($subQuery) {
+                        $subQuery->select('profileable_type')
+                            ->from('users')
+                            ->where('id', $this->division)
+                            ->limit(1);
+                    });
             })
             ->orderBy('created_at', 'asc')
             ->paginate(15, ['*'], 'sent_page');

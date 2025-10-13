@@ -9,34 +9,70 @@
                         :class="activeTab === 'general' ? 'text-blue-950' : 'text-gray-400'"
                         class="cursor-pointer whitespace-nowrap">General</h4>
                     <span class="text-gray-400">|</span>
-                    @if ($division->can('file complaints'))
+                    @if ($division->can('file complaints') && isset($this->profileStats['complaints_count']))
                         <h4 x-on:click="activeTab = 'complaints'"
                             :class="activeTab === 'complaints' ? 'text-blue-950' : 'text-gray-400'"
-                            class="cursor-pointer whitespace-nowrap">Complaints ({{ $this->complaints->count() }})</h4>
+                            class="cursor-pointer whitespace-nowrap">Complaints
+                            ({{ $this->profileStats['complaints_count'] ?? 0 }})</h4>
                         <span class="text-gray-400">|</span>
                     @endif
-                    @if ($division->can('create report'))
+                    @if ($division->can('create report') && isset($this->profileStats['reports_count']))
                         <h4 x-on:click="activeTab = 'reports'"
                             :class="activeTab === 'reports' ? 'text-blue-950' : 'text-gray-400'"
-                            class="cursor-pointer whitespace-nowrap">Reports ({{ $this->reports->count() }})</h4>
+                            class="cursor-pointer whitespace-nowrap">Reports
+                            ({{ $this->profileStats['reports_count'] ?? 0 }})
+                        </h4>
                         <span class="text-gray-400">|</span>
                     @endif
-                    @if ($division->can('create case') || $division->can('create court case'))
+                    @if ($division->can('create case') && isset($this->profileStats['cases_count']))
                         <h4 x-on:click="activeTab = 'cases'"
                             :class="activeTab === 'cases' ? 'text-blue-950' : 'text-gray-400'"
-                            class="cursor-pointer whitespace-nowrap">Cases ({{ $this->cases->count() }})</h4>
+                            class="cursor-pointer whitespace-nowrap">Magistrate Cases
+                            ({{ $this->profileStats['cases_count'] ?? 0 }})</h4>
                         <span class="text-gray-400">|</span>
                     @endif
-                    @if ($division->can('create suspect'))
+                    @if ($division->can('create court case') && isset($this->profileStats['court_cases_count']))
+                        <h4 x-on:click="activeTab = 'courtCases'"
+                            :class="activeTab === 'courtCases' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Court Cases
+                            ({{ $this->profileStats['court_cases_count'] ?? 0 }})</h4>
+                        <span class="text-gray-400">|</span>
+                    @endif
+                    @if ($division->can('create suspect') && isset($this->profileStats['suspects_count']))
                         <h4 x-on:click="activeTab = 'suspects'"
                             :class="activeTab === 'suspects' ? 'text-blue-950' : 'text-gray-400'"
-                            class="cursor-pointer whitespace-nowrap">Suspects ({{ $this->suspects->count() }})</h4>
-                    @endif
-                    @if ($division->can('create convict'))
+                            class="cursor-pointer whitespace-nowrap">Suspects
+                            ({{ $this->profileStats['suspects_count'] ?? 0 }})</h4>
                         <span class="text-gray-400">|</span>
+                    @endif
+                    @if ($division->can('create convict') && isset($this->profileStats['convicts_count']))
                         <h4 x-on:click="activeTab = 'convicts'"
                             :class="activeTab === 'convicts' ? 'text-blue-950' : 'text-gray-400'"
-                            class="cursor-pointer whitespace-nowrap">Convicts ({{ $this->convicts->count() }})</h4>
+                            class="cursor-pointer whitespace-nowrap">Convicts
+                            ({{ $this->profileStats['convicts_count'] ?? 0 }})</h4>
+                    @endif
+                    @if (isset($this->profileStats['parties_count']) && $this->profileStats['parties_count'] > 0)
+                        <span class="text-gray-400">|</span>
+                        <h4 x-on:click="activeTab = 'parties'"
+                            :class="activeTab === 'parties' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Parties
+                            ({{ $this->profileStats['parties_count'] }})</h4>
+                    @endif
+                    @if (isset($this->profileStats['inmates_count']) && $this->profileStats['inmates_count'] > 0)
+                        <span class="text-gray-400">|</span>
+                        <h4 x-on:click="activeTab = 'inmates'"
+                            :class="activeTab === 'inmates' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Inmates
+                            ({{ $this->profileStats['inmates_count'] }})
+                        </h4>
+                    @endif
+                    @if (isset($this->profileStats['returns_count']) && $this->profileStats['returns_count'] > 0)
+                        <span class="text-gray-400">|</span>
+                        <h4 x-on:click="activeTab = 'returns'"
+                            :class="activeTab === 'returns' ? 'text-blue-950' : 'text-gray-400'"
+                            class="cursor-pointer whitespace-nowrap">Returns
+                            ({{ $this->profileStats['returns_count'] }})
+                        </h4>
                     @endif
                 </div>
             </div>
@@ -78,40 +114,86 @@
 
                 <!-- Quick Stats -->
                 <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-5">
-                    @if ($division->can('file complaints'))
-                        <div class="rounded-lg bg-blue-50 p-3 text-center">
-                            <div class="text-2xl font-bold text-blue-600">{{ $this->profileStats['complaints_count'] }}
+                    @if ($division->can('file complaints') && isset($this->profileStats['complaints_count']))
+                        <a href="{{ route('complaints', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-blue-50 p-3 text-center transition hover:bg-blue-100">
+                            <div class="text-2xl font-bold text-blue-600">
+                                {{ $this->profileStats['complaints_count'] ?? 0 }}
                             </div>
                             <div class="text-sm text-gray-600">Complaints</div>
-                        </div>
+                        </a>
                     @endif
-                    @if ($division->can('create report'))
-                        <div class="rounded-lg bg-green-50 p-3 text-center">
-                            <div class="text-2xl font-bold text-green-600">{{ $this->profileStats['reports_count'] }}
+                    @if ($division->can('create report') && isset($this->profileStats['reports_count']))
+                        <a href="{{ route('reports', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-green-50 p-3 text-center transition hover:bg-green-100">
+                            <div class="text-2xl font-bold text-green-600">
+                                {{ $this->profileStats['reports_count'] ?? 0 }}
                             </div>
                             <div class="text-sm text-gray-600">Reports</div>
-                        </div>
+                        </a>
                     @endif
-                    @if ($division->can('create case') || $division->can('create court case'))
-                        <div class="rounded-lg bg-yellow-50 p-3 text-center">
-                            <div class="text-2xl font-bold text-yellow-600">{{ $this->profileStats['cases_count'] }}
-                            </div>
-                            <div class="text-sm text-gray-600">Cases</div>
-                        </div>
-                    @endif
-                    @if ($division->can('create suspect'))
-                        <div class="rounded-lg bg-red-50 p-3 text-center">
-                            <div class="text-2xl font-bold text-red-600">{{ $this->profileStats['suspects_count'] }}
+                    @if ($division->can('create suspect') && isset($this->profileStats['suspects_count']))
+                        <a href="{{ route('suspects', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-orange-50 p-3 text-center transition hover:bg-orange-100">
+                            <div class="text-2xl font-bold text-orange-600">
+                                {{ $this->profileStats['suspects_count'] ?? 0 }}
                             </div>
                             <div class="text-sm text-gray-600">Suspects</div>
-                        </div>
+                        </a>
                     @endif
-                    @if ($division->can('create convict'))
-                        <div class="rounded-lg bg-purple-50 p-3 text-center">
-                            <div class="text-2xl font-bold text-purple-600">{{ $this->profileStats['convicts_count'] }}
+                    @if ($division->can('create case') && isset($this->profileStats['cases_count']))
+                        <a href="{{ route('cases', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-yellow-50 p-3 text-center transition hover:bg-yellow-100">
+                            <div class="text-2xl font-bold text-yellow-600">
+                                {{ $this->profileStats['cases_count'] ?? 0 }}
+                            </div>
+                            <div class="text-sm text-gray-600">Magistrate Cases</div>
+                        </a>
+                    @endif
+                    @if ($division->can('create court case') && isset($this->profileStats['court_cases_count']))
+                        <a href="{{ route('cases.court', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-indigo-50 p-3 text-center transition hover:bg-indigo-100">
+                            <div class="text-2xl font-bold text-indigo-600">
+                                {{ $this->profileStats['court_cases_count'] ?? 0 }}
+                            </div>
+                            <div class="text-sm text-gray-600">Court Cases</div>
+                        </a>
+                    @endif
+                    @if ($division->can('create convict') && isset($this->profileStats['convicts_count']))
+                        <a href="{{ route('convicts', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-purple-50 p-3 text-center transition hover:bg-purple-100">
+                            <div class="text-2xl font-bold text-purple-600">
+                                {{ $this->profileStats['convicts_count'] ?? 0 }}
                             </div>
                             <div class="text-sm text-gray-600">Convicts</div>
-                        </div>
+                        </a>
+                    @endif
+                    @if (isset($this->profileStats['parties_count']) && $this->profileStats['parties_count'] > 0)
+                        <a href="{{ route('parties', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-teal-50 p-3 text-center transition hover:bg-teal-100">
+                            <div class="text-2xl font-bold text-teal-600">
+                                {{ $this->profileStats['parties_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Parties</div>
+                        </a>
+                    @endif
+                    @if (isset($this->profileStats['inmates_count']) && $this->profileStats['inmates_count'] > 0)
+                        <a href="{{ route('inmates', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-red-50 p-3 text-center transition hover:bg-red-100">
+                            <div class="text-2xl font-bold text-red-600">
+                                {{ $this->profileStats['inmates_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Inmates</div>
+                        </a>
+                    @endif
+                    @if (isset($this->profileStats['returns_count']) && $this->profileStats['returns_count'] > 0)
+                        <a href="{{ route('returns', ['division' => $division->id]) }}"
+                           class="rounded-lg bg-pink-50 p-3 text-center transition hover:bg-pink-100">
+                            <div class="text-2xl font-bold text-pink-600">
+                                {{ $this->profileStats['returns_count'] }}
+                            </div>
+                            <div class="text-sm text-gray-600">Returns</div>
+                        </a>
                     @endif
                 </div>
             </div>
@@ -209,21 +291,32 @@
                 <!-- Complaints Tab -->
                 <div x-show="activeTab === 'complaints'"
                      x-cloak>
-                    <h4 class="mb-4 text-lg font-semibold text-gray-900">Recent Complaints</h4>
+                    <div class="mb-4 flex items-center justify-between">
+                        <h4 class="text-lg font-semibold text-gray-900">Recent Complaints</h4>
+                        @if (isset($this->profileStats['complaints_count']) && $this->profileStats['complaints_count'] > 5)
+                            <a href="{{ route('complaints', ['division' => $division->id]) }}"
+                               class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700">
+                                View All ({{ $this->profileStats['complaints_count'] }})
+                            </a>
+                        @endif
+                    </div>
                     @if ($this->complaints->count() > 0)
                         <div class="overflow-x-auto">
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        {{-- <th
-                                            class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            ID</th> --}}
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                                            Category</th>
+                                            Crime Number</th>
+                                        <th
+                                            class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                                            Title</th>
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Status</th>
+                                        <th
+                                            class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                                            Owner</th>
                                         <th
                                             class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Date</th>
@@ -233,19 +326,22 @@
                                     @foreach ($this->complaints as $complaint)
                                         <tr wire:navigate
                                             href="{{ route('complaints.detail', ['id' => $complaint->id]) }}"
-                                            class="hover:bg-gray-50">
-                                            {{-- <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                #{{ $complaint->id }}</td> --}}
-                                            <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-900">
-                                                {{ $complaint->category->name ?? 'N/A' }}</td>
+                                            class="cursor-pointer hover:bg-gray-50">
+                                            <td class="whitespace-nowrap px-4 py-4 text-sm font-medium text-blue-600">
+                                                {{ $complaint->crime_number ?? 'N/A' }}</td>
+                                            <td class="px-4 py-4 text-sm text-gray-900">
+                                                {{ Str::limit($complaint->title, 40) }}</td>
                                             <td class="whitespace-nowrap px-4 py-4 text-sm">
                                                 <span
-                                                      class="{{ $complaint->status->name === 'resolved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' }} inline-flex rounded-full px-2 text-xs font-semibold leading-5">
-                                                    {{ $complaint->status->name ?? 'Pending' }}
+                                                      class="{{ $complaint->status->name === 'Open' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }} inline-flex rounded-full px-2 py-1 text-xs font-semibold">
+                                                    {{ $complaint->status->name ?? 'Unknown' }}
                                                 </span>
                                             </td>
+                                            <td class="px-4 py-4 text-sm text-gray-600">
+                                                {{ $complaint->owner && method_exists($complaint->owner, 'fullName') ? $complaint->owner->fullName() : $complaint->owner->name ?? 'N/A' }}
+                                            </td>
                                             <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-500">
-                                                {{ $complaint->created_at->format('M j, Y') }}</td>
+                                                {{ $complaint->created_at->format('M d, Y') }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>

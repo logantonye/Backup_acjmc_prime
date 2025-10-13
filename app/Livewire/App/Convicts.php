@@ -18,6 +18,9 @@ class Convicts extends Component
     #[Url]
     public string $selectedCategory = 'all';
 
+    #[Url]
+    public ?string $division = null;
+
     public string $selectedGender = 'all';
 
     public string $sortBy = 'created_at';
@@ -100,12 +103,12 @@ class Convicts extends Component
             ->with(['offences', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('fname', 'like', '%'.$this->search.'%')
-                        ->orWhere('lname', 'like', '%'.$this->search.'%')
-                        ->orWhere('mname', 'like', '%'.$this->search.'%')
-                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%'.$this->search.'%'])
+                    $q->where('fname', 'like', '%' . $this->search . '%')
+                        ->orWhere('lname', 'like', '%' . $this->search . '%')
+                        ->orWhere('mname', 'like', '%' . $this->search . '%')
+                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%' . $this->search . '%'])
                         ->orWhereHas('offences', function ($offenceQuery) {
-                            $offenceQuery->where('name', 'like', '%'.$this->search.'%');
+                            $offenceQuery->where('name', 'like', '%' . $this->search . '%');
                         });
                 });
             })
@@ -122,6 +125,13 @@ class Convicts extends Component
             })
             ->when($this->endDate, function ($query) {
                 $query->whereDate('created_at', '<=', $this->endDate);
+            })
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('convictable', '*', function ($convictableQuery) {
+                    $convictableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(15);
