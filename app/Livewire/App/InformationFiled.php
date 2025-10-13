@@ -16,6 +16,9 @@ class InformationFiled extends Component
     #[Url]
     public $search = '';
 
+    #[Url]
+    public ?string $division = null;
+
     public function mount()
     {
         abort_unless(Auth::user()->can('receive case file') || Auth::user()->can('view case file'), 403);
@@ -33,6 +36,15 @@ class InformationFiled extends Component
             $query = Auth::user()->profile->informationFiles();
         } else {
             $query = $this->getInformationFiledQuery();
+        }
+
+        // Division filter
+        if ($this->division) {
+            $query->whereHasMorph('fileable', '*', function ($fileableQuery) {
+                $fileableQuery->whereHas('user', function ($userQuery) {
+                    $userQuery->where('id', $this->division);
+                });
+            });
         }
 
         if ($this->search) {

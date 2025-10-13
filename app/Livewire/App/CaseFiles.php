@@ -5,6 +5,7 @@ namespace App\Livewire\App;
 use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,7 +15,11 @@ class CaseFiles extends Component
 
     public string $type;
 
+    #[Url]
     public string $search = '';
+
+    #[Url]
+    public ?string $division = null;
 
     public string $status = '';
 
@@ -56,6 +61,26 @@ class CaseFiles extends Component
         $query = (Auth::user()->can('view case file'))
             ? $this->getCaseFilesQuery()
             : $profile->caseFiles()->with(['parties']);
+
+        // Division filter
+        if ($this->division) {
+            // Filter based on forwardable (sender) or receivable (receiver)
+            $query->where(function ($q) {
+                $q->whereHasMorph('forwardable', '*', function ($forwardableQuery) {
+                    $forwardableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                })->orWhereHasMorph('receivable', '*', function ($receivableQuery) {
+                    $receivableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                })->orWhereHasMorph('fileable', '*', function ($fileableQuery) {
+                    $fileableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            });
+        }
 
         // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type
         if ($this->status !== '') {

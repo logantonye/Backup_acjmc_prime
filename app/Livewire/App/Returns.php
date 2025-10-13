@@ -15,6 +15,9 @@ class Returns extends Component
     #[Url]
     public string $search = '';
 
+    #[Url]
+    public ?string $division = null;
+
     public function mount()
     {
         if (Auth::user()->cannot('view returns') && Auth::user()->cannot('create return')) {
@@ -34,7 +37,7 @@ class Returns extends Component
             ->with(['type', 'returnable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('returns.title', 'like', $searchTerm)
                         ->orWhere('returns.status', 'like', $searchTerm)
                         ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
@@ -56,9 +59,16 @@ class Returns extends Component
     {
         return Auth::user()->profile->returns()
             ->with(['type', 'recipient'])
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('returnable', '*', function ($returnableQuery) {
+                    $returnableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%'.$this->search.'%';
+                    $searchTerm = '%' . $this->search . '%';
                     $q->where('returns.title', 'like', $searchTerm)
                         ->orWhere('returns.status', 'like', $searchTerm)
                         ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {

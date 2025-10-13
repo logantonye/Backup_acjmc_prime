@@ -5,6 +5,7 @@ namespace App\Livewire\App;
 use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,7 +15,11 @@ class LegalAdvices extends Component
 
     public string $type;
 
+    #[Url]
     public string $search = '';
+
+    #[Url]
+    public ?string $division = null;
 
     public string $status = '';
 
@@ -63,6 +68,25 @@ class LegalAdvices extends Component
             $query = $profile->legalAdvices()->with(['parties', 'status'])->notOld();
         } else {
             $query = $this->getLegalAdvicesQuery()->with(['parties', 'status'])->notOld();
+        }
+
+        // Division filter
+        if ($this->division) {
+            $query->where(function ($q) {
+                $q->whereHasMorph('forwardable', '*', function ($forwardableQuery) {
+                    $forwardableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                })->orWhereHasMorph('receivable', '*', function ($receivableQuery) {
+                    $receivableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                })->orWhereHasMorph('sendable', '*', function ($sendableQuery) {
+                    $sendableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            });
         }
 
         // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type

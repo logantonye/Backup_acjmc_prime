@@ -18,6 +18,9 @@ class NonCustodialConvicts extends Component
     public string $search = '';
 
     #[Url]
+    public ?string $division = null;
+
+    #[Url]
     public string $statusFilter = 'all';
 
     #[Url]
@@ -88,12 +91,19 @@ class NonCustodialConvicts extends Component
     {
         return $this->getNonCustodialConvictsQuery()
             ->with(['status', 'category', 'image', 'offences'])
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('convictable', '*', function ($convictableQuery) {
+                    $convictableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('name', 'like', '%'.$this->search.'%')
-                        ->orWhere('custody_number', 'like', '%'.$this->search.'%')
-                        ->orWhere('charge_number', 'like', '%'.$this->search.'%')
-                        ->orWhere('prosecuting_agency', 'like', '%'.$this->search.'%');
+                    $q->where('name', 'like', '%' . $this->search . '%')
+                        ->orWhere('custody_number', 'like', '%' . $this->search . '%')
+                        ->orWhere('charge_number', 'like', '%' . $this->search . '%')
+                        ->orWhere('prosecuting_agency', 'like', '%' . $this->search . '%');
                 });
             })
             ->when($this->statusFilter !== 'all', function ($query) {

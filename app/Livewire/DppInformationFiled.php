@@ -16,6 +16,9 @@ class DppInformationFiled extends Component
     #[Url]
     public $search = '';
 
+    #[Url]
+    public ?string $division = null;
+
     public function mount()
     {
         // Check for existing permissions - using similar logic to other DPP components
@@ -35,6 +38,15 @@ class DppInformationFiled extends Component
             $query = Auth::user()->profile->dppInformationFiles();
         } else {
             $query = $this->getDppInformationFiledQuery();
+        }
+
+        // Division filter
+        if ($this->division) {
+            $query->whereHasMorph('fileable', '*', function ($fileableQuery) {
+                $fileableQuery->whereHas('user', function ($userQuery) {
+                    $userQuery->where('id', $this->division);
+                });
+            });
         }
 
         if ($this->search) {

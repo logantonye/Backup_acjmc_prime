@@ -1274,19 +1274,40 @@
             },
             {
                 "name": "view case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
+                ]
             },
             {
                 "name": "view legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
+                ]
             },
             {
                 "name": "view old case files",
-                "models": ["App\\Models\\Profiles\\Dpp"]
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
+                ]
             },
             {
                 "name": "view dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\CivilDefence",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Dss"
+                ]
             },
             {
                 "name": "view dpp legal advice",

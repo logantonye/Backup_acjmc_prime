@@ -118,7 +118,7 @@
                         </a>
                     @endif
                     @if (isset($this->profileStats['case_files_count']) && $this->profileStats['case_files_count'] > 0)
-                        <a href="{{ route('case-files', ['type' => 'all', 'division' => $division->id]) }}"
+                        <a href="{{ route('case-files', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-cyan-50 p-3 text-center transition hover:bg-cyan-100">
                             <div class="text-2xl font-bold text-cyan-600">
                                 {{ $this->profileStats['case_files_count'] }}
@@ -127,7 +127,7 @@
                         </a>
                     @endif
                     @if (isset($this->profileStats['legal_advices_count']) && $this->profileStats['legal_advices_count'] > 0)
-                        <a href="{{ route('legal-advice', ['type' => 'all', 'division' => $division->id]) }}"
+                        <a href="{{ route('legal-advice', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-lime-50 p-3 text-center transition hover:bg-lime-100">
                             <div class="text-2xl font-bold text-lime-600">
                                 {{ $this->profileStats['legal_advices_count'] }}
@@ -136,7 +136,7 @@
                         </a>
                     @endif
                     @if (isset($this->profileStats['dpp_case_files_count']) && $this->profileStats['dpp_case_files_count'] > 0)
-                        <a href="{{ route('dpp-case-files', ['type' => 'all', 'division' => $division->id]) }}"
+                        <a href="{{ route('dpp-case-files', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-amber-50 p-3 text-center transition hover:bg-amber-100">
                             <div class="text-2xl font-bold text-amber-600">
                                 {{ $this->profileStats['dpp_case_files_count'] }}
@@ -145,7 +145,7 @@
                         </a>
                     @endif
                     @if (isset($this->profileStats['dpp_legal_advices_count']) && $this->profileStats['dpp_legal_advices_count'] > 0)
-                        <a href="{{ route('dpp-legal-advice', ['type' => 'all', 'division' => $division->id]) }}"
+                        <a href="{{ route('dpp-legal-advice', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-emerald-50 p-3 text-center transition hover:bg-emerald-100">
                             <div class="text-2xl font-bold text-emerald-600">
                                 {{ $this->profileStats['dpp_legal_advices_count'] }}

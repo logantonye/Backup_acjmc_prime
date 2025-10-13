@@ -4,6 +4,7 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,6 +15,9 @@ class Parties extends Component
     protected $listeners = ['party-updated' => '$refresh'];
 
     public $search = '';
+
+    #[Url]
+    public ?string $division = null;
 
     public $selectedGender = 'all';
 
@@ -94,14 +98,23 @@ class Parties extends Component
         $query = $this->getPartiesQuery()
             ->with(['offences']);
 
+        // Division filter
+        if ($this->division) {
+            $query->whereHasMorph('partyable', '*', function ($partyableQuery) {
+                $partyableQuery->whereHas('user', function ($userQuery) {
+                    $userQuery->where('id', $this->division);
+                });
+            });
+        }
+
         // Search functionality
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('fname', 'like', '%'.$this->search.'%')
-                    ->orWhere('lname', 'like', '%'.$this->search.'%')
-                    ->orWhere('mname', 'like', '%'.$this->search.'%')
+                $q->where('fname', 'like', '%' . $this->search . '%')
+                    ->orWhere('lname', 'like', '%' . $this->search . '%')
+                    ->orWhere('mname', 'like', '%' . $this->search . '%')
                     ->orWhereHas('offences', function ($offenceQuery) {
-                        $offenceQuery->where('name', 'like', '%'.$this->search.'%');
+                        $offenceQuery->where('name', 'like', '%' . $this->search . '%');
                     });
             });
         }
@@ -117,7 +130,7 @@ class Parties extends Component
         }
 
         if ($this->endDate) {
-            $query->where('created_at', '<=', $this->endDate.' 23:59:59');
+            $query->where('created_at', '<=', $this->endDate . ' 23:59:59');
         }
 
         // Sorting
