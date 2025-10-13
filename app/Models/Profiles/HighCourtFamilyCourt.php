@@ -10,9 +10,11 @@ use App\Models\Report;
 use App\Models\Returns;
 use Illuminate\Database\Eloquent\Model;
 
-class HighCourtDivision extends Model
+class HighCourtFamilyCourt extends Model
 {
     use ProfileNameTrait, SharedRelations;
+
+    protected $table = 'high_court_divisions';
 
     protected $fillable = [
         'name',

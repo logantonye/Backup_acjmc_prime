@@ -85,9 +85,9 @@
     },
     {
         "key": "high-court-division",
-        "name": "High Court Division",
+        "name": "High Court Family Court",
         "description": "Courts",
-        "model": "HighCourtDivision"
+        "model": "HighCourtFamilyCourt"
     },
     {
         "key": "magistrate-court",
@@ -97,9 +97,9 @@
     },
     {
         "key": "magistrate-court-division",
-        "name": "Magistrate Court Division",
+        "name": "Magistrate Family Court",
         "description": "Courts",
-        "model": "MagistrateCourtDivision"
+        "model": "MagistrateFamilyCourt"
     },
     {
         "key": "custodial",

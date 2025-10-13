@@ -48,9 +48,9 @@ class Edit extends Component
         'App\Models\Profiles\Dss' => 'DSS',
         'App\Models\Profiles\Efcc' => 'EFCC',
         'App\Models\Profiles\HighCourt' => 'High Court',
-        'App\Models\Profiles\HighCourtDivision' => 'High Court Division',
+        'App\Models\Profiles\HighCourtFamilyCourt' => 'High Court Family Court',
         'App\Models\Profiles\MagistrateCourt' => 'Magistrate Court',
-        'App\Models\Profiles\MagistrateCourtDivision' => 'Magistrate Court Division',
+        'App\Models\Profiles\MagistrateFamilyCourt' => 'Magistrate Family Court',
         'App\Models\Profiles\Naptip' => 'NAPTIP',
         'App\Models\Profiles\Ndlea' => 'NDLEA',
         'App\Models\Profiles\NonCustodial' => 'Non Custodial',
@@ -89,14 +89,14 @@ class Edit extends Component
     public function rules(): array
     {
         $rules = [
-            'email' => 'required|email|unique:users,email,'.$this->userId,
+            'email' => 'required|email|unique:users,email,' . $this->userId,
             'name' => 'required|string|max:255',
             // 'lname' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'id_number' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
             'selectedRole' => 'required|exists:roles,name',
-            'profileType' => 'required|in:'.implode(',', array_keys($this->profileTypes)),
+            'profileType' => 'required|in:' . implode(',', array_keys($this->profileTypes)),
             'status' => 'required|in:active,inactive',
         ];
 

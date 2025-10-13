@@ -31,9 +31,9 @@ use App\Models\Profiles\Dpp;
 use App\Models\Profiles\Dss;
 use App\Models\Profiles\Efcc;
 use App\Models\Profiles\HighCourt;
-use App\Models\Profiles\HighCourtDivision;
+use App\Models\Profiles\HighCourtFamilyCourt;
 use App\Models\Profiles\MagistrateCourt;
-use App\Models\Profiles\MagistrateCourtDivision;
+use App\Models\Profiles\MagistrateFamilyCourt;
 use App\Models\Profiles\Naptip;
 use App\Models\Profiles\Ndlea;
 use App\Models\Profiles\NonCustodial;
@@ -51,7 +51,6 @@ use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
-
     public static array $rolesMap = [
         'police' => Police::class,
         'commissioner' => Commissioner::class,
@@ -70,11 +69,12 @@ class DatabaseSeeder extends Seeder
         'chief-judge' => ChiefJudge::class,
         'tactical-division' => TacticalDivision::class,
         'high-court' => HighCourt::class,
-        'high-court-division' => HighCourtDivision::class,
+        'high-court-division' => HighCourtFamilyCourt::class,
         'magistrate-court' => MagistrateCourt::class,
-        'magistrate-court-division' => MagistrateCourtDivision::class,
+        'magistrate-court-division' => MagistrateFamilyCourt::class,
         'pod' => PlaceOfDetention::class,
     ];
+
     /**
      * Seed the application's database.
      */
