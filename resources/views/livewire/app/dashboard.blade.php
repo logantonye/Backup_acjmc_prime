@@ -92,13 +92,18 @@
                 @endif
 
                 @if (auth()->user()->can('view divisions'))
-                    @foreach ($statsData['divisions_data'] as $division)
-                        <x-dashboard.stat-card :title="$division['title']"
-                                               :value="$division['value']"
-                                               icon="building-office-2"
-                                               :color="$division['color']"
-                                               :route="route('divisions', ['roleFilter' => $division['model']])" />
-                    @endforeach
+                    @php
+                        $role = auth()->user()->roles->first()->name;
+                    @endphp
+                    @if ($role != 'admin')
+                        @foreach ($statsData['divisions_data'] as $division)
+                            <x-dashboard.stat-card :title="$division['title']"
+                                                   :value="$division['value']"
+                                                   icon="building-office-2"
+                                                   :color="$division['color']"
+                                                   :route="route('divisions', ['roleFilter' => $division['model']])" />
+                        @endforeach
+                    @endif
                 @endif
 
                 @if (auth()->user()->can('view cases'))
