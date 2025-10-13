@@ -103,7 +103,7 @@
     @if (auth()->user()->can('create pod report') || auth()->user()->can('view pod reports'))
         <x-sidebar.nav-item route="pod-reports"
                             icon="clipboard-document-list"
-                            label="Place of Detention Reports" />
+                            label="Magistrate POD Inspection" />
     @endif
 
     @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
@@ -221,10 +221,6 @@
                 <livewire:components.legal-advice-badge />
             </div>
         </li>
-        {{-- <x-sidebar.nav-item icon="light-bulb"
-                            label="Legal Advice"
-                            route="legal-advice"
-                            routeParams='sent' /> --}}
     @endif
 
     @if (auth()->user()->can('view legal advice'))
@@ -264,9 +260,9 @@
     @if (auth()->user()->can('view divisions'))
         @php
             $label = match (auth()->user()->roles->first()->name) {
-           'chief-registrar' => "Magisterial Districts",
-         default => "Divisions / Department"
-       }
+                'chief-registrar' => 'Magisterial Districts',
+                default => 'Divisions / Department',
+            };
         @endphp
         <x-sidebar.nav-item route="divisions"
                             icon="building-office-2"
