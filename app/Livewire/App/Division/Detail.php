@@ -205,6 +205,54 @@ class Detail extends Component
             $stats['returns_count'] = $this->division->profile->returns()->count();
         }
 
+        // Count case files
+        if (method_exists($this->division->profile, 'caseFiles')) {
+            $stats['case_files_count'] = $this->division->profile->caseFiles()->count();
+        }
+
+        // Count legal advices
+        if (method_exists($this->division->profile, 'legalAdvices')) {
+            $stats['legal_advices_count'] = $this->division->profile->legalAdvices()->count();
+        }
+
+        // Count DPP case files
+        if (method_exists($this->division->profile, 'dppCaseFiles')) {
+            $stats['dpp_case_files_count'] = $this->division->profile->dppCaseFiles()->count();
+        }
+
+        // Count DPP legal advices
+        if (method_exists($this->division->profile, 'dppLegalAdvices')) {
+            $stats['dpp_legal_advices_count'] = $this->division->profile->dppLegalAdvices()->count();
+        }
+
+        // Count information filed
+        if (method_exists($this->division->profile, 'informationFiles')) {
+            $stats['information_filed_count'] = $this->division->profile->informationFiles()->count();
+        }
+
+        // Count DPP information filed
+        if (method_exists($this->division->profile, 'dppInformationFiles')) {
+            $stats['dpp_information_filed_count'] = $this->division->profile->dppInformationFiles()->count();
+        }
+
+        // Count POD reports
+        if (method_exists($this->division->profile, 'podReports')) {
+            $stats['pod_reports_count'] = $this->division->profile->podReports()->count();
+        }
+
+        // Count old DPP cases
+        if (method_exists($this->division->profile, 'oldCases')) {
+            $stats['old_cases_count'] = $this->division->profile->oldCases()->count();
+        }
+
+        // Count non-custodial convicts
+        if (method_exists($this->division->profile, 'convicts')) {
+            // Check if this is NonCustodial profile by checking the profileable_type
+            if ($this->division->profileable_type === 'App\\Models\\NonCustodial') {
+                $stats['non_custodial_convicts_count'] = $this->division->profile->convicts()->count();
+            }
+        }
+
         return $stats;
     }
 
