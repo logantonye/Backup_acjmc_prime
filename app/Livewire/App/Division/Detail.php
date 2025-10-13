@@ -117,7 +117,6 @@ class Detail extends Component
                 $stats['non_custodial_convicts_count'] = $this->division->profile->convicts()->count();
             }
         }
-
         return $stats;
     }
 

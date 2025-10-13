@@ -36,61 +36,61 @@
 
                 <!-- Quick Stats -->
                 <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
-                    @if ($division->can('file complaints') && isset($this->profileStats['complaints_count']))
+                    @if (isset($this->profileStats['complaints_count']))
                         <a href="{{ route('complaints', ['division' => $division->id]) }}"
                            class="rounded-lg bg-blue-50 p-3 text-center transition hover:bg-blue-100">
                             <div class="text-2xl font-bold text-blue-600">
-                                {{ $this->profileStats['complaints_count'] ?? 0 }}
+                                {{ $this->profileStats['complaints_count'] }}
                             </div>
                             <div class="text-sm text-gray-600">Complaints</div>
                         </a>
                     @endif
-                    @if ($division->can('create report') && isset($this->profileStats['reports_count']))
+                    @if (isset($this->profileStats['reports_count']))
                         <a href="{{ route('reports', ['division' => $division->id]) }}"
                            class="rounded-lg bg-green-50 p-3 text-center transition hover:bg-green-100">
                             <div class="text-2xl font-bold text-green-600">
-                                {{ $this->profileStats['reports_count'] ?? 0 }}
+                                {{ $this->profileStats['reports_count'] }}
                             </div>
                             <div class="text-sm text-gray-600">Reports</div>
                         </a>
                     @endif
-                    @if ($division->can('create suspect') && isset($this->profileStats['suspects_count']))
+                    @if (isset($this->profileStats['suspects_count']))
                         <a href="{{ route('suspects', ['division' => $division->id]) }}"
                            class="rounded-lg bg-orange-50 p-3 text-center transition hover:bg-orange-100">
                             <div class="text-2xl font-bold text-orange-600">
-                                {{ $this->profileStats['suspects_count'] ?? 0 }}
+                                {{ $this->profileStats['suspects_count'] }}
                             </div>
                             <div class="text-sm text-gray-600">Suspects</div>
                         </a>
                     @endif
-                    @if ($division->can('create case') && isset($this->profileStats['cases_count']))
+                    @if (isset($this->profileStats['cases_count']))
                         <a href="{{ route('cases', ['division' => $division->id]) }}"
                            class="rounded-lg bg-yellow-50 p-3 text-center transition hover:bg-yellow-100">
                             <div class="text-2xl font-bold text-yellow-600">
-                                {{ $this->profileStats['cases_count'] ?? 0 }}
+                                {{ $this->profileStats['cases_count'] }}
                             </div>
                             <div class="text-sm text-gray-600">Magistrate Cases</div>
                         </a>
                     @endif
-                    @if ($division->can('create court case') && isset($this->profileStats['court_cases_count']))
+                    @if (isset($this->profileStats['court_cases_count']))
                         <a href="{{ route('cases.court', ['division' => $division->id]) }}"
                            class="rounded-lg bg-indigo-50 p-3 text-center transition hover:bg-indigo-100">
                             <div class="text-2xl font-bold text-indigo-600">
-                                {{ $this->profileStats['court_cases_count'] ?? 0 }}
+                                {{ $this->profileStats['court_cases_count'] }}
                             </div>
                             <div class="text-sm text-gray-600">Court Cases</div>
                         </a>
                     @endif
-                    @if ($division->can('create convict') && isset($this->profileStats['convicts_count']))
+                    @if (isset($this->profileStats['convicts_count']))
                         <a href="{{ route('convicts', ['division' => $division->id]) }}"
                            class="rounded-lg bg-purple-50 p-3 text-center transition hover:bg-purple-100">
                             <div class="text-2xl font-bold text-purple-600">
-                                {{ $this->profileStats['convicts_count'] ?? 0 }}
+                                {{ $this->profileStats['convicts_count'] }}
                             </div>
                             <div class="text-sm text-gray-600">Convicts</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['parties_count']) && $this->profileStats['parties_count'] > 0)
+                    @if (isset($this->profileStats['parties_count']))
                         <a href="{{ route('parties', ['division' => $division->id]) }}"
                            class="rounded-lg bg-teal-50 p-3 text-center transition hover:bg-teal-100">
                             <div class="text-2xl font-bold text-teal-600">
@@ -99,7 +99,7 @@
                             <div class="text-sm text-gray-600">Parties</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['inmates_count']) && $this->profileStats['inmates_count'] > 0)
+                    @if (isset($this->profileStats['inmates_count']))
                         <a href="{{ route('inmates', ['division' => $division->id]) }}"
                            class="rounded-lg bg-red-50 p-3 text-center transition hover:bg-red-100">
                             <div class="text-2xl font-bold text-red-600">
@@ -108,7 +108,7 @@
                             <div class="text-sm text-gray-600">Inmates</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['returns_count']) && $this->profileStats['returns_count'] > 0)
+                    @if (isset($this->profileStats['returns_count']))
                         <a href="{{ route('returns', ['division' => $division->id]) }}"
                            class="rounded-lg bg-pink-50 p-3 text-center transition hover:bg-pink-100">
                             <div class="text-2xl font-bold text-pink-600">
@@ -117,7 +117,7 @@
                             <div class="text-sm text-gray-600">Returns</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['case_files_count']) && $this->profileStats['case_files_count'] > 0)
+                    @if (isset($this->profileStats['case_files_count']))
                         <a href="{{ route('case-files', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-cyan-50 p-3 text-center transition hover:bg-cyan-100">
                             <div class="text-2xl font-bold text-cyan-600">
@@ -126,7 +126,7 @@
                             <div class="text-sm text-gray-600">Case Files</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['legal_advices_count']) && $this->profileStats['legal_advices_count'] > 0)
+                    @if (isset($this->profileStats['legal_advices_count']))
                         <a href="{{ route('legal-advice', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-lime-50 p-3 text-center transition hover:bg-lime-100">
                             <div class="text-2xl font-bold text-lime-600">
@@ -135,7 +135,7 @@
                             <div class="text-sm text-gray-600">Legal Advices</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['dpp_case_files_count']) && $this->profileStats['dpp_case_files_count'] > 0)
+                    @if (isset($this->profileStats['dpp_case_files_count']))
                         <a href="{{ route('dpp-case-files', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-amber-50 p-3 text-center transition hover:bg-amber-100">
                             <div class="text-2xl font-bold text-amber-600">
@@ -144,7 +144,7 @@
                             <div class="text-sm text-gray-600">DPP Case Files</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['dpp_legal_advices_count']) && $this->profileStats['dpp_legal_advices_count'] > 0)
+                    @if (isset($this->profileStats['dpp_legal_advices_count']))
                         <a href="{{ route('dpp-legal-advice', ['type' => 'view', 'division' => $division->id]) }}"
                            class="rounded-lg bg-emerald-50 p-3 text-center transition hover:bg-emerald-100">
                             <div class="text-2xl font-bold text-emerald-600">
@@ -153,7 +153,7 @@
                             <div class="text-sm text-gray-600">DPP Legal Advices</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['information_filed_count']) && $this->profileStats['information_filed_count'] > 0)
+                    @if (isset($this->profileStats['information_filed_count']))
                         <a href="{{ route('information-filed', ['division' => $division->id]) }}"
                            class="rounded-lg bg-sky-50 p-3 text-center transition hover:bg-sky-100">
                             <div class="text-2xl font-bold text-sky-600">
@@ -162,7 +162,7 @@
                             <div class="text-sm text-gray-600">Information Filed</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['dpp_information_filed_count']) && $this->profileStats['dpp_information_filed_count'] > 0)
+                    @if (isset($this->profileStats['dpp_information_filed_count']))
                         <a href="{{ route('dpp-information-filed', ['division' => $division->id]) }}"
                            class="rounded-lg bg-violet-50 p-3 text-center transition hover:bg-violet-100">
                             <div class="text-2xl font-bold text-violet-600">
@@ -171,7 +171,7 @@
                             <div class="text-sm text-gray-600">DPP Info Filed</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['pod_reports_count']) && $this->profileStats['pod_reports_count'] > 0)
+                    @if (isset($this->profileStats['pod_reports_count']))
                         <a href="{{ route('pod-reports', ['division' => $division->id]) }}"
                            class="rounded-lg bg-fuchsia-50 p-3 text-center transition hover:bg-fuchsia-100">
                             <div class="text-2xl font-bold text-fuchsia-600">
@@ -180,7 +180,7 @@
                             <div class="text-sm text-gray-600">POD Reports</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['old_cases_count']) && $this->profileStats['old_cases_count'] > 0)
+                    @if (isset($this->profileStats['old_cases_count']))
                         <a href="{{ route('old-cases', ['division' => $division->id]) }}"
                            class="rounded-lg bg-rose-50 p-3 text-center transition hover:bg-rose-100">
                             <div class="text-2xl font-bold text-rose-600">
@@ -189,8 +189,7 @@
                             <div class="text-sm text-gray-600">Old DPP Cases</div>
                         </a>
                     @endif
-                    @if (isset($this->profileStats['non_custodial_convicts_count']) &&
-                            $this->profileStats['non_custodial_convicts_count'] > 0)
+                    @if (isset($this->profileStats['non_custodial_convicts_count']))
                         <a href="{{ route('non-custodial-convicts', ['division' => $division->id]) }}"
                            class="rounded-lg bg-slate-50 p-3 text-center transition hover:bg-slate-100">
                             <div class="text-2xl font-bold text-slate-600">
