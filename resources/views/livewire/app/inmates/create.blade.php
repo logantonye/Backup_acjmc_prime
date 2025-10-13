@@ -33,136 +33,171 @@
     <x-layouts.errors />
     <section x-cloak
              x-show="inmateStep == 1"
-             class="grid items-end gap-4 p-4 md:grid-cols-2">
-        <input type="text"
-               placeholder="Inmate Custody Number"
-               wire:model="custody_number"
-               required=""
-               value="">
-        <input type="text"
-               placeholder="Name of Inmate"
-               wire:model="name"
-               required=""
-               value="">
-        <div class="flex flex-col gap-1">
-            <label>Date of Admission</label>
-            <input type="date"
-                   wire:model="date_of_admission"
-                   max="{{ now()->toDateString() }}"
-                   required=""
-                   value="">
-        </div>
-        <select wire:model="gender"
-                required="">
-            <option value="">Select Gender</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-        </select>
-        <select wire:model="marital_status"
-                required="">
-            <option value="">Select Marital Status</option>
-            <option value="Single">Single</option>
-            <option value="Married">Married</option>
-            <option value="Divorced">Divorced</option>
-            <option value="Widow/Widower">Widow/Widower</option>
-        </select>
-        <input type="text"
-               placeholder="Contact Address"
-               wire:model="contact_address"
-               required=""
-               value="">
-        <div class="flex flex-col">
+             class="flex flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <input type="text"
-                   placeholder="Permanent Residential Address"
-                   wire:model="permanent_address"
+                   placeholder="Inmate Custody Number"
+                   wire:model="custody_number"
                    required=""
                    value="">
-            <small class="md:-mb-5">(Leave blank if same as Contact Address)</small>
+            <input type="text"
+                   placeholder="Name of Inmate"
+                   wire:model="name"
+                   required=""
+                   value="">
+            <div class="flex flex-col gap-1">
+                <label>Date of Admission</label>
+                <input type="date"
+                       wire:model="date_of_admission"
+                       max="{{ now()->toDateString() }}"
+                       required=""
+                       value="">
+            </div>
+            <select wire:model="gender"
+                    required="">
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            <select wire:model="marital_status"
+                    required="">
+                <option value="">Select Marital Status</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widow/Widower">Widow/Widower</option>
+            </select>
+            <input type="text"
+                   placeholder="Contact Address"
+                   wire:model="contact_address"
+                   required=""
+                   value="">
+            <div class="flex flex-col gap-2">
+                <input type="text"
+                       placeholder="Permanent Residential Address"
+                       wire:model="permanent_address"
+                       required=""
+                       value="">
+                <small class="text-xs text-gray-600">(Leave blank if same as Contact Address)</small>
+            </div>
+            <input type="text"
+                   placeholder="Residential LGA"
+                   wire:model="residential_lga"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Phone Number/Email"
+                   wire:model="phone_email"
+                   required=""
+                   value="">
         </div>
-        <input type="text"
-               placeholder="Residential LGA"
-               wire:model="residential_lga"
-               required=""
-               value=""><input type="text"
-               placeholder="Phone Number/Email"
-               wire:model="phone_email"
-               required=""
-               class="md:mt-5"
-               value="">
-        <div class="col-span-2 flex flex-col items-center">
-            <x-forms.image-multi-input label="Image of Inmate"
-                                       name="image"
-                                       class="col-span-2"
-                                       accept="image/*" />
-        </div>
+        <x-forms.image-multi-input label="Image of Inmate"
+                                   name="image"
+                                   accept="image/*" />
         <button x-on:click="inmateStep = 2"
                 type="button"
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
+                class="w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
     </section>
 
     <section x-cloak
              x-show="inmateStep == 2"
-             class="grid items-end gap-4 p-4 md:grid-cols-2">
-        <h3 class="col-span-2">Next of Kin Details</h3>
-        <input type="text"
-               placeholder="Name of Next of Kin"
-               wire:model="next_of_kin_name"
-               required=""
-               value="">
-        <input type="text"
-               placeholder="Address of Next of Kin"
-               wire:model="next_of_kin_address"
-               required=""
-               value="">
-        <input type="text"
-               placeholder="Phone Number/Email"
-               wire:model="next_of_kin_phone_email"
-               required=""
-               value="">
-        <input type="text"
-               placeholder="Relationship with Next of Kin"
-               wire:model="next_of_kin_relationship"
-               required=""
-               value="">
-        <button x-on:click="inmateStep = 1"
-                type="button"
-                class="col-start-1 mt-auto h-max w-full border-2 border-blue-950 bg-white py-2 text-lg font-semibold text-blue-950">Previous</button>
-        <button x-on:click="inmateStep = 3"
-                type="button"
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
+             class="flex flex-col gap-4 p-4">
+        <h3>Next of Kin Details</h3>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <input type="text"
+                   placeholder="Name of Next of Kin"
+                   wire:model="next_of_kin_name"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Address of Next of Kin"
+                   wire:model="next_of_kin_address"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Phone Number/Email"
+                   wire:model="next_of_kin_phone_email"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Relationship with Next of Kin"
+                   wire:model="next_of_kin_relationship"
+                   required=""
+                   value="">
+        </div>
+        <div class="flex flex-col gap-2 md:flex-row">
+            <button x-on:click="inmateStep = 1"
+                    type="button"
+                    class="w-full border-2 border-blue-950 bg-white py-2 text-lg font-semibold text-blue-950 md:w-1/2">Previous</button>
+            <button x-on:click="inmateStep = 3"
+                    type="button"
+                    class="w-full bg-blue-950 py-2 text-lg font-semibold text-white md:w-1/2">Next</button>
+        </div>
     </section>
 
     <section x-cloak
              x-show="inmateStep == 3"
-             class="grid items-end gap-4 p-4 md:grid-cols-2">
-        <h3 class="col-span-2">Court/Offence Details</h3>
-        <div class="flex flex-col gap-2">
-            <label for="courtName">Court Name</label>
-            <div class="relative">
-                <x-select wire:model='court_name'
-                          placeholder="Search or Select Court(s)"
-                          :options="$this->courts"
-                          option-label="name"
-                          option-value="id"
-                          option-description="description" />
+             class="flex flex-col gap-4 p-4">
+        <h3>Court/Offence Details</h3>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="flex flex-col gap-2">
+                <label for="courtName">Court Name</label>
+                <div class="relative">
+                    <x-select wire:model='court_name'
+                              placeholder="Search or Select Court(s)"
+                              :options="$this->courts"
+                              option-label="name"
+                              option-value="id"
+                              option-description="description" />
+                </div>
             </div>
+            <input type="text"
+                   placeholder="Charge/Information Number"
+                   wire:model="charge_number"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Name of Judge/Magistrate"
+                   wire:model="judge_magistrate_name"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Judicial Division/Magistrerial District"
+                   wire:model="judicial_division"
+                   required=""
+                   value="">
+            <input type="text"
+                   placeholder="Section of Law"
+                   wire:model="section_of_law"
+                   required=""
+                   value="">
+            <select wire:model="category"
+                    required="">
+                <option value="">Select Category of Inmate</option>
+                @foreach ($this->categories as $c)
+                    <option value="{{ $c->id }}">{{ $c->name }}</option>
+                @endforeach
+            </select>
+            <select wire:model="status"
+                    required="">
+                <option value="">Select Status of Inmate</option>
+                @foreach ($this->statuses as $s)
+                    <option value="{{ $s->id }}">{{ $s->name }}</option>
+                @endforeach
+            </select>
+            <div class="flex flex-col gap-1">
+                <label>Date of Release from Custody</label>
+                <input type="date"
+                       wire:model="date_of_release"
+                       value="">
+            </div>
+            <input type="text"
+                   placeholder="Name of Prosecuting Agency"
+                   wire:model="prosecuting_agency"
+                   required=""
+                   value="">
         </div>
-        <input type="text"
-               placeholder="Charge/Information Number"
-               wire:model="charge_number"
-               required=""
-               value="">
-        <input type="text"
-               placeholder="Name of Judge/Magistrate"
-               wire:model="judge_magistrate_name"
-               required=""
-               value="">
-        <input type="text"
-               placeholder="Judicial Division/Magistrerial District"
-               wire:model="judicial_division"
-               required=""
-               value="">
-        <div class="col-span-2 flex flex-col gap-1">
+        <div class="flex flex-col gap-2">
             <label>Offence(s)</label>
             <div class="relative">
                 <x-select wire:model='offences'
@@ -181,60 +216,28 @@
                     </x-slot>
                 </x-select>
             </div>
-            <div class="mt-2 flex flex-wrap gap-2"></div>
         </div>
-        <input type="text"
-               placeholder="Section of Law"
-               wire:model="section_of_law"
-               required=""
-               value="">
-        <select wire:model="category"
-                required="">
-            <option value="">Select Category of Inmate</option>
-            @foreach ($this->categories as $c)
-                <option value="{{ $c->id }}">{{ $c->name }}</option>
-            @endforeach
-        </select>
         <textarea placeholder="Sentence"
                   wire:model="sentence"
                   required=""
-                  class="col-span-2"></textarea>
-        <div class="flex flex-col">
-            <select wire:model="status"
-                    required="">
-                <option value="">Select Status of Inmate</option>
-                @foreach ($this->statuses as $s)
-                    <option value="{{ $s->id }}">{{ $s->name }}</option>
-                @endforeach
-            </select>
-        </div>
-        <div class="flex flex-col gap-1">
-            <label>Date of Release from Custody</label>
-            <input type="date"
-                   wire:model="date_of_release"
-                   value="">
-        </div>
-        <input type="text"
-               placeholder="Name of Prosecuting Agency"
-               wire:model="prosecuting_agency"
-               required=""
-               value="">
+                  class="w-full"></textarea>
         <textarea placeholder="Remarks"
                   wire:model="remark"
                   required=""
-                  class="col-span-2">
-                </textarea>
-        <button x-on:click="inmateStep = 2"
-                type="button"
-                class="col-start-1 mt-auto h-max w-full border-2 border-blue-950 bg-white py-2 text-lg font-semibold text-blue-950">Previous</button>
-        <button wire:click='create'
-                wire:loading.class='animate-pulse'
-                wire:target='create'
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
-            <span wire:loading.remove
-                  wire:target='create'>Submit</span>
-            <span wire:loading
-                  wire:target='create'>Creating...</span>
-        </button>
+                  class="w-full"></textarea>
+        <div class="flex flex-col gap-2 md:flex-row">
+            <button x-on:click="inmateStep = 2"
+                    type="button"
+                    class="w-full border-2 border-blue-950 bg-white py-2 text-lg font-semibold text-blue-950 md:w-1/2">Previous</button>
+            <button wire:click='create'
+                    wire:loading.class='animate-pulse'
+                    wire:target='create'
+                    class="w-full bg-blue-950 py-2 text-lg font-semibold text-white md:w-1/2">
+                <span wire:loading.remove
+                      wire:target='create'>Submit</span>
+                <span wire:loading
+                      wire:target='create'>Creating...</span>
+            </button>
+        </div>
     </section>
 </div>

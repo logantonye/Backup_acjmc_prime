@@ -34,159 +34,141 @@
 
     <div x-cloak
          x-show="levelStep === 1"
-         class="grid gap-4 p-4 md:grid-cols-2"
+         class="flex flex-col gap-4 p-4"
          novalidate="">
-        <input wire:model='first_name'
-               type="text"
-               placeholder="First Name"
-               required=""
-               value="" />
-        <div class="flex flex-col gap-2">
-            <input wire:model='middle_name'
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <input wire:model='first_name'
                    type="text"
-                   placeholder="Other Names"
+                   placeholder="First Name"
                    required=""
-                   value="" /><span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
-        <input wire:model='last_name'
-               type="text"
-               placeholder="Last Name"
-               value="" />
-        <div class="flex flex-col gap-2">
-            <input wire:model='phone_number'
-                   type="text"
-                   placeholder="Phone Number"
-                   value="" /><span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
-        <hr class="col-span-2" />
-        @if ($nationality === 'Nigerian')
+                   value="" />
             <div class="flex flex-col gap-2">
-                <label for="">State of Origin</label>
-                <select wire:model='state'
-                        x-model="selectedState"
-                        @change="updateLgas()"
-                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
-                    <option value="">Select state</option>
-                    <template x-for="state in states()"
-                              :key="state">
-                        <option :value="state"
-                                x-text="state"></option>
-                    </template>
+                <input wire:model='middle_name'
+                       type="text"
+                       placeholder="Other Names"
+                       required=""
+                       value="" />
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+            <input wire:model='last_name'
+                   type="text"
+                   placeholder="Last Name"
+                   value="" />
+            <div class="flex flex-col gap-2">
+                <input wire:model='phone_number'
+                       type="text"
+                       placeholder="Phone Number"
+                       value="" />
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
+        </div>
+        <hr />
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            @if ($nationality === 'Nigerian')
+                <div class="flex flex-col gap-2">
+                    <label for="">State of Origin</label>
+                    <select wire:model='state'
+                            x-model="selectedState"
+                            @change="updateLgas()"
+                            class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                        <option value="">Select state</option>
+                        <template x-for="state in states()"
+                                  :key="state">
+                            <option :value="state"
+                                    x-text="state"></option>
+                        </template>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="">Local Government Area (L.G.A)</label>
+                    <select wire:model="lga"
+                            class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                        <option value="">Select Local Government</option>
+                        <template x-for="lga in lgas"
+                                  :key="lga">
+                            <option :value="lga"
+                                    x-text="lga"></option>
+                        </template>
+                    </select>
+                </div>
+            @elseif ($nationality && $nationality !== '')
+                <div class="flex flex-col gap-2">
+                    <label for="">State/Province</label>
+                    <input wire:model='state'
+                           type="text"
+                           placeholder="Enter state or province"
+                           class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="">City/District</label>
+                    <input wire:model='lga'
+                           type="text"
+                           placeholder="Enter city or district"
+                           class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                </div>
+            @endif
+            <x-forms.nationality-input name="nationality"
+                                       label="Nationality" />
+            <div class="flex flex-col gap-2">
+                <label for="">Gender</label>
+                <select wire:model='gender'
+                        required="">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
                 </select>
             </div>
             <div class="flex flex-col gap-2">
-                <label for="">Local Government Area (L.G.A)</label>
-                <select wire:model="lga"
-                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
-                    <option value="">Select Local Government</option>
-                    <template x-for="lga in lgas"
-                              :key="lga">
-                        <option :value="lga"
-                                x-text="lga"></option>
-                    </template>
-                </select>
-            </div>
-        @elseif ($nationality && $nationality !== '')
-            <div class="flex flex-col gap-2">
-                <label for="">State/Province</label>
-                <input wire:model='state'
-                       type="text"
-                       placeholder="Enter state or province"
-                       class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                <label>Date of Birth</label>
+                <input wire:model='date_of_birth'
+                       type="date"
+                       required=""
+                       max="{{ now()->toDateString() }}"
+                       value="" />
             </div>
             <div class="flex flex-col gap-2">
-                <label for="">City/District</label>
-                <input wire:model='lga'
+                <label>Date of Party Creation</label>
+                <input type="date"
+                       required=""
+                       max="{{ now()->toDateString() }}"
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label>Occupation</label>
+                <input wire:model='occupation'
                        type="text"
-                       placeholder="Enter city or district"
-                       class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
+                       value="" />
             </div>
-        @endif
-        <x-forms.nationality-input name="nationality"
-                                   label="Nationality" />
-        <div class="flex flex-col gap-2">
-            <label for="">Gender</label><select wire:model='gender'
-                    required="">
-                <option value="">Select</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-            </select>
         </div>
-        <div class="flex flex-col gap-2">
-            <label>Date of Birth</label><input wire:model='date_of_birth'
-                   type="date"
-                   required=""
-                   max="{{ now()->toDateString() }}"
-                   value="" />
-        </div>
-        <div class="flex flex-col gap-2">
-            <label>Date of Party Creation</label><input type="date"
-                   required=""
-                   max="{{ now()->toDateString() }}"
-                   value="" />
-        </div>
-        <div class="flex flex-col gap-2">
-            <label>Occupation</label>
-            <input wire:model='occupation'
-                   type="text"
-                   value="" />
-        </div>
-        {{-- <div class="flex flex-col gap-2">
-            <label for="alleged_offence">Alleged Offence(s)</label>
-            <div class="z-4 relative">
-                <x-select wire:model='offences'
-                          placeholder="Search or Select offence(s)"
-                          :async-data="route('api.offences')"
-                          option-label="name"
-                          option-value="id"
-                          option-description="section"
-                          multiselect>
-                    <x-slot name="afterOptions"
-                            class="flex flex-col justify-center p-2"
-                            x-show="displayOptions.length === 0">
-                        <span class="mb-1 text-sm"
-                              x-html="`Create Offence <b>${search}</b>?`"></span>
-                        <livewire:app.offences.create x-bind:name="search" />
-                    </x-slot>
-                </x-select>
-            </div>
-        </div> --}}
         <button type="button"
                 x-on:click="levelStep = 2"
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
+                class="w-full bg-blue-950 py-2 text-lg font-semibold text-white">
             Next
         </button>
     </div>
 
     <div x-cloak
          x-show="levelStep === 2"
-         class="grid gap-4 p-4 md:grid-cols-2"
+         class="flex flex-col gap-4 p-4"
          novalidate="">
-
-        <input wire:model='religion'
-               type="text"
-               placeholder="Religion"
-               class="mt-auto"
-               value="" />
-        <input wire:model='tribe'
-               type="text"
-               placeholder="Tribe"
-               class="mt-auto"
-               value="" />
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <input wire:model='religion'
+                   type="text"
+                   placeholder="Religion"
+                   value="" />
+            <input wire:model='tribe'
+                   type="text"
+                   placeholder="Tribe"
+                   value="" />
+        </div>
         <x-forms.image-multi-input label="Passport (Optional)"
                                    name="passport"
-                                   class="col-span-2"
                                    accept="image/*" />
-        {{-- <button type="button"
-                x-on:click="levelStep = 3"
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
-            Next
-        </button> --}}
         <button type="button"
                 wire:click='submit'
                 wire:loading.class='animate-pulse'
                 wire:target='submit'
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
+                class="w-full bg-blue-950 py-2 text-lg font-semibold text-white">
             <span wire:loading.remove
                   wire:target='submit'>Create Party</span>
             <span wire:loading

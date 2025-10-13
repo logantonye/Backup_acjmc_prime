@@ -34,52 +34,56 @@
     {{-- Level 1 --}}
     <div x-cloak
          x-show="levelStep ==1"
-         class="grid gap-4 p-4 md:grid-cols-2">
-        <input wire:model='first_name'
-               type="text"
-               placeholder="First Name"
-               required=""
-               value="">
-        <div class="flex flex-col gap-2">
-            <input wire:model='middle_name'
+         class="flex flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <input wire:model='first_name'
                    type="text"
-                   placeholder="Other Names"
+                   placeholder="First Name"
                    required=""
-                   value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
-        </div>
-        <input wire:model='last_name'
-               type="text"
-               placeholder="Last Name"
-               value="">
-        <div><label>Arrest Made With Warrant?</label>
-            <div style="display: flex; gap: 10px; align-items: center;">
-                <x-radio label="Yes"
-                         wire:model="arrest_warrant"
-                         value="true" />
-
-                <x-radio label="No"
-                         wire:model="arrest_warrant"
-                         value="false" />
+                   value="">
+            <div class="flex flex-col gap-2">
+                <input wire:model='middle_name'
+                       type="text"
+                       placeholder="Other Names"
+                       required=""
+                       value="">
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
-        </div>
-        <div><label>Search Warrant?</label>
-            <div style="display: flex; gap: 10px; align-items: center;">
-                <x-radio label="Yes"
-                         wire:model="search_warrant"
-                         value="true" />
-
-                <x-radio label="No"
-                         wire:model="search_warrant"
-                         value="false" />
-            </div>
-        </div>
-        <div class="flex flex-col gap-2">
-            <input wire:model='phone_number'
+            <input wire:model='last_name'
                    type="text"
-                   placeholder="Phone Number"
-                   value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
+                   placeholder="Last Name"
+                   value="">
+            <div><label>Arrest Made With Warrant?</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <x-radio label="Yes"
+                             wire:model="arrest_warrant"
+                             value="true" />
+
+                    <x-radio label="No"
+                             wire:model="arrest_warrant"
+                             value="false" />
+                </div>
+            </div>
+            <div><label>Search Warrant?</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <x-radio label="Yes"
+                             wire:model="search_warrant"
+                             value="true" />
+
+                    <x-radio label="No"
+                             wire:model="search_warrant"
+                             value="false" />
+                </div>
+            </div>
+            <div class="flex flex-col gap-2">
+                <input wire:model='phone_number'
+                       type="text"
+                       placeholder="Phone Number"
+                       value="">
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+            </div>
         </div>
-        <hr class="col-span-2">
+        <hr />
         @if ($nationality === 'Nigerian')
             <div class="flex flex-col gap-2">
                 <label for="">State of Origin</label>
@@ -170,7 +174,7 @@
         </x-forms.image-multi-input>
         <button type="button"
                 x-on:click="levelStep = 2"
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
+                class="mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white md:col-start-2">
             Next
         </button>
     </div>
@@ -178,17 +182,19 @@
 
     {{-- Level 2 --}}
     <div x-cloak
-         x-show="levelStep == 2">
-        <form class="grid gap-4 p-4 md:grid-cols-2"
-              novalidate="">
-            <div class="flex flex-col gap-2"><label>Date of Detention</label>
+         x-show="levelStep == 2"
+         class="flex flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="flex flex-col gap-2">
+                <label>Date of Detention</label>
                 <input wire:model='date_of_detention'
                        x-model="detentionDate"
                        type="date"
                        placeholder="Date of Detention"
                        max="{{ now()->toDateString() }}">
             </div>
-            <div class="flex flex-col gap-2"><label>Date of Release</label>
+            <div class="flex flex-col gap-2">
+                <label>Date of Release</label>
                 <input wire:model='date_of_release'
                        x-model="releaseDate"
                        type="date"
@@ -198,7 +204,8 @@
                 <span class="text-xs text-gray-500"
                       x-show="detentionDate">Must be on or after detention date</span>
             </div>
-            <div class="flex flex-col gap-2"><label>Duration Of Detention</label>
+            <div class="flex flex-col gap-2">
+                <label>Duration Of Detention</label>
                 <input x-model="detentionDuration"
                        type="text"
                        readonly
@@ -222,52 +229,45 @@
             <input wire:model='religion'
                    type="text"
                    placeholder="Religion"
-                   class="mt-auto"
                    value="">
             <input wire:model='tribe'
                    type="text"
                    placeholder="Tribe"
-                   class="mt-auto"
                    value="">
-            <div class="mr-4 inline-block">
-                <div class="flex flex-col gap-2"><label for="category"
-                           class="font-semibold text-gray-700">Select
-                        Offence
-                        Categories</label>
-                    <div class="mt-2 space-y-2">
-                        <x-select multiselect
-                                  wire:model='offence_category'
-                                  placeholder="Select Category"
-                                  class="bg-gray-200 text-gray-700 hover:bg-gray-300">
-                            @foreach ($this->offence_categories as $category)
-                                <x-select.option value="{{ $category->id }}"
-                                                 label="{{ $category->name }}">
-                                </x-select.option>
-                            @endforeach
-                        </x-select>
-                    </div>
-                    <div class="mt-4 flex flex-wrap gap-2"></div>
-                </div>
-            </div><button x-on:click="levelStep = 3"
-                    type="button"
-                    class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
-        </form>
+            <div class="flex flex-col gap-2">
+                <label for="category"
+                       class="font-semibold text-gray-700">Select Offence Categories</label>
+                <x-select multiselect
+                          wire:model='offence_category'
+                          placeholder="Select Category"
+                          class="bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    @foreach ($this->offence_categories as $category)
+                        <x-select.option value="{{ $category->id }}"
+                                         label="{{ $category->name }}">
+                        </x-select.option>
+                    @endforeach
+                </x-select>
+            </div>
+        </div>
+        <button x-on:click="levelStep = 3"
+                type="button"
+                class="w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
     </div>
     {{-- End Level 2 --}}
 
     {{-- Level 3 --}}
     <div x-cloak
          x-show="levelStep == 3"
-         class="grid gap-4 p-4 md:grid-cols-2"
-         novalidate="">
-        <x-forms.multi-input :name="'items'"
-                             placeholder="List items, weapons, or instruments recovered"
-                             under="Leave blank if not applicable" />
-        <x-forms.multi-input :name="'exhibits'"
-                             placeholder="List exhibits recovered"
-                             under="Leave blank if not applicable" />
-        <div class="inline-block">
-            <div class="flex flex-col gap-2"><label for="status">Status of Suspect</label>
+         class="flex flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <x-forms.multi-input :name="'items'"
+                                 placeholder="List items, weapons, or instruments recovered"
+                                 under="Leave blank if not applicable" />
+            <x-forms.multi-input :name="'exhibits'"
+                                 placeholder="List exhibits recovered"
+                                 under="Leave blank if not applicable" />
+            <div class="flex flex-col gap-2">
+                <label for="status">Status of Suspect</label>
                 <select wire:model='status'
                         class="disabled:bg-gray-300">
                     <option value="">Select Status of Suspect</option>
@@ -276,29 +276,27 @@
                     @endforeach
                 </select>
             </div>
+            <input wire:model='arresting_officer'
+                   type="text"
+                   placeholder="Name Of Officer Arresting Suspect"
+                   value="">
         </div>
-        <input wire:model='arresting_officer'
-               type="text"
-               placeholder="Name Of Officer Arresting Suspect"
-               class="mt-auto"
-               value="">
         <button x-on:click="levelStep = 4"
                 type="button"
-                class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
+                class="w-full bg-blue-950 py-2 text-lg font-semibold text-white">Next</button>
     </div>
     {{-- End Level 3 --}}
 
     {{-- Level 4 --}}
     <div x-cloak
-         x-show="levelStep == 4">
-        <div class="grid gap-4 p-4 md:grid-cols-2"
-             novalidate="">
-            <h3 class="mb-4 text-center text-lg font-semibold">Bail (Surety Information)</h3>
+         x-show="levelStep == 4"
+         class="flex flex-col gap-4 p-4">
+        <h3 class="text-center text-lg font-semibold">Bail (Surety Information)</h3>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="flex flex-col gap-2">
                 <input wire:model="surety_name"
                        type="text"
                        placeholder="Surety Name"
-                       class="mt-auto"
                        value="">
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
@@ -312,7 +310,8 @@
                 </x-select>
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
-            <div class="flex flex-col gap-2"><label for="nationality">Surety Nationality</label>
+            <div class="flex flex-col gap-2">
+                <label for="nationality">Surety Nationality</label>
                 <x-forms.nationality-input name='surety_nationality' />
             </div>
             <div class="flex flex-col gap-2">
@@ -340,47 +339,50 @@
                 </select>
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
-            <div class="flex flex-col gap-2"><label for="">Surety Date Of Birth</label>
+            <div class="flex flex-col gap-2">
+                <label for="">Surety Date Of Birth</label>
                 <input wire:model='surety_date_of_birth'
                        type="date"
-                       class="mt-auto"
-                       value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
+                       value="">
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
             <div class="flex flex-col gap-2">
                 <input wire:model='surety_occupation'
                        type="text"
                        placeholder="Surety Occupation"
-                       class="mt-auto"
-                       value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
-            </div>
-            <div class="flex flex-col gap-2"><label for="">Date Of Bail</label>
-                <input wire:model='date_of_bail'
-                       type="date"
-                       class="mt-auto"
-                       value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
-            </div>
-            <div class="flex flex-col gap-2">
-                <x-forms.image-multi-input label="Upload Surety Passport Photo"
-                                           name="surety_passport"
-                                           label="Passports of Suspect" />
+                       value="">
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
-            <div class="flex flex-col gap-2"><input wire:model='surety_address'
-                       type="text"
-                       placeholder="Surety Address"
-                       class="mt-auto"
-                       value=""><span class="text-xs text-red-500">Leave blank if not applicable</span>
+            <div class="flex flex-col gap-2">
+                <label for="">Date Of Bail</label>
+                <input wire:model='date_of_bail'
+                       type="date"
+                       value="">
+                <span class="text-xs text-red-500">Leave blank if not applicable</span>
             </div>
-            <button wire:click='submit'
-                    type="button"
-                    wire:loading.class='animate-pulse'
-                    class="col-start-2 mt-auto h-max w-full bg-blue-950 py-2 text-lg font-semibold text-white">
-                <span wire:loading.remove
-                      wire:target='submit'>Submit</span>
-                <span wire:loading
-                      wire:target='submit'>Processing...</span>
-            </button>
         </div>
+        <div class="flex flex-col gap-2">
+            <x-forms.image-multi-input label="Upload Surety Passport Photo"
+                                       name="surety_passport"
+                                       label="Passports of Suspect" />
+            <span class="text-xs text-red-500">Leave blank if not applicable</span>
+        </div>
+        <div class="flex flex-col gap-2">
+            <input wire:model='surety_address'
+                   type="text"
+                   placeholder="Surety Address"
+                   value="">
+            <span class="text-xs text-red-500">Leave blank if not applicable</span>
+        </div>
+        <button wire:click='submit'
+                type="button"
+                wire:loading.class='animate-pulse'
+                class="w-full bg-blue-950 py-2 text-lg font-semibold text-white">
+            <span wire:loading.remove
+                  wire:target='submit'>Submit</span>
+            <span wire:loading
+                  wire:target='submit'>Processing...</span>
+        </button>
     </div>
     {{-- End level 4 --}}
 </div>
