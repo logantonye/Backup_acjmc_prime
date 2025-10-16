@@ -141,7 +141,7 @@
             </div>
 
             <!-- Chart -->
-            <div class="print-section mt-8 hidden-print">
+            <div class="print-section mt-8">
                 <h4 class="mb-4 text-lg font-semibold text-gray-900">Visual Representation</h4>
                 <div class="relative"
                      style="height: 400px;">
@@ -160,6 +160,7 @@
                                             options: {
                                                 responsive: true,
                                                 maintainAspectRatio: false,
+                                                animation: false, // Disable animation for better print support
                                                 plugins: {
                                                     title: {
                                                         display: true,
