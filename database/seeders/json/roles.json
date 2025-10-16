@@ -1312,6 +1312,26 @@
             {
                 "name": "view dpp legal advice",
                 "models": ["App\\Models\\Profiles\\Dpp"]
+            },
+            {
+                "name": "generate returns",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
+                ]
+            },
+            {
+                "name": "generate reports",
+                "models": [
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\CivilDefence",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Dss"
+                ]
             }
         ]
     },

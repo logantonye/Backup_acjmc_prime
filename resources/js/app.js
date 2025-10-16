@@ -1,4 +1,5 @@
 import "./bootstrap";
+import Chart from "chart.js";
 
 document.addEventListener("alpine:init", () => {
     Alpine.data("partyForm", (statesData) => ({
