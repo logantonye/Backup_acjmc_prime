@@ -3,7 +3,6 @@
 namespace App\Livewire\App\Reports\Create;
 
 use App\Concerns\AccessControl;
-use App\Models\NonCustodialConvict;
 use Illuminate\Database\Eloquent\Builder;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -31,7 +30,7 @@ class NonCustodialConvicts extends Component
         return $this->getNonCustodialConvictsQuery()
             ->with(['status', 'category'])
             ->when($this->search, function (Builder $query) {
-                $query->where('name', 'like', '%' . $this->search . '%');
+                $query->where('name', 'like', '%'.$this->search.'%');
             })
             ->when($this->startDate, function (Builder $query) {
                 $query->whereDate('admitted_at', '>=', $this->startDate);
@@ -45,7 +44,7 @@ class NonCustodialConvicts extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->convicts->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $this->selected = $this->convicts->pluck('id')->map(fn ($id) => (string) $id)->toArray();
     }
 
     public function unselectAll()

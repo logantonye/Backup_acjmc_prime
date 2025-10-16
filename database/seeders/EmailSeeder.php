@@ -2,15 +2,14 @@
 
 namespace Database\Seeders;
 
-use stdClass;
 use GuzzleHttp\Client;
-use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+use stdClass;
 
 class EmailSeeder extends Seeder
 {
-
-    protected $url = "https://mail.riversstateacjmc.org/api/v1/add/mailbox";
+    protected $url = 'https://mail.riversstateacjmc.org/api/v1/add/mailbox';
 
     protected Client $client;
 

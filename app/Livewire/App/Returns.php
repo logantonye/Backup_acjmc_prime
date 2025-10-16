@@ -37,7 +37,7 @@ class Returns extends Component
             ->with(['type', 'returnable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('returns.title', 'like', $searchTerm)
                         ->orWhere('returns.status', 'like', $searchTerm)
                         ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
@@ -68,7 +68,7 @@ class Returns extends Component
             })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('returns.title', 'like', $searchTerm)
                         ->orWhere('returns.status', 'like', $searchTerm)
                         ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {

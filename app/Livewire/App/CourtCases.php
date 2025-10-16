@@ -104,10 +104,10 @@ class CourtCases extends Component
             ->with(['status', 'bailStatus', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('judge_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('charge_number', 'like', '%' . $this->search . '%');
+                    $q->where('judge_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%');
                 });
             })
             ->when($this->selectedStatus !== 'all', function ($query) {
@@ -148,7 +148,7 @@ class CourtCases extends Component
             ->map(function ($courtCase) {
                 if ($courtCase->caseable) {
                     return [
-                        'value' => $courtCase->caseable_type . ':' . $courtCase->caseable_id,
+                        'value' => $courtCase->caseable_type.':'.$courtCase->caseable_id,
                         'label' => method_exists($courtCase->caseable, 'fullName')
                             ? $courtCase->caseable->fullName()
                             : ($courtCase->caseable->name ?? 'Unknown'),

@@ -192,7 +192,7 @@ class Create extends Component
     public function courts()
     {
         return User::query()->where('profileable_type', 'like', '%court%')
-            ->get()->map(fn($user) => [
+            ->get()->map(fn ($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
                 'description' => Str::of($user->profileable_type)->explode('\\')->last(),
@@ -234,8 +234,8 @@ class Create extends Component
             'prosecuting_agency' => 'nullable',
             'surety_name' => 'nullable|string',
             'surety_gender' => 'nullable|string|required_with:surety_name',
-            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
-            'surety_lga' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_lga' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
             'surety_nationality' => 'nullable|string|required_with:surety_name',
             'surety_dob' => 'nullable|date|required_with:surety_name',
             'surety_occupation' => 'nullable|string|required_with:surety_name',

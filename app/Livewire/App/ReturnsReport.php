@@ -3,10 +3,8 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Models\Offence;
 use App\Models\Returns;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ReturnsReport extends Component

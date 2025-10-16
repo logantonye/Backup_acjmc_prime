@@ -123,14 +123,14 @@ class Cases extends Component
                 'category',
                 'status',
                 'bailStatus',
-                'parties' => fn($query) => $query->limit(2),
+                'parties' => fn ($query) => $query->limit(2),
                 'quarter',
             ])->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('magistrate_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('charge_number', 'like', '%' . $this->search . '%');
+                    $q->where('magistrate_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%');
                 });
             })
             ->when($this->selectedCategory !== 'all', function ($query) {
@@ -176,7 +176,7 @@ class Cases extends Component
             ->map(function ($case) {
                 if ($case->caseable) {
                     return [
-                        'value' => $case->caseable_type . ':' . $case->caseable_id,
+                        'value' => $case->caseable_type.':'.$case->caseable_id,
                         'label' => method_exists($case->caseable, 'fullName')
                             ? $case->caseable->fullName()
                             : ($case->caseable->name ?? 'Unknown'),

@@ -103,12 +103,12 @@ class Convicts extends Component
             ->with(['offences', 'category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('fname', 'like', '%' . $this->search . '%')
-                        ->orWhere('lname', 'like', '%' . $this->search . '%')
-                        ->orWhere('mname', 'like', '%' . $this->search . '%')
-                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%' . $this->search . '%'])
+                    $q->where('fname', 'like', '%'.$this->search.'%')
+                        ->orWhere('lname', 'like', '%'.$this->search.'%')
+                        ->orWhere('mname', 'like', '%'.$this->search.'%')
+                        ->orWhereRaw("CONCAT(fname, ' ', COALESCE(mname, ''), ' ', lname) like ?", ['%'.$this->search.'%'])
                         ->orWhereHas('offences', function ($offenceQuery) {
-                            $offenceQuery->where('name', 'like', '%' . $this->search . '%');
+                            $offenceQuery->where('name', 'like', '%'.$this->search.'%');
                         });
                 });
             })

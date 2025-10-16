@@ -38,7 +38,7 @@ class Reports extends Component
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -67,7 +67,7 @@ class Reports extends Component
                 ->with(['type', 'recipient'])
                 ->when($this->search, function ($query) {
                     $query->where(function ($q) {
-                        $searchTerm = '%' . $this->search . '%';
+                        $searchTerm = '%'.$this->search.'%';
                         $q->where('title', 'like', $searchTerm)
                             ->orWhere('description', 'like', $searchTerm)
                             ->orWhere('status', 'like', $searchTerm)
@@ -102,7 +102,7 @@ class Reports extends Component
             ->with(['type', 'reportable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)
@@ -127,7 +127,7 @@ class Reports extends Component
             ->with(['type', 'recipient'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('status', 'like', $searchTerm)

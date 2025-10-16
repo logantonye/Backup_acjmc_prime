@@ -63,7 +63,7 @@ class Complaints extends Component
             ->with(['status', 'offences', 'creator'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $searchTerm = '%' . $this->search . '%';
+                    $searchTerm = '%'.$this->search.'%';
                     $q->where('title', 'like', $searchTerm)
                         ->orWhere('description', 'like', $searchTerm)
                         ->orWhere('crime_number', 'like', $searchTerm)
@@ -139,7 +139,7 @@ class Complaints extends Component
             ->map(function ($complaint) {
                 if ($complaint->owner) {
                     return [
-                        'value' => $complaint->complaint_type . ':' . $complaint->complaint_id,
+                        'value' => $complaint->complaint_type.':'.$complaint->complaint_id,
                         'label' => method_exists($complaint->owner, 'fullName')
                             ? $complaint->owner->fullName()
                             : ($complaint->owner->name ?? 'Unknown'),

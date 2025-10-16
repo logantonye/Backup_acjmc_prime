@@ -110,11 +110,11 @@ class Parties extends Component
         // Search functionality
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('fname', 'like', '%' . $this->search . '%')
-                    ->orWhere('lname', 'like', '%' . $this->search . '%')
-                    ->orWhere('mname', 'like', '%' . $this->search . '%')
+                $q->where('fname', 'like', '%'.$this->search.'%')
+                    ->orWhere('lname', 'like', '%'.$this->search.'%')
+                    ->orWhere('mname', 'like', '%'.$this->search.'%')
                     ->orWhereHas('offences', function ($offenceQuery) {
-                        $offenceQuery->where('name', 'like', '%' . $this->search . '%');
+                        $offenceQuery->where('name', 'like', '%'.$this->search.'%');
                     });
             });
         }
@@ -130,7 +130,7 @@ class Parties extends Component
         }
 
         if ($this->endDate) {
-            $query->where('created_at', '<=', $this->endDate . ' 23:59:59');
+            $query->where('created_at', '<=', $this->endDate.' 23:59:59');
         }
 
         // Sorting

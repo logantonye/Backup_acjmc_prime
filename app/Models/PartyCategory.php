@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PartyCategory extends Model
 {
     protected $fillable = [
-        'name'
+        'name',
     ];
 
     public function parties()

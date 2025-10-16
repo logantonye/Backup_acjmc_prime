@@ -52,7 +52,6 @@ use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
-
     public static array $rolesMap = [
         'police' => Police::class,
         'commissioner' => Commissioner::class,
@@ -76,6 +75,7 @@ class DatabaseSeeder extends Seeder
         'magistrate-court-division' => MagistrateFamilyCourt::class,
         'pod' => PlaceOfDetention::class,
     ];
+
     /**
      * Seed the application's database.
      */
