@@ -77,9 +77,9 @@ class ReturnsReport extends Component
         foreach ($users as $user) {
             if ($user->profile) {
                 if (method_exists($user->profile, 'fullName')) {
-                    $profileMap[$user->profileable_id] = $user->profile->fullName();
+                    $profileMap[$user->profileable_id] = (string) $user->profile->fullName();
                 } elseif (isset($user->profile->name)) {
-                    $profileMap[$user->profileable_id] = $user->profile->name;
+                    $profileMap[$user->profileable_id] = (string) $user->profile->name;
                 } elseif (isset($user->profile->fname) && isset($user->profile->lname)) {
                     $profileMap[$user->profileable_id] = $user->profile->fname.' '.$user->profile->lname;
                 } else {
@@ -102,26 +102,28 @@ class ReturnsReport extends Component
             // Process offences from cases
             foreach ($return->cases as $case) {
                 foreach ($case->offences as $offence) {
-                    if (! isset($offenceCounts[$offence->name])) {
-                        $offenceCounts[$offence->name] = [];
+                    $offenceName = (string) $offence->name;
+                    if (! isset($offenceCounts[$offenceName])) {
+                        $offenceCounts[$offenceName] = [];
                     }
-                    if (! isset($offenceCounts[$offence->name][$profileName])) {
-                        $offenceCounts[$offence->name][$profileName] = 0;
+                    if (! isset($offenceCounts[$offenceName][$profileName])) {
+                        $offenceCounts[$offenceName][$profileName] = 0;
                     }
-                    $offenceCounts[$offence->name][$profileName]++;
+                    $offenceCounts[$offenceName][$profileName]++;
                 }
             }
 
             // Process offences from court cases
             foreach ($return->courtCases as $courtCase) {
                 foreach ($courtCase->offences as $offence) {
-                    if (! isset($offenceCounts[$offence->name])) {
-                        $offenceCounts[$offence->name] = [];
+                    $offenceName = (string) $offence->name;
+                    if (! isset($offenceCounts[$offenceName])) {
+                        $offenceCounts[$offenceName] = [];
                     }
-                    if (! isset($offenceCounts[$offence->name][$profileName])) {
-                        $offenceCounts[$offence->name][$profileName] = 0;
+                    if (! isset($offenceCounts[$offenceName][$profileName])) {
+                        $offenceCounts[$offenceName][$profileName] = 0;
                     }
-                    $offenceCounts[$offence->name][$profileName]++;
+                    $offenceCounts[$offenceName][$profileName]++;
                 }
             }
         }
