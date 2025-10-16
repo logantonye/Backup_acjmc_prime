@@ -3,8 +3,8 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Models\Report;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ReportsReport extends Component
@@ -53,7 +53,7 @@ class ReportsReport extends Component
         }
 
         // Get all reports within the date range for the selected model
-        $reports = Report::where('reportable_type', $this->selectedModel)
+        $reports = Auth::user()->reports()->where('reportable_type', $this->selectedModel)
             ->whereBetween('created_at', [$this->startDate, $this->endDate])
             ->with(['suspects.complaints.offences', 'reportable'])
             ->get();

@@ -3,8 +3,8 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Models\Returns;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ReturnsReport extends Component
@@ -53,7 +53,7 @@ class ReturnsReport extends Component
         }
 
         // Get all returns within the date range for the selected model
-        $returns = Returns::where('returnable_type', $this->selectedModel)
+        $returns = Auth::user()->returns()->where('returnable_type', $this->selectedModel)
             ->whereBetween('created_at', [$this->startDate, $this->endDate])
             ->with(['cases.offences', 'courtCases.offences', 'returnable'])
             ->get();
