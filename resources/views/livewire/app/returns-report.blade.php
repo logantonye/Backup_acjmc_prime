@@ -1,6 +1,6 @@
 <div class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <!-- Report Generation Form -->
-    <div class="w-full bg-white p-6 shadow">
+    <div class="hidden-print w-full bg-white p-6 shadow">
         <h2 class="mb-4 text-2xl font-bold text-gray-900">Generate Report on Returns</h2>
 
         <form wire:submit.prevent="generateReport"
@@ -68,11 +68,18 @@
 
     <!-- Report Display -->
     @if (!empty($reportData))
-        <div class="w-full space-y-6 bg-white p-6 shadow">
-            <h3 class="text-xl font-bold text-gray-900">Report Results</h3>
+        <div class="printable-content w-full space-y-6 bg-white p-6 shadow">
+            <div class="print-header">
+                <h3 class="text-xl font-bold text-gray-900">Returns Report Results</h3>
+                <p class="text-sm text-gray-600">
+                    Generated on {{ now()->format('F d, Y') }} | 
+                    Date Range: {{ \Carbon\Carbon::parse($startDate)->format('M d, Y') }} - {{ \Carbon\Carbon::parse($endDate)->format('M d, Y') }}
+                </p>
+            </div>
 
             <!-- Cross-tabulation Table -->
-            <div class="overflow-x-auto">
+            <div class="print-section overflow-x-auto">
+                <h4 class="mb-3 font-semibold text-gray-900">Offences by Profile</h4>
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50">
                         <tr>
@@ -134,7 +141,7 @@
             </div>
 
             <!-- Chart -->
-            <div class="mt-8">
+            <div class="print-section mt-8 hidden-print">
                 <h4 class="mb-4 text-lg font-semibold text-gray-900">Visual Representation</h4>
                 <div class="relative"
                      style="height: 400px;">
@@ -199,7 +206,7 @@
             </div>
 
             <!-- Print Button -->
-            <div class="mt-6 flex justify-end gap-4">
+            <div class="hidden-print mt-6 flex justify-end gap-4">
                 <button onclick="window.print()"
                         class="rounded-md bg-gray-600 px-6 py-2 text-white hover:bg-gray-700">
                     Print Report

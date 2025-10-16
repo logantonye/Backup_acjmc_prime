@@ -61,10 +61,10 @@ class ReturnsReport extends Component
             ->get();
 
         if ($returns->isEmpty()) {
-            $this->dispatch('notify', [
-                'type' => 'warning',
-                'message' => 'No returns found for the selected criteria.',
-            ]);
+            flash()->info(
+                title: 'No Data Found',
+                message: 'No returns found for the selected date range and profile model. Please try different criteria.'
+            );
 
             return;
         }
