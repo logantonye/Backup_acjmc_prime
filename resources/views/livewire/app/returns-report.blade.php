@@ -140,57 +140,59 @@
                      style="height: 400px;">
                     <canvas id="returnsChart"
                             x-data="{
-                                chartData: @js($chartData)
+                                chartData: @js($chartData),
+                                chart: null
                             }"
                             x-init="
-                                import('https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js').then((module) => {
-                                    const Chart = module.default;
-                                    const ctx = document.getElementById('returnsChart').getContext('2d');
-                                    new Chart(ctx, {
-                                        type: 'bar',
-                                        data: chartData,
-                                        options: {
-                                            responsive: true,
-                                            maintainAspectRatio: false,
-                                            plugins: {
-                                                title: {
-                                                    display: true,
-                                                    text: 'Offences by Profile',
-                                                    font: {
-                                                        size: 16,
-                                                        weight: 'bold'
-                                                    }
-                                                },
-                                                legend: {
-                                                    position: 'top',
-                                                },
-                                                tooltip: {
-                                                    mode: 'index',
-                                                    intersect: false,
-                                                }
-                                            },
-                                            scales: {
-                                                x: {
-                                                    stacked: false,
+                                $nextTick(() => {
+                                    if (typeof Chart !== 'undefined') {
+                                        const ctx = $el.getContext('2d');
+                                        chart = new Chart(ctx, {
+                                            type: 'bar',
+                                            data: chartData,
+                                            options: {
+                                                responsive: true,
+                                                maintainAspectRatio: false,
+                                                plugins: {
                                                     title: {
                                                         display: true,
-                                                        text: 'Offences'
-                                                    }
-                                                },
-                                                y: {
-                                                    stacked: false,
-                                                    beginAtZero: true,
-                                                    title: {
-                                                        display: true,
-                                                        text: 'Count'
+                                                        text: 'Offences by Profile',
+                                                        font: {
+                                                            size: 16,
+                                                            weight: 'bold'
+                                                        }
                                                     },
-                                                    ticks: {
-                                                        stepSize: 1
+                                                    legend: {
+                                                        position: 'top',
+                                                    },
+                                                    tooltip: {
+                                                        mode: 'index',
+                                                        intersect: false,
+                                                    }
+                                                },
+                                                scales: {
+                                                    x: {
+                                                        stacked: false,
+                                                        title: {
+                                                            display: true,
+                                                            text: 'Offences'
+                                                        }
+                                                    },
+                                                    y: {
+                                                        stacked: false,
+                                                        beginAtZero: true,
+                                                        title: {
+                                                            display: true,
+                                                            text: 'Count'
+                                                        },
+                                                        ticks: {
+                                                            stepSize: 1
+                                                        }
                                                     }
                                                 }
                                             }
-                                        }
-                                    });
+                                        });
+                                    }
                                 });
                             "></canvas>
                 </div>

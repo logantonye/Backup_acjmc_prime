@@ -87,7 +87,7 @@ class Cases extends Model
 
     public function offences()
     {
-        return $this->belongsToMany(Offence::class, 'cases_offence', 'offence_id', 'cases_id');
+        return $this->belongsToMany(Offence::class, 'cases_offence', 'cases_id', 'offence_id');
     }
 
     public function chargeNumbers()

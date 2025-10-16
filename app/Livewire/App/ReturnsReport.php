@@ -75,11 +75,16 @@ class ReturnsReport extends Component
 
         // Map profile IDs to names
         foreach ($users as $user) {
-            if ($user->profile && method_exists($user->profile, 'fullName')) {
-                $profileMap[$user->profileable_id] = $user->profile->fullName();
-            } elseif ($user->profile) {
-                // Fallback for profiles without fullName method
-                $profileMap[$user->profileable_id] = $user->profile->name ?? $user->profile->fname.' '.$user->profile->lname ?? 'Unknown';
+            if ($user->profile) {
+                if (method_exists($user->profile, 'fullName')) {
+                    $profileMap[$user->profileable_id] = $user->profile->fullName();
+                } elseif (isset($user->profile->name)) {
+                    $profileMap[$user->profileable_id] = $user->profile->name;
+                } elseif (isset($user->profile->fname) && isset($user->profile->lname)) {
+                    $profileMap[$user->profileable_id] = $user->profile->fname.' '.$user->profile->lname;
+                } else {
+                    $profileMap[$user->profileable_id] = 'Unknown';
+                }
             }
         }
 

@@ -1,5 +1,28 @@
 import "./bootstrap";
-import Chart from "chart.js";
+import {
+    Chart,
+    BarController,
+    BarElement,
+    CategoryScale,
+    LinearScale,
+    Title,
+    Tooltip,
+    Legend,
+} from "chart.js";
+
+// Register Chart.js components
+Chart.register(
+    BarController,
+    BarElement,
+    CategoryScale,
+    LinearScale,
+    Title,
+    Tooltip,
+    Legend
+);
+
+// Make Chart available globally
+window.Chart = Chart;
 
 document.addEventListener("alpine:init", () => {
     Alpine.data("partyForm", (statesData) => ({
