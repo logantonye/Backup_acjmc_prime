@@ -81,6 +81,7 @@ use App\Livewire\App\Reports;
 use App\Livewire\App\Reports\Detail as ReportsDetail;
 use App\Livewire\App\Returns;
 use App\Livewire\App\Returns\Detail as ReturnsDetail;
+use App\Livewire\App\ReturnsReport;
 use App\Livewire\App\Suspects;
 use App\Livewire\App\Suspects\Detail;
 use App\Livewire\App\Suspects\Detention;
@@ -198,6 +199,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::prefix('returns')->group(function () {
         Route::get('details/{id}', ReturnsDetail::class)->name('returns.detail');
         Route::get('pdf/{id}', ReturnController::class)->name('return.pdf');
+        Route::get('report', ReturnsReport::class)->name('returns.report');
     });
     Route::prefix('non-custodial-convicts')->group(function () {
         Route::get('details/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
