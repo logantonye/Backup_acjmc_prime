@@ -106,8 +106,9 @@
                     </button>
                 @endif
                 @can('generate reports')
-                    <button
-                            class="flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:h-auto md:pl-4 md:pr-8">
+                    <a href="{{ route('reports.report') }}"
+                       wire:navigate
+                       class="flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:h-auto md:pl-4 md:pr-8">
                         <svg xmlns="http://www.w3.org/2000/svg"
                              fill="none"
                              viewBox="0 0 24 24"
@@ -122,7 +123,7 @@
                             </path>
                         </svg>
                         <span class="hidden md:block">Generate Report</span>
-                    </button>
+                    </a>
                 @endcan
             </div>
         </div>

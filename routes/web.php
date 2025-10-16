@@ -79,6 +79,7 @@ use App\Livewire\App\PodReports\Detail as PodReportsDetail;
 use App\Livewire\App\Profile;
 use App\Livewire\App\Reports;
 use App\Livewire\App\Reports\Detail as ReportsDetail;
+use App\Livewire\App\ReportsReport;
 use App\Livewire\App\Returns;
 use App\Livewire\App\Returns\Detail as ReturnsDetail;
 use App\Livewire\App\ReturnsReport;
@@ -175,6 +176,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::prefix('reports')->group(function () {
         Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');
         Route::get('pdf/{id}', ReportController::class)->name('report.pdf');
+        Route::get('report', ReportsReport::class)->name('reports.report');
     });
     Route::prefix('cases')->group(function () {
         Route::get('create', CaseCreate::class)->name('cases.create');
