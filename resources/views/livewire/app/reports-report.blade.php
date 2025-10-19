@@ -149,14 +149,21 @@
                     <canvas id="reportsChart"
                             x-data="{
                                 chartData: @js($chartData),
-                                chart: null
-                            }"
-                            x-init="$nextTick(() => {
-                                if (typeof Chart !== 'undefined') {
-                                    const ctx = $el.getContext('2d');
-                                    chart = new Chart(ctx, {
+                                chart: null,
+                                renderChart() {
+                                    if (typeof Chart === 'undefined') {
+                                        return;
+                                    }
+                            
+                                    const context = this.$el.getContext('2d');
+                            
+                                    if (this.chart) {
+                                        this.chart.destroy();
+                                    }
+                            
+                                    this.chart = new Chart(context, {
                                         type: 'bar',
-                                        data: chartData,
+                                        data: this.chartData,
                                         options: {
                                             responsive: true,
                                             maintainAspectRatio: false,
@@ -201,6 +208,10 @@
                                         }
                                     });
                                 }
+                            }"
+                            x-init="$nextTick(() => {
+                                renderChart();
+                                $watch('chartData', () => renderChart());
                             });"></canvas>
                 </div>
             </div>
