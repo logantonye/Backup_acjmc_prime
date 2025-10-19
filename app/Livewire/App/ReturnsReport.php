@@ -4,8 +4,14 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Livewire\Component;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReturnsReport extends Component
 {
@@ -180,6 +186,106 @@ class ReturnsReport extends Component
     public function getAvailableModels()
     {
         return $this->getAccessControlModels('generate returns');
+    }
+
+    public function downloadExcel(): ?StreamedResponse
+    {
+        if (empty($this->reportData)) {
+            $this->dispatch('notify', [
+                'type' => 'error',
+                'message' => 'Generate the report before exporting.',
+            ]);
+
+            return null;
+        }
+
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'message' => 'Export prepared successfully.',
+        ]);
+
+        $spreadsheet = $this->buildSpreadsheet('Returns Report');
+
+        return response()->streamDownload(function () use ($spreadsheet) {
+            $writer = new Xlsx($spreadsheet);
+            $writer->save('php://output');
+            $spreadsheet->disconnectWorksheets();
+        }, $this->makeExportFilename('returns-report'), [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
+    }
+
+    private function buildSpreadsheet(string $sheetTitle): Spreadsheet
+    {
+        $spreadsheet = new Spreadsheet;
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle($sheetTitle);
+
+        $headers = array_merge(['Offence'], $this->profiles, ['Total']);
+        $headerColumnCount = count($headers);
+
+        foreach ($headers as $index => $header) {
+            $columnLetter = Coordinate::stringFromColumnIndex($index + 1);
+            $sheet->setCellValue($columnLetter.'1', $header);
+        }
+
+        $currentRow = 2;
+        $totalColumnLetter = Coordinate::stringFromColumnIndex($headerColumnCount);
+
+        foreach ($this->offences as $offence) {
+            $sheet->setCellValue('A'.$currentRow, $offence);
+
+            $rowTotal = 0;
+
+            foreach ($this->profiles as $profileIndex => $profile) {
+                $count = $this->reportData[$offence][$profile] ?? 0;
+                $rowTotal += $count;
+
+                $columnLetter = Coordinate::stringFromColumnIndex($profileIndex + 2);
+                $sheet->setCellValue($columnLetter.$currentRow, $count);
+            }
+
+            $sheet->setCellValue($totalColumnLetter.$currentRow, $rowTotal);
+            $currentRow++;
+        }
+
+        $sheet->setCellValue('A'.$currentRow, 'Total');
+
+        $grandTotal = 0;
+
+        foreach ($this->profiles as $profileIndex => $profile) {
+            $columnTotal = 0;
+
+            foreach ($this->offences as $offence) {
+                $columnTotal += $this->reportData[$offence][$profile] ?? 0;
+            }
+
+            $grandTotal += $columnTotal;
+            $columnLetter = Coordinate::stringFromColumnIndex($profileIndex + 2);
+            $sheet->setCellValue($columnLetter.$currentRow, $columnTotal);
+        }
+
+        $sheet->setCellValue($totalColumnLetter.$currentRow, $grandTotal);
+
+        $headerRange = 'A1:'.$totalColumnLetter.'1';
+        $sheet->getStyle($headerRange)->getFont()->setBold(true);
+        $sheet->getStyle('A'.$currentRow.':'.$totalColumnLetter.$currentRow)->getFont()->setBold(true);
+
+        for ($columnIndex = 1; $columnIndex <= $headerColumnCount; $columnIndex++) {
+            $columnLetter = Coordinate::stringFromColumnIndex($columnIndex);
+            $sheet->getColumnDimension($columnLetter)->setAutoSize(true);
+        }
+
+        return $spreadsheet;
+    }
+
+    private function makeExportFilename(string $prefix): string
+    {
+        $modelName = $this->selectedModel ? class_basename($this->selectedModel) : 'profiles';
+        $start = $this->startDate ? Carbon::parse($this->startDate)->format('Y-m-d') : now()->format('Y-m-d');
+        $end = $this->endDate ? Carbon::parse($this->endDate)->format('Y-m-d') : $start;
+
+        return Str::slug("{$prefix} {$modelName} {$start} {$end}").'.xlsx';
     }
 
     public function render()

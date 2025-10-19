@@ -72,8 +72,9 @@
             <div class="print-header">
                 <h3 class="text-xl font-bold text-gray-900">Returns Report Results</h3>
                 <p class="text-sm text-gray-600">
-                    Generated on {{ now()->format('F d, Y') }} | 
-                    Date Range: {{ \Carbon\Carbon::parse($startDate)->format('M d, Y') }} - {{ \Carbon\Carbon::parse($endDate)->format('M d, Y') }}
+                    Generated on {{ now()->format('F d, Y') }} |
+                    Date Range: {{ \Carbon\Carbon::parse($startDate)->format('M d, Y') }} -
+                    {{ \Carbon\Carbon::parse($endDate)->format('M d, Y') }}
                 </p>
             </div>
 
@@ -150,67 +151,71 @@
                                 chartData: @js($chartData),
                                 chart: null
                             }"
-                            x-init="
-                                $nextTick(() => {
-                                    if (typeof Chart !== 'undefined') {
-                                        const ctx = $el.getContext('2d');
-                                        chart = new Chart(ctx, {
-                                            type: 'bar',
-                                            data: chartData,
-                                            options: {
-                                                responsive: true,
-                                                maintainAspectRatio: false,
-                                                animation: false, // Disable animation for better print support
-                                                plugins: {
-                                                    title: {
-                                                        display: true,
-                                                        text: 'Offences by Profile',
-                                                        font: {
-                                                            size: 16,
-                                                            weight: 'bold'
-                                                        }
-                                                    },
-                                                    legend: {
-                                                        position: 'top',
-                                                    },
-                                                    tooltip: {
-                                                        mode: 'index',
-                                                        intersect: false,
+                            x-init="$nextTick(() => {
+                                if (typeof Chart !== 'undefined') {
+                                    const ctx = $el.getContext('2d');
+                                    chart = new Chart(ctx, {
+                                        type: 'bar',
+                                        data: chartData,
+                                        options: {
+                                            responsive: true,
+                                            maintainAspectRatio: false,
+                                            animation: false, // Disable animation for better print support
+                                            plugins: {
+                                                title: {
+                                                    display: true,
+                                                    text: 'Offences by Profile',
+                                                    font: {
+                                                        size: 16,
+                                                        weight: 'bold'
                                                     }
                                                 },
-                                                scales: {
-                                                    x: {
-                                                        stacked: false,
-                                                        title: {
-                                                            display: true,
-                                                            text: 'Offences'
-                                                        }
+                                                legend: {
+                                                    position: 'top',
+                                                },
+                                                tooltip: {
+                                                    mode: 'index',
+                                                    intersect: false,
+                                                }
+                                            },
+                                            scales: {
+                                                x: {
+                                                    stacked: false,
+                                                    title: {
+                                                        display: true,
+                                                        text: 'Offences'
+                                                    }
+                                                },
+                                                y: {
+                                                    stacked: false,
+                                                    beginAtZero: true,
+                                                    title: {
+                                                        display: true,
+                                                        text: 'Count'
                                                     },
-                                                    y: {
-                                                        stacked: false,
-                                                        beginAtZero: true,
-                                                        title: {
-                                                            display: true,
-                                                            text: 'Count'
-                                                        },
-                                                        ticks: {
-                                                            stepSize: 1
-                                                        }
+                                                    ticks: {
+                                                        stepSize: 1
                                                     }
                                                 }
                                             }
-                                        });
-                                    }
-                                });
-                            "></canvas>
+                                        }
+                                    });
+                                }
+                            });"></canvas>
                 </div>
             </div>
 
             <!-- Print Button -->
             <div class="hidden-print mt-6 flex justify-end gap-4">
-                <button onclick="window.print()"
-                        class="rounded-md bg-gray-600 px-6 py-2 text-white hover:bg-gray-700">
-                    Print Report
+                <button type="button"
+                        wire:click="downloadExcel"
+                        wire:loading.attr="disabled"
+                        wire:target="downloadExcel"
+                        class="flex items-center gap-2 rounded-md bg-green-600 px-6 py-2 text-white hover:bg-green-700 disabled:opacity-50">
+                    <span wire:loading.remove
+                          wire:target="downloadExcel">Download Excel</span>
+                    <span wire:loading
+                          wire:target="downloadExcel">Preparing...</span>
                 </button>
                 <a href="{{ route('returns') }}"
                    wire:navigate
