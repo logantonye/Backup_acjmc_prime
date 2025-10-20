@@ -85,7 +85,7 @@
                                 <label class="block text-sm font-medium text-gray-700">Status</label>
                                 <select wire:model="inmate_status_id"
                                         class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                                    <option value="">Select Status</option>
+                                    <option value="">Nature of Case Disposal</option>
                                     @foreach ($this->statuses as $status)
                                         <option value="{{ $status->id }}">{{ $status->name }}</option>
                                     @endforeach
@@ -98,7 +98,7 @@
                             <!-- Category -->
                             <div class="space-y-2">
                                 <label class="block text-sm font-medium text-gray-700">Category</label>
-                                <select wire:model="inmate_category_id"
+                                <select wire:model.live="inmate_category_id"
                                         class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                                     <option value="">Select Category</option>
                                     @foreach ($this->categories as $category)
@@ -110,6 +110,23 @@
                                 @enderror
                             </div>
                         </div>
+
+                        @if ((int) $inmate_category_id === \App\InmateCategory::CONVICTED->value)
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">Conviction Term</label>
+                                <select wire:model="term"
+                                        required
+                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    <option value="">Select Term</option>
+                                    @foreach ($convictionTerms as $option)
+                                        <option value="{{ $option }}">{{ $option }}</option>
+                                    @endforeach
+                                </select>
+                                @error('term')
+                                    <p class="text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        @endif
 
                         <!-- Release Date -->
                         <div class="space-y-2">

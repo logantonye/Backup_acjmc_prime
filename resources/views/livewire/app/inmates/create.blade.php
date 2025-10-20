@@ -185,7 +185,7 @@
             </select>
             <select wire:model="status"
                     required="">
-                <option value="">Select Status of Inmate</option>
+                <option value="">Nature of Case Disposal</option>
                 @foreach ($this->statuses as $s)
                     <option value="{{ $s->id }}">{{ $s->name }}</option>
                 @endforeach

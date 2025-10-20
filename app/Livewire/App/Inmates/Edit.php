@@ -3,9 +3,11 @@
 namespace App\Livewire\App\Inmates;
 
 use App\Concerns\AccessControl;
+use App\InmateCategory as InmateCategoryEnum;
 use App\Models\Inmate;
 use App\Models\InmateCategory;
 use App\Models\InmateStatus;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -28,14 +30,36 @@ class Edit extends Component
 
     public ?string $remark = null;
 
+    public ?string $term = null;
+
+    public array $convictionTerms = [
+        'Long Term',
+        'Short Term',
+        'IDR (Death Row)',
+        'Lifers',
+    ];
+
     protected function rules(): array
     {
-        return [
+        $allowedCategoryIds = $this->allowedCategoryIds();
+
+        $rules = [
             'inmate_status_id' => 'required|exists:inmate_statuses,id',
-            'inmate_category_id' => 'required|exists:inmate_categories,id',
+            'inmate_category_id' => [
+                'required',
+                Rule::exists('inmate_categories', 'id'),
+                Rule::in($allowedCategoryIds),
+            ],
             'released_at' => 'nullable|date|after_or_equal:admitted_at',
             'remark' => 'nullable|string|max:1000',
+            'term' => ['nullable', 'string'],
         ];
+
+        if ((int) $this->inmate_category_id === InmateCategoryEnum::CONVICTED->value) {
+            $rules['term'] = ['required', Rule::in($this->convictionTerms)];
+        }
+
+        return $rules;
     }
 
     public function mount(): void
@@ -61,6 +85,7 @@ class Edit extends Component
             $this->inmate_category_id = $this->inmate->inmate_category_id ? (string) $this->inmate->inmate_category_id : null;
             $this->released_at = $this->inmate->released_at?->format('Y-m-d');
             $this->remark = $this->inmate->remark;
+            $this->term = $this->inmate->term;
 
             $this->showModal = true;
             $this->resetValidation();
@@ -75,6 +100,10 @@ class Edit extends Component
 
         $this->validate();
 
+        if ((int) $this->inmate_category_id !== InmateCategoryEnum::CONVICTED->value) {
+            $this->term = null;
+        }
+
         // Additional validation: only allow setting release date if it's currently null
         if ($this->inmate->released_at && $this->released_at !== $this->inmate->released_at?->format('Y-m-d')) {
             $this->addError('released_at', 'Release date can only be set if the inmate has not been released yet.');
@@ -88,6 +117,7 @@ class Edit extends Component
                 'inmate_category_id' => $this->inmate_category_id,
                 'released_at' => $this->released_at,
                 'remark' => $this->remark,
+                'term' => $this->term,
             ]);
 
             $this->notification()->success('Success', 'Inmate updated successfully!');
@@ -101,7 +131,7 @@ class Edit extends Component
     public function closeModal(): void
     {
         $this->showModal = false;
-        $this->reset(['inmate', 'inmate_status_id', 'inmate_category_id', 'released_at', 'remark']);
+        $this->reset(['inmate', 'inmate_status_id', 'inmate_category_id', 'released_at', 'remark', 'term']);
         $this->resetValidation();
     }
 
@@ -114,7 +144,25 @@ class Edit extends Component
     #[Computed()]
     public function categories()
     {
-        return InmateCategory::orderBy('name')->get();
+        $query = InmateCategory::orderBy('id');
+
+        if ($this->inmate) {
+            $query->where('id', '>=', $this->inmate->inmate_category_id);
+        }
+
+        return $query->get();
+    }
+
+    protected function allowedCategoryIds(): array
+    {
+        if (! $this->inmate) {
+            return InmateCategory::pluck('id')->map(fn ($id) => (string) $id)->toArray();
+        }
+
+        return InmateCategory::where('id', '>=', $this->inmate->inmate_category_id)
+            ->pluck('id')
+            ->map(fn ($id) => (string) $id)
+            ->toArray();
     }
 
     public function render()

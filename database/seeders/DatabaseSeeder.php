@@ -351,7 +351,7 @@ class DatabaseSeeder extends Seeder
                     'Discharged and Acquitted',
                     'Sentence Term Completed',
                     'Convicted',
-                    'Released on Goal Delivery',
+                    'Released on Gaol Delivery',
                     'Released on Magistrate Decongestion Exercise',
                     'Death',
                     'State Pardon',
