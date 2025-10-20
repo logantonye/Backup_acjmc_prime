@@ -1,4 +1,4 @@
-<div x-data="tiptapEditor(@entangle('content'))" x-init="initEditor()" class="border border-gray-300 rounded-lg overflow-hidden">
+<div x-data="tiptapEditor('{{ addslashes($content) }}')" x-init="initEditor()" class="border border-gray-300 rounded-lg overflow-hidden">
     <!-- Toolbar -->
     <div class="bg-gray-100 border-b border-gray-300 p-2 flex flex-wrap gap-1" x-ref="toolbar">
         <button type="button" data-action="bold" 
@@ -44,9 +44,8 @@
 
 <script>
     document.addEventListener('alpine:init', () => {
-        Alpine.data('tiptapEditor', (content) => ({
+        Alpine.data('tiptapEditor', (initialContent) => ({
             editor: null,
-            content: content,
             
             initEditor() {
                 if (typeof window.initTiptapEditor === 'undefined') {
@@ -57,7 +56,7 @@
                 this.editor = window.initTiptapEditor(
                     this.$refs.editor, 
                     this.$refs.contentField,
-                    this.content || ''
+                    initialContent || ''
                 );
                 
                 window.setupTiptapToolbar(this.editor, this.$refs.toolbar);
