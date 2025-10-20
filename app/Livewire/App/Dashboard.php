@@ -123,6 +123,12 @@ class Dashboard extends Component
                 $this->statsData['information_filed'] = $this->statsData['information_filed'] + $this->getDppInformationFiledQuery()->count();
             }
         }
+
+        if (Auth::user()->can('manage blog')) {
+            $this->statsData['total_blog_posts'] = \App\Models\BlogPost::count();
+            $this->statsData['published_blog_posts'] = \App\Models\BlogPost::where('published', true)->count();
+            $this->statsData['draft_blog_posts'] = \App\Models\BlogPost::where('published', false)->count();
+        }
     }
 
     #[Computed]

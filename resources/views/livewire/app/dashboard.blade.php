@@ -279,6 +279,26 @@
                                                color="yellow"
                                                :route="route('old-cases')" />
                     @endif
+
+                    @if (auth()->user()->can('manage blog'))
+                        <x-dashboard.stat-card title="Total Blog Posts"
+                                               :value="$statsData['total_blog_posts']"
+                                               icon="newspaper"
+                                               color="blue"
+                                               :route="route('app.blog.posts')" />
+
+                        <x-dashboard.stat-card title="Published Posts"
+                                               :value="$statsData['published_blog_posts']"
+                                               icon="check-circle"
+                                               color="green"
+                                               :route="route('app.blog.posts', ['statusFilter' => 'published'])" />
+
+                        <x-dashboard.stat-card title="Draft Posts"
+                                               :value="$statsData['draft_blog_posts']"
+                                               icon="pencil"
+                                               color="yellow"
+                                               :route="route('app.blog.posts', ['statusFilter' => 'draft'])" />
+                    @endif
                 @endif
 
                 @if (auth()->user()->can('view divisions'))
