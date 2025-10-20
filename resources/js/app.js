@@ -1,4 +1,5 @@
 import "./bootstrap";
+import { initTiptapEditor, setupTiptapToolbar } from "./tiptap-editor";
 import {
     Chart,
     BarController,
@@ -23,6 +24,10 @@ Chart.register(
 
 // Make Chart available globally
 window.Chart = Chart;
+
+// Make Tiptap editor functions available globally
+window.initTiptapEditor = initTiptapEditor;
+window.setupTiptapToolbar = setupTiptapToolbar;
 
 document.addEventListener("alpine:init", () => {
     Alpine.data("partyForm", (statesData) => ({

@@ -1332,6 +1332,9 @@
                     "App\\Models\\Profiles\\Efcc",
                     "App\\Models\\Profiles\\Dss"
                 ]
+            },
+            {
+                "name": "manage blog"
             }
         ]
     },
