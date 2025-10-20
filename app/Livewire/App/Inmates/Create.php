@@ -78,9 +78,14 @@ class Create extends Component
         'Lifers',
     ];
 
+    public $custom_status;
+
+    public ?int $othersStatusId = null;
+
     public function mount()
     {
         $this->authorize('create inmate');
+        $this->othersStatusId = InmateStatus::where('name', 'Others')->value('id');
     }
 
     public function create()
@@ -94,9 +99,26 @@ class Create extends Component
             $this->term = null;
         }
 
+        if ($this->isOtherStatusSelected()) {
+            $rules['custom_status'] = ['required', 'string', 'max:255'];
+        } else {
+            $rules['custom_status'] = ['nullable', 'string', 'max:255'];
+            $this->custom_status = null;
+        }
+
         $this->validate($rules);
+
+        $statusId = $this->status;
+
+        if ($this->isOtherStatusSelected()) {
+            $customStatus = Str::of($this->custom_status)->trim()->value();
+            $status = InmateStatus::firstOrCreate(['name' => $customStatus]);
+            $statusId = (string) $status->id;
+            $this->status = $statusId;
+        }
+
         $inmate = Auth::user()->profile->inmates()->create([
-            'inmate_status_id' => $this->status,
+            'inmate_status_id' => $statusId,
             'inmate_category_id' => $this->category,
             'custody_number' => $this->custody_number,
             'name' => $this->name,
@@ -130,7 +152,7 @@ class Create extends Component
                 'path' => $this->temporaryUploadedFile($this->image, true),
             ]);
         }
-        $this->reset();
+        $this->resetExcept(['convictionTerms', 'othersStatusId']);
         $this->dispatch('inmate-created');
         sweetalert()->success('Inmate created successfully');
         $this->redirect(route('inmates.detail', ['id' => $inmate->id]));
@@ -193,6 +215,12 @@ class Create extends Component
             'date_of_release' => 'nullable|date',
             'prosecuting_agency' => 'nullable',
             'term' => 'nullable|string',
+            'custom_status' => 'nullable|string|max:255',
         ];
+    }
+
+    protected function isOtherStatusSelected(): bool
+    {
+        return $this->othersStatusId !== null && (int) $this->status === $this->othersStatusId;
     }
 }

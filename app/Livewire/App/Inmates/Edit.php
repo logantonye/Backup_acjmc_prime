@@ -7,6 +7,7 @@ use App\InmateCategory as InmateCategoryEnum;
 use App\Models\Inmate;
 use App\Models\InmateCategory;
 use App\Models\InmateStatus;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -39,6 +40,10 @@ class Edit extends Component
         'Lifers',
     ];
 
+    public ?string $custom_status = null;
+
+    public ?int $othersStatusId = null;
+
     protected function rules(): array
     {
         $allowedCategoryIds = $this->allowedCategoryIds();
@@ -53,10 +58,15 @@ class Edit extends Component
             'released_at' => 'nullable|date|after_or_equal:admitted_at',
             'remark' => 'nullable|string|max:1000',
             'term' => ['nullable', 'string'],
+            'custom_status' => ['nullable', 'string', 'max:255'],
         ];
 
         if ((int) $this->inmate_category_id === InmateCategoryEnum::CONVICTED->value) {
             $rules['term'] = ['required', Rule::in($this->convictionTerms)];
+        }
+
+        if ($this->isOtherStatusSelected()) {
+            $rules['custom_status'] = ['required', 'string', 'max:255'];
         }
 
         return $rules;
@@ -65,6 +75,7 @@ class Edit extends Component
     public function mount(): void
     {
         $this->authorize('create inmate');
+        $this->othersStatusId = InmateStatus::where('name', 'Others')->value('id');
     }
 
     #[On('edit-inmate')]
@@ -86,6 +97,7 @@ class Edit extends Component
             $this->released_at = $this->inmate->released_at?->format('Y-m-d');
             $this->remark = $this->inmate->remark;
             $this->term = $this->inmate->term;
+            $this->custom_status = null;
 
             $this->showModal = true;
             $this->resetValidation();
@@ -104,6 +116,10 @@ class Edit extends Component
             $this->term = null;
         }
 
+        if (! $this->isOtherStatusSelected()) {
+            $this->custom_status = null;
+        }
+
         // Additional validation: only allow setting release date if it's currently null
         if ($this->inmate->released_at && $this->released_at !== $this->inmate->released_at?->format('Y-m-d')) {
             $this->addError('released_at', 'Release date can only be set if the inmate has not been released yet.');
@@ -111,9 +127,18 @@ class Edit extends Component
             return;
         }
 
+        $statusId = $this->inmate_status_id;
+
+        if ($this->isOtherStatusSelected()) {
+            $customStatus = Str::of($this->custom_status)->trim()->value();
+            $status = InmateStatus::firstOrCreate(['name' => $customStatus]);
+            $statusId = (string) $status->id;
+            $this->inmate_status_id = $statusId;
+        }
+
         try {
             $this->inmate->update([
-                'inmate_status_id' => $this->inmate_status_id,
+                'inmate_status_id' => $statusId,
                 'inmate_category_id' => $this->inmate_category_id,
                 'released_at' => $this->released_at,
                 'remark' => $this->remark,
@@ -131,7 +156,7 @@ class Edit extends Component
     public function closeModal(): void
     {
         $this->showModal = false;
-        $this->reset(['inmate', 'inmate_status_id', 'inmate_category_id', 'released_at', 'remark', 'term']);
+        $this->reset(['inmate', 'inmate_status_id', 'inmate_category_id', 'released_at', 'remark', 'term', 'custom_status']);
         $this->resetValidation();
     }
 
@@ -163,6 +188,11 @@ class Edit extends Component
             ->pluck('id')
             ->map(fn ($id) => (string) $id)
             ->toArray();
+    }
+
+    protected function isOtherStatusSelected(): bool
+    {
+        return $this->othersStatusId !== null && (int) $this->inmate_status_id === $this->othersStatusId;
     }
 
     public function render()

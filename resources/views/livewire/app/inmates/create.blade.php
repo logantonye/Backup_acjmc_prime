@@ -167,7 +167,7 @@
                    required=""
                    value="">
             <input type="text"
-                   placeholder="Section of Law"
+                   placeholder="Section of the Law"
                    wire:model="section_of_law"
                    required=""
                    value="">
@@ -183,13 +183,25 @@
                     <option value="{{ $c->id }}">{{ $c->name }}</option>
                 @endforeach
             </select>
-            <select wire:model="status"
+            <select wire:model.live="status"
                     required="">
                 <option value="">Nature of Case Disposal</option>
                 @foreach ($this->statuses as $s)
                     <option value="{{ $s->id }}">{{ $s->name }}</option>
                 @endforeach
             </select>
+            @if ($othersStatusId && (int) $status === $othersStatusId)
+                <div class="flex flex-col gap-2">
+                    <label for="customStatus">Specify Nature of Case Disposal</label>
+                    <input id="customStatus"
+                           type="text"
+                           wire:model="custom_status"
+                           required>
+                    @error('custom_status')
+                        <span class="text-sm text-red-600">{{ $message }}</span>
+                    @enderror
+                </div>
+            @endif
             @if ((int) $category === \App\InmateCategory::CONVICTED->value)
                 <div class="flex flex-col gap-2">
                     <label for="convictionTerm">Conviction Term</label>

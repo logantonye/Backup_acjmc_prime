@@ -83,7 +83,7 @@
                             <!-- Status -->
                             <div class="space-y-2">
                                 <label class="block text-sm font-medium text-gray-700">Status</label>
-                                <select wire:model="inmate_status_id"
+                                <select wire:model.live="inmate_status_id"
                                         class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                                     <option value="">Nature of Case Disposal</option>
                                     @foreach ($this->statuses as $status)
@@ -94,6 +94,20 @@
                                     <p class="text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
+
+                            @if ($othersStatusId && (int) $inmate_status_id === $othersStatusId)
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700">Specify Nature of Case
+                                        Disposal</label>
+                                    <input type="text"
+                                           wire:model="custom_status"
+                                           required
+                                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    @error('custom_status')
+                                        <p class="text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            @endif
 
                             <!-- Category -->
                             <div class="space-y-2">
