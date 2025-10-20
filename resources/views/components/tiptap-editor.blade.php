@@ -1,6 +1,10 @@
 @props(['name' => 'content', 'value' => ''])
 
-<div x-data="tiptapEditor{{ uniqid() }}()" x-init="initEditor()" class="border border-gray-300 rounded-lg overflow-hidden">
+@php
+    $editorId = 'tiptapEditor' . uniqid();
+@endphp
+
+<div x-data="{{ $editorId }}()" x-init="initEditor()" class="border border-gray-300 rounded-lg overflow-hidden">
     <!-- Toolbar -->
     <div class="bg-gray-100 border-b border-gray-300 p-2 flex flex-wrap gap-1" x-ref="toolbar">
         <button type="button" data-action="bold" 
@@ -46,7 +50,7 @@
 
 <script>
     document.addEventListener('alpine:init', () => {
-        Alpine.data('tiptapEditor{{ uniqid() }}', () => ({
+        Alpine.data('{{ $editorId }}', () => ({
             editor: null,
             
             initEditor() {
@@ -55,7 +59,7 @@
                     return;
                 }
                 
-                const initialContent = '{{ addslashes($value) }}';
+                const initialContent = {!! json_encode($value) !!};
                 
                 this.editor = window.initTiptapEditor(
                     this.$refs.editor, 
