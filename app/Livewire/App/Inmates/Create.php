@@ -3,11 +3,13 @@
 namespace App\Livewire\App\Inmates;
 
 use App\Concerns\WithTempUploadedFiles;
+use App\InmateCategory as InmateCategoryEnum;
 use App\Models\InmateCategory;
 use App\Models\InmateStatus;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -67,6 +69,15 @@ class Create extends Component
 
     public $offences;
 
+    public $term;
+
+    public array $convictionTerms = [
+        'Long Term',
+        'Short Term',
+        'IDR (Death Row)',
+        'Lifers',
+    ];
+
     public function mount()
     {
         $this->authorize('create inmate');
@@ -74,7 +85,16 @@ class Create extends Component
 
     public function create()
     {
-        $this->validate();
+        $rules = $this->rules();
+
+        if ((int) $this->category === InmateCategoryEnum::CONVICTED->value) {
+            $rules['term'] = ['required', Rule::in($this->convictionTerms)];
+        } else {
+            $rules['term'] = ['nullable'];
+            $this->term = null;
+        }
+
+        $this->validate($rules);
         $inmate = Auth::user()->profile->inmates()->create([
             'inmate_status_id' => $this->status,
             'inmate_category_id' => $this->category,
@@ -96,6 +116,7 @@ class Create extends Component
             'judge_magistrate' => $this->judge_magistrate_name,
             'section_of_law' => $this->section_of_law,
             'sentence' => $this->sentence,
+            'term' => $this->term,
             'released_at' => $this->date_of_release,
             'prosecuting_agency' => $this->prosecuting_agency,
             'remark' => $this->remark,
@@ -171,6 +192,7 @@ class Create extends Component
             'remark' => 'nullable',
             'date_of_release' => 'nullable|date',
             'prosecuting_agency' => 'nullable',
+            'term' => 'nullable|string',
         ];
     }
 }

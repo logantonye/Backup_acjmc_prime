@@ -176,7 +176,7 @@
                    wire:model="prosecuting_agency"
                    required=""
                    value="">
-            <select wire:model="category"
+            <select wire:model.live="category"
                     required="">
                 <option value="">Select Category of Inmate</option>
                 @foreach ($this->categories as $c)
@@ -190,6 +190,19 @@
                     <option value="{{ $s->id }}">{{ $s->name }}</option>
                 @endforeach
             </select>
+            @if ((int) $category === \App\InmateCategory::CONVICTED->value)
+                <div class="flex flex-col gap-2">
+                    <label for="convictionTerm">Conviction Term</label>
+                    <select id="convictionTerm"
+                            wire:model="term"
+                            required>
+                        <option value="">Select Term</option>
+                        @foreach ($convictionTerms as $option)
+                            <option value="{{ $option }}">{{ $option }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            @endif
             <div class="flex flex-col gap-1">
                 <label>Date of Release from Custody</label>
                 <input type="date"

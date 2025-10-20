@@ -161,12 +161,6 @@
 
         <!-- Fixed Header -->
         <header>
-            <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
-                <img src="{{ public_path('assets/logo.png') }}"
-                     alt="Logo"
-                     style="height:40px;vertical-align:middle;">
-                <span>{{ config('app.name') }} | Inmate Information: {{ $inmate->name }}</span>
-            </div>
             <table width="100%"
                    style="margin: 0 auto; text-align: center;">
                 <tr>

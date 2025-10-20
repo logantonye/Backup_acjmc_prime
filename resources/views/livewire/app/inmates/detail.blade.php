@@ -87,6 +87,12 @@
                     <h5 class="text-zinc-500">Status</h5>
                     <p class="text-lg">{{ $inmate->status->name }}</p>
                 </div>
+                @if ($inmate->term)
+                    <div class="flex flex-col gap-2">
+                        <h5 class="text-zinc-500">Conviction Term</h5>
+                        <p class="text-lg">{{ $inmate->term }}</p>
+                    </div>
+                @endif
                 <div class="flex flex-col gap-2">
                     <h5 class="text-zinc-500">Date of Release</h5>
                     <p class="text-lg">{{ $inmate->released_at?->format('F jS, Y') }}</p>

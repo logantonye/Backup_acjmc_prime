@@ -30,6 +30,7 @@ class Inmate extends Model
         'judge_magistrate',
         'section_of_law',
         'sentence',
+        'term',
         'released_at',
         'prosecuting_agency',
         'remark',
