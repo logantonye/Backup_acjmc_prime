@@ -11,6 +11,11 @@ use App\Http\Controllers\Pdf\ReportController;
 use App\Http\Controllers\Pdf\ReturnController;
 use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\About;
+use App\Livewire\Blog;
+use App\Livewire\BlogPost;
+use App\Livewire\App\Blog\BlogPosts;
+use App\Livewire\App\Blog\Create as BlogCreate;
+use App\Livewire\App\Blog\Edit as BlogEdit;
 use App\Livewire\App\Case\Create as CaseCreate;
 use App\Livewire\App\Case\Detail as CaseDetail;
 use App\Livewire\App\CaseFiles;
@@ -106,6 +111,8 @@ Route::get('contact', Contact::class)->name('contact');
 Route::get('practices', Practices::class)->name('practices');
 Route::get('report', Report::class)->name('report');
 Route::get('members', Members::class)->name('members');
+Route::get('blog', Blog::class)->name('blog');
+Route::get('blog/{slug}', BlogPost::class)->name('blog.post');
 Route::get('login', Login::class)
     ->middleware(['guest:web'])
     ->name('login');
@@ -142,6 +149,9 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::get('pod-reports', PodReports::class)->name('pod-reports');
     Route::get('dpp-case-files/{type}', DppCaseFiles::class)->name('dpp-case-files');
     Route::get('users', Users::class)->name('users');
+    Route::get('blog', BlogPosts::class)->name('app.blog.posts');
+    Route::get('blog/create', BlogCreate::class)->name('app.blog.create');
+    Route::get('blog/edit/{id}', BlogEdit::class)->name('app.blog.edit');
     Route::get('non-custodial-reports/pre-sentence-supervision-intake-form', PreSentenceSupervisionIntakeFormListPage::class)->name('non-custodial-reports.pre-sentence-supervision-intake-form.list');
     Route::get('non-custodial-reports/pre-sentence-fast-delivery-form', PreSentenceFastDeliveryFormListPage::class)->name('non-custodial-reports.pre-sentence-fast-delivery-form.list');
     Route::get('non-custodial-reports/non-custodial-sentence-progress-report', NonCustodialSentenceProgressReportListPage::class)->name('non-custodial-reports.non-custodial-sentence-progress-report.list');

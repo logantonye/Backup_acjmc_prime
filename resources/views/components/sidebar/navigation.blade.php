@@ -280,4 +280,10 @@
                             icon="users"
                             label="User Management" />
     @endif
+
+    @if (auth()->user()->can('manage blog'))
+        <x-sidebar.nav-item route="app.blog.posts"
+                            icon="newspaper"
+                            label="Blog Management" />
+    @endif
 </ul>

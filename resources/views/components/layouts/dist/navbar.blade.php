@@ -40,7 +40,7 @@
                        href="{{ route('practices') }}">Our Practices</a></li>
                 <li><a class=""
                        wire:navigate
-                       href="/">Blog</a></li>
+                       href="{{ route('blog') }}">Blog</a></li>
                 <li><a class=""
                        wire:navigate
                        href="{{ route('contact') }}">Contact</a></li>
@@ -84,7 +84,7 @@
             </li>
             <li><a class="block w-full border-b border-gray-300 p-4"
                    wire:navigate
-                   href="/">Blog</a></li>
+                   href="{{ route('blog') }}">Blog</a></li>
             <li><a class="block w-full border-b border-gray-300 p-4"
                    wire:navigate
                    href="{{ route('contact') }}">Contact</a></li>
