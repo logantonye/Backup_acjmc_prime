@@ -6,10 +6,11 @@ use App\Concerns\WithTempUploadedFiles;
 use App\Models\BlogPost;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Create extends Component
 {
-    use WithTempUploadedFiles;
+    use WithTempUploadedFiles, WithFileUploads;
 
     public $title = '';
     public $content = '';

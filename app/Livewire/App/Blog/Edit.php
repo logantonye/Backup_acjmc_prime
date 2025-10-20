@@ -5,10 +5,11 @@ namespace App\Livewire\App\Blog;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\BlogPost;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Edit extends Component
 {
-    use WithTempUploadedFiles;
+    use WithTempUploadedFiles, WithFileUploads;
 
     public BlogPost $post;
     public $title = '';

@@ -35,7 +35,7 @@
                     <label for="content" class="block text-sm font-medium text-gray-700 mb-2">
                         Post Content <span class="text-red-500">*</span>
                     </label>
-                    <livewire:components.tiptap-editor :content="$content" name="content" />
+                    <x-tiptap-editor name="content" :value="$content" />
                     @error('content')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
