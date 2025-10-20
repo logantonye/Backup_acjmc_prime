@@ -25,7 +25,8 @@
             <div class="relative hidden h-max md:block">
                 <div class="absolute -left-4 -top-4 z-0 h-10 w-10 bg-blue-950"></div>
                 <div class="absolute -bottom-4 -right-4 z-20 h-10 w-10 bg-blue-950"></div>
-                <div class="z-4 absolute h-full w-full bg-blue-950/20"></div><img src="/assets/bg (2)-74630d95.jpg"
+                <div class="z-4 absolute h-full w-full bg-blue-950/20"></div><img
+                     src="{{ asset('assets/bg2-74630d95.jpg') }}"
                      class="relative"
                      alt="">
             </div>
@@ -127,7 +128,7 @@
             <h2 class="relative mb-10 w-max text-blue-950">Functions of the ACJMC <div
                      class="absolute -bottom-2 left-0 h-1 w-40 bg-blue-950"></div>
             </h2>
-            <div class="bg-blue-950"><img src="/assets/bg (5)-0bcbf218.jpg"
+            <div class="bg-blue-950"><img src="{{ asset('assets/bg5-0bcbf218.jpg') }}"
                      class="mb-10 h-20 w-full opacity-50"
                      alt="">
             </div>
@@ -450,7 +451,7 @@
                 </svg> </a>
         </div>
     </section>
-    <section class="relative px-0 py-0"><img src="/assets/bg (3)-6790f8bf.jpg"
+    <section class="relative px-0 py-0"><img src="{{ asset('assets/bg3-6790f8bf.jpg') }}"
              alt=""
              class="absolute left-0 top-0 h-full w-full">
         <div class="relative bg-blue-950/50 px-4 py-10 md:px-0">

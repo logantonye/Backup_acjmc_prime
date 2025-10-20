@@ -1,7 +1,7 @@
 <div>
     <header class="relative mt-14 h-[40vh] bg-blue-950 md:mt-24 md:h-[75vh]"><img
              class="absolute h-full w-full object-top"
-             src="/assets/bg (7)-30a38542.jpg">
+             src="{{ asset('assets/bg7-30a38542.jpg') }}">
         <div class="absolute top-0 flex h-full w-full items-center bg-blue-950/50 text-white">
             <div class="mw flex w-full flex-col gap-10 p-4 md:p-0">
                 <h1 class="text-2xl text-white md:text-5xl">Functions and Practices <br> of the Rivers State ACJMC</h1>
@@ -24,7 +24,7 @@
             <h2 class="relative mb-10 w-max text-blue-950">Functions of the ACJMC <div
                      class="absolute -bottom-2 left-0 h-1 w-40 bg-blue-950"></div>
             </h2>
-            <div class="bg-blue-950"><img src="/assets/bg (5)-0bcbf218.jpg"
+            <div class="bg-blue-950"><img src="{{ asset('assets/bg5-0bcbf218.jpg') }}"
                      class="mb-10 h-20 w-full opacity-50"
                      alt="">
             </div>
@@ -271,7 +271,7 @@
             </div>
         </div>
     </section>
-    <section class="relative px-0 py-0"><img src="/assets/bg (3)-6790f8bf.jpg"
+    <section class="relative px-0 py-0"><img src="{{ asset('assets/bg3-6790f8bf.jpg') }}"
              alt=""
              class="absolute left-0 top-0 h-full w-full">
         <div class="relative bg-blue-950/50 px-4 py-10 md:px-0">

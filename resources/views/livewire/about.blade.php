@@ -1,7 +1,7 @@
 <div>
     <header class="relative mt-14 h-[40vh] bg-blue-950 md:mt-24 md:h-[75vh]"><img
              class="absolute h-full w-full object-top"
-             src="/assets/bg (4)-ef33fab0.jpg">
+             src="{{ asset('assets/bg4-ef33fab0.jpg') }}">
         <div class="absolute top-0 flex h-full w-full items-center bg-blue-950/50 text-white">
             <div class="mw flex w-full flex-col gap-10 p-4 md:p-0">
                 <h1 class="text-2xl text-white md:text-5xl">About Rivers State ACJMC: <br> Safeguarding Justice and
@@ -46,13 +46,14 @@
             <div class="relative hidden md:block">
                 <div class="absolute -left-4 -top-4 z-0 h-10 w-10 bg-blue-950"></div>
                 <div class="absolute -bottom-4 -right-4 z-20 h-10 w-10 bg-blue-950"></div>
-                <div class="z-4 absolute h-full w-full bg-blue-950/20"></div><img src="/assets/bg (6)-209d45cf.jpg"
+                <div class="z-4 absolute h-full w-full bg-blue-950/20"></div><img
+                     src="{{ asset('assets/bg6-209d45cf.jpg') }}"
                      class="relative h-full"
                      alt="">
             </div>
         </div>
     </section>
-    <section class="relative px-0 py-0"><img src="/assets/bg (5)-0bcbf218.jpg"
+    <section class="relative px-0 py-0"><img src="{{ asset('assets/bg5-0bcbf218.jpg') }}"
              alt=""
              class="absolute left-0 top-0 h-full w-full">
         <div class="relative bg-blue-950/70 px-4 py-20 md:px-0">
@@ -127,7 +128,7 @@
                 </svg> </a>
         </div>
     </section>
-    <section class="relative px-0 py-0"><img src="/assets/bg (3)-6790f8bf.jpg"
+    <section class="relative px-0 py-0"><img src="{{ asset('assets/bg3-6790f8bf.jpg') }}"
              alt=""
              class="absolute left-0 top-0 h-full w-full">
         <div class="relative bg-blue-950/50 px-4 py-10 md:px-0">
