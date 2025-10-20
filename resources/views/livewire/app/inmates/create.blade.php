@@ -171,6 +171,11 @@
                    wire:model="section_of_law"
                    required=""
                    value="">
+            <input type="text"
+                   placeholder="Name of Prosecuting Agency"
+                   wire:model="prosecuting_agency"
+                   required=""
+                   value="">
             <select wire:model="category"
                     required="">
                 <option value="">Select Category of Inmate</option>
@@ -191,11 +196,7 @@
                        wire:model="date_of_release"
                        value="">
             </div>
-            <input type="text"
-                   placeholder="Name of Prosecuting Agency"
-                   wire:model="prosecuting_agency"
-                   required=""
-                   value="">
+
         </div>
         <div class="flex flex-col gap-2">
             <label>Offence(s)</label>
