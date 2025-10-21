@@ -46,7 +46,6 @@ class Suspects extends Component
     #[On('new_suspect_added')]
     public function updateSuspects()
     {
-        dd('suspects updated');
         unset($this->suspects);
         $this->resetPage();
     }
