@@ -69,22 +69,78 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
-                                <span class="font-semibold uppercase tracking-wide">Date</span>
-                                <input type="date"
-                                       wire:model.live="startDate"
-                                       class="rounded-lg border-2 border-gray-300 px-3 py-2 focus:border-blue-900 focus:outline-none"
-                                       max="{{ $endDate ?? now()->toDateString() }}">
-                                <span class="text-gray-400">to</span>
-                                <input type="date"
-                                       wire:model.live="endDate"
-                                       class="rounded-lg border-2 border-gray-300 px-3 py-2 focus:border-blue-900 focus:outline-none"
-                                       min="{{ $startDate ?? '' }}">
+                            <div x-data="{ openDate: false }"
+                                 class="relative">
                                 <button type="button"
-                                        wire:click="clearDateFilters"
-                                        class="rounded-lg border border-gray-300 px-3 py-2 font-medium text-gray-600 transition hover:border-blue-900 hover:text-blue-900">
-                                    Clear
+                                        @click="openDate = !openDate"
+                                        class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <svg class="h-4 w-4"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke-width="2"
+                                         stroke="currentColor">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M8.25 6.75v-1.5A1.5 1.5 0 0 1 9.75 3.75h4.5a1.5 1.5 0 0 1 1.5 1.5v1.5m3 0H5.25a1.5 1.5 0 0 0-1.5 1.5v9.75a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V8.25a1.5 1.5 0 0 0-1.5-1.5zm-3 5.25h.008v.008H15.75v-.008zm-3 0h.008v.008H12.75v-.008zm-3 0h.008v.008H9.75v-.008z" />
+                                    </svg>
+                                    Date Range
+                                    <svg class="h-4 w-4 transition-transform"
+                                         :class="{ 'rotate-180': openDate }"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke-width="2"
+                                         stroke="currentColor">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                    @if ($startDate || $endDate)
+                                        <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
+                                    @endif
                                 </button>
+
+                                <div x-show="openDate"
+                                     x-transition:enter="transition ease-out duration-100"
+                                     x-transition:enter-start="transform opacity-0 scale-95"
+                                     x-transition:enter-end="transform opacity-100 scale-100"
+                                     x-transition:leave="transition ease-in duration-75"
+                                     x-transition:leave-start="transform opacity-100 scale-100"
+                                     x-transition:leave-end="transform opacity-0 scale-95"
+                                     @click.away="openDate = false"
+                                     class="absolute right-0 z-20 mt-2 w-72 origin-top-right rounded-lg bg-white p-4 shadow-lg ring-1 ring-black/10"
+                                     style="display: none;">
+                                    <div class="flex flex-col gap-3 text-sm text-gray-500">
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-xs font-semibold uppercase tracking-wide">Start
+                                                Date</span>
+                                            <input type="date"
+                                                   wire:model.live="startDate"
+                                                   class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
+                                                   max="{{ $endDate ?? now()->toDateString() }}">
+                                        </div>
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-xs font-semibold uppercase tracking-wide">End Date</span>
+                                            <input type="date"
+                                                   wire:model.live="endDate"
+                                                   class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
+                                                   min="{{ $startDate ?? '' }}">
+                                        </div>
+                                        <div class="flex items-center justify-between pt-2">
+                                            <button type="button"
+                                                    wire:click="clearDateFilters"
+                                                    class="text-sm font-medium text-gray-600 hover:text-blue-900">
+                                                Clear
+                                            </button>
+                                            <button type="button"
+                                                    @click="openDate = false"
+                                                    class="text-sm font-medium text-blue-600 hover:text-blue-800">
+                                                Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="flex items-center gap-4 overflow-x-auto">
