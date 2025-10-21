@@ -92,6 +92,7 @@
                                    href="{{ route('case-files-detail', ['id' => $caseFile->id]) }}">
                                     <h3 class="text-xs font-semibold">
                                         {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
+                                        ({{ $caseFile->remand_application_number }})
                                     </h3>
                                     <p class="text-xs text-gray-500 md:text-sm">
                                         {{ $caseFile->parties->map(fn($party) => $party->fullName())->implode(', ') }}

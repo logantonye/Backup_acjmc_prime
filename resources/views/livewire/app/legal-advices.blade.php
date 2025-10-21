@@ -118,6 +118,7 @@
                                    href="{{ route('legal-advices.detail', ['id' => $advice->id]) }}">
                                     <h3 class="text-xs font-semibold">
                                         {{ $advice->court_name }} - {{ $advice->court_number }}
+                                        ({{ $advice->remand_application_number }})
                                     </h3>
                                     <p class="text-xs text-gray-500 md:text-sm">
                                         {{ $advice->parties->map(fn($party) => $party->fullName())->implode(', ') }}

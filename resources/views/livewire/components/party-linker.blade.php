@@ -130,7 +130,7 @@
                             role="menuitem">
                         <x-icon name='user-plus'
                                 size="16" />
-                        <span>Create new Party</span>
+                        <span>Create Party</span>
                     </button>
                 @endif
                 <button type="button"
