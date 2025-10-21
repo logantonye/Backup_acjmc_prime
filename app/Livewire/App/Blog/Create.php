@@ -10,11 +10,14 @@ use Livewire\WithFileUploads;
 
 class Create extends Component
 {
-    use WithTempUploadedFiles, WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public $title = '';
+
     public $content = '';
+
     public $published = false;
+
     public $images = [];
 
     public function mount()

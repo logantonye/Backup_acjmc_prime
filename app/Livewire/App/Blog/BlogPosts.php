@@ -35,7 +35,7 @@ class BlogPosts extends Component
     public function togglePublished($postId)
     {
         $post = BlogPost::findOrFail($postId);
-        $post->published = !$post->published;
+        $post->published = ! $post->published;
         $post->published_at = $post->published ? now() : null;
         $post->save();
 

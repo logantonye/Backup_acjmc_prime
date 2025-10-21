@@ -9,19 +9,24 @@ use Livewire\WithFileUploads;
 
 class Edit extends Component
 {
-    use WithTempUploadedFiles, WithFileUploads;
+    use WithFileUploads, WithTempUploadedFiles;
 
     public BlogPost $post;
+
     public $title = '';
+
     public $content = '';
+
     public $published = false;
+
     public $images = [];
+
     public $existingImages = [];
 
     public function mount($id)
     {
         $this->authorize('manage blog');
-        
+
         $this->post = BlogPost::with('images')->findOrFail($id);
         $this->title = $this->post->title;
         $this->content = $this->post->content;
@@ -48,7 +53,7 @@ class Edit extends Component
             'title' => $this->title,
             'content' => $this->content,
             'published' => $this->published,
-            'published_at' => $this->published && !$this->post->published_at ? now() : $this->post->published_at,
+            'published_at' => $this->published && ! $this->post->published_at ? now() : $this->post->published_at,
         ]);
 
         // Handle new image uploads

@@ -7,7 +7,9 @@ use Livewire\Component;
 class TiptapEditor extends Component
 {
     public $content = '';
+
     public $name = 'content';
+
     public $placeholder = 'Start writing...';
 
     public function mount($content = '', $name = 'content', $placeholder = 'Start writing...')
