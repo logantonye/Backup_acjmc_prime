@@ -15,6 +15,7 @@ use App\Models\InmateCategory;
 use App\Models\InmateStatus;
 use App\Models\LegalAdviceStatus;
 use App\Models\NonCustodialConvictStatus;
+use App\Models\NonCustodialConvictCategory;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\PartyCategory;
@@ -49,6 +50,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
+use App\NonCustodialConvictCategoryEnum;
 
 class DatabaseSeeder extends Seeder
 {
@@ -326,6 +328,24 @@ class DatabaseSeeder extends Seeder
                     $status->save();
                 }
             );
+            $this->command->newLine();
+        }
+        if (NonCustodialConvictCategory::count() === 0) {
+            $this->command->info('🌱 Seeding non custodial convict categories....');
+            $categories = [
+                NonCustodialConvictCategoryEnum::COMMUNITY_SERVICE->value => 'Community Service',
+                NonCustodialConvictCategoryEnum::PAROLE->value => 'Parole',
+                NonCustodialConvictCategoryEnum::PROBATION->value => 'Probation',
+                NonCustodialConvictCategoryEnum::RESTORATIVE_JUSTICE->value => 'Restorative Justice',
+            ];
+
+            foreach ($categories as $id => $name) {
+                NonCustodialConvictCategory::query()->create([
+                    'id' => $id,
+                    'name' => $name,
+                ]);
+            }
+
             $this->command->newLine();
         }
         if (InmateCategory::count() === 0) {

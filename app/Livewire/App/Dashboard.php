@@ -8,6 +8,7 @@ use App\Concerns\AccessControl;
 use App\ConvictCategory;
 use App\CourtCaseCategory;
 use App\InmateCategory;
+use App\NonCustodialConvictCategoryEnum;
 use App\NonCustodialConvictStatus;
 use App\SuspectStatus;
 use Illuminate\Support\Facades\Auth;
@@ -88,9 +89,10 @@ class Dashboard extends Component
         }
 
         if (Auth::user()->can('view non custodial convicts')) {
-            $this->statsData['non_custodial_convicts_convicted'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::CONVICTED->value)->count();
-            $this->statsData['non_custodial_convicts_awaiting_trial'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::AWAITING_TRIAL->value)->count();
-            $this->statsData['non_custodial_convicts_remand_applications'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', InmateCategory::REMAND_APPLICATION->value)->count();
+            $this->statsData['non_custodial_convicts_community_service'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', NonCustodialConvictCategoryEnum::COMMUNITY_SERVICE->value)->count();
+            $this->statsData['non_custodial_convicts_parole'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', NonCustodialConvictCategoryEnum::PAROLE->value)->count();
+            $this->statsData['non_custodial_convicts_probation'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', NonCustodialConvictCategoryEnum::PROBATION->value)->count();
+            $this->statsData['non_custodial_convicts_restorative_justice'] = $this->getNonCustodialConvictsQuery()->where('convict_category_id', NonCustodialConvictCategoryEnum::RESTORATIVE_JUSTICE->value)->count();
             $this->statsData['non_custodial_convicts_converted_sentence'] = $this->getNonCustodialConvictsQuery()->where('convict_status_id', NonCustodialConvictStatus::CONVERTED_SENTENCE->value)->count();
         }
 

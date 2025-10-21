@@ -3,7 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
-use App\Models\InmateCategory;
+use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -174,7 +174,7 @@ class NonCustodialConvicts extends Component
     #[Computed()]
     public function categories()
     {
-        return InmateCategory::all(['id', 'name']);
+        return NonCustodialConvictCategory::all(['id', 'name']);
     }
 
     #[Computed()]

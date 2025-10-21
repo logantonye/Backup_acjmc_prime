@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\NonCustodialConvictStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -51,7 +52,7 @@ class NonCustodialConvict extends Model
 
     public function category()
     {
-        return $this->belongsTo(InmateCategory::class, 'convict_category_id');
+        return $this->belongsTo(NonCustodialConvictCategory::class, 'convict_category_id');
     }
 
     public function convictable()

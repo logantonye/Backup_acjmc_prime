@@ -3,7 +3,7 @@
 namespace App\Livewire\App\NonCustodialConvicts;
 
 use App\Concerns\WithTempUploadedFiles;
-use App\Models\InmateCategory;
+use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -185,7 +185,7 @@ class Create extends Component
     #[Computed()]
     public function categories()
     {
-        return InmateCategory::all(['id', 'name']);
+        return NonCustodialConvictCategory::all(['id', 'name']);
     }
 
     #[Computed()]
