@@ -30,7 +30,11 @@ class NonCustodialConvicts extends Component
     public string $genderFilter = 'all';
 
     #[Url]
-    public string $dateFilter = 'all';
+    public string $releaseFilter = 'all';
+
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
 
     public function mount()
     {
@@ -57,7 +61,17 @@ class NonCustodialConvicts extends Component
         $this->resetPage();
     }
 
-    public function updatedDateFilter(): void
+    public function updatedReleaseFilter(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
     {
         $this->resetPage();
     }
@@ -80,9 +94,28 @@ class NonCustodialConvicts extends Component
         $this->resetPage();
     }
 
-    public function setDateFilter(string $filter): void
+    public function setReleaseFilter(string $filter): void
     {
-        $this->dateFilter = $filter;
+        $this->releaseFilter = $filter;
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->resetPage();
+    }
+
+    public function clearFilters(): void
+    {
+        $this->search = '';
+        $this->statusFilter = 'all';
+        $this->categoryFilter = 'all';
+        $this->genderFilter = 'all';
+        $this->releaseFilter = 'all';
+        $this->startDate = null;
+        $this->endDate = null;
         $this->resetPage();
     }
 
@@ -115,24 +148,18 @@ class NonCustodialConvicts extends Component
             ->when($this->genderFilter !== 'all', function ($query) {
                 $query->where('gender', $this->genderFilter);
             })
-            ->when($this->dateFilter !== 'all', function ($query) {
-                switch ($this->dateFilter) {
-                    case 'this_week':
-                        $query->whereBetween('admitted_at', [now()->startOfWeek(), now()->endOfWeek()]);
-                        break;
-                    case 'this_month':
-                        $query->whereBetween('admitted_at', [now()->startOfMonth(), now()->endOfMonth()]);
-                        break;
-                    case 'this_year':
-                        $query->whereBetween('admitted_at', [now()->startOfYear(), now()->endOfYear()]);
-                        break;
-                    case 'released':
-                        $query->whereNotNull('released_at');
-                        break;
-                    case 'not_released':
-                        $query->whereNull('released_at');
-                        break;
+            ->when($this->releaseFilter !== 'all', function ($query) {
+                if ($this->releaseFilter === 'released') {
+                    $query->whereNotNull('released_at');
+                } elseif ($this->releaseFilter === 'not_released') {
+                    $query->whereNull('released_at');
                 }
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('admitted_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('admitted_at', '<=', $this->endDate);
             })
             ->latest('admitted_at')
             ->paginate(20);

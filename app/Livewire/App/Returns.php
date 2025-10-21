@@ -18,6 +18,10 @@ class Returns extends Component
     #[Url]
     public ?string $division = null;
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     public function mount()
     {
         if (Auth::user()->cannot('view returns') && Auth::user()->cannot('create return')) {
@@ -27,6 +31,23 @@ class Returns extends Component
 
     public function updatedSearch(): void
     {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
         $this->resetPage();
     }
 
@@ -49,6 +70,12 @@ class Returns extends Component
                                 ->orWhereRaw("CONCAT(fname, ' ', lname) like ?", [$searchTerm]);
                         });
                 });
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('returns.started_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('returns.ended_at', '<=', $this->endDate);
             })
             ->latest()
             ->paginate(15, ['*'], 'received_page');
@@ -75,6 +102,12 @@ class Returns extends Component
                             $typeQuery->where('return_types.name', 'like', $searchTerm);
                         });
                 });
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('returns.started_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('returns.ended_at', '<=', $this->endDate);
             })
             ->latest()
             ->paginate(15, ['*'], 'sent_page');

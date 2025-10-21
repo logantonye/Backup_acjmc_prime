@@ -81,7 +81,7 @@
                                           stroke-width="2"
                                           d="M19 9l-7 7-7-7"></path>
                                 </svg>
-                                @if ($statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                                @if ($statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $startDate || $endDate)
                                     <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
                                 @endif
                             </button>
@@ -124,47 +124,108 @@
                                         </select>
                                     </div>
 
-                                    <!-- Gender and Period Filters in Grid -->
-                                    <div class="grid grid-cols-2 gap-3">
-                                        <div>
-                                            <label class="mb-1 block text-sm font-medium text-gray-700">Gender</label>
-                                            <select wire:model.live="genderFilter"
-                                                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                                                    wire:loading.class="border-blue-300"
-                                                    wire:target="genderFilter">
-                                                <option value="all">All Genders</option>
-                                                @foreach ($this->genders as $gender)
-                                                    <option value="{{ $gender }}">{{ ucfirst($gender) }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-
-                                        <div>
-                                            <label class="mb-1 block text-sm font-medium text-gray-700">Period</label>
-                                            <select wire:model.live="dateFilter"
-                                                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                                                    wire:loading.class="border-blue-300"
-                                                    wire:target="dateFilter">
-                                                <option value="all">All Time</option>
-                                                <option value="this_week">This Week</option>
-                                                <option value="this_month">This Month</option>
-                                                <option value="this_year">This Year</option>
-                                                <option value="released">Released</option>
-                                                <option value="not_released">Still Incarcerated</option>
-                                            </select>
-                                        </div>
+                                    <div>
+                                        <label class="mb-1 block text-sm font-medium text-gray-700">Gender</label>
+                                        <select wire:model.live="genderFilter"
+                                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                                wire:loading.class="border-blue-300"
+                                                wire:target="genderFilter">
+                                            <option value="all">All Genders</option>
+                                            @foreach ($this->genders as $gender)
+                                                <option value="{{ $gender }}">{{ ucfirst($gender) }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
 
                                     <!-- Clear Filters Button -->
-                                    @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                                    @if (
+                                        $search ||
+                                            $statusFilter !== 'all' ||
+                                            $categoryFilter !== 'all' ||
+                                            $genderFilter !== 'all' ||
+                                            $startDate ||
+                                            $endDate)
                                         <div class="border-t border-gray-200 pt-3">
-                                            <button wire:click="$set('search', ''); $set('statusFilter', 'all'); $set('categoryFilter', 'all'); $set('genderFilter', 'all'); $set('dateFilter', 'all')"
+                                            <button wire:click="clearFilters"
                                                     @click="showFilters = false"
                                                     class="w-full rounded bg-gray-500 px-3 py-2 text-sm text-white hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500">
                                                 Clear All Filters
                                             </button>
                                         </div>
                                     @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        <div x-data="{ openDate: false }"
+                             class="relative">
+                            <button type="button"
+                                    @click="openDate = !openDate"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <svg class="h-4 w-4"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke-width="2"
+                                     stroke="currentColor">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M8.25 6.75v-1.5A1.5 1.5 0 0 1 9.75 3.75h4.5a1.5 1.5 0 0 1 1.5 1.5v1.5m3 0H5.25a1.5 1.5 0 0 0-1.5 1.5v9.75a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V8.25a1.5 1.5 0 0 0-1.5-1.5zm-3 5.25h.008v.008H15.75v-.008zm-3 0h.008v.008H12.75v-.008zm-3 0h.008v.008H9.75v-.008z" />
+                                </svg>
+                                Date Range
+                                <svg class="h-4 w-4 transition-transform"
+                                     :class="{ 'rotate-180': openDate }"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke-width="2"
+                                     stroke="currentColor">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                </svg>
+                                @if ($startDate || $endDate)
+                                    <span class="inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
+                                @endif
+                            </button>
+
+                            <div x-show="openDate"
+                                 x-transition:enter="transition ease-out duration-100"
+                                 x-transition:enter-start="transform opacity-0 scale-95"
+                                 x-transition:enter-end="transform opacity-100 scale-100"
+                                 x-transition:leave="transition ease-in duration-75"
+                                 x-transition:leave-start="transform opacity-100 scale-100"
+                                 x-transition:leave-end="transform opacity-0 scale-95"
+                                 @click.away="openDate = false"
+                                 class="absolute left-0 top-full z-10 mt-2 w-72 rounded-lg border border-gray-200 bg-white p-4 shadow-lg"
+                                 style="display: none;">
+                                <div class="space-y-3 text-sm text-gray-600">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-xs font-semibold uppercase tracking-wide">Start Date</span>
+                                        <input type="date"
+                                               wire:model.live="startDate"
+                                               class="rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+                                               max="{{ $endDate ?? now()->toDateString() }}">
+                                    </div>
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-xs font-semibold uppercase tracking-wide">End Date</span>
+                                        <input type="date"
+                                               wire:model.live="endDate"
+                                               class="rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+                                               min="{{ $startDate ?? '' }}">
+                                    </div>
+                                    <div class="flex items-center justify-between pt-2">
+                                        <button type="button"
+                                                wire:click="clearDateFilters"
+                                                class="text-sm font-medium text-gray-600 hover:text-blue-900">
+                                            Clear
+                                        </button>
+                                        <button type="button"
+                                                @click="openDate = false"
+                                                class="text-sm font-medium text-blue-600 hover:text-blue-800">
+                                            Close
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -212,7 +273,7 @@
                 <!-- Table Body (Card-based but looks like table) -->
                 <div class="divide-y divide-gray-100"
                      wire:loading.class="opacity-50"
-                     wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter">
+                     wire:target="search,statusFilter,categoryFilter,genderFilter,startDate,endDate">
                     @forelse ($this->inmates as $inmate)
                         <div class="grid grid-cols-12 gap-4 px-4 py-3 transition-colors hover:bg-gray-50">
                             <!-- S/N -->
@@ -319,7 +380,13 @@
                         </div>
                     @empty
                         <div class="px-4 py-8 text-center text-gray-500">
-                            @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                            @if (
+                                $search ||
+                                    $statusFilter !== 'all' ||
+                                    $categoryFilter !== 'all' ||
+                                    $genderFilter !== 'all' ||
+                                    $startDate ||
+                                    $endDate)
                                 No inmates found matching your filters.
                             @else
                                 No inmates found.
@@ -332,7 +399,7 @@
             <!-- Mobile Card View (visible on mobile) -->
             <div class="divide-y divide-gray-200 md:hidden"
                  wire:loading.class="opacity-50"
-                 wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter">
+                 wire:target="search,statusFilter,categoryFilter,genderFilter,startDate,endDate">
                 @forelse ($this->inmates as $inmate)
                     <div class="p-4 transition-colors hover:bg-gray-50">
                         <div class="flex items-start justify-between">
@@ -449,7 +516,13 @@
                     </div>
                 @empty
                     <div class="p-8 text-center text-gray-500">
-                        @if ($search || $statusFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || $dateFilter !== 'all')
+                        @if (
+                            $search ||
+                                $statusFilter !== 'all' ||
+                                $categoryFilter !== 'all' ||
+                                $genderFilter !== 'all' ||
+                                $startDate ||
+                                $endDate)
                             No inmates found matching your filters.
                         @else
                             No inmates found.
@@ -469,7 +542,7 @@
 
     <!-- Loading indicator -->
     <div wire:loading
-         wire:target="search,statusFilter,categoryFilter,genderFilter,dateFilter"
+         wire:target="search,statusFilter,categoryFilter,genderFilter,startDate,endDate"
          class="z-4 absolute inset-x-0 top-0 flex items-center justify-center bg-blue-50 bg-opacity-90 py-2">
         <div class="flex items-center space-x-2 rounded-md bg-white px-3 py-2 shadow-sm">
             <div class="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent"></div>

@@ -21,14 +21,37 @@ class OldCases extends Component
 
     public string $status = '';
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
+        'startDate' => ['except' => null],
+        'endDate' => ['except' => null],
     ];
 
     public function mount()
     {
         abort_unless(Auth::user()->can('create old case file') || Auth::user()->can('view old case files'), 403);
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->resetPage();
     }
 
     #[Computed()]
@@ -59,6 +82,14 @@ class OldCases extends Component
                     $q->whereNull('receivable_acknowledged')->orWhere('receivable_acknowledged', false);
                 });
             }
+        }
+
+        if ($this->startDate) {
+            $query->whereDate('old_case_files.sent_at', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->whereDate('old_case_files.sent_at', '<=', $this->endDate);
         }
 
         if ($this->search !== '') {

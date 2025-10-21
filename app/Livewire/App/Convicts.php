@@ -84,6 +84,13 @@ class Convicts extends Component
         $this->resetPage();
     }
 
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->resetPage();
+    }
+
     public function clearFilters()
     {
         $this->search = '';
