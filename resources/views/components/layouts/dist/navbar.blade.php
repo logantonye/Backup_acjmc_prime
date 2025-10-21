@@ -71,7 +71,7 @@
             x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="opacity-100 transform translate-y-0"
             x-transition:leave-end="opacity-0 transform -translate-y-2"
-            class="flex h-[50vh] w-full flex-col overflow-hidden bg-blue-50">
+            class="flex max-h-[65vh] w-full flex-col overflow-hidden bg-blue-50">
             <li><a class="block w-full border-b border-gray-300 p-4"
                    wire:navigate
                    href="{{ route('welcome') }}">Home</a></li>
