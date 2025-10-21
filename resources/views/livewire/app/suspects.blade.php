@@ -224,6 +224,19 @@
                                                     {{ ucfirst($suspect->gender) }}
                                                 </div>
 
+                                                <div class="mt-2 flex items-center text-sm text-gray-500">
+                                                    <svg class="mr-1.5 h-4 w-4 flex-shrink-0 text-gray-400"
+                                                         fill="none"
+                                                         stroke="currentColor"
+                                                         viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round"
+                                                              stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M3 21h18M4.5 9.75h15M6 21V9.75m12 11.25V9.75M9.75 6.75h4.5M9.75 3h4.5" />
+                                                    </svg>
+                                                    {{ $suspect->profile?->fullName() ?? 'N/A' }}
+                                                </div>
+
                                                 @if ($suspect->dob)
                                                     <div class="mt-2 flex items-center text-sm text-gray-500">
                                                         <svg class="mr-1.5 h-4 w-4 flex-shrink-0 text-gray-400"

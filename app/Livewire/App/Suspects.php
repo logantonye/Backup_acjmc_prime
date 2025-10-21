@@ -83,7 +83,7 @@ class Suspects extends Component
     public function suspects()
     {
         return $this->getSuspectsQuery()
-            ->with(['status', 'images'])
+            ->with(['status', 'images', 'profile'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $searchTerm = '%'.$this->search.'%';
