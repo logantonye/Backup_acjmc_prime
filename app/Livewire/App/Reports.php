@@ -19,6 +19,10 @@ class Reports extends Component
     #[Url]
     public ?string $division = null;
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     public function mount()
     {
         if (Auth::user()->cannot('view reports') && Auth::user()->cannot('create report')) {
@@ -29,6 +33,35 @@ class Reports extends Component
     public function updatedSearch(): void
     {
         $this->resetPage();
+        $this->resetPage('received_page');
+        $this->resetPage('sent_page');
+        $this->resetPage('all_page');
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+        $this->resetPage('received_page');
+        $this->resetPage('sent_page');
+        $this->resetPage('all_page');
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+        $this->resetPage('received_page');
+        $this->resetPage('sent_page');
+        $this->resetPage('all_page');
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->resetPage();
+        $this->resetPage('received_page');
+        $this->resetPage('sent_page');
+        $this->resetPage('all_page');
     }
 
     #[Computed]
@@ -51,6 +84,12 @@ class Reports extends Component
                                 ->orWhereRaw("CONCAT(fname, ' ', lname) like ?", [$searchTerm]);
                         });
                 });
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('created_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('created_at', '<=', $this->endDate);
             })
             ->when($this->division, function ($query) {
                 $query->whereHasMorph('reportable', '*', function ($reportableQuery) {
@@ -75,6 +114,12 @@ class Reports extends Component
                                 $typeQuery->where('name', 'like', $searchTerm);
                             });
                     });
+                })
+                ->when($this->startDate, function ($query) {
+                    $query->whereDate('created_at', '>=', $this->startDate);
+                })
+                ->when($this->endDate, function ($query) {
+                    $query->whereDate('created_at', '<=', $this->endDate);
                 })
                 ->selectRaw("*, 'sent' as report_direction")
                 ->get();
@@ -116,6 +161,12 @@ class Reports extends Component
                         });
                 });
             })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('created_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('created_at', '<=', $this->endDate);
+            })
             ->orderBy('created_at', 'asc')
             ->paginate(15, ['*'], 'received_page');
     }
@@ -135,6 +186,12 @@ class Reports extends Component
                             $typeQuery->where('name', 'like', $searchTerm);
                         });
                 });
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('created_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('created_at', '<=', $this->endDate);
             })
             ->when($this->division, function ($query) {
                 $query->where('reportable_id', function ($subQuery) {

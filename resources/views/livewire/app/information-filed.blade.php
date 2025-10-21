@@ -66,8 +66,25 @@
                             </path>
                         </svg>
                         <div wire:loading.delay.shortest
-                             wire:target="search"
+                             wire:target="search,startDate,endDate"
                              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                        <span class="font-semibold uppercase tracking-wide">Date</span>
+                        <input type="date"
+                               wire:model.live="startDate"
+                               class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
+                               max="{{ $endDate ?? now()->toDateString() }}">
+                        <span class="text-gray-400">to</span>
+                        <input type="date"
+                               wire:model.live="endDate"
+                               class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
+                               min="{{ $startDate ?? '' }}">
+                        <button type="button"
+                                wire:click="clearDateFilters"
+                                class="rounded border px-3 py-2 font-medium text-gray-600 transition hover:border-blue-900 hover:text-blue-900">
+                            Clear
+                        </button>
                     </div>
                 </div>
             </div>

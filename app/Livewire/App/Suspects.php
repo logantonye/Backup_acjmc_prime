@@ -22,6 +22,10 @@ class Suspects extends Component
     #[Url]
     public ?string $division = null;
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     public function mount()
     {
         $this->authorize('view suspects');
@@ -33,6 +37,16 @@ class Suspects extends Component
     }
 
     public function updatedFilter(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
     {
         $this->resetPage();
     }
@@ -53,6 +67,14 @@ class Suspects extends Component
     #[On('suspect-updated')]
     public function refreshSuspects()
     {
+        unset($this->suspects);
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
         unset($this->suspects);
         $this->resetPage();
     }
@@ -82,6 +104,12 @@ class Suspects extends Component
             })
             ->when($this->filter === 'without_warrant', function ($query) {
                 $query->where('arrest_warrant', false);
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('created_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('created_at', '<=', $this->endDate);
             })
             ->when($this->division, function ($query) {
                 $query->whereHasMorph('profile', '*', function ($profileQuery) {

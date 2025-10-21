@@ -30,8 +30,8 @@
                     @endif
                 </div>
             </div>
-            <div class="flex justify-between gap-4">
-                <div class="flex items-center gap-4">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex flex-wrap items-center gap-4">
                     <div class="relative w-full md:w-max">
                         <input type="text"
                                wire:model.live.debounce.300ms="search"
@@ -40,7 +40,7 @@
                                value="">
                         <div class="absolute right-3 top-0 flex h-full items-center">
                             <div wire:loading
-                                 wire:target="search"
+                                 wire:target="search,startDate,endDate"
                                  class="animate-spin">
                                 <svg class="h-5 w-5 text-blue-500"
                                      xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +59,7 @@
                                 </svg>
                             </div>
                             <svg wire:loading.remove
-                                 wire:target="search"
+                                 wire:target="search,startDate,endDate"
                                  xmlns="http://www.w3.org/2000/svg"
                                  fill="none"
                                  viewBox="0 0 24 24"
@@ -84,6 +84,23 @@
                                     d="M18.75 12.75h1.5a.75.75 0 0 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM12 6a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 6ZM12 18a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 18ZM3.75 6.75h1.5a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM5.25 18.75h-1.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5ZM3 12a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 12ZM9 3.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12.75 12a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM9 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z">
                                 </path>
                             </svg></button></div> --}}
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                        <span class="font-semibold uppercase tracking-wide">Date</span>
+                        <input type="date"
+                               wire:model.live="startDate"
+                               class="rounded-lg border-2 border-gray-300 px-3 py-2 focus:border-blue-900 focus:outline-none"
+                               max="{{ $endDate ?? now()->toDateString() }}">
+                        <span class="text-gray-400">to</span>
+                        <input type="date"
+                               wire:model.live="endDate"
+                               class="rounded-lg border-2 border-gray-300 px-3 py-2 focus:border-blue-900 focus:outline-none"
+                               min="{{ $startDate ?? '' }}">
+                        <button type="button"
+                                wire:click="clearDateFilters"
+                                class="rounded-lg border border-gray-300 px-3 py-2 font-medium text-gray-600 transition hover:border-blue-900 hover:text-blue-900">
+                            Clear
+                        </button>
+                    </div>
                 </div>
                 @if (auth()->user()->can('create report'))
                     <button x-data
@@ -130,7 +147,7 @@
         <div class="relative w-full overflow-x-auto">
             <!-- Loading overlay -->
             <div wire:loading
-                 wire:target="search"
+                 wire:target="search,startDate,endDate"
                  class="z-4 absolute inset-0 flex items-center justify-center bg-white bg-opacity-75">
                 <div class="flex items-center space-x-2">
                     <div class="h-6 w-6 animate-spin rounded-full border-b-2 border-blue-500"></div>
@@ -143,7 +160,7 @@
                    x-show="activeTab === 'all'"
                    class="min-w-full divide-y divide-gray-200 text-sm"
                    wire:loading.class="opacity-50"
-                   wire:target="search">
+                   wire:target="search,startDate,endDate">
                 <thead class="">
                     <tr>
                         <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
@@ -188,7 +205,7 @@
                    x-show="activeTab === 'sent'"
                    class="min-w-full divide-y divide-gray-200 text-sm"
                    wire:loading.class="opacity-50"
-                   wire:target="search">
+                   wire:target="search,startDate,endDate">
                 <thead class="">
                     <tr>
                         <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
@@ -237,7 +254,7 @@
                    x-show="activeTab === 'received'"
                    class="min-w-full divide-y divide-gray-200 text-sm"
                    wire:loading.class="opacity-50"
-                   wire:target="search">
+                   wire:target="search,startDate,endDate">
                 <thead class="">
                     <tr>
                         <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>

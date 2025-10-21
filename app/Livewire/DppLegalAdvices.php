@@ -23,6 +23,10 @@ class DppLegalAdvices extends Component
 
     public string $status = '';
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -48,6 +52,23 @@ class DppLegalAdvices extends Component
 
     public function updatedStatus(): void
     {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
         $this->resetPage();
     }
 
@@ -105,6 +126,14 @@ class DppLegalAdvices extends Component
                     ->orWhere('complainant', 'like', "%{$search}%")
                     ->orWhere('ipo', 'like', "%{$search}%");
             });
+        }
+
+        if ($this->startDate) {
+            $query->whereDate('created_at', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->whereDate('created_at', '<=', $this->endDate);
         }
 
         return $query->latest('id')->paginate(10);

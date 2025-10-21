@@ -19,6 +19,10 @@ class InformationFiled extends Component
     #[Url]
     public ?string $division = null;
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     public function mount()
     {
         abort_unless(Auth::user()->can('receive case file') || Auth::user()->can('view case file'), 403);
@@ -26,6 +30,23 @@ class InformationFiled extends Component
 
     public function updatedSearch()
     {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
         $this->resetPage();
     }
 
@@ -45,6 +66,14 @@ class InformationFiled extends Component
                     $userQuery->where('id', $this->division);
                 });
             });
+        }
+
+        if ($this->startDate) {
+            $query->whereDate('created_at', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->whereDate('created_at', '<=', $this->endDate);
         }
 
         if ($this->search) {

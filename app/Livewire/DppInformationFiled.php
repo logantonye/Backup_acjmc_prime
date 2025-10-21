@@ -19,6 +19,10 @@ class DppInformationFiled extends Component
     #[Url]
     public ?string $division = null;
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     public function mount()
     {
         // Check for existing permissions - using similar logic to other DPP components
@@ -28,6 +32,23 @@ class DppInformationFiled extends Component
 
     public function updatedSearch()
     {
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
         $this->resetPage();
     }
 
@@ -47,6 +68,14 @@ class DppInformationFiled extends Component
                     $userQuery->where('id', $this->division);
                 });
             });
+        }
+
+        if ($this->startDate) {
+            $query->whereDate('created_at', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->whereDate('created_at', '<=', $this->endDate);
         }
 
         if ($this->search) {

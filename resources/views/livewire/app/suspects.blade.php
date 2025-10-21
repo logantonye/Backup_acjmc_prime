@@ -25,7 +25,7 @@
                         <div class="flex gap-3"></div>
                     </div>
                     <div class="flex flex-col justify-between gap-4 md:flex-row">
-                        <div class="flex items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-4">
                             <div class="relative w-full md:w-max">
                                 <input type="text"
                                        wire:model.live.debounce.300ms="search"
@@ -34,7 +34,7 @@
                                        value="">
                                 <div class="absolute right-3 top-0 flex h-full items-center">
                                     <div wire:loading
-                                         wire:target="search"
+                                         wire:target="search,startDate,endDate"
                                          class="animate-spin">
                                         <svg class="h-5 w-5 text-blue-500"
                                              xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +53,7 @@
                                         </svg>
                                     </div>
                                     <svg wire:loading.remove
-                                         wire:target="search"
+                                         wire:target="search,startDate,endDate"
                                          xmlns="http://www.w3.org/2000/svg"
                                          fill="none"
                                          viewBox="0 0 24 24"
@@ -69,7 +69,23 @@
                                     </svg>
                                 </div>
                             </div>
-
+                            <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                                <span class="font-semibold uppercase tracking-wide">Date</span>
+                                <input type="date"
+                                       wire:model.live="startDate"
+                                       class="rounded-lg border-2 border-gray-300 px-3 py-2 focus:border-blue-900 focus:outline-none"
+                                       max="{{ $endDate ?? now()->toDateString() }}">
+                                <span class="text-gray-400">to</span>
+                                <input type="date"
+                                       wire:model.live="endDate"
+                                       class="rounded-lg border-2 border-gray-300 px-3 py-2 focus:border-blue-900 focus:outline-none"
+                                       min="{{ $startDate ?? '' }}">
+                                <button type="button"
+                                        wire:click="clearDateFilters"
+                                        class="rounded-lg border border-gray-300 px-3 py-2 font-medium text-gray-600 transition hover:border-blue-900 hover:text-blue-900">
+                                    Clear
+                                </button>
+                            </div>
                         </div>
                         <div class="flex items-center gap-4 overflow-x-auto">
                             <div class="flex items-center">
@@ -94,7 +110,7 @@
                 <div class="relative">
                     <!-- Loading overlay -->
                     <div wire:loading
-                         wire:target="search,setFilter"
+                         wire:target="search,setFilter,startDate,endDate"
                          class="absolute inset-0 z-10 flex items-center justify-center bg-white bg-opacity-75">
                         <div class="flex items-center space-x-2">
                             <div class="h-6 w-6 animate-spin rounded-full border-b-2 border-blue-500"></div>
@@ -104,7 +120,7 @@
 
                     <div class="divide-y divide-gray-200"
                          wire:loading.class="opacity-50"
-                         wire:target="search,setFilter">
+                         wire:target="search,setFilter,startDate,endDate">
                         @forelse ($this->suspects as $index => $suspect)
                             <div class="p-4 transition-colors hover:bg-gray-50">
                                 <div class="flex items-center justify-between">

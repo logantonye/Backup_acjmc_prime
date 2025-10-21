@@ -70,7 +70,7 @@
                                   d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <div wire:loading.delay.shortest
-                             wire:target="search"
+                             wire:target="search,startDate,endDate,status"
                              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</div>
                     </div>
                     <div class="w-full md:w-48">
@@ -80,6 +80,23 @@
                             <option value="ack">Acknowledged</option>
                             <option value="unack">Unacknowledged</option>
                         </select>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                        <span class="font-semibold uppercase tracking-wide">Date</span>
+                        <input type="date"
+                               wire:model.live="startDate"
+                               class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
+                               max="{{ $endDate ?? now()->toDateString() }}">
+                        <span class="text-gray-400">to</span>
+                        <input type="date"
+                               wire:model.live="endDate"
+                               class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
+                               min="{{ $startDate ?? '' }}">
+                        <button type="button"
+                                wire:click="clearDateFilters"
+                                class="rounded border px-3 py-2 font-medium text-gray-600 transition hover:border-blue-900 hover:text-blue-900">
+                            Clear
+                        </button>
                     </div>
                 </div>
             </div>

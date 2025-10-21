@@ -24,6 +24,10 @@ class Complaints extends Component
     #[Url]
     public ?string $division = null;
 
+    public ?string $startDate = null;
+
+    public ?string $endDate = null;
+
     public function mount()
     {
         $this->authorize('view complaints');
@@ -44,6 +48,16 @@ class Complaints extends Component
         $this->resetPage();
     }
 
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->resetPage();
+    }
+
     public function setFilter(string $filter): void
     {
         $this->filter = $filter;
@@ -53,6 +67,13 @@ class Complaints extends Component
     public function setOwner(string $owner): void
     {
         $this->selectedOwner = $owner;
+        $this->resetPage();
+    }
+
+    public function clearDateFilters(): void
+    {
+        $this->startDate = null;
+        $this->endDate = null;
         $this->resetPage();
     }
 
@@ -115,6 +136,12 @@ class Complaints extends Component
                     $query->where('complaint_type', $parts[0])
                         ->where('complaint_id', $parts[1]);
                 }
+            })
+            ->when($this->startDate, function ($query) {
+                $query->whereDate('created_at', '>=', $this->startDate);
+            })
+            ->when($this->endDate, function ($query) {
+                $query->whereDate('created_at', '<=', $this->endDate);
             })
             ->when($this->division, function ($query) {
                 // Filter by division - check owner's profile relationship
