@@ -46,8 +46,6 @@ class Create extends Component
 
     public $court_name;
 
-    public $court_user_id;
-
     public $charge_number;
 
     public $judge_magistrate_name;
@@ -97,11 +95,6 @@ class Create extends Component
 
     public function create()
     {
-        if ($this->court_user_id) {
-            $selectedCourtUser = collect($this->courtDivisions())->firstWhere('id', (int) $this->court_user_id);
-            $this->judicial_division = $selectedCourtUser['name'] ?? null;
-        }
-
         $this->validate();
 
         $convict = Auth::user()->profile->convicts()->create([
@@ -179,7 +172,6 @@ class Create extends Component
 
     public function updatedCourtName(): void
     {
-        $this->court_user_id = null;
         $this->judicial_division = null;
     }
 
@@ -272,7 +264,6 @@ class Create extends Component
             'next_of_kin_phone_email' => 'nullable',
             'next_of_kin_relationship' => 'nullable',
             'court_name' => 'required',
-            'court_user_id' => ['required', 'exists:users,id'],
             'charge_number' => 'required',
             'judge_magistrate_name' => 'required',
             'judicial_division' => 'required',
