@@ -71,24 +71,26 @@
                     @if ($images)
                         <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
                             @foreach ($images as $index => $image)
-                                <div class="relative">
-                                    <img src="{{ $image->temporaryUrl() }}"
-                                         class="h-32 w-full rounded object-cover">
-                                    <button type="button"
-                                            wire:click="$set('images.{{ $index }}', null)"
-                                            class="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white hover:bg-red-600">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             class="h-4 w-4"
-                                             fill="none"
-                                             viewBox="0 0 24 24"
-                                             stroke="currentColor">
-                                            <path stroke-linecap="round"
-                                                  stroke-linejoin="round"
-                                                  stroke-width="2"
-                                                  d="M6 18L18 6M6 6l12 12" />
-                                        </svg>
-                                    </button>
-                                </div>
+                                @if (!is_null($image))
+                                    <div class="relative">
+                                        <img src="{{ $image->temporaryUrl() }}"
+                                             class="h-32 w-full rounded object-cover">
+                                        <button type="button"
+                                                wire:click="$set('images.{{ $index }}', null)"
+                                                class="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white hover:bg-red-600">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 class="h-4 w-4"
+                                                 fill="none"
+                                                 viewBox="0 0 24 24"
+                                                 stroke="currentColor">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
                             @endforeach
                         </div>
                     @endif
