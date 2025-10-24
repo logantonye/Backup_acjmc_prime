@@ -7,7 +7,6 @@ use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -46,6 +45,8 @@ class Create extends Component
     public $next_of_kin_relationship;
 
     public $court_name;
+
+    public $court_user_id;
 
     public $charge_number;
 
@@ -96,7 +97,13 @@ class Create extends Component
 
     public function create()
     {
+        if ($this->court_user_id) {
+            $selectedCourtUser = collect($this->courtDivisions())->firstWhere('id', (int) $this->court_user_id);
+            $this->judicial_division = $selectedCourtUser['name'] ?? null;
+        }
+
         $this->validate();
+
         $convict = Auth::user()->profile->convicts()->create([
             'convict_status_id' => $this->status,
             'convict_category_id' => $this->category,
@@ -113,7 +120,7 @@ class Create extends Component
             'kin_address' => $this->next_of_kin_address,
             'kin_phone_email' => $this->next_of_kin_phone_email,
             'kin_relationship' => $this->next_of_kin_relationship,
-            'court_id' => $this->court_name,
+            'court_id' => $this->court_user_id,
             'charge_number' => $this->charge_number,
             'judge_magistrate' => $this->judge_magistrate_name,
             'section_of_law' => $this->section_of_law,
@@ -170,6 +177,25 @@ class Create extends Component
         $this->offences[] = $offence['id'];
     }
 
+    public function updatedCourtName(): void
+    {
+        $this->court_user_id = null;
+        $this->judicial_division = null;
+    }
+
+    public function updatedCourtUserId($value): void
+    {
+        if (blank($value)) {
+            $this->judicial_division = null;
+
+            return;
+        }
+
+        $selectedCourt = collect($this->courtDivisions())->firstWhere('id', (int) $value);
+
+        $this->judicial_division = $selectedCourt['name'] ?? null;
+    }
+
     #[Computed()]
     public function states()
     {
@@ -192,11 +218,35 @@ class Create extends Component
     public function courts()
     {
         return User::query()->where('profileable_type', 'like', '%court%')
-            ->get()->map(fn ($user) => [
+            ->get()
+            ->map(fn($user) => [
+                'value' => $user->profileable_type,
+                'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
+            ])
+            ->unique('value')
+            ->sortBy('name')
+            ->values()
+            ->toArray();
+    }
+
+    #[Computed()]
+    public function courtDivisions()
+    {
+        if (blank($this->court_name)) {
+            return [];
+        }
+
+        return User::query()
+            ->where('profileable_type', $this->court_name)
+            ->with('profile')
+            ->get()
+            ->map(fn($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
-                'description' => Str::of($user->profileable_type)->explode('\\')->last(),
-            ])->toArray();
+            ])
+            ->sortBy('name')
+            ->values()
+            ->toArray();
     }
 
     public function render()
@@ -222,6 +272,7 @@ class Create extends Component
             'next_of_kin_phone_email' => 'nullable',
             'next_of_kin_relationship' => 'nullable',
             'court_name' => 'required',
+            'court_user_id' => ['required', 'exists:users,id'],
             'charge_number' => 'required',
             'judge_magistrate_name' => 'required',
             'judicial_division' => 'required',
@@ -234,8 +285,8 @@ class Create extends Component
             'prosecuting_agency' => 'nullable',
             'surety_name' => 'nullable|string',
             'surety_gender' => 'nullable|string|required_with:surety_name',
-            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
-            'surety_lga' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_lga' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
             'surety_nationality' => 'nullable|string|required_with:surety_name',
             'surety_dob' => 'nullable|date|required_with:surety_name',
             'surety_occupation' => 'nullable|string|required_with:surety_name',
