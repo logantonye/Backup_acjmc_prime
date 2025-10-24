@@ -83,6 +83,111 @@
             </div>
         </section>
 
+        <!-- Comments -->
+        <section class="border-t border-gray-200 bg-gray-50 py-12">
+            <div class="mw max-w-4xl space-y-10">
+                <div>
+                    <h2 class="text-2xl font-semibold text-blue-950">Comments</h2>
+                    <p class="mt-1 text-sm text-gray-600">Share your thoughts about this post.</p>
+                </div>
+
+                @if (session()->has('commentSubmitted'))
+                    <div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+                        {{ session('commentSubmitted') }}
+                    </div>
+                @endif
+
+                <form wire:submit.prevent="submitComment"
+                      class="space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label for="comment-name"
+                                   class="block text-sm font-medium text-gray-700">Name</label>
+                            <input type="text"
+                                   id="comment-name"
+                                   wire:model.live="name"
+                                   class="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                   placeholder="Jane Doe">
+                            @error('name')
+                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="comment-email"
+                                   class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email"
+                                   id="comment-email"
+                                   wire:model.live="email"
+                                   class="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                   placeholder="jane@example.com">
+                            @error('email')
+                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="comment-body"
+                               class="block text-sm font-medium text-gray-700">Comment</label>
+                        <textarea id="comment-body"
+                                  wire:model.live="comment"
+                                  rows="4"
+                                  class="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                  placeholder="Add your thoughts"></textarea>
+                        @error('comment')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                                class="inline-flex items-center gap-2 rounded-full bg-blue-950 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                                wire:loading.attr="disabled"
+                                wire:target="submitComment">
+                            <svg wire:loading
+                                 wire:target="submitComment"
+                                 class="h-4 w-4 animate-spin text-white"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24">
+                                <circle class="opacity-25"
+                                        cx="12"
+                                        cy="12"
+                                        r="10"
+                                        stroke="currentColor"
+                                        stroke-width="4"></circle>
+                                <path class="opacity-75"
+                                      fill="currentColor"
+                                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                            </svg>
+                            <span wire:loading.remove
+                                  wire:target="submitComment">Post Comment</span>
+                            <span wire:loading
+                                  wire:target="submitComment">Posting...</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="space-y-4">
+                    @forelse ($comments as $comment)
+                        <article class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="flex items-start justify-between">
+                                <p class="text-sm font-semibold text-blue-950">{{ $comment->name }}</p>
+                                <time datetime="{{ $comment->created_at->format('Y-m-d') }}"
+                                      class="text-xs text-gray-400">
+                                    {{ $comment->created_at->diffForHumans() }}
+                                </time>
+                            </div>
+                            <p class="mt-3 text-sm text-gray-700">{{ $comment->comment }}</p>
+                        </article>
+                    @empty
+                        <p class="text-sm text-gray-500">No comments yet. Be the first to share your thoughts.</p>
+                    @endforelse
+                </div>
+            </div>
+        </section>
+
         <!-- Post Footer -->
         <footer class="border-t border-gray-200 py-8">
             <div class="mw max-w-4xl">
