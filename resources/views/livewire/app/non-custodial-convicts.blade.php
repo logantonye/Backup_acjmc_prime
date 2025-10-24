@@ -23,8 +23,8 @@
                         </button>
                     @endcan
                 </div>
-                <div class="mt-4 flex justify-between">
-                    <div class="flex items-center gap-4">
+                <div class="mt-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <div class="flex flex-col gap-4 md:flex-row md:items-center">
                         <div class="relative w-full md:w-max">
                             <input type="text"
                                    wire:model.live="search"
@@ -258,7 +258,7 @@
                     </div>
                     @if (auth()->user()->can('create non custodial convict'))
                         <button x-on:click="$dispatch('show-create-non-custodial-convict')"
-                                class="hidden items-center gap-3 rounded-full bg-blue-950 pl-4 pr-8 font-semibold text-white md:flex"><svg
+                                class="hidden items-center gap-3 rounded-full bg-blue-950 p-2 pl-4 pr-8 font-semibold text-white md:flex"><svg
                                  xmlns="http://www.w3.org/2000/svg"
                                  fill="none"
                                  viewBox="0 0 24 24"

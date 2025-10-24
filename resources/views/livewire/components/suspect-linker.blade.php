@@ -129,7 +129,7 @@
                             role="menuitem">
                         <x-icon name='user-plus'
                                 size="16" />
-                        <span>Create new Suspect</span>
+                        <span>Create Suspect</span>
                     </button>
                 @endif
                 <button x-on:click="$dispatch('show-select-suspect')"

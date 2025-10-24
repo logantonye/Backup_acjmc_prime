@@ -32,6 +32,10 @@ class Dashboard extends Component
 
     public function mount()
     {
+        if (Auth::user()->roles->first()->name == 'pod') {
+            $this->redirect(route('pod-reports'), navigate: true);
+            return;
+        }
         if (Auth::user()->can('view complaints')) {
             $this->statsData = array_merge($this->statsData, [
                 'open_complaints' => $this->getComplaintsQuery()->whereIn('complaint_status_id', [

@@ -1,6 +1,6 @@
 <ul x-data
     class="flex flex-col gap-2 p-4 font-medium md:p-6">
-    @if (auth()->user()->can('view stats'))
+    @if (auth()->user()->can('view stats') && auth()->user()->roles->first()->name != 'pod')
         <x-sidebar.nav-item route="dashboard"
                             icon="squares-2x2"
                             label="Overview" />

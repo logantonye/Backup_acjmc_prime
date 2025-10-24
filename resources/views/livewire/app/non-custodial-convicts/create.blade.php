@@ -308,7 +308,7 @@
                 @endforeach
             </select>
             <div class="flex flex-col gap-1">
-                <label>Date of Release from Custody</label>
+                <label>Date of Completion of Sentence</label>
                 <input type="date"
                        wire:model="date_of_release"
                        max="{{ now()->toDateString() }}"

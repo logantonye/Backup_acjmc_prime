@@ -23,8 +23,8 @@
                         </button>
                     @endcan
                 </div>
-                <div class="mt-4 flex justify-between">
-                    <div class="flex items-center gap-4">
+                <div class="mt-4 flex flex-col gap-4 md:flex-row md:justify-between md:items-center">
+                    <div class="flex flex-col gap-4 md:flex-row md:items-center">
                         <div class="relative w-full md:w-max">
                             <input type="text"
                                    wire:model.live="search"
