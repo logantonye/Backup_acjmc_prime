@@ -58,9 +58,27 @@ class ReportsReport extends Component
             return;
         }
 
+        $start = Carbon::parse($this->startDate)->startOfDay();
+        $end = Carbon::parse($this->endDate)->endOfDay();
+
         // Get all reports within the date range for the selected model
         $reports = Auth::user()->reports()->where('reportable_type', $this->selectedModel)
-            ->whereBetween('created_at', [$this->startDate, $this->endDate])
+            ->where(function ($query) use ($start, $end) {
+                $query->where(function ($subQuery) use ($start, $end) {
+                    $subQuery->whereNotNull('started_at')
+                        ->whereBetween('started_at', [$start, $end]);
+                })
+                    ->orWhere(function ($subQuery) use ($start, $end) {
+                        $subQuery->whereNotNull('ended_at')
+                            ->whereBetween('ended_at', [$start, $end]);
+                    })
+                    ->orWhere(function ($subQuery) use ($start, $end) {
+                        $subQuery->whereNotNull('started_at')
+                            ->whereNotNull('ended_at')
+                            ->where('started_at', '<=', $start)
+                            ->where('ended_at', '>=', $end);
+                    });
+            })
             ->with(['suspects.complaints.offences', 'reportable'])
             ->get();
 
@@ -85,7 +103,7 @@ class ReportsReport extends Component
                 } elseif (isset($user->profile->name)) {
                     $profileMap[$user->profileable_id] = (string) $user->profile->name;
                 } elseif (isset($user->profile->fname) && isset($user->profile->lname)) {
-                    $profileMap[$user->profileable_id] = $user->profile->fname.' '.$user->profile->lname;
+                    $profileMap[$user->profileable_id] = $user->profile->fname . ' ' . $user->profile->lname;
                 } else {
                     $profileMap[$user->profileable_id] = 'Unknown';
                 }
@@ -214,14 +232,14 @@ class ReportsReport extends Component
 
         foreach ($headers as $index => $header) {
             $columnLetter = Coordinate::stringFromColumnIndex($index + 1);
-            $sheet->setCellValue($columnLetter.'1', $header);
+            $sheet->setCellValue($columnLetter . '1', $header);
         }
 
         $currentRow = 2;
         $totalColumnLetter = Coordinate::stringFromColumnIndex($headerColumnCount);
 
         foreach ($this->offences as $offence) {
-            $sheet->setCellValue('A'.$currentRow, $offence);
+            $sheet->setCellValue('A' . $currentRow, $offence);
 
             $rowTotal = 0;
 
@@ -230,14 +248,14 @@ class ReportsReport extends Component
                 $rowTotal += $count;
 
                 $columnLetter = Coordinate::stringFromColumnIndex($profileIndex + 2);
-                $sheet->setCellValue($columnLetter.$currentRow, $count);
+                $sheet->setCellValue($columnLetter . $currentRow, $count);
             }
 
-            $sheet->setCellValue($totalColumnLetter.$currentRow, $rowTotal);
+            $sheet->setCellValue($totalColumnLetter . $currentRow, $rowTotal);
             $currentRow++;
         }
 
-        $sheet->setCellValue('A'.$currentRow, 'Total');
+        $sheet->setCellValue('A' . $currentRow, 'Total');
 
         $grandTotal = 0;
 
@@ -250,14 +268,14 @@ class ReportsReport extends Component
 
             $grandTotal += $columnTotal;
             $columnLetter = Coordinate::stringFromColumnIndex($profileIndex + 2);
-            $sheet->setCellValue($columnLetter.$currentRow, $columnTotal);
+            $sheet->setCellValue($columnLetter . $currentRow, $columnTotal);
         }
 
-        $sheet->setCellValue($totalColumnLetter.$currentRow, $grandTotal);
+        $sheet->setCellValue($totalColumnLetter . $currentRow, $grandTotal);
 
-        $headerRange = 'A1:'.$totalColumnLetter.'1';
+        $headerRange = 'A1:' . $totalColumnLetter . '1';
         $sheet->getStyle($headerRange)->getFont()->setBold(true);
-        $sheet->getStyle('A'.$currentRow.':'.$totalColumnLetter.$currentRow)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $currentRow . ':' . $totalColumnLetter . $currentRow)->getFont()->setBold(true);
 
         for ($columnIndex = 1; $columnIndex <= $headerColumnCount; $columnIndex++) {
             $columnLetter = Coordinate::stringFromColumnIndex($columnIndex);
@@ -273,7 +291,7 @@ class ReportsReport extends Component
         $start = $this->startDate ? Carbon::parse($this->startDate)->format('Y-m-d') : now()->format('Y-m-d');
         $end = $this->endDate ? Carbon::parse($this->endDate)->format('Y-m-d') : $start;
 
-        return Str::slug("{$prefix} {$modelName} {$start} {$end}").'.xlsx';
+        return Str::slug("{$prefix} {$modelName} {$start} {$end}") . '.xlsx';
     }
 
     public function render()
