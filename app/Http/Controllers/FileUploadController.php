@@ -11,14 +11,14 @@ class FileUploadController extends Controller
     public function upload(Request $request)
     {
         $request->validate([
-            'file' => 'required|file|max:10240', // 10MB max
+            'file' => 'required|file|max:10240|mimes:jpeg,png,jpg,gif,svg,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,txt', // 10MB max, images and documents only
         ]);
 
         try {
             $file = $request->file('file');
 
             // Generate unique filename
-            $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
+            $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
 
             // Store file
             $path = $file->storeAs('uploads/temp', $filename, 'public');
@@ -34,7 +34,7 @@ class FileUploadController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'error' => 'Upload failed: '.$e->getMessage(),
+                'error' => 'Upload failed: ' . $e->getMessage(),
             ], 500);
         }
     }
@@ -57,7 +57,7 @@ class FileUploadController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'error' => 'Delete failed: '.$e->getMessage(),
+                'error' => 'Delete failed: ' . $e->getMessage(),
             ], 500);
         }
     }
