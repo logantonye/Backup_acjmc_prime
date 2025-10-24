@@ -36,32 +36,44 @@
          x-show="levelStep === 1"
          class="flex flex-col gap-4 p-4"
          novalidate="">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <input wire:model='first_name'
-                   type="text"
-                   placeholder="First Name"
-                   required=""
-                   value="" />
-            <div class="flex flex-col gap-2">
-                <input wire:model='middle_name'
+        <div class="flex flex-col gap-2">
+            <label for="">Category</label>
+            <select wire:model.live='category'
+                    required="">
+                <option value="">Select Category</option>
+                @foreach ($this->categories as $cat)
+                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        @if ($category == 2 || $category == 3)
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <input wire:model='first_name'
                        type="text"
-                       placeholder="Other Names"
+                       placeholder="First Name"
                        required=""
                        value="" />
-                <span class="text-xs text-red-500">Leave blank if not applicable</span>
-            </div>
-            <input wire:model='last_name'
-                   type="text"
-                   placeholder="Last Name"
-                   value="" />
-            <div class="flex flex-col gap-2">
-                <input wire:model='phone_number'
+                <div class="flex flex-col gap-2">
+                    <input wire:model='middle_name'
+                           type="text"
+                           placeholder="Other Names"
+                           required=""
+                           value="" />
+                    <span class="text-xs text-red-500">Leave blank if not applicable</span>
+                </div>
+                <input wire:model='last_name'
                        type="text"
-                       placeholder="Phone Number"
+                       placeholder="Last Name"
                        value="" />
-                <span class="text-xs text-red-500">Leave blank if not applicable</span>
+                <div class="flex flex-col gap-2">
+                    <input wire:model='phone_number'
+                           type="text"
+                           placeholder="Phone Number"
+                           value="" />
+                    <span class="text-xs text-red-500">Leave blank if not applicable</span>
+                </div>
             </div>
-        </div>
+        @endif
         <hr />
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             @if ($nationality === 'Nigerian')
@@ -107,20 +119,21 @@
                            class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
                 </div>
             @endif
-            @if ($category != 2)
+            {{-- @if ($category != 2)
                 <x-forms.nationality-input name="nationality"
                                            label="Nationality" />
-            @endif
-            <div class="flex flex-col gap-2">
-                <label for="">Gender</label>
-                <select wire:model='gender'
-                        required="">
-                    <option value="">Select</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                </select>
-            </div>
-            @if ($category != 2)
+            @endif --}}
+            @if ($category == 2 || $category == 3)
+                <div class="flex flex-col gap-2">
+                    <label for="">Gender</label>
+                    <select wire:model='gender'
+                            required="">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                {{-- @if ($category != 2)
                 <div class="flex flex-col gap-2">
                     <label>Date of Birth</label>
                     <input wire:model='date_of_birth'
@@ -129,32 +142,24 @@
                            max="{{ now()->toDateString() }}"
                            value="" />
                 </div>
+            @endif --}}
+                <div class="flex flex-col gap-2">
+                    <label>Date of Party Creation</label>
+                    <input type="date"
+                           required=""
+                           max="{{ now()->toDateString() }}"
+                           value="" />
+                </div>
             @endif
-            <div class="flex flex-col gap-2">
-                <label>Date of Party Creation</label>
-                <input type="date"
-                       required=""
-                       max="{{ now()->toDateString() }}"
-                       value="" />
-            </div>
-            @if ($category != 2)
+            {{-- @if ($category != 2)
                 <div class="flex flex-col gap-2">
                     <label>Occupation</label>
                     <input wire:model='occupation'
                            type="text"
                            value="" />
                 </div>
-            @endif
-            <div class="flex flex-col gap-2">
-                <label for="">Category</label>
-                <select wire:model.live='category'
-                        required="">
-                    <option value="">Select Category</option>
-                    @foreach ($this->categories as $cat)
-                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                    @endforeach
-                </select>
-            </div>
+            @endif --}}
+
             @if ($category == 1)
                 <div class="flex flex-col gap-2">
                     <label>Prosecuting Institution/Individual</label>
@@ -181,19 +186,21 @@
          x-show="levelStep === 2"
          class="flex flex-col gap-4 p-4"
          novalidate="">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <input wire:model='religion'
-                   type="text"
-                   placeholder="Religion"
-                   value="" />
-            <input wire:model='tribe'
-                   type="text"
-                   placeholder="Tribe"
-                   value="" />
-        </div>
-        <x-forms.image-multi-input label="Passport (Optional)"
-                                   name="passport"
-                                   accept="image/*" />
+        @if ($category == 2 || $category == 3)
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <input wire:model='religion'
+                       type="text"
+                       placeholder="Religion"
+                       value="" />
+                <input wire:model='tribe'
+                       type="text"
+                       placeholder="Tribe"
+                       value="" />
+            </div>
+            <x-forms.image-multi-input label="Passport (Optional)"
+                                       name="passport"
+                                       accept="image/*" />
+        @endif
         <button type="button"
                 wire:click='submit'
                 wire:loading.class='animate-pulse'
