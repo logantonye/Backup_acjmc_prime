@@ -135,15 +135,15 @@ class Party extends Component
     protected function rules()
     {
         return [
-            'first_name' => ['required'],
-            'last_name' => ['required'],
-            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'first_name' => ['nullable'],
+            'last_name' => ['nullable'],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['nullable'],
             'date_of_birth' => ['nullable'],
             'gender' => ['nullable'],
             'email' => ['nullable', 'email'],
             // 'offences' => ['nullable'],
-            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
             'category' => ['required'],
         ];

@@ -34,11 +34,11 @@ class Create extends Component
 
     public $section_of_law;
 
-    public $date_of_filling;
+    public $date_of_filling = null;
 
-    public $date_assigned;
+    public $date_assigned = null;
 
-    public $date_of_arraignment;
+    public $date_of_arraignment = null;
 
     public $bail_status;
 
@@ -48,9 +48,9 @@ class Create extends Component
 
     public $status;
 
-    public $date_disposed;
+    public $date_disposed = null;
 
-    public $next_adjourn_date;
+    public $next_adjourn_date = null;
 
     public array $evidence = [];
 

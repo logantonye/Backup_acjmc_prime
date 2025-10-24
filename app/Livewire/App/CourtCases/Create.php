@@ -6,7 +6,6 @@ use App\Models\BailStatus;
 use App\Models\CaseStatus;
 use App\Models\CourtCaseCategory;
 use App\Models\DetentionCenter;
-use App\Models\Party;
 use App\Models\Quarter;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -35,11 +34,11 @@ class Create extends Component
 
     public $section_of_law;
 
-    public $date_of_filling;
+    public $date_of_filling = null;
 
-    public $date_assigned;
+    public $date_assigned = null;
 
-    public $date_of_arraignment;
+    public $date_of_arraignment = null;
 
     public $bail_status;
 
@@ -47,9 +46,9 @@ class Create extends Component
 
     public $status;
 
-    public $date_disposed;
+    public $date_disposed = null;
 
-    public $next_adjourn_date;
+    public $next_adjourn_date = null;
 
     public $category;
 
