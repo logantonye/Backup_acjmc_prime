@@ -7,17 +7,26 @@
                     <a href="{{ route('app.blog.posts') }}"
                        wire:navigate
                        class="text-gray-600 hover:text-gray-800">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke-width="1.5"
+                             stroke="currentColor"
+                             class="h-6">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M6 18 18 6M6 6l12 12" />
                         </svg>
                     </a>
                 </div>
             </div>
 
-            <form wire:submit="update" class="p-6 space-y-6">
+            <form wire:submit="update"
+                  class="space-y-6 p-6">
                 <!-- Title -->
                 <div>
-                    <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="title"
+                           class="mb-2 block text-sm font-medium text-gray-700">
                         Post Title <span class="text-red-500">*</span>
                     </label>
                     <input type="text"
@@ -32,31 +41,40 @@
 
                 <!-- Content Editor -->
                 <div>
-                    <label for="content" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="content"
+                           class="mb-2 block text-sm font-medium text-gray-700">
                         Post Content <span class="text-red-500">*</span>
                     </label>
-                    <x-tiptap-editor name="content" :value="$content" />
+                    <x-tiptap-editor wire:model='content' />
                     @error('content')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Existing Images -->
-                @if(count($existingImages) > 0)
+                @if (count($existingImages) > 0)
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                        <label class="mb-2 block text-sm font-medium text-gray-700">
                             Existing Images
                         </label>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            @foreach($existingImages as $image)
+                        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                            @foreach ($existingImages as $image)
                                 <div class="relative">
-                                    <img src="{{ Storage::url($image['path']) }}" class="w-full h-32 object-cover rounded">
+                                    <img src="{{ Storage::url($image['path']) }}"
+                                         class="h-32 w-full rounded object-cover">
                                     <button type="button"
                                             wire:click="removeExistingImage({{ $image['id'] }})"
                                             wire:confirm="Are you sure you want to remove this image?"
-                                            class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                            class="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white hover:bg-red-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             class="h-4 w-4"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M6 18L18 6M6 6l12 12" />
                                         </svg>
                                     </button>
                                 </div>
@@ -67,31 +85,40 @@
 
                 <!-- New Images -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
                         Add New Images
                     </label>
-                    <div class="border-2 border-dashed border-gray-300 rounded p-6">
+                    <div class="rounded border-2 border-dashed border-gray-300 p-6">
                         <input type="file"
                                wire:model="images"
                                multiple
                                accept="image/*"
                                class="w-full">
-                        <p class="mt-2 text-sm text-gray-500">Upload additional images for your blog post (Max 5MB per image)</p>
+                        <p class="mt-2 text-sm text-gray-500">Upload additional images for your blog post (Max 5MB per
+                            image)</p>
                     </div>
                     @error('images.*')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
-                    
-                    @if($images)
-                        <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
-                            @foreach($images as $index => $image)
+
+                    @if ($images)
+                        <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+                            @foreach ($images as $index => $image)
                                 <div class="relative">
-                                    <img src="{{ $image->temporaryUrl() }}" class="w-full h-32 object-cover rounded">
+                                    <img src="{{ $image->temporaryUrl() }}"
+                                         class="h-32 w-full rounded object-cover">
                                     <button type="button"
                                             wire:click="$set('images.{{ $index }}', null)"
-                                            class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                            class="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white hover:bg-red-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             class="h-4 w-4"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M6 18L18 6M6 6l12 12" />
                                         </svg>
                                     </button>
                                 </div>
@@ -106,20 +133,21 @@
                            id="published"
                            wire:model="published"
                            class="h-5 w-5 rounded border-gray-300 text-blue-950 focus:ring-blue-500">
-                    <label for="published" class="text-sm font-medium text-gray-700">
+                    <label for="published"
+                           class="text-sm font-medium text-gray-700">
                         Published
                     </label>
                 </div>
 
                 <!-- Submit Buttons -->
-                <div class="flex justify-end gap-4 pt-4 border-t border-gray-300">
+                <div class="flex justify-end gap-4 border-t border-gray-300 pt-4">
                     <a href="{{ route('app.blog.posts') }}"
                        wire:navigate
-                       class="px-6 py-2 border border-gray-300 rounded text-gray-700 hover:bg-gray-50">
+                       class="rounded border border-gray-300 px-6 py-2 text-gray-700 hover:bg-gray-50">
                         Cancel
                     </a>
                     <button type="submit"
-                            class="px-6 py-2 bg-blue-950 text-white rounded hover:bg-blue-900 disabled:opacity-50"
+                            class="rounded bg-blue-950 px-6 py-2 text-white hover:bg-blue-900 disabled:opacity-50"
                             wire:loading.attr="disabled">
                         <span wire:loading.remove>Update Post</span>
                         <span wire:loading>Updating...</span>

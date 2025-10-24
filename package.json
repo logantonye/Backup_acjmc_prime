@@ -12,6 +12,7 @@
         "@tiptap/core": "^3.7.2",
         "@tiptap/extension-image": "^3.7.2",
         "@tiptap/extension-link": "^3.7.2",
+        "@tiptap/extension-placeholder": "^3.7.2",
         "@tiptap/starter-kit": "^3.7.2",
         "axios": "^1.11.0",
         "concurrently": "^9.0.1",

@@ -1,90 +1,231 @@
-@props(['name' => 'content', 'value' => ''])
+<div>
+    <label class="text-sm font-medium">{{ $attributes->get('label') }}</label>
+    <div x-data="setupEditor(
+        $wire.entangle('{{ $attributes->wire('model')->value() }}'), '{{ $attributes->get('placeholder') }}'
+    )"
+         x-init="() => init($refs.editor)"
+         wire:ignore
+         {{ $attributes->whereDoesntStartWith('wire:model') }}
+         class="overflow-hidden rounded-xl border border-gray-300 shadow-lg dark:border-neutral-700">
+        <div id="hs-editor-tiptap">
+            <div class="flex gap-x-0.5 border-b border-gray-300 p-2 align-middle dark:border-neutral-700">
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-bold="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M14 12a4 4 0 0 0 0-8H6v8"></path>
+                        <path d="M15 20a4 4 0 0 0 0-8H6v8Z"></path>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-italic="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <line x1="19"
+                              x2="10"
+                              y1="4"
+                              y2="4"></line>
+                        <line x1="14"
+                              x2="5"
+                              y1="20"
+                              y2="20"></line>
+                        <line x1="15"
+                              x2="9"
+                              y1="4"
+                              y2="20"></line>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-underline="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M6 4v6a6 6 0 0 0 12 0V4"></path>
+                        <line x1="4"
+                              x2="20"
+                              y1="20"
+                              y2="20"></line>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-strike="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M16 4H9a3 3 0 0 0-2.83 4"></path>
+                        <path d="M14 12a4 4 0 0 1 0 8H6"></path>
+                        <line x1="4"
+                              x2="20"
+                              y1="12"
+                              y2="12"></line>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-link="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-ol="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <line x1="10"
+                              x2="21"
+                              y1="6"
+                              y2="6"></line>
+                        <line x1="10"
+                              x2="21"
+                              y1="12"
+                              y2="12"></line>
+                        <line x1="10"
+                              x2="21"
+                              y1="18"
+                              y2="18"></line>
+                        <path d="M4 6h1v4"></path>
+                        <path d="M4 10h2"></path>
+                        <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-ul="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <line x1="8"
+                              x2="21"
+                              y1="6"
+                              y2="6"></line>
+                        <line x1="8"
+                              x2="21"
+                              y1="12"
+                              y2="12"></line>
+                        <line x1="8"
+                              x2="21"
+                              y1="18"
+                              y2="18"></line>
+                        <line x1="3"
+                              x2="3.01"
+                              y1="6"
+                              y2="6"></line>
+                        <line x1="3"
+                              x2="3.01"
+                              y1="12"
+                              y2="12"></line>
+                        <line x1="3"
+                              x2="3.01"
+                              y1="18"
+                              y2="18"></line>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-blockquote="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M17 6H3"></path>
+                        <path d="M21 12H8"></path>
+                        <path d="M21 18H8"></path>
+                        <path d="M3 12v6"></path>
+                    </svg>
+                </button>
+                <button class="inline-flex size-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-white dark:hover:bg-neutral-700"
+                        type="button"
+                        data-hs-editor-code="">
+                    <svg class="size-4 flex-shrink-0"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="m18 16 4-4-4-4"></path>
+                        <path d="m6 8-4 4 4 4"></path>
+                        <path d="m14.5 4-5 16"></path>
+                    </svg>
+                </button>
+            </div>
 
-<div x-data="tiptapEditor"
-     x-init="initEditor()"
-     class="overflow-hidden rounded-lg border border-gray-300">
-    <!-- Toolbar -->
-    <div class="flex flex-wrap gap-1 border-b border-gray-300 bg-gray-100 p-2"
-         x-ref="toolbar">
-        <button type="button"
-                data-action="bold"
-                class="rounded border border-gray-300 bg-white px-3 py-1 font-bold hover:bg-gray-50">
-            B
-        </button>
-        <button type="button"
-                data-action="italic"
-                class="rounded border border-gray-300 bg-white px-3 py-1 italic hover:bg-gray-50">
-            I
-        </button>
-        <button type="button"
-                data-action="heading1"
-                class="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50">
-            H1
-        </button>
-        <button type="button"
-                data-action="heading2"
-                class="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50">
-            H2
-        </button>
-        <button type="button"
-                data-action="bulletList"
-                class="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50">
-            • List
-        </button>
-        <button type="button"
-                data-action="orderedList"
-                class="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50">
-            1. List
-        </button>
-        <button type="button"
-                data-action="image"
-                class="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50">
-            📷 Image
-        </button>
-        <button type="button"
-                data-action="link"
-                class="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50">
-            🔗 Link
-        </button>
+            <div x-ref="editor"
+                 class="p-2 [&_*]:outline-none [&_.tiptap.ProseMirror]:min-h-[50px]">
+            </div>
+        </div>
     </div>
-
-    <!-- Editor -->
-    <div x-ref="editor"
-         class="min-h-[300px] bg-white"></div>
-
-    <!-- Hidden input to store content -->
-    <input type="hidden"
-           wire:model="{{ $name }}"
-           x-ref="contentField">
+    <x-errors only="{{ $attributes->wire('model')->value() }}" />
+    {{-- @error($attributes->wire('model')->value())
+    <span class="text-sm text-red-600">{{ $message }}</span>
+    @enderror --}}
 </div>
-
-<script>
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('tiptapEditor', () => ({
-            editor: null,
-
-            initEditor() {
-                if (typeof window.initTiptapEditor === 'undefined') {
-                    console.error('Tiptap editor not loaded');
-                    return;
-                }
-
-                const initialContent = {!! json_encode($value) !!};
-
-                this.editor = window.initTiptapEditor(
-                    this.$refs.editor,
-                    this.$refs.contentField,
-                    initialContent || ''
-                );
-
-                window.setupTiptapToolbar(this.editor, this.$refs.toolbar);
-            },
-
-            destroy() {
-                if (this.editor) {
-                    this.editor.destroy();
-                }
-            }
-        }));
-    });
-</script>

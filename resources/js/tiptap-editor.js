@@ -1,86 +1,116 @@
 import { Editor } from "@tiptap/core";
+import Placeholder from "@tiptap/extension-placeholder";
 import StarterKit from "@tiptap/starter-kit";
-import Image from "@tiptap/extension-image";
+import Underline from "@tiptap/extension-underline";
 import Link from "@tiptap/extension-link";
 
-export function initTiptapEditor(element, contentField, initialContent = "") {
-    const editor = new Editor({
-        element: element,
-        extensions: [
-            StarterKit,
-            Image.configure({
-                inline: true,
-                allowBase64: true,
-            }),
-            Link.configure({
-                openOnClick: false,
-            }),
-        ],
-        content: initialContent,
-        editorProps: {
-            attributes: {
-                class: "prose prose-sm sm:prose lg:prose-lg xl:prose-2xl mx-auto focus:outline-none min-h-[300px] p-4",
+window.setupEditor = (content, placeholder) => {
+    let editor;
+    const actions = [
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-bold]",
+            fn: () => editor.chain().focus().toggleBold().run(),
+        },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-italic]",
+            fn: () => editor.chain().focus().toggleItalic().run(),
+        },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-underline]",
+            fn: () => editor.chain().focus().toggleUnderline().run(),
+        },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-strike]",
+            fn: () => editor.chain().focus().toggleStrike().run(),
+        },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-link]",
+            fn: () => {
+                const url = window.prompt("URL");
+                editor
+                    .chain()
+                    .focus()
+                    .extendMarkRange("link")
+                    .setLink({ href: url })
+                    .run();
             },
         },
-        onUpdate: ({ editor }) => {
-            const html = editor.getHTML();
-            contentField.value = html;
-            contentField.dispatchEvent(new Event("input"));
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-ol]",
+            fn: () => editor.chain().focus().toggleOrderedList().run(),
         },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-ul]",
+            fn: () => editor.chain().focus().toggleBulletList().run(),
+        },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-blockquote]",
+            fn: () => editor.chain().focus().toggleBlockquote().run(),
+        },
+        {
+            id: "#hs-editor-tiptap [data-hs-editor-code]",
+            fn: () => editor.chain().focus().toggleCode().run(),
+        },
+    ];
+    actions.forEach(({ id, fn }) => {
+        const action = document.querySelectorAll(id);
+        action.forEach((item) => {
+            if (item === null) return;
+
+            item.addEventListener("click", fn);
+        });
     });
-
-    return editor;
-}
-
-export function setupTiptapToolbar(editor, toolbarElement) {
-    const actionHandlers = {
-        bold: () => editor.chain().focus().toggleBold().run(),
-        italic: () => editor.chain().focus().toggleItalic().run(),
-        heading1: () =>
-            editor.chain().focus().toggleHeading({ level: 1 }).run(),
-        heading2: () =>
-            editor.chain().focus().toggleHeading({ level: 2 }).run(),
-        bulletList: () => editor.chain().focus().toggleBulletList().run(),
-        orderedList: () => editor.chain().focus().toggleOrderedList().run(),
-        image: () => {
-            const url = prompt("Enter image URL:");
-            if (url) {
-                editor.chain().focus().setImage({ src: url }).run();
-            }
-        },
-        link: () => {
-            const existingHref = editor.getAttributes("link").href;
-            const url = prompt("Enter link URL:", existingHref || "");
-            if (url) {
-                editor.chain().focus().setLink({ href: url }).run();
-            } else if (existingHref) {
-                editor.chain().focus().unsetLink().run();
-            }
+    return {
+        content: content,
+        init(element) {
+            editor = new Editor({
+                element: element,
+                extensions: [
+                    StarterKit.configure({
+                        history: false,
+                        bold: {
+                            HTMLAttributes: {
+                                class: "font-bold",
+                            },
+                        },
+                        bulletList: {
+                            HTMLAttributes: {
+                                class: "list-disc list-inside text-gray-800 dark:text-gray-200",
+                            },
+                        },
+                        listItem: true,
+                        blockquote: {
+                            HTMLAttributes: {
+                                class: "text-gray-800 sm:text-xl dark:text-gray-200",
+                            },
+                        },
+                        orderedList: {
+                            HTMLAttributes: {
+                                class: "list-decimal list-inside text-gray-800 dark:text-gray-200",
+                            },
+                        },
+                    }),
+                    Placeholder.configure({
+                        placeholder: placeholder,
+                        emptyNodeClass:
+                            "first:before:text-gray-400 first:before:float-left first:before:content-[attr(data-placeholder)] first:before:pointer-events-none text-sm",
+                    }),
+                    Underline,
+                    Link.configure({
+                        HTMLAttributes: {
+                            class: "inline-flex items-center gap-x-1 text-primary-500 decoration-2 hover:underline font-medium",
+                        },
+                    }),
+                ],
+                content: this.content,
+                onUpdate: ({ editor }) => {
+                    this.content = editor.getHTML();
+                },
+            });
+            this.$watch("content", (content) => {
+                if (content === editor.getHTML()) return;
+                editor.commands.setContent(content, false);
+            });
         },
     };
-
-    toolbarElement.querySelectorAll("button[data-action]").forEach((button) => {
-        const action = button.dataset.action;
-
-        if (!action || !actionHandlers[action]) {
-            return;
-        }
-
-        if (button._tiptapHandler) {
-            button.removeEventListener("click", button._tiptapHandler);
-        }
-
-        const handler = (event) => {
-            event.preventDefault();
-
-            if (editor.isDestroyed) {
-                return;
-            }
-
-            actionHandlers[action]();
-        };
-
-        button.addEventListener("click", handler);
-        button._tiptapHandler = handler;
-    });
-}
+};
