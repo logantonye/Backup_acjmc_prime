@@ -283,7 +283,7 @@
                    required=""
                    value="">
             <input type="text"
-                   placeholder="Section of Law"
+                   placeholder="Section of the Law"
                    wire:model="section_of_law"
                    required=""
                    value="">

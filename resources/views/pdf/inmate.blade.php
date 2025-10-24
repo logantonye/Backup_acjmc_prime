@@ -292,7 +292,7 @@
                         <div class="cell value">{{ $inmate->judge_magistrate ?? 'N/A' }}</div>
                     </div>
                     <div class="row">
-                        <div class="cell label">Section of Law</div>
+                        <div class="cell label">Section of the Law</div>
                         <div class="cell value">{{ $inmate->section_of_law ?? 'N/A' }}</div>
                     </div>
                     <div class="row">

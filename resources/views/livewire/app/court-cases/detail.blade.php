@@ -72,7 +72,7 @@
                         {{ $case->offences->pluck('name')->implode(', ') }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Section of Law</h5>
+                    <h5 class="font-semibold text-blue-950">Section of the Law</h5>
                     <p class="text-base text-gray-600">{{ implode(' ,', json_decode($case->sections_of_law, true)) }}
                     </p>
                 </div>

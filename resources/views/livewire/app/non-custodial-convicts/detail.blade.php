@@ -170,7 +170,7 @@
                     <p class="text-base text-gray-600">{{ $convict->judicial_division ?? 'N/A' }}</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Section of Law</h5>
+                    <h5 class="font-semibold text-blue-950">Section of the Law</h5>
                     <p class="text-base text-gray-600">{{ $convict->section_of_law ?? 'N/A' }}</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">

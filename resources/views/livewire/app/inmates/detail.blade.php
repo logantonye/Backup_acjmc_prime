@@ -42,7 +42,7 @@
                     <p class="text-lg">{{ $inmate->charge_number }}</p>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <h5 class="text-zinc-500">Section of Law</h5>
+                    <h5 class="text-zinc-500">Section of the Law</h5>
                     <p class="text-lg">{{ $inmate->section_of_law }}</p>
                 </div>
                 <div class="flex flex-col gap-2">
