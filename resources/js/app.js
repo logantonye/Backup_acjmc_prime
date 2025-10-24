@@ -1,5 +1,4 @@
 import "./bootstrap";
-import { initTiptapEditor, setupTiptapToolbar } from "./tiptap-editor";
 import {
     Chart,
     BarController,
