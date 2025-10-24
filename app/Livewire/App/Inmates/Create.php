@@ -47,6 +47,8 @@ class Create extends Component
 
     public $court_name;
 
+    public $court_user_id;
+
     public $charge_number;
 
     public $judge_magistrate_name;
@@ -106,6 +108,11 @@ class Create extends Component
             $this->custom_status = null;
         }
 
+        if ($this->court_user_id) {
+            $selectedCourtUser = collect($this->courtDivisions())->firstWhere('id', (int) $this->court_user_id);
+            $this->judicial_division = $selectedCourtUser['name'] ?? null;
+        }
+
         $this->validate($rules);
 
         $statusId = $this->status;
@@ -133,7 +140,7 @@ class Create extends Component
             'kin_address' => $this->next_of_kin_address,
             'kin_phone_email' => $this->next_of_kin_phone_email,
             'kin_relationship' => $this->next_of_kin_relationship,
-            'court_id' => $this->court_name,
+            'court_id' => $this->court_user_id,
             'charge_number' => $this->charge_number,
             'judge_magistrate' => $this->judge_magistrate_name,
             'section_of_law' => $this->section_of_law,
@@ -158,6 +165,25 @@ class Create extends Component
         $this->redirect(route('inmates.detail', ['id' => $inmate->id]));
     }
 
+    public function updatedCourtName(): void
+    {
+        $this->court_user_id = null;
+        $this->judicial_division = null;
+    }
+
+    public function updatedCourtUserId($value): void
+    {
+        if (blank($value)) {
+            $this->judicial_division = null;
+
+            return;
+        }
+
+        $selectedCourt = collect($this->courtDivisions())->firstWhere('id', (int) $value);
+
+        $this->judicial_division = $selectedCourt['name'] ?? null;
+    }
+
     #[Computed()]
     public function statuses()
     {
@@ -174,11 +200,35 @@ class Create extends Component
     public function courts()
     {
         return User::query()->where('profileable_type', 'like', '%court%')
-            ->get()->map(fn ($user) => [
+            ->get()
+            ->map(fn($user) => [
+                'value' => $user->profileable_type,
+                'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
+            ])
+            ->unique('value')
+            ->sortBy('name')
+            ->values()
+            ->toArray();
+    }
+
+    #[Computed()]
+    public function courtDivisions()
+    {
+        if (blank($this->court_name)) {
+            return [];
+        }
+
+        return User::query()
+            ->where('profileable_type', $this->court_name)
+            ->with('profile')
+            ->get()
+            ->map(fn($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
-                'description' => split_by_capitals(Str::of($user->profileable_type)->explode('\\')->last()),
-            ])->toArray();
+            ])
+            ->sortBy('name')
+            ->values()
+            ->toArray();
     }
 
     public function render()
@@ -204,6 +254,7 @@ class Create extends Component
             'next_of_kin_phone_email' => 'nullable',
             'next_of_kin_relationship' => 'nullable',
             'court_name' => 'required',
+            'court_user_id' => ['required', 'exists:users,id'],
             'charge_number' => 'required',
             'judge_magistrate_name' => 'required',
             'judicial_division' => 'required',

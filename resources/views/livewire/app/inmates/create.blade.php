@@ -143,12 +143,11 @@
             <div class="flex flex-col gap-2">
                 <label for="courtName">Court Name</label>
                 <div class="relative">
-                    <x-select wire:model='court_name'
+                    <x-select wire:model.live='court_name'
                               placeholder="Search or Select Court(s)"
                               :options="$this->courts"
                               option-label="name"
-                              option-value="id"
-                              option-description="description" />
+                              option-value="value" />
                 </div>
             </div>
             <input type="text"
@@ -161,11 +160,18 @@
                    wire:model="judge_magistrate_name"
                    required=""
                    value="">
-            <input type="text"
-                   placeholder="Judicial Division/Magistrerial District"
-                   wire:model="judicial_division"
-                   required=""
-                   value="">
+            @if ($court_name)
+                <div class="flex flex-col gap-2">
+                    <label for="judicialDivision">Judicial Division/Magisterial District</label>
+                    <div class="relative">
+                        <x-select wire:model='judicial_division'
+                                  placeholder="Select Judicial Division"
+                                  :options="$this->courtDivisions"
+                                  option-label="name"
+                                  option-value="name" />
+                    </div>
+                </div>
+            @endif
             <input type="text"
                    placeholder="Section of the Law"
                    wire:model="section_of_law"

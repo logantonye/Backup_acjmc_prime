@@ -33,9 +33,13 @@
                     <p class="text-lg">{{ $inmate->arraing }}</p>
                 </div> --}}
                 <div class="flex flex-col gap-2">
-                    <h5 class="text-zinc-500">Court Name</h5>
-                    <p class="text-lg">{{ Str::of($inmate->court->profileable_type)->explode('\\')->last() }} -
-                        {{ $inmate->court->profile->fullName() }}</p>
+                    <h5 class="text-zinc-500">Court Type</h5>
+                    @php
+                        $courtType = $inmate->court?->profileable_type;
+                    @endphp
+                    <p class="text-lg">
+                        {{ $courtType ? split_by_capitals(class_basename($courtType)) : 'N/A' }}
+                    </p>
                 </div>
                 <div class="flex flex-col gap-2">
                     <h5 class="text-zinc-500">Case Number</h5>
@@ -49,6 +53,14 @@
                     <h5 class="text-zinc-500">Date of Admission</h5>
                     <p class="text-lg">{{ $inmate->admitted_at?->format('F jS, Y') }}</p>
                 </div>
+                <div class="flex flex-col gap-2">
+                    <h5 class="text-zinc-500">Judicial Division</h5>
+                    <p class="text-lg">{{ $inmate->judicial_division ?? 'N/A' }}</p>
+                </div>
+                {{-- <div class="flex flex-col gap-2">
+                    <h5 class="text-zinc-500">Assigned Court Contact</h5>
+                    <p class="text-lg">{{ $inmate->court?->profile->fullName() ?? 'N/A' }}</p>
+                </div> --}}
                 <hr class="col-span-2 border">
                 <div class="col-span-2 flex flex-col gap-2">
                     <h5 class="text-zinc-500">Offences</h5>

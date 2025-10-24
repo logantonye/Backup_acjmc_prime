@@ -278,15 +278,15 @@
                    value="">
             @if ($court_name)
                 <div class="flex flex-col gap-2">
-                <label for="judicialDivision">Judicial Division/Magisterial District</label>
-                <div class="relative">
-                    <x-select wire:model='court_user_id'
-                              placeholder="Select Judicial Division"
-                              :options="$this->courtDivisions"
-                              option-label="name"
-                              option-value="name" />
+                    <label for="judicialDivision">Judicial Division/Magisterial District</label>
+                    <div class="relative">
+                        <x-select wire:model='judicial_division'
+                                  placeholder="Select Judicial Division"
+                                  :options="$this->courtDivisions"
+                                  option-label="name"
+                                  option-value="name" />
+                    </div>
                 </div>
-            </div>
             @endif
             <input type="text"
                    placeholder="Section of the Law"
