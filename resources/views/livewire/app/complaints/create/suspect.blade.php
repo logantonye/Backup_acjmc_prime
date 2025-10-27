@@ -84,6 +84,9 @@
             </div>
         </div>
         <hr />
+        <div class="flex flex-col gap-2"><label for="nationality">Nationality</label>
+            <x-forms.nationality-input name="nationality" />
+        </div>
         @if ($nationality === 'Nigerian')
             <div class="flex flex-col gap-2">
                 <label for="">State of Origin</label>
@@ -126,9 +129,6 @@
                        class="rounded border bg-gray-200 px-3 py-2 text-gray-700 hover:bg-gray-300">
             </div>
         @endif
-        <div class="flex flex-col gap-2"><label for="nationality">Nationality</label>
-            <x-forms.nationality-input name="nationality" />
-        </div>
         <div class="flex flex-col gap-2"><label for="">Gender</label>
             <select wire:model='gender'
                     name="gender"
