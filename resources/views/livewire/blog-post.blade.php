@@ -3,7 +3,7 @@
     <article class="bg-white">
         <!-- Post Header -->
         <header class="bg-blue-950 py-16">
-            <div class="mw max-w-4xl">
+            <div class="mw max-w-4xl px-4 md:px-0">
                 <a href="{{ route('blog') }}"
                    wire:navigate
                    class="mb-6 inline-flex items-center gap-2 text-white/80 hover:text-white">
@@ -18,7 +18,8 @@
                     Back to Blog
                 </a>
 
-                <h1 class="mb-6 text-3xl font-bold text-white md:text-5xl">{{ $post->title }}</h1>
+                <h1 class="wrap-break-word mb-6 hyphens-auto text-3xl font-bold leading-tight text-white md:text-5xl">
+                    {{ $post->title }}</h1>
 
                 <div class="flex flex-wrap items-center gap-4 text-white/80">
                     <div class="flex items-center gap-2">
@@ -56,7 +57,7 @@
         <!-- Post Images -->
         @if ($post->images->count() > 0)
             <section class="bg-gray-50 py-8">
-                <div class="mw max-w-4xl">
+                <div class="mw max-w-4xl px-4 md:px-0">
                     @if ($post->images->count() === 1)
                         <img src="{{ Storage::url($post->images->first()->path) }}"
                              alt="{{ $post->title }}"
@@ -76,8 +77,8 @@
 
         <!-- Post Content -->
         <section class="py-12">
-            <div class="mw max-w-4xl">
-                <div class="prose prose-lg max-w-none">
+            <div class="mw max-w-4xl px-4 md:px-0">
+                <div class="prose prose-lg wrap-break-word max-w-none hyphens-auto">
                     {!! $post->content !!}
                 </div>
             </div>
@@ -85,7 +86,7 @@
 
         <!-- Comments -->
         <section class="border-t border-gray-200 bg-gray-50 py-12">
-            <div class="mw max-w-4xl space-y-10">
+            <div class="mw max-w-4xl space-y-10 px-4 md:px-0">
                 <div>
                     <h2 class="text-2xl font-semibold text-blue-950">Comments</h2>
                     <p class="mt-1 text-sm text-gray-600">Share your thoughts about this post.</p>
@@ -179,7 +180,8 @@
                                     {{ $comment->created_at->diffForHumans() }}
                                 </time>
                             </div>
-                            <p class="mt-3 text-sm text-gray-700">{{ $comment->comment }}</p>
+                            <p class="wrap-break-word mt-3 hyphens-auto text-sm text-gray-700">{{ $comment->comment }}
+                            </p>
                         </article>
                     @empty
                         <p class="text-sm text-gray-500">No comments yet. Be the first to share your thoughts.</p>
@@ -190,7 +192,7 @@
 
         <!-- Post Footer -->
         <footer class="border-t border-gray-200 py-8">
-            <div class="mw max-w-4xl">
+            <div class="mw max-w-4xl px-4 md:px-0">
                 <div class="flex items-center justify-between">
                     <a href="{{ route('blog') }}"
                        wire:navigate
