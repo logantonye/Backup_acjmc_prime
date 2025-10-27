@@ -46,6 +46,11 @@ class Report extends Component
             'location' => $this->location,
             'happened_at' => $this->time,
         ]);
+        collect($this->files)->each(function($file) use($incident){
+            $incident->files()->create([
+                'path' => $file->store('incidents', 'public'),
+            ]);
+        });
         $this->reset();
         $this->limiterHit(request()->ip());
         flash()->success(title: 'Submitted', message: 'Your report has been logged successfully');
