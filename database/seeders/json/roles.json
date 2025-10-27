@@ -1335,6 +1335,12 @@
             },
             {
                 "name": "manage blog"
+            },
+            {
+                "name": "manage contacts"
+            },
+            {
+                "name": "manage incidents"
             }
         ]
     },

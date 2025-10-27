@@ -25,6 +25,7 @@ use App\Livewire\App\Complaints\Court;
 use App\Livewire\App\Complaints\Create;
 use App\Livewire\App\Complaints\Detail as ComplaintsDetail;
 use App\Livewire\App\Complaints\Opened;
+use App\Livewire\App\Contacts\Contacts as ContactsManager;
 use App\Livewire\App\Convicts;
 use App\Livewire\App\Convicts\Detail as ConvictsDetail;
 use App\Livewire\App\CourtCases;
@@ -38,6 +39,7 @@ use App\Livewire\App\DppCaseFiles\Detail as DppCaseFilesDetail;
 use App\Livewire\App\DppInformationFiled\Detail as DppInformationFiledDetail;
 use App\Livewire\App\DppLegalAdvices\Detail as DppLegalAdvicesDetail;
 use App\Livewire\App\History;
+use App\Livewire\App\Incidents\Incidents as IncidentsManager;
 use App\Livewire\App\InformationFiled;
 use App\Livewire\App\InformationFiled\Detail as InformationFiledDetail;
 use App\Livewire\App\Inmates;
@@ -125,6 +127,8 @@ Route::prefix('api')->middleware('auth:web')->group(function () {
 Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('messages', Messages::class)->name('messages');
+    Route::get('contacts', ContactsManager::class)->name('contacts.manage');
+    Route::get('incidents', IncidentsManager::class)->name('incidents.manage');
     Route::get('complaints', Complaints::class)->name('complaints');
     Route::get('transferred', TransferredCases::class)->name('transferred');
     Route::get('suspects', Suspects::class)->name('suspects');

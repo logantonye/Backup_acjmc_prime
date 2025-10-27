@@ -282,6 +282,18 @@
                             label="User Management" />
     @endif
 
+    @if (auth()->user()->can('manage contacts'))
+        <x-sidebar.nav-item route="contacts.manage"
+                            icon="chat-bubble-left-right"
+                            label="Contact Messages" />
+    @endif
+
+    @if (auth()->user()->can('manage incidents'))
+        <x-sidebar.nav-item route="incidents.manage"
+                            icon="exclamation-triangle"
+                            label="Incident Reports" />
+    @endif
+
     @if (auth()->user()->can('manage blog'))
         <x-sidebar.nav-item route="app.blog.posts"
                             icon="newspaper"
