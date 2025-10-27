@@ -4,6 +4,9 @@
 <tr>
 <td class="content-cell" align="center">
 {{ Illuminate\Mail\Markdown::parse($slot) }}
+<p style="margin-top: 15px; color: #9ca3af; font-size: 12px;">
+© {{ date('Y') }} Administration of Criminal Justice Monitoring Committee. All rights reserved.
+</p>
 </td>
 </tr>
 </table>

@@ -4,7 +4,9 @@ namespace App\Livewire\App\Contacts;
 
 use App\Mail\ContactResponseMail;
 use App\Models\Contact;
+use App\Notifications\ContactResponseNotification;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -73,7 +75,8 @@ class Contacts extends Component
             return;
         }
 
-        Mail::to($contact->email)->send(new ContactResponseMail($contact, $this->responseMessage));
+        Notification::route('mail', $contact->email)
+            ->notify(new ContactResponseNotification($contact, $this->responseMessage));
 
         $contact->update([
             'response_message' => $this->responseMessage,

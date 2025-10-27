@@ -161,6 +161,31 @@
                                 {{ $selectedIncident->description }}</p>
                         </div>
 
+                        @if ($selectedIncident->files && $selectedIncident->files->count() > 0)
+                            <div>
+                                <h5 class="text-sm font-semibold text-blue-950">Attached Files</h5>
+                                <div class="mt-2 space-y-2">
+                                    @foreach ($selectedIncident->files as $file)
+                                        <a href="{{ asset('storage/' . $file->path) }}"
+                                           target="_blank"
+                                           class="flex items-center gap-2 rounded border border-gray-200 bg-gray-50 p-3 text-sm text-blue-600 hover:bg-gray-100">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 class="h-5 w-5"
+                                                 fill="none"
+                                                 viewBox="0 0 24 24"
+                                                 stroke="currentColor">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            <span>{{ basename($file->path) }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+
                         <form wire:submit.prevent="sendResponse"
                               class="space-y-4">
                             @if (!$selectedIncident->email)
