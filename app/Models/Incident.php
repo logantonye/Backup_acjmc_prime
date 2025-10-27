@@ -29,6 +29,11 @@ class Incident extends Model
         ];
     }
 
+    public function files()
+    {
+        return $this->morphMany(File::class, 'file');
+    }
+
     public function responder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'responder_id');
