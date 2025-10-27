@@ -2,13 +2,13 @@
 
 use App\Livewire\App\Contacts\Contacts as ContactsComponent;
 use App\Livewire\App\Incidents\Incidents as IncidentsComponent;
-use App\Mail\ContactResponseMail;
-use App\Mail\IncidentResponseMail;
+use App\Notifications\ContactResponseNotification;
+use App\Notifications\IncidentResponseNotification;
 use App\Models\Contact;
 use App\Models\Incident;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
@@ -24,7 +24,7 @@ it('requires permission to access contact management', function (): void {
 });
 
 it('sends email response to a contact inquiry', function (): void {
-    Mail::fake();
+    Notification::fake();
 
     $permission = Permission::findOrCreate('manage contacts');
     $user = User::factory()->create();
@@ -47,10 +47,10 @@ it('sends email response to a contact inquiry', function (): void {
         ->call('sendResponse')
         ->assertHasNoErrors();
 
-    Mail::assertSent(ContactResponseMail::class, function (ContactResponseMail $mail) use ($contact, $responseBody): bool {
-        return $mail->hasTo($contact->email)
-            && $mail->contact->is($contact)
-            && $mail->responseMessage === $responseBody;
+    Notification::assertSentOnDemand(ContactResponseNotification::class, function (ContactResponseNotification $notification, array $channels, object $notifiable) use ($contact, $responseBody): bool {
+        return $notifiable->routes['mail'] === $contact->email
+            && $notification->contact->is($contact)
+            && $notification->responseMessage === $responseBody;
     });
 
     $contact->refresh();
@@ -70,7 +70,7 @@ it('requires permission to access incident management', function (): void {
 });
 
 it('sends email response to an incident reporter', function (): void {
-    Mail::fake();
+    Notification::fake();
 
     $permission = Permission::findOrCreate('manage incidents');
     $user = User::factory()->create();
@@ -96,10 +96,10 @@ it('sends email response to an incident reporter', function (): void {
         ->call('sendResponse')
         ->assertHasNoErrors();
 
-    Mail::assertSent(IncidentResponseMail::class, function (IncidentResponseMail $mail) use ($incident, $responseBody): bool {
-        return $mail->hasTo($incident->email)
-            && $mail->incident->is($incident)
-            && $mail->responseMessage === $responseBody;
+    Notification::assertSentOnDemand(IncidentResponseNotification::class, function (IncidentResponseNotification $notification, array $channels, object $notifiable) use ($incident, $responseBody): bool {
+        return $notifiable->routes['mail'] === $incident->email
+            && $notification->incident->is($incident)
+            && $notification->responseMessage === $responseBody;
     });
 
     $incident->refresh();

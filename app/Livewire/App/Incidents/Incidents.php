@@ -2,9 +2,9 @@
 
 namespace App\Livewire\App\Incidents;
 
-use App\Mail\IncidentResponseMail;
 use App\Models\Incident;
-use Illuminate\Support\Facades\Mail;
+use App\Notifications\IncidentResponseNotification;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -73,7 +73,8 @@ class Incidents extends Component
             return;
         }
 
-        Mail::to($incident->email)->send(new IncidentResponseMail($incident, $this->responseMessage));
+        Notification::route('mail', $incident->email)
+            ->notify(new IncidentResponseNotification($incident, $this->responseMessage));
 
         $incident->update([
             'response_message' => $this->responseMessage,
@@ -112,7 +113,7 @@ class Incidents extends Component
 
         $selectedIncident = null;
         if ($this->selectedIncidentId) {
-            $selectedIncident = Incident::with(['responder.profile'])->find($this->selectedIncidentId);
+            $selectedIncident = Incident::with(['responder.profile', 'files'])->find($this->selectedIncidentId);
 
             if (! $selectedIncident) {
                 $this->clearSelection();
