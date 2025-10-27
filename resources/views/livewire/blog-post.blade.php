@@ -100,6 +100,25 @@
 
                 <form wire:submit.prevent="submitComment"
                       class="space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                    @if ($replyingTo)
+                        <div
+                             class="flex items-start justify-between rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
+                            <div class="pr-4">
+                                <p>
+                                    Replying to <span class="font-semibold">{{ $replyingToName }}</span>
+                                </p>
+                                @if ($replyingToExcerpt)
+                                    <p class="mt-1 text-xs text-blue-700">“{{ $replyingToExcerpt }}”</p>
+                                @endif
+                            </div>
+                            <button type="button"
+                                    wire:click="cancelReply"
+                                    class="text-xs font-semibold text-blue-950 hover:underline">
+                                Cancel
+                            </button>
+                        </div>
+                    @endif
+
                     <div class="grid gap-4 md:grid-cols-2">
                         <div>
                             <label for="comment-name"
@@ -172,17 +191,10 @@
 
                 <div class="space-y-4">
                     @forelse ($comments as $comment)
-                        <article class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-                            <div class="flex items-start justify-between">
-                                <p class="text-sm font-semibold text-blue-950">{{ $comment->name }}</p>
-                                <time datetime="{{ $comment->created_at->format('Y-m-d') }}"
-                                      class="text-xs text-gray-400">
-                                    {{ $comment->created_at->diffForHumans() }}
-                                </time>
-                            </div>
-                            <p class="wrap-break-word mt-3 hyphens-auto text-sm text-gray-700">{{ $comment->comment }}
-                            </p>
-                        </article>
+                        @include('livewire.partials.blog-comment', [
+                            'comment' => $comment,
+                            'activeCommentId' => $replyingTo,
+                        ])
                     @empty
                         <p class="text-sm text-gray-500">No comments yet. Be the first to share your thoughts.</p>
                     @endforelse

@@ -155,5 +155,73 @@
                 </div>
             </form>
         </div>
+
+        <div class="relative h-max bg-white shadow">
+            <div class="border-b-2 border-gray-300 p-4">
+                <div class="flex items-center justify-between">
+                    <h3>Comments</h3>
+                    <span class="text-sm text-gray-500">{{ $comments->count() }} total</span>
+                </div>
+            </div>
+
+            <div class="space-y-6 p-6">
+                <div class="space-y-4">
+                    @forelse ($comments as $comment)
+                        @include('livewire.partials.blog-comment', [
+                            'comment' => $comment,
+                            'activeCommentId' => $replyingToCommentId,
+                            'replyAction' => 'beginReply',
+                        ])
+                    @empty
+                        <p class="text-sm text-gray-500">No comments yet for this post.</p>
+                    @endforelse
+                </div>
+
+                @if ($replyingToCommentId)
+                    <form wire:submit.prevent="submitCommentReply"
+                          class="space-y-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
+                        <div class="flex items-start justify-between gap-4 text-sm text-blue-900">
+                            <div>
+                                <p class="font-semibold">Replying to {{ $replyingToCommentAuthor }}</p>
+                                @if ($replyingToCommentExcerpt)
+                                    <p class="mt-1 text-xs text-blue-800">“{{ $replyingToCommentExcerpt }}”</p>
+                                @endif
+                            </div>
+                            <button type="button"
+                                    wire:click="cancelCommentReply"
+                                    class="text-xs font-semibold hover:underline">
+                                Cancel
+                            </button>
+                        </div>
+
+                        <div>
+                            <label for="reply-body"
+                                   class="mb-1 block text-sm font-medium text-blue-900">Reply</label>
+                            <textarea id="reply-body"
+                                      rows="3"
+                                      wire:model.defer="replyBody"
+                                      class="w-full rounded border border-blue-200 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"></textarea>
+                            @error('replyBody')
+                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="flex justify-end gap-3">
+                            <button type="button"
+                                    wire:click="cancelCommentReply"
+                                    class="rounded border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-900 hover:bg-blue-100">
+                                Cancel
+                            </button>
+                            <button type="submit"
+                                    class="rounded bg-blue-950 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-50"
+                                    wire:loading.attr="disabled">
+                                <span wire:loading.remove>Send Reply</span>
+                                <span wire:loading>Sending...</span>
+                            </button>
+                        </div>
+                    </form>
+                @endif
+            </div>
+        </div>
     </div>
 </div>

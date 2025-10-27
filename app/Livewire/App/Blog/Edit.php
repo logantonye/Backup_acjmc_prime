@@ -4,6 +4,10 @@ namespace App\Livewire\App\Blog;
 
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\BlogPost;
+use App\Models\BlogPostComment;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -22,6 +26,14 @@ class Edit extends Component
     public $images = [];
 
     public $existingImages = [];
+
+    public $replyBody = '';
+
+    public $replyingToCommentId = null;
+
+    public $replyingToCommentAuthor = null;
+
+    public $replyingToCommentExcerpt = null;
 
     public function mount($id)
     {
@@ -68,11 +80,60 @@ class Edit extends Component
     {
         $image = $this->post->images()->find($imageId);
         if ($image) {
-            \Storage::disk('public')->delete($image->path);
+            Storage::disk('public')->delete($image->path);
             $image->delete();
             $this->existingImages = $this->post->images->toArray();
             flash()->success('Image removed successfully');
         }
+    }
+
+    public function beginReply($commentId): void
+    {
+        $comment = BlogPostComment::query()
+            ->where('blog_post_id', $this->post->id)
+            ->findOrFail($commentId);
+
+        $this->replyingToCommentId = $comment->id;
+        $this->replyingToCommentAuthor = $comment->name;
+        $this->replyingToCommentExcerpt = Str::limit($comment->comment, 100);
+        $this->replyBody = '';
+    }
+
+    public function cancelCommentReply(): void
+    {
+        $this->replyingToCommentId = null;
+        $this->replyingToCommentAuthor = null;
+        $this->replyingToCommentExcerpt = null;
+        $this->replyBody = '';
+    }
+
+    public function submitCommentReply(): void
+    {
+        $this->authorize('manage blog');
+
+        $validated = $this->validate([
+            'replyBody' => ['required', 'string', 'max:1000'],
+            'replyingToCommentId' => [
+                'required',
+                Rule::exists('blog_post_comments', 'id')->where(fn($query) => $query->where('blog_post_id', $this->post->id)),
+            ],
+        ]);
+
+        $user = auth()->user();
+        $authorName = $user?->profile->name ?? $user?->name ?? 'ACJMC';
+        $authorEmail = $user?->email ?? 'admin@example.com';
+
+        $this->post->comments()->create([
+            'name' => $authorName,
+            'email' => $authorEmail,
+            'comment' => $validated['replyBody'],
+            'parent_id' => $validated['replyingToCommentId'],
+        ]);
+
+        $this->cancelCommentReply();
+        $this->post->refresh();
+
+        flash()->success('Reply posted successfully');
     }
 
     private function saveImages($post)
@@ -93,6 +154,13 @@ class Edit extends Component
 
     public function render()
     {
-        return view('livewire.app.blog.edit');
+        $comments = $this->post->rootComments()
+            ->with([
+                'replies' => fn($query) => $query->with('replies'),
+            ])
+            ->orderByDesc('created_at')
+            ->get();
+
+        return view('livewire.app.blog.edit', compact('comments'));
     }
 }

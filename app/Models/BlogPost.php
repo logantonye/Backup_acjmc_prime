@@ -59,6 +59,11 @@ class BlogPost extends Model
         return $this->hasMany(BlogPostComment::class);
     }
 
+    public function rootComments(): HasMany
+    {
+        return $this->comments()->whereNull('parent_id');
+    }
+
     public function scopePublished($query)
     {
         return $query->where('published', true);

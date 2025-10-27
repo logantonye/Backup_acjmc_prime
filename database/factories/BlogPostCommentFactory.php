@@ -17,9 +17,18 @@ class BlogPostCommentFactory extends Factory
     {
         return [
             'blog_post_id' => BlogPost::factory(),
+            'parent_id' => null,
             'name' => $this->faker->name(),
             'email' => $this->faker->safeEmail(),
             'comment' => $this->faker->sentence(12, true),
         ];
+    }
+
+    public function forParent(BlogPostComment $parent): static
+    {
+        return $this->state(fn() => [
+            'blog_post_id' => $parent->blog_post_id,
+            'parent_id' => $parent->id,
+        ]);
     }
 }
