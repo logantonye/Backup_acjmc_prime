@@ -78,6 +78,7 @@
                                     <div class="flex items-center justify-between">
                                         <div class="flex w-full items-center justify-between gap-3">
                                             <p class="font-medium leading-tight">
+                                                {{ $party['prosecutor'] }} {{ $party['division'] }}
                                                 {{ $party['fname'] }} {{ $party['mname'] }} {{ $party['lname'] }}
                                             </p>
                                             <button wire:click='removeParty({{ $key }})'

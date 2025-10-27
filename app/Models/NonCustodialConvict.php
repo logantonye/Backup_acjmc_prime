@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\NonCustodialConvictStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 

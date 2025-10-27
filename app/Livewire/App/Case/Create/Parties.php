@@ -34,11 +34,13 @@ class Parties extends Component
                 $query->where(function ($q) {
                     $q->where('fname', 'like', "%{$this->search}%")
                         ->orWhere('mname', 'like', "%{$this->search}%")
-                        ->orWhere('lname', 'like', "%{$this->search}%");
+                        ->orWhere('lname', 'like', "%{$this->search}%")
+                        ->orWhere('prosecutor', 'like', "%{$this->search}%")
+                        ->orWhere('division', 'like', "%{$this->search}%");
                 });
             })
-            ->when($this->startDate, fn ($query) => $query->whereDate('created_at', '>=', $this->startDate))
-            ->when($this->endDate, fn ($query) => $query->whereDate('created_at', '<=', $this->endDate))
+            ->when($this->startDate, fn($query) => $query->whereDate('created_at', '>=', $this->startDate))
+            ->when($this->endDate, fn($query) => $query->whereDate('created_at', '<=', $this->endDate))
             ->when($this->filter !== 'all', function ($query) {
                 if ($this->filter === 'with_email') {
                     $query->whereNotNull('email');
@@ -69,7 +71,7 @@ class Parties extends Component
 
     public function selectAll()
     {
-        $this->selected = $this->parties->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+        $this->selected = $this->parties->pluck('id')->map(fn($id) => (string) $id)->toArray();
     }
 
     public function unselectAll()

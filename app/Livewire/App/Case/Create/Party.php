@@ -146,6 +146,8 @@ class Party extends Component
             'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
             'category' => ['required'],
+            'prosecutor' => [Rule::requiredIf(fn() => $this->category == 1)],
+            'division' => [Rule::requiredIf(fn() => $this->category == 1)],
         ];
     }
 }

@@ -166,6 +166,7 @@
                                     <div>
                                         <p class="font-medium leading-tight">
                                             {{ $party->fname }} {{ $party->mname }} {{ $party->lname }}
+                                            {{ $party->prosecutor }} {{ $party->division }}
                                         </p>
                                     </div>
                                 </div>

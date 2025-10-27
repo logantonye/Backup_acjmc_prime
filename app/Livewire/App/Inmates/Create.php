@@ -133,7 +133,6 @@ class Create extends Component
             'kin_address' => $this->next_of_kin_address,
             'kin_phone_email' => $this->next_of_kin_phone_email,
             'kin_relationship' => $this->next_of_kin_relationship,
-            'court_id' => $this->court_user_id,
             'charge_number' => $this->charge_number,
             'judge_magistrate' => $this->judge_magistrate_name,
             'section_of_law' => $this->section_of_law,

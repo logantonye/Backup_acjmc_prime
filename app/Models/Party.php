@@ -27,6 +27,8 @@ class Party extends Model
         'gender',
         'religion',
         'tribe',
+        'division',
+        'prosecutor',
     ];
 
     protected function casts()

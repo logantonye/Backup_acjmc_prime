@@ -53,14 +53,15 @@
                     @else
                         <div
                              class="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-gray-300 bg-gray-100 text-4xl font-bold text-gray-400">
-                            {{ substr($party->fname, 0, 1) }}{{ substr($party->lname, 0, 1) }}
+                            {{ substr($party->fname ?? $party->prosecutor, 0, 1) }}{{ substr($party->lname ?? $party->division, 0, 1) }}
                         </div>
                     @endif
                 </div>
                 <div class="col-span-2 flex flex-col gap-3 divide-y-2 divide-gray-300">
                     <div class="grid grid-cols-2 gap-2">
                         <h5 class="font-semibold text-blue-950">Full Name</h5>
-                        <p class="text-base text-gray-600">{{ $party->fullName() }}</p>
+                        <p class="text-base text-gray-600">{{ $party->fullName() }} {{ $party->prosecutor }}
+                            {{ $party->division }}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="font-semibold text-blue-950">Phone Number</h5>

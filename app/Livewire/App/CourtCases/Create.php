@@ -84,33 +84,37 @@ class Create extends Component
     public function create()
     {
         $this->validate();
-        $case = Auth::user()->profile->courtCases()->create([
-            'detention_center_id' => $this->place_of_detention,
-            'quarter_id' => $this->quarter,
-            'bail_status_id' => $this->bail_status,
-            'case_status_id' => $this->status,
-            'court_case_category_id' => $this->category,
-            'judge_name' => $this->judge_name,
-            'judicial_division' => $this->judicial_division,
-            'court_name' => $this->court_name,
-            'court_number' => $this->court_number,
-            'charge_number' => $this->charge_number,
-            // 'offences' => $this->alleged_offence,
-            'sections_of_law' => $this->section_of_law,
-            'filled_at' => $this->date_of_filling,
-            'assigned_at' => $this->date_assigned,
-            'arraigned_at' => $this->date_of_arraignment,
-            'next_adjourned_at' => $this->next_adjourn_date,
-            'disposed_at' => $this->date_disposed,
-            'evidence' => ! empty($this->evidence) ? json_encode(array_filter($this->evidence)) : null,
-            'judgement_outcome' => $this->judgement_outcome,
-        ]);
-        $case->offences()->attach($this->offences);
-        if (isset($this->parties) && count($this->parties) > 0) {
-            $case->parties()->attach(collect($this->parties)->pluck('id'));
+        try {
+            $case = Auth::user()->profile->courtCases()->create([
+                'detention_center_id' => $this->place_of_detention,
+                'quarter_id' => $this->quarter,
+                'bail_status_id' => $this->bail_status,
+                'case_status_id' => $this->status,
+                'court_case_category_id' => $this->category,
+                'judge_name' => $this->judge_name,
+                'judicial_division' => $this->judicial_division,
+                'court_name' => $this->court_name,
+                'court_number' => $this->court_number,
+                'charge_number' => $this->charge_number,
+                // 'offences' => $this->alleged_offence,
+                'sections_of_law' => $this->section_of_law,
+                'filled_at' => $this->date_of_filling,
+                'assigned_at' => $this->date_assigned,
+                'arraigned_at' => $this->date_of_arraignment,
+                'next_adjourned_at' => $this->next_adjourn_date,
+                'disposed_at' => $this->date_disposed,
+                'evidence' => ! empty($this->evidence) ? json_encode(array_filter($this->evidence)) : null,
+                'judgement_outcome' => $this->judgement_outcome,
+            ]);
+            $case->offences()->attach($this->offences);
+            if (isset($this->parties) && count($this->parties) > 0) {
+                $case->parties()->attach(collect($this->parties)->pluck('id'));
+            }
+            sweetalert()->success('Case created successfully');
+            $this->redirect(route('case.court.detail', ['id' => $case->id]), navigate: true);
+        } catch (\Throwable $th) {
+            flash()->error($th->getMessage());
         }
-        sweetalert()->success('Case created successfully');
-        $this->redirect(route('case.court.detail', ['id' => $case->id]), navigate: true);
     }
 
     #[Computed]
