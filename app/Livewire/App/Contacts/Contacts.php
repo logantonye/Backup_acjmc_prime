@@ -2,10 +2,8 @@
 
 namespace App\Livewire\App\Contacts;
 
-use App\Mail\ContactResponseMail;
 use App\Models\Contact;
 use App\Notifications\ContactResponseNotification;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;

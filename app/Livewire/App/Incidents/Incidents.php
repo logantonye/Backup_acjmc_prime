@@ -2,10 +2,8 @@
 
 namespace App\Livewire\App\Incidents;
 
-use App\Mail\IncidentResponseMail;
 use App\Models\Incident;
 use App\Notifications\IncidentResponseNotification;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;
