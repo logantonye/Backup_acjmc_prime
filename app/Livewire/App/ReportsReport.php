@@ -154,38 +154,23 @@ class ReportsReport extends Component
 
     private function prepareChartData()
     {
-        $datasets = [];
-        $colors = [
-            'rgba(59, 130, 246, 0.8)', // blue
-            'rgba(16, 185, 129, 0.8)', // green
-            'rgba(251, 146, 60, 0.8)', // orange
-            'rgba(234, 179, 8, 0.8)', // yellow
-            'rgba(99, 102, 241, 0.8)', // indigo
-            'rgba(168, 85, 247, 0.8)', // purple
-            'rgba(20, 184, 166, 0.8)', // teal
-            'rgba(239, 68, 68, 0.8)', // red
-            'rgba(236, 72, 153, 0.8)', // pink
-            'rgba(6, 182, 212, 0.8)', // cyan
-        ];
+        $totals = [];
 
-        foreach ($this->profiles as $index => $profile) {
-            $data = [];
-            foreach ($this->offences as $offence) {
-                $data[] = $this->reportData[$offence][$profile] ?? 0;
-            }
-
-            $datasets[] = [
-                'label' => $profile,
-                'data' => $data,
-                'backgroundColor' => $colors[$index % count($colors)],
-                'borderColor' => str_replace('0.8', '1', $colors[$index % count($colors)]),
-                'borderWidth' => 1,
-            ];
+        foreach ($this->offences as $offence) {
+            $totals[] = array_sum($this->reportData[$offence] ?? []);
         }
 
         $this->chartData = [
             'labels' => $this->offences,
-            'datasets' => $datasets,
+            'datasets' => [
+                [
+                    'label' => 'Total',
+                    'data' => $totals,
+                    'backgroundColor' => 'rgba(59, 130, 246, 0.8)',
+                    'borderColor' => 'rgba(59, 130, 246, 1)',
+                    'borderWidth' => 1,
+                ],
+            ],
         ];
     }
 
