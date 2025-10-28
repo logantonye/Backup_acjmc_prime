@@ -36,17 +36,17 @@ class ContactResponseNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $contactName = $this->contact->name ?? 'there';
-        
+
         return (new MailMessage)
             ->subject('Response from ACJMC')
+            ->replyTo('contact@riversstateacjmc.org', config('app.name'))
             ->greeting("Hello {$contactName},")
             ->line('Thank you for contacting the Administration of Criminal Justice Monitoring Committee.')
             ->line('**We received your message:**')
             ->line($this->contact->message)
             ->line('**Our team has reviewed your request and shared the response below:**')
             ->line($this->responseMessage)
-            ->line('If you have any additional questions or clarifications, please reply to this email and we will be happy to assist.')
-            ->salutation('Regards,' . "\n" . 'ACJMC Support Team');
+            ->line('If you have any additional questions or clarifications, please reply to this email and we will be happy to assist.');
     }
 
     /**

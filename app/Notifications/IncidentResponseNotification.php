@@ -36,9 +36,10 @@ class IncidentResponseNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $reporterName = trim(($this->incident->first_name ?? '') . ' ' . ($this->incident->last_name ?? '')) ?: 'there';
-        
+
         return (new MailMessage)
             ->subject('Incident Report Follow-up')
+            ->replyTo('reports@riversstateacjmc.org', config('app.name'))
             ->greeting("Hello {$reporterName},")
             ->line('Thank you for submitting an incident report to the Administration of Criminal Justice Monitoring Committee.')
             ->line('**Here is a quick recap of the details we received:**')
@@ -48,8 +49,7 @@ class IncidentResponseNotification extends Notification implements ShouldQueue
             ->line($this->incident->description)
             ->line('**Our response:**')
             ->line($this->responseMessage)
-            ->line('Please keep this message for your records. If you have further information or follow-up questions, reply to this email and we will continue assisting you.')
-            ->salutation('Regards,' . "\n" . 'ACJMC Support Team');
+            ->line('Please keep this message for your records. If you have further information or follow-up questions, reply to this email and we will continue assisting you.');
     }
 
     /**
