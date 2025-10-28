@@ -865,6 +865,9 @@
             },
             {
                 "name": "view inmates"
+            },
+            {
+                "name": "generate inmates report"
             }
         ]
     },
@@ -1324,6 +1327,9 @@
             },
             {
                 "name": "generate convicts report"
+            },
+            {
+                "name": "generate inmates report"
             },
             {
                 "name": "generate reports",

@@ -80,6 +80,7 @@ use App\Livewire\App\LegalAdvices\Detail as LegalAdvicesDetail;
 use App\Livewire\App\DppLegalAdvices\Detail as DppLegalAdvicesDetail;
 use App\Livewire\App\InformationFiled\Detail as InformationFiledDetail;
 use App\Livewire\App\DppInformationFiled\Detail as DppInformationFiledDetail;
+use App\Livewire\App\InmatesReport;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
 use App\Livewire\App\NonCustodialReports\ConsentForm\Detail as ConsentFormDetail;
 use App\Livewire\App\NonCustodialReports\ConsentForm\ListPage as ConsentFormListPage;
@@ -213,6 +214,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::prefix('inmates')->group(function () {
         Route::get('details/{id}', InmatesDetail::class)->name('inmates.detail');
         Route::get('pdf/{id}', InmateController::class)->name('inmate.pdf');
+        Route::get('report', InmatesReport::class)->name('inmates.report');
     });
     Route::prefix('returns')->group(function () {
         Route::get('details/{id}', ReturnsDetail::class)->name('returns.detail');
