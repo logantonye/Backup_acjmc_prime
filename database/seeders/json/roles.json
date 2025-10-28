@@ -1323,6 +1323,9 @@
                 ]
             },
             {
+                "name": "generate convicts report"
+            },
+            {
                 "name": "generate reports",
                 "models": [
                     "App\\Models\\Profiles\\Police",
@@ -1363,6 +1366,9 @@
             },
             {
                 "name": "view convicts"
+            },
+            {
+                "name": "generate convicts report"
             },
             {
                 "name": "create report",

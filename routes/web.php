@@ -98,6 +98,7 @@ use App\Livewire\App\Users;
 use App\Livewire\Blog;
 use App\Livewire\BlogPost;
 use App\Livewire\Contact;
+use App\Livewire\ConvictsReport;
 use App\Livewire\DppInformationFiled;
 use App\Livewire\DppLegalAdvices;
 use App\Livewire\Login;
@@ -203,6 +204,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::prefix('convicts')->group(function () {
         Route::get('details/{id}', ConvictsDetail::class)->name('convicts.detail');
         Route::get('pdf/{id}', ConvictController::class)->name('convict.pdf');
+        Route::get('report', ConvictsReport::class)->name('convicts.report');
     });
     Route::prefix('parties')->group(function () {
         Route::get('details/{id}', PartiesDetail::class)->name('parties.detail');
