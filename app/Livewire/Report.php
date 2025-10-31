@@ -46,10 +46,12 @@ class Report extends Component
             'location' => $this->location,
             'happened_at' => $this->time,
         ]);
-        collect($this->files)->each(function($file) use($incident){
-            $incident->files()->create([
-                'path' => $file->store('incidents', 'public'),
-            ]);
+        collect($this->files)->each(function ($file) use ($incident) {
+            if (!is_null($file)) {
+                $incident->files()->create([
+                    'path' => $file->store('incidents', 'public'),
+                ]);
+            }
         });
         $this->reset();
         $this->limiterHit(request()->ip());
@@ -72,12 +74,12 @@ class Report extends Component
             'description' => 'required|string|max:1000',
             'location' => 'required|string|max:255',
             'files' => 'nullable|array',
-            'files.*' => File::types([
+            'files.*' => ['nullable', File::types([
                 'application/pdf',
                 'image/jpeg',
                 'image/png',
                 'image/jpg',
-            ]),
+            ])],
             'time' => 'required|date|max:255',
         ];
     }
