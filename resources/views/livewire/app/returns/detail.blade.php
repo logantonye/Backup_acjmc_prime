@@ -209,27 +209,80 @@
                 <h5 class="font-semibold text-blue-950">Files Relating To Return</h5>
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
                     @forelse ($return->files as $file)
+                        @php
+                            $fileUrl = $file->file();
+                            $extension = strtolower(pathinfo(parse_url($fileUrl, PHP_URL_PATH), PATHINFO_EXTENSION));
+                            $isImage = in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+                            $isPdf = $extension === 'pdf';
+                            $isAudio = in_array($extension, ['mp3', 'wav', 'ogg']);
+                            $isVideo = in_array($extension, ['mp4', 'webm', 'mov', 'avi']);
+                        @endphp
                         <div
                              class="overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-md transition-all hover:shadow-lg">
                             <div class="cursor-pointer">
-                                <img src="{{ $file->file() }}"
-                                     alt="Report Image 1"
-                                     class="h-48 w-full rounded-t-lg object-cover">
-                            </div>
-                            <div class="border-t border-zinc-200 bg-white p-2">
-                                <div class="flex items-center justify-between"><a href="{{ $file->file() }}"
-                                       download=""
-                                       class="flex items-center text-xs text-green-600 hover:text-green-800 hover:underline"><svg
-                                             class="mr-1 h-3 w-3"
+                                @if ($isImage)
+                                    <img src="{{ $fileUrl }}"
+                                         alt="Return attachment"
+                                         class="h-48 w-full rounded-t-lg object-cover">
+                                @elseif ($isPdf)
+                                    <iframe src="{{ $fileUrl }}"
+                                            class="h-48 w-full rounded-t-lg"
+                                            title="PDF preview"></iframe>
+                                @elseif ($isAudio)
+                                    <div class="flex h-48 w-full items-center justify-center bg-slate-100 p-4">
+                                        <audio controls
+                                               class="w-full">
+                                            <source src="{{ $fileUrl }}"
+                                                    type="audio/{{ $extension }}">
+                                            Your browser does not support the audio element.
+                                        </audio>
+                                    </div>
+                                @elseif ($isVideo)
+                                    <video controls
+                                           class="h-48 w-full rounded-t-lg bg-black object-cover">
+                                        <source src="{{ $fileUrl }}"
+                                                type="video/{{ $extension }}">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                @else
+                                    <div
+                                         class="flex h-48 w-full flex-col items-center justify-center gap-2 bg-slate-100 p-4 text-sm text-gray-600">
+                                        <svg class="h-10 w-10 text-gray-400"
                                              fill="none"
                                              stroke="currentColor"
                                              viewBox="0 0 24 24">
                                             <path stroke-linecap="round"
                                                   stroke-linejoin="round"
                                                   stroke-width="2"
-                                                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4">
-                                            </path>
-                                        </svg>Download
+                                                  d="M12 4.354a4 4 0 110 5.292M15 9.586l3.707 3.707a1 1 0 01-1.414 1.414L14 11m1 0h-7a4 4 0 110-8 4 4 0 011.2.177" />
+                                        </svg>
+                                        <p class="font-semibold">{{ strtoupper($extension ?: 'FILE') }}</p>
+                                        <p class="text-xs text-gray-500">Preview unavailable. Use the download link
+                                            below.</p>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="border-t border-zinc-200 bg-white p-2">
+                                <div class="flex items-center justify-between">
+                                    <a href="{{ $fileUrl }}"
+                                       download
+                                       class="flex items-center text-xs text-green-600 hover:text-green-800 hover:underline">
+                                        <svg class="mr-1 h-3 w-3"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        Download
+                                    </a>
+                                    <a href="{{ $fileUrl }}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="text-xs text-blue-600 hover:text-blue-800 hover:underline">
+                                        Open in new tab
                                     </a>
                                 </div>
                             </div>
