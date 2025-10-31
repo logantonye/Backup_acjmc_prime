@@ -75,11 +75,13 @@
                 <div class="col-span-2 flex flex-col gap-2">
                     <h5 class="text-zinc-500">Images of Inmate</h5>
                     <div class="grid grid-cols-3 gap-4">
-                        <div class="flex aspect-square items-center justify-center border text-zinc-500">
+                        <div class="flex aspect-square items-center justify-center border bg-gray-100 text-zinc-500">
                             @if ($inmate->image)
                                 <img src="{{ $inmate->image->file() }}"
                                      alt="Inmate Image 1"
                                      class="h-full w-full object-cover">
+                            @else
+                                <span class="text-3xl font-semibold text-blue-900">{{ $inmate->initials() }}</span>
                             @endif
                         </div>
                     </div>
