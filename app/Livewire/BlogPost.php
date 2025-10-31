@@ -56,6 +56,8 @@ class BlogPost extends Component
         $this->replyingTo = $comment->id;
         $this->replyingToName = $comment->name;
         $this->replyingToExcerpt = Str::limit($comment->comment, 100);
+
+        $this->dispatch('comment-form-scroll');
     }
 
     public function cancelReply(): void

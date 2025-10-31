@@ -1,4 +1,20 @@
-<div class="mt-14 md:mt-24">
+<div class="mt-14 md:mt-24"
+     x-data="{
+         scrollToForm() {
+             const form = document.getElementById('comment-form');
+             if (!form) {
+                 return;
+             }
+     
+             form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+     
+             const focusField = form.querySelector('[data-comment-focus]');
+             if (focusField) {
+                 setTimeout(() => focusField.focus({ preventScroll: true }), 300);
+             }
+         }
+     }"
+     @comment-form-scroll.window="setTimeout(() => scrollToForm(), 50)">
     <!-- Header Section -->
     <article class="bg-white">
         <!-- Post Header -->
@@ -98,7 +114,8 @@
                     </div>
                 @endif
 
-                <form wire:submit.prevent="submitComment"
+                <form id="comment-form"
+                      wire:submit.prevent="submitComment"
                       class="space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
                     @if ($replyingTo)
                         <div
@@ -126,6 +143,7 @@
                             <input type="text"
                                    id="comment-name"
                                    wire:model.live="name"
+                                   data-comment-focus
                                    class="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                                    placeholder="Jane Doe">
                             @error('name')
