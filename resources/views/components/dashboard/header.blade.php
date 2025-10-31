@@ -5,7 +5,24 @@
         <h3 class="text-nowrap">Welcome {{ $user->fullName() }}</h3>
         <p class="hidden text-gray-400 md:block">Dashboard Reports</p>
     </div>
-    <div class="flex gap-4 md:gap-6">
+    <div class="flex flex-col gap-4 max-sm:w-fit sm:flex-row md:gap-6">
+        <a class="flex items-center gap-2 rounded-full bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+           href="{{ asset('assets/app-release.apk') }}"
+           download>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke-width="1.5"
+                 stroke="currentColor"
+                 aria-hidden="true"
+                 data-slot="icon"
+                 class="h-6">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 16.5v2.25A1.125 1.125 0 0 0 4.125 19.875h15.75A1.125 1.125 0 0 0 21 18.75V16.5M7.5 10.125 12 14.625m0 0 4.5-4.5M12 14.625v-9" />
+            </svg>
+            Download App
+        </a>
         @if (auth()->user()->can('file complaints'))
             <a class="flex items-center gap-2 rounded-full bg-blue-950 px-4 py-2 text-white"
                wire:navigate
