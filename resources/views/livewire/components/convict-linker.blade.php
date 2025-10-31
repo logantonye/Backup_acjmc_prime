@@ -8,8 +8,8 @@
         </div>
 
         <div class="mb-2 flex flex-col space-y-3"
-             x-data="{ showViewMore: {{ count($convicts) > 5 ? 'true' : 'false' }}, viewMoreModal: false }"
-             x-on:convicts-updated.window="showViewMore = ($event.detail[0].length)">
+             x-data="{ showViewMore: @js(count($convicts) > 5), viewMoreModal: false }"
+             x-on:convicts-updated.window="showViewMore = (($event.detail[0] ?? []).length > 5)">
             @foreach (array_slice($convicts, 0, 5) as $key => $convict)
                 <div
                      class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
@@ -51,7 +51,7 @@
                         class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-gray-50 px-4 py-2 text-sm font-medium tracking-wide text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800">
                     <x-icon name='eye'
                             class="h-4 w-4" />
-                    View More ({{ count($convicts) - 5 }} additional)
+                    View More ({{ max(count($convicts) - 5, 0) }} additional)
                 </button>
             </div>
 

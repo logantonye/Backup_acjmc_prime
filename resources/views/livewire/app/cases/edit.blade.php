@@ -137,9 +137,9 @@
                     @enderror
                 </div>
 
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <livewire:components.party-linker :parties="$parties" />
-                </div>
+                </div> --}}
 
                 <!-- Case Status -->
                 <div class="space-y-2">
