@@ -166,7 +166,7 @@
             <ul class="divide-y">
                 @forelse ($this->legalAdvices as $advice)
                     <li class="flex flex-col gap-2 border-b border-gray-300 py-4">
-                        <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-8">
+                        <div class="flex grid-cols-1 flex-wrap justify-between gap-4 px-4 md:grid md:grid-cols-10">
                             <div class="col-span-1 flex items-center gap-4 md:col-span-4">
                                 <a class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-950"
                                    wire:navigate
@@ -190,12 +190,20 @@
                                    href="{{ route('legal-advices.detail', ['id' => $advice->id]) }}">
                                     <h3 class="text-xs font-semibold">
                                         {{ $advice->court_name }} - {{ $advice->court_number }}
-                                        ({{ $advice->remand_application_number }})
                                     </h3>
                                     <p class="text-xs text-gray-500 md:text-sm">
                                         {{ $advice->parties->map(fn($party) => $party->fullName())->implode(', ') }}
                                     </p>
+                                    <span class="mt-1 text-xs text-gray-500 md:hidden">
+                                        Remand App #: {{ $advice->remand_application_number ?? 'N/A' }}
+                                    </span>
                                 </a>
+                            </div>
+                            <div class="col-span-1 hidden flex-col md:col-span-2 md:flex">
+                                <h3 class="text-xs font-semibold">Remand Application #</h3>
+                                <span class="mt-1 text-sm text-gray-700">
+                                    {{ $advice->remand_application_number ?? 'N/A' }}
+                                </span>
                             </div>
                             <div class="col-span-1 hidden flex-col md:col-span-2 md:flex">
                                 <h3 class="text-xs font-semibold">Status</h3>

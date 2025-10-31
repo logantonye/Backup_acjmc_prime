@@ -150,7 +150,7 @@
                 <h3>Court Information</h3>
             </div>
             <div class="flex h-full flex-col gap-3 divide-y-2 divide-gray-300 p-4">
-                <div class="grid grid-cols-2 gap-2 pt-3">
+                {{-- <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Court Type</h5>
                     <p class="text-base text-gray-600">
                         @php
@@ -158,7 +158,7 @@
                         @endphp
                         {{ $courtType ? split_by_capitals(class_basename($courtType)) : 'N/A' }}
                     </p>
-                </div>
+                </div> --}}
                 <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Charge/Case Number</h5>
                     <p class="text-base text-gray-600">{{ $convict->charge_number ?? 'N/A' }}</p>
@@ -171,10 +171,10 @@
                     <h5 class="font-semibold text-blue-950">Judicial Division</h5>
                     <p class="text-base text-gray-600">{{ $convict->judicial_division ?? 'N/A' }}</p>
                 </div>
-                <div class="grid grid-cols-2 gap-2 pt-3">
+                {{-- <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Assigned Court Contact</h5>
                     <p class="text-base text-gray-600">{{ $convict->court?->profile->fullName() ?? 'N/A' }}</p>
-                </div>
+                </div> --}}
                 {{-- <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Section of the Law</h5>
                     <p class="text-base text-gray-600">{{ $convict->section_of_law ?? 'N/A' }}</p>

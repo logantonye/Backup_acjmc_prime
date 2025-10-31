@@ -3,7 +3,7 @@
 @php($replyAction = $replyAction ?? 'startReply')
 @php($isActive = $activeCommentId === $comment->id)
 
-<div class="{{ $level > 0 ? 'border-l border-gray-200 pl-4' : '' }}">
+<div class="{{ $level == 1 ? 'border-l border-gray-200 pl-4' : '' }}">
     <article wire:key="comment-{{ $comment->id }}"
              class="{{ $isActive ? 'border-blue-200 ring-1 ring-blue-200' : 'border-gray-200' }} rounded-lg border bg-white p-4 shadow-sm">
         <div class="flex items-start justify-between">
