@@ -41,68 +41,114 @@
                     <h3 class="print:text-xl print:font-semibold">Personal Details</h3>
                 </div>
             </div>
+            @php
+                $fullName = trim($party->fullName());
+                $prosecutorName = trim($party->prosecutor ?? '');
+                $divisionName = trim($party->division ?? '');
+                $primaryLabel =
+                    $fullName !== ''
+                        ? $fullName
+                        : ($prosecutorName !== ''
+                            ? $prosecutorName
+                            : ($divisionName !== ''
+                                ? $divisionName
+                                : 'Not Provided'));
+                $secondarySegments = [];
+                if ($prosecutorName !== '' && $prosecutorName !== $primaryLabel) {
+                    $secondarySegments[] = $prosecutorName;
+                }
+                if ($divisionName !== '' && $divisionName !== $primaryLabel) {
+                    $secondarySegments[] = $divisionName;
+                }
+                $secondaryLabel = implode(' • ', array_unique(array_filter($secondarySegments)));
+
+                $initialSources = array_values(
+                    array_filter(
+                        [$party->fname, $party->lname, $prosecutorName, $divisionName],
+                        fn($value) => filled($value),
+                    ),
+                );
+
+                $initials = '';
+                foreach ($initialSources as $source) {
+                    $initials .= strtoupper(substr(trim((string) $source), 0, 1));
+                    if (strlen($initials) >= 2) {
+                        $initials = substr($initials, 0, 2);
+                        break;
+                    }
+                }
+                if ($initials === '') {
+                    $initials = 'NA';
+                } elseif (strlen($initials) === 1) {
+                    $initials .= $initials;
+                }
+
+                $detailRows = [];
+                if ($fullName !== '') {
+                    $detailRows[] = ['label' => 'Full Name', 'value' => $fullName];
+                }
+                if ($prosecutorName !== '') {
+                    $detailRows[] = ['label' => 'Prosecutor', 'value' => $prosecutorName];
+                }
+                if ($divisionName !== '') {
+                    $detailRows[] = ['label' => 'Division', 'value' => $divisionName];
+                }
+                if (filled($party->phone)) {
+                    $detailRows[] = ['label' => 'Phone Number', 'value' => $party->phone];
+                }
+                if (filled($party->nationality)) {
+                    $detailRows[] = ['label' => 'Nationality', 'value' => $party->nationality];
+                }
+                if (filled($party->state)) {
+                    $detailRows[] = ['label' => 'State', 'value' => $party->state];
+                }
+                if (filled($party->lga)) {
+                    $detailRows[] = ['label' => 'LGA', 'value' => $party->lga];
+                }
+                if ($party->dob) {
+                    $detailRows[] = ['label' => 'Date of Birth', 'value' => $party->dob->format('F jS, Y')];
+                }
+                if (filled($party->occupation)) {
+                    $detailRows[] = ['label' => 'Occupation', 'value' => $party->occupation];
+                }
+                if (filled($party->gender)) {
+                    $detailRows[] = ['label' => 'Gender', 'value' => ucfirst($party->gender)];
+                }
+                if (filled($party->religion)) {
+                    $detailRows[] = ['label' => 'Religion', 'value' => $party->religion];
+                }
+                if (filled($party->tribe)) {
+                    $detailRows[] = ['label' => 'Tribe', 'value' => $party->tribe];
+                }
+            @endphp
             <ul class="flex grid-cols-3 flex-col gap-6 p-4 md:grid">
                 <div class="flex flex-col gap-2">
                     <h5 class="font-semibold text-blue-950">Photo</h5>
                     @if ($party->image)
                         <div class="aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-gray-300">
                             <img src="{{ $party->image->file() }}"
-                                 alt="{{ $party->fullName() }}'s photo"
+                                 alt="{{ $primaryLabel }}'s photo"
                                  class="h-full w-full object-cover" />
                         </div>
                     @else
                         <div
                              class="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-gray-300 bg-gray-100 text-4xl font-bold text-gray-400">
-                            {{ substr($party->fname ?? $party->prosecutor, 0, 1) }}{{ substr($party->lname ?? $party->division, 0, 1) }}
+                            {{ $initials }}
                         </div>
+                    @endif
+                    @if ($secondaryLabel !== '')
+                        <p class="rounded bg-blue-50 px-3 py-1 text-sm text-blue-600">{{ $secondaryLabel }}</p>
                     @endif
                 </div>
                 <div class="col-span-2 flex flex-col gap-3 divide-y-2 divide-gray-300">
-                    <div class="grid grid-cols-2 gap-2">
-                        <h5 class="font-semibold text-blue-950">Full Name</h5>
-                        <p class="text-base text-gray-600">{{ $party->fullName() }} {{ $party->prosecutor }}
-                            {{ $party->division }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Phone Number</h5>
-                        <p class="text-base text-gray-600">{{ $party->phone }}</p>
-                    </div>
-                    {{-- <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Email</h5>
-                        <p class="text-base text-gray-600">{{ $party->email }}</p>
-                    </div> --}}
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Nationality</h5>
-                        <p class="text-base text-gray-600">{{ $party->nationality }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">State</h5>
-                        <p class="text-base text-gray-600">{{ $party->state }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">LGA</h5>
-                        <p class="text-base text-gray-600">{{ $party->lga }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Date of Birth</h5>
-                        <p class="text-base text-gray-600">{{ $party->dob?->format('F jS, Y') }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Occupation</h5>
-                        <p class="text-base text-gray-600">{{ $party->occupation }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Gender</h5>
-                        <p class="text-base text-gray-600">{{ $party->gender }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Religion</h5>
-                        <p class="text-base text-gray-600">{{ $party->religion }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3">
-                        <h5 class="font-semibold text-blue-950">Tribe</h5>
-                        <p class="text-base text-gray-600">{{ $party->tribe }}</p>
-                    </div>
+                    @forelse ($detailRows as $row)
+                        <div class="{{ $loop->first ? '' : 'pt-3' }} grid grid-cols-2 gap-2">
+                            <h5 class="font-semibold text-blue-950">{{ $row['label'] }}</h5>
+                            <p class="text-base text-gray-600">{{ $row['value'] }}</p>
+                        </div>
+                    @empty
+                        <p class="py-3 text-sm text-gray-500">No additional personal details provided.</p>
+                    @endforelse
                 </div>
             </ul>
         </div>

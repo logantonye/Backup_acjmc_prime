@@ -25,18 +25,63 @@
                             <p class="text-sm text-gray-600">Parties Involved</p>
                             <div class="mt-3 space-y-4">
                                 @forelse ($file->parties as $party)
+                                    @php
+                                        $fullName = trim($party->fullName());
+                                        $prosecutorName = trim($party->prosecutor ?? '');
+                                        $divisionName = trim($party->division ?? '');
+                                        $primaryLabel =
+                                            $fullName !== ''
+                                                ? $fullName
+                                                : ($prosecutorName !== ''
+                                                    ? $prosecutorName
+                                                    : ($divisionName !== ''
+                                                        ? $divisionName
+                                                        : 'Party Details'));
+                                        $secondarySegments = [];
+                                        if ($prosecutorName !== '' && $prosecutorName !== $primaryLabel) {
+                                            $secondarySegments[] = $prosecutorName;
+                                        }
+                                        if ($divisionName !== '' && $divisionName !== $primaryLabel) {
+                                            $secondarySegments[] = $divisionName;
+                                        }
+                                        $secondaryLabel = implode(
+                                            ' • ',
+                                            array_unique(array_filter($secondarySegments)),
+                                        );
+
+                                        $initialSources = array_values(
+                                            array_filter(
+                                                [$party->fname, $party->lname, $prosecutorName, $divisionName],
+                                                fn($value) => filled($value),
+                                            ),
+                                        );
+
+                                        $initials = '';
+                                        foreach ($initialSources as $source) {
+                                            $initials .= strtoupper(substr(trim((string) $source), 0, 1));
+                                            if (strlen($initials) >= 2) {
+                                                $initials = substr($initials, 0, 2);
+                                                break;
+                                            }
+                                        }
+                                        if ($initials === '') {
+                                            $initials = 'NA';
+                                        } elseif (strlen($initials) === 1) {
+                                            $initials .= $initials;
+                                        }
+                                    @endphp
                                     <div
                                          class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
                                         <!-- Party Avatar -->
                                         <div class="flex-shrink-0">
                                             @if ($party->image)
                                                 <img src="{{ $party->image->file() }}"
-                                                     alt="{{ $party->fullName() }}"
+                                                     alt="{{ $primaryLabel }}"
                                                      class="h-16 w-16 rounded-full border-2 border-white object-cover shadow-sm">
                                             @else
                                                 <div
                                                      class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-blue-100 text-lg font-semibold text-blue-900 shadow-sm">
-                                                    {{ substr($party->fname, 0, 1) }}{{ substr($party->lname, 0, 1) }}
+                                                    {{ $initials }}
                                                 </div>
                                             @endif
                                         </div>
@@ -44,8 +89,13 @@
                                         <!-- Party Details -->
                                         <div class="min-w-0 flex-1">
                                             <div class="flex items-center justify-between">
-                                                <h4 class="text-lg font-semibold text-gray-900">{{ $party->fullName() }}
-                                                </h4>
+                                                <div>
+                                                    <h4 class="text-lg font-semibold text-gray-900">{{ $primaryLabel }}
+                                                    </h4>
+                                                    @if ($secondaryLabel !== '')
+                                                        <p class="text-sm text-gray-500">{{ $secondaryLabel }}</p>
+                                                    @endif
+                                                </div>
                                                 {{-- <a wire:navigate
                                                    href="{{ route('parties.detail', ['id' => $party->id]) }}"
                                                    class="inline-flex items-center gap-1 rounded-full bg-blue-600 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-blue-700">
@@ -109,6 +159,21 @@
                                                                   d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                                                         </svg>
                                                         {{ $party->phone }}
+                                                    </div>
+                                                @endif
+
+                                                @if ($party->prosecutor)
+                                                    <div class="flex items-center text-sm text-gray-600">
+                                                        <span
+                                                              class="mr-2 font-semibold text-gray-500">Prosecutor:</span>
+                                                        {{ $party->prosecutor }}
+                                                    </div>
+                                                @endif
+
+                                                @if ($party->division)
+                                                    <div class="flex items-center text-sm text-gray-600">
+                                                        <span class="mr-2 font-semibold text-gray-500">Division:</span>
+                                                        {{ $party->division }}
                                                     </div>
                                                 @endif
 
