@@ -4,189 +4,26 @@
     <head>
         <meta charset="utf-8">
         <title>Return Detail</title>
-        <style>
-            @page {
-                margin: 100px 30px 70px 30px;
-            }
-
-            body {
-                font-family: DejaVu Sans, sans-serif;
-                font-size: 12px;
-                color: #374151;
-            }
-
-            h3 {
-                font-size: 18px;
-                margin: 0 0 10px;
-                border-bottom: 2px solid #d1d5db;
-                padding-bottom: 5px;
-            }
-
-            h5 {
-                font-size: 14px;
-                margin: 10px 0 5px;
-                color: #1e3a8a;
-            }
-
-            p {
-                margin: 0;
-                word-wrap: break-word;
-            }
-
-            .main-content {
-                margin-top: 40px;
-            }
-
-            .card {
-                background: #fff;
-                border: 1px solid #e5e7eb;
-                border-radius: 6px;
-                padding: 15px;
-                margin-bottom: 20px;
-                page-break-inside: avoid;
-            }
-
-            .grid {
-                display: table;
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-            .row {
-                display: table-row;
-            }
-
-            .cell {
-                display: table-cell;
-                padding: 6px 10px;
-                vertical-align: top;
-                width: 50%;
-            }
-
-            .label {
-                font-weight: bold;
-                color: #1e3a8a;
-            }
-
-            .value {
-                color: #4b5563;
-            }
-
-            .cases-grid {
-                display: table;
-                width: 100%;
-                margin-top: 10px;
-            }
-
-            .case-row {
-                display: table-row;
-            }
-
-            .case-cell {
-                display: table-cell;
-                padding: 5px 10px;
-                border-bottom: 1px solid #e5e7eb;
-                vertical-align: middle;
-            }
-
-            .case-title {
-                font-weight: bold;
-                color: #1e3a8a;
-            }
-
-            .files-grid {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin-top: 10px;
-            }
-
-            .file-item {
-                width: 150px;
-                height: 150px;
-                border: 1px solid #ccc;
-                overflow: hidden;
-                text-align: center;
-            }
-
-            .page-break {
-                page-break-before: auto;
-            }
-
-            .files-container {
-                page-break-inside: avoid;
-            }
-
-            header {
-                position: fixed;
-                top: -80px;
-                left: 0;
-                right: 0;
-                height: 60px;
-                text-align: center;
-                font-size: 14px;
-                line-height: 60px;
-                font-weight: bold;
-                color: #1e3a8a;
-            }
-
-            footer {
-                position: fixed;
-                bottom: -50px;
-                left: 0;
-                right: 0;
-                height: 40px;
-                text-align: center;
-                border-top: 1px solid #d1d5db;
-                font-size: 12px;
-                line-height: 40px;
-                color: #6b7280;
-            }
-
-            footer .pagenum:before {
-                content: counter(page);
-            }
-
-            .status-badge {
-                display: inline-block;
-                padding: 4px 8px;
-                border-radius: 12px;
-                font-size: 11px;
-                font-weight: bold;
-            }
-
-            .status-pending {
-                background-color: #fef3c7;
-                color: #92400e;
-            }
-
-            .status-approved {
-                background-color: #d1fae5;
-                color: #065f46;
-            }
-
-            .status-rejected {
-                background-color: #fee2e2;
-                color: #991b1b;
-            }
-        </style>
+        <link rel="stylesheet"
+              href="{{ public_path('pdf/pdf.css') }}">
     </head>
 
     <body>
         <!-- Fixed Header -->
         <header>
-            <table width="100%"
-                   style="margin: 0 auto; text-align: center;">
+            <table class="pdf-header-table">
                 <tr>
-                    <td style="text-align: center; vertical-align: middle;">
+                    <td class="pdf-header-cell">
                         <img src="{{ public_path('assets/logo.png') }}"
                              alt="Logo"
-                             style="height:40px; display:inline-block; vertical-align:middle;">
-                        <span
-                              style="font-size:16px; font-weight:bold; color:#1e3a8a; vertical-align:middle; margin-left:12px;">
-                            {{ config('app.name') }} | Return Information: {{ $return->type?->name }}
-                            ({{ $return->started_at->format('M Y') }} - {{ $return->ended_at->format('M Y') }})
-                        </span>
+                             class="pdf-header-logo">
+                        <div class="pdf-header-text">
+                            <span class="pdf-header-app">{{ config('app.name') }}</span>
+                            <span class="pdf-header-title">Return Information</span>
+                            <span class="pdf-header-meta">{{ $return->type?->name }}
+                                ({{ $return->started_at->format('M Y') }} -
+                                {{ $return->ended_at->format('M Y') }})</span>
+                        </div>
                     </td>
                 </tr>
             </table>
