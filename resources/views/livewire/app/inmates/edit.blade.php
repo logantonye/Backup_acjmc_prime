@@ -82,7 +82,7 @@
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <!-- Status -->
                             <div class="space-y-2">
-                                <label class="block text-sm font-medium text-gray-700">Status</label>
+                                <label class="block text-sm font-medium text-gray-700">Nature of Case Disposal</label>
                                 <select wire:model.live="inmate_status_id"
                                         class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                                     <option value="">Nature of Case Disposal</option>
