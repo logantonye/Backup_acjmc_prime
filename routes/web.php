@@ -84,6 +84,7 @@ use App\Livewire\App\InformationFiled\Detail as InformationFiledDetail;
 use App\Livewire\App\DppInformationFiled\Detail as DppInformationFiledDetail;
 use App\Livewire\App\InmatesReport;
 use App\Livewire\App\NonCustodialConvicts\Detail as NonCustodialConvictsDetail;
+use App\Livewire\App\NonCustodialConvictsReport;
 use App\Livewire\App\NonCustodialReports\ConsentForm\Detail as ConsentFormDetail;
 use App\Livewire\App\NonCustodialReports\ConsentForm\ListPage as ConsentFormListPage;
 use App\Livewire\App\NonCustodialReports\WarningLetter\Detail as WarningLetterDetail;
@@ -228,6 +229,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     Route::prefix('non-custodial-convicts')->group(function () {
         Route::get('details/{id}', NonCustodialConvictsDetail::class)->name('non-custodial-convicts.detail');
         Route::get('pdf/{id}', NonCustodialConvictController::class)->name('non-custodial-convict.pdf');
+        Route::get('report', NonCustodialConvictsReport::class)->name('non-custodial-convicts.report');
     });
     Route::prefix('case-files')->group(function () {
         Route::get('details/{id}', CaseFilesDetail::class)->name('case-files-detail');

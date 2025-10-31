@@ -931,6 +931,9 @@
             },
             {
                 "name": "view non custodial reports"
+            },
+            {
+                "name": "generate non custodial convicts report"
             }
         ]
     },
@@ -1359,6 +1362,9 @@
             },
             {
                 "name": "generate inmates report"
+            },
+            {
+                "name": "generate non custodial convicts report"
             },
             {
                 "name": "generate reports",
