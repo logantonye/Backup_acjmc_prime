@@ -58,27 +58,32 @@
 
             <div class="print-section overflow-x-auto">
                 <h4 class="mb-3 font-semibold text-gray-900">Offences Overview</h4>
+                @php
+                    $grandTotal = 0;
+                    $offenceCounts = [];
+                    foreach ($offences as $offence) {
+                        $count = $reportData[$offence] ?? 0;
+                        $offenceCounts[$offence] = $count;
+                        $grandTotal += $count;
+                    }
+                @endphp
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-4 py-3 text-left font-semibold text-gray-700">Offence</th>
-                            <th class="px-4 py-3 text-center font-semibold text-gray-700">Total</th>
+                            <th class="w-40 px-4 py-3 text-left font-semibold text-gray-700">Inmates</th>
+                            @foreach ($offenceCounts as $offence => $count)
+                                <th class="px-4 py-3 text-center font-semibold text-gray-700">{{ $offence }}</th>
+                            @endforeach
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 bg-white">
-                        @php
-                            $grandTotal = 0;
-                        @endphp
-                        @foreach ($offences as $offence)
-                            @php
-                                $count = $reportData[$offence] ?? 0;
-                                $grandTotal += $count;
-                            @endphp
-                            <tr>
-                                <td class="px-4 py-3 font-medium text-gray-900">{{ $offence }}</td>
+                    <tbody class="bg-white">
+                        <tr>
+                            <th scope="row"
+                                class="px-4 py-3 text-left font-semibold text-gray-900">Inmates</th>
+                            @foreach ($offenceCounts as $offence => $count)
                                 <td class="px-4 py-3 text-center">
                                     <span @class([
-                                        'inline-flex items-center justify-center rounded-full px-3 py-1',
+                                        'inline-flex min-w-[3rem] items-center justify-center rounded-full px-3 py-1',
                                         'bg-gray-100 text-gray-600' => $count === 0,
                                         'bg-blue-100 text-blue-800' => $count > 0 && $count <= 5,
                                         'bg-green-100 text-green-800' => $count > 5 && $count <= 10,
@@ -86,15 +91,19 @@
                                         'bg-red-100 text-red-800' => $count > 20,
                                     ])>{{ $count }}</span>
                                 </td>
-                            </tr>
-                        @endforeach
-                        <tr class="bg-gray-50 font-semibold">
-                            <td class="px-4 py-3 text-gray-900">Total</td>
-                            <td class="px-4 py-3 text-center text-gray-900">{{ $grandTotal }}</td>
+                            @endforeach
                         </tr>
                         <tr class="bg-gray-50 font-semibold">
-                            <td class="px-4 py-3 text-gray-900">Total Inmates</td>
-                            <td class="px-4 py-3 text-center text-gray-900">{{ $totalInmates }}</td>
+                            <th scope="row"
+                                class="px-4 py-3 text-left text-gray-900">Total Offences Count</th>
+                            <td colspan="{{ count($offenceCounts) }}"
+                                class="px-4 py-3 text-center text-gray-900">{{ $grandTotal }}</td>
+                        </tr>
+                        <tr class="bg-gray-50 font-semibold">
+                            <th scope="row"
+                                class="px-4 py-3 text-left text-gray-900">Total Inmates</th>
+                            <td colspan="{{ count($offenceCounts) }}"
+                                class="px-4 py-3 text-center text-gray-900">{{ $totalInmates }}</td>
                         </tr>
                     </tbody>
                 </table>
