@@ -10,11 +10,11 @@ class FileUploadController extends Controller
 {
     public function upload(Request $request)
     {
-        $request->validate([
-            'file' => 'required|file|max:10240|mimes:jpeg,png,jpg,gif,svg,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,txt', // 10MB max, images and documents only
-        ]);
-
         try {
+            $request->validate([
+                'file' => 'required|file|max:10240|mimes:jpeg,png,jpg,gif,svg,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,txt', // 10MB max, images and documents only
+            ]);
+
             $file = $request->file('file');
 
             // Generate unique filename
@@ -31,7 +31,7 @@ class FileUploadController extends Controller
                 'size' => $file->getSize(),
                 'mime_type' => $file->getMimeType(),
             ]);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return response()->json([
                 'success' => false,
                 'error' => 'Upload failed: ' . $e->getMessage(),
