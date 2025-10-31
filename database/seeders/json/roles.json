@@ -649,6 +649,35 @@
                     "App\\Models\\Profiles\\MagistrateFamilyCourt",
                     "App\\Models\\Profiles\\ChiefRegistrar"
                 ]
+            },
+            {
+                "name": "view cases",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
+                ]
+            },
+            {
+                "name": "view parties",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
+                ]
+            },
+            {
+                "name": "view returns",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
+                ]
+            },
+            {
+                "name": "view case file",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
+            },
+            {
+                "name": "view legal advice",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             }
         ]
     },

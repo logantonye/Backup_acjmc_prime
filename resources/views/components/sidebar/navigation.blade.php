@@ -165,6 +165,9 @@
                             label="Failure to Observe Condition"
                             route="non-custodial-reports.failure-to-observe-condition-form.list" />
     @endcan --}}
+    @php
+        $role = auth()->user()->roles->first()->name;
+    @endphp
 
     @if (auth()->user()->can('send dpp case file'))
         <x-sidebar.nav-item icon="folder"
@@ -201,7 +204,7 @@
                             routeParams='received' />
     @endif
 
-    @if (auth()->user()->can('view case file'))
+    @if (auth()->user()->can('view case file') && $role != 'chief-registrar')
         <x-sidebar.nav-item icon="folder"
                             label="Received DPP Case Files"
                             route="case-files"
@@ -223,7 +226,7 @@
         </li>
     @endif
 
-    @if (auth()->user()->can('view legal advice'))
+    @if (auth()->user()->can('view legal advice') && $role != 'chief-registrar')
         <x-sidebar.nav-item icon="light-bulb"
                             label="Legal Advice"
                             route="legal-advice"
