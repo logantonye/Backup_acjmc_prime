@@ -11,13 +11,49 @@
              x-data="{ showViewMore: {{ count($parties) > 5 ? 'true' : 'false' }}, viewMoreModal: false }"
              x-on:parties-updated.window="showViewMore = ($event.detail[0].length > 5)">
             @foreach (array_slice($parties, 0, 5) as $key => $party)
+                @php
+                    $fullName = trim(
+                        implode(
+                            ' ',
+                            array_filter([$party['fname'] ?? null, $party['mname'] ?? null, $party['lname'] ?? null]),
+                        ),
+                    );
+                    $prosecutor = trim($party['prosecutor'] ?? '');
+                    $division = trim($party['division'] ?? '');
+                    $primaryLabel =
+                        $fullName !== ''
+                            ? $fullName
+                            : ($prosecutor !== ''
+                                ? $prosecutor
+                                : ($division !== ''
+                                    ? $division
+                                    : 'Unnamed Party'));
+                    $secondaryParts = [];
+                    if ($fullName !== '' && $prosecutor !== '') {
+                        $secondaryParts[] = $prosecutor;
+                    }
+                    if ($division !== '' && $division !== $primaryLabel) {
+                        $secondaryParts[] = $division;
+                    }
+                    if ($fullName === '' && $prosecutor !== '' && $division !== '' && $division !== $primaryLabel) {
+                        $secondaryParts = [$division];
+                    }
+                    $secondaryLabel = implode(' • ', array_unique(array_filter($secondaryParts)));
+                @endphp
                 <div
                      class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
                     <div class="flex items-center justify-between">
                         <div class="flex w-full items-center justify-between gap-3">
-                            <p class="font-medium leading-tight">
-                                {{ $party['fname'] }} {{ $party['mname'] }} {{ $party['lname'] }}
-                            </p>
+                            <div class="flex flex-col">
+                                <p class="font-medium leading-tight">
+                                    {{ $primaryLabel }}
+                                </p>
+                                @if ($secondaryLabel !== '')
+                                    <p class="text-sm text-white/80">
+                                        {{ $secondaryLabel }}
+                                    </p>
+                                @endif
+                            </div>
                             <button wire:click='removeParty({{ $key }})'
                                     wire:loading.attr='disabled'
                                     wire:loading.class='animate-pulse'
@@ -73,14 +109,58 @@
                     <div class="max-h-96 overflow-y-auto p-6">
                         <div class="flex flex-col space-y-3">
                             @foreach ($parties as $key => $party)
+                                @php
+                                    $fullName = trim(
+                                        implode(
+                                            ' ',
+                                            array_filter([
+                                                $party['fname'] ?? null,
+                                                $party['mname'] ?? null,
+                                                $party['lname'] ?? null,
+                                            ]),
+                                        ),
+                                    );
+                                    $prosecutor = trim($party['prosecutor'] ?? '');
+                                    $division = trim($party['division'] ?? '');
+                                    $primaryLabel =
+                                        $fullName !== ''
+                                            ? $fullName
+                                            : ($prosecutor !== ''
+                                                ? $prosecutor
+                                                : ($division !== ''
+                                                    ? $division
+                                                    : 'Unnamed Party'));
+                                    $secondaryParts = [];
+                                    if ($fullName !== '' && $prosecutor !== '') {
+                                        $secondaryParts[] = $prosecutor;
+                                    }
+                                    if ($division !== '' && $division !== $primaryLabel) {
+                                        $secondaryParts[] = $division;
+                                    }
+                                    if (
+                                        $fullName === '' &&
+                                        $prosecutor !== '' &&
+                                        $division !== '' &&
+                                        $division !== $primaryLabel
+                                    ) {
+                                        $secondaryParts = [$division];
+                                    }
+                                    $secondaryLabel = implode(' • ', array_unique(array_filter($secondaryParts)));
+                                @endphp
                                 <div
                                      class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
                                     <div class="flex items-center justify-between">
                                         <div class="flex w-full items-center justify-between gap-3">
-                                            <p class="font-medium leading-tight">
-                                                {{ $party['prosecutor'] }} {{ $party['division'] }}
-                                                {{ $party['fname'] }} {{ $party['mname'] }} {{ $party['lname'] }}
-                                            </p>
+                                            <div class="flex flex-col">
+                                                <p class="font-medium leading-tight">
+                                                    {{ $primaryLabel }}
+                                                </p>
+                                                @if ($secondaryLabel !== '')
+                                                    <p class="text-sm text-white/80">
+                                                        {{ $secondaryLabel }}
+                                                    </p>
+                                                @endif
+                                            </div>
                                             <button wire:click='removeParty({{ $key }})'
                                                     wire:loading.attr='disabled'
                                                     wire:loading.class='animate-pulse'
