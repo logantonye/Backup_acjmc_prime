@@ -18,17 +18,21 @@
                         Parties Involved</h4>
                 </div>
                 <a class="ml-auto mt-auto flex h-max items-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:py-3 md:pl-4 md:pr-8"
-                   wire:navigate
-                   href="{{ route('cases.court') }}"><svg xmlns="http://www.w3.org/2000/svg"
+                   target="__blank"
+                   rel="noopener"
+                   href="{{ route('case.court.pdf', ['id' => $case->id]) }}">
+                    <svg xmlns="http://www.w3.org/2000/svg"
                          viewBox="0 0 24 24"
                          fill="currentColor"
-                         aria-hidden="true"
-                         data-slot="icon"
-                         class="h-5 w-5">
+                         class="h-6">
                         <path fill-rule="evenodd"
-                              d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
-                              clip-rule="evenodd"></path>
-                    </svg><span class="hidden whitespace-nowrap md:block">Back to Cases</span></a>
+                              d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0016.5 9h-1.875a1.875 1.875 0 01-1.875-1.875V5.25A3.75 3.75 0 009 1.5H5.625z"
+                              clip-rule="evenodd" />
+                        <path
+                              d="M12.971 1.816A5.23 5.23 0 0114.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 013.434 1.279 9.768 9.768 0 00-6.963-6.963z" />
+                    </svg>
+                    <span class="hidden whitespace-nowrap md:block">Print details</span>
+                </a>
             </div>
         </div>
         <div x-cloak
