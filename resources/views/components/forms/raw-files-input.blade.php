@@ -17,31 +17,33 @@
         @endisset
 
         @foreach ($this->{$wireModel} ?? [] as $key => $file)
-            <div wire:key="{{ $key }}"
-                 class="mb-2 flex items-center justify-between rounded bg-gray-100 p-2">
+            @if ($file)
+                <div wire:key="{{ $key }}"
+                     class="mb-2 flex items-center justify-between rounded bg-gray-100 p-2">
 
-                <div class="flex items-center gap-3">
-                    @if (method_exists($file, 'temporaryUrl') && Str::startsWith($file->getMimeType(), 'image/'))
-                        <!-- Image preview -->
-                        <img src="{{ $file->temporaryUrl() }}"
-                             class="h-12 w-12 rounded border object-cover"
-                             alt="Preview">
-                    @endif
+                    <div class="flex items-center gap-3">
+                        @if (method_exists($file, 'temporaryUrl') && Str::startsWith($file->getMimeType(), 'image/'))
+                            <!-- Image preview -->
+                            <img src="{{ $file->temporaryUrl() }}"
+                                 class="h-12 w-12 rounded border object-cover"
+                                 alt="Preview">
+                        @endif
 
-                    <!-- File name -->
-                    <span class="truncate text-sm">
-                        {{ method_exists($file, 'getClientOriginalName') ? $file->getClientOriginalName() : $file }}
-                    </span>
-                </div>
-
-                @if ($removeMethod)
-                    <button wire:click="{{ $removeMethod }}({{ $key }})"
+                        <!-- File name -->
+                        <span class="truncate text-sm">
+                            {{ method_exists($file, 'getClientOriginalName') ? $file->getClientOriginalName() : $file }}
+                        </span>
+                    </div>
+                    {{--
+                @if ($removeMethod) --}}
+                    <button wire:click="$set('{{ $name }}.{{ $key }}', null)"
                             type="button"
                             class="rounded bg-red-600 px-2 py-1 text-xs text-white hover:bg-red-700">
                         Remove
                     </button>
-                @endif
-            </div>
+                    {{-- @endif --}}
+                </div>
+            @endif
         @endforeach
     </div>
 
