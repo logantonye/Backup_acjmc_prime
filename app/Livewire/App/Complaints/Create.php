@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Complaints;
 
+use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\ComplaintStatus;
 use App\Models\Suspect;
@@ -13,6 +14,7 @@ use Livewire\WithFileUploads;
 
 class Create extends Component
 {
+    use ValidatesDateInputs;
     use WithFileUploads, WithTempUploadedFiles;
 
     public array $suspects = [];
@@ -52,6 +54,12 @@ class Create extends Component
     public $witnesses;
 
     public $files;
+
+    protected array $dateInputFields = [
+        'date_of_complaint',
+        'date_of_incident',
+        'date_charged_to_court',
+    ];
 
     public function mount()
     {
@@ -153,7 +161,7 @@ class Create extends Component
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -183,7 +191,7 @@ class Create extends Component
             'date_of_incident' => ['nullable'],
             'location' => ['nullable'],
             'summary' => ['nullable'],
-            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
+            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
             'department_assigned' => ['nullable', 'string'],
             'offences' => ['required'],
             // 'files.*' => ['nullable', File::types([

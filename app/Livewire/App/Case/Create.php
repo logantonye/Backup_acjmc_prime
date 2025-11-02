@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Case;
 
+use App\Concerns\ValidatesDateInputs;
 use App\Models\BailStatus;
 use App\Models\CaseCategory;
 use App\Models\CaseStatus;
@@ -14,6 +15,8 @@ use Livewire\Component;
 
 class Create extends Component
 {
+    use ValidatesDateInputs;
+
     public $magistrate_name;
 
     public $court_name;
@@ -55,6 +58,14 @@ class Create extends Component
     public array $evidence = [];
 
     public $judgement_outcome;
+
+    protected array $dateInputFields = [
+        'date_of_filling',
+        'date_assigned',
+        'date_of_arraignment',
+        'date_disposed',
+        'next_adjourn_date',
+    ];
 
     public function mount()
     {

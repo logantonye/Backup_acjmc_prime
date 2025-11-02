@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\NonCustodialConvicts;
 
+use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
@@ -14,6 +15,7 @@ use Livewire\Component;
 
 class Create extends Component
 {
+    use ValidatesDateInputs;
     use WithTempUploadedFiles;
 
     // public $custody_number;
@@ -87,6 +89,13 @@ class Create extends Component
     public $surety_address;
 
     public $surety_image;
+
+    protected array $dateInputFields = [
+        'date_of_admission',
+        'date_of_release',
+        'surety_dob',
+        'surety_date_of_bail',
+    ];
 
     public function mount()
     {

@@ -3,6 +3,7 @@
 namespace App\Livewire\App\Reports;
 
 use App\Concerns\AccessControl;
+use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\ReportType;
 use App\Models\User;
@@ -14,7 +15,10 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Create extends Component
 {
-    use AccessControl, WithFileUploads, WithTempUploadedFiles;
+    use AccessControl;
+    use ValidatesDateInputs;
+    use WithFileUploads;
+    use WithTempUploadedFiles;
 
     public $suspects = [];
 
@@ -37,6 +41,11 @@ class Create extends Component
     public $end_date = null;
 
     public $recipient = null;
+
+    protected array $dateInputFields = [
+        'start_date',
+        'end_date',
+    ];
 
     public function mount()
     {
@@ -113,7 +122,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -136,7 +145,7 @@ class Create extends Component
         $report->inmates()->attach(collect($this->inmates)->pluck('id'));
         $report->nonCustodialConvicts()->attach(collect($this->non_custodial_convicts)->pluck('id'));
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -144,7 +153,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
                 'link' => route('reports.detail', ['id' => $report->id]),
             ]);
         }

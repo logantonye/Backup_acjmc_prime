@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Inmates;
 
+use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\InmateCategory as InmateCategoryEnum;
 use App\Models\InmateCategory;
@@ -15,6 +16,7 @@ use Livewire\Component;
 
 class Create extends Component
 {
+    use ValidatesDateInputs;
     use WithTempUploadedFiles;
 
     public $custody_number;
@@ -81,6 +83,11 @@ class Create extends Component
     public $custom_status;
 
     public ?int $othersStatusId = null;
+
+    protected array $dateInputFields = [
+        'date_of_admission',
+        'date_of_release',
+    ];
 
     public function mount()
     {
@@ -192,7 +199,7 @@ class Create extends Component
     {
         return User::query()->where('profileable_type', 'like', '%court%')
             ->get()
-            ->map(fn($user) => [
+            ->map(fn ($user) => [
                 'value' => $user->profileable_type,
                 'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
             ])
@@ -213,7 +220,7 @@ class Create extends Component
             ->where('profileable_type', $this->court_name)
             ->with('profile')
             ->get()
-            ->map(fn($user) => [
+            ->map(fn ($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
             ])

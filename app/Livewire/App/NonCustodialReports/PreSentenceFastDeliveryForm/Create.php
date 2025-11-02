@@ -3,12 +3,14 @@
 namespace App\Livewire\App\NonCustodialReports\PreSentenceFastDeliveryForm;
 
 use App\Concerns\AccessControl;
+use App\Concerns\ValidatesDateInputs;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Create extends Component
 {
     use AccessControl;
+    use ValidatesDateInputs;
 
     // Court and Officer Information
     public string $court_name = '';
@@ -71,6 +73,11 @@ class Create extends Component
     public string $adjournment_details = '';
 
     public string $submission_date = '';
+
+    protected array $dateInputFields = [
+        'date_of_birth',
+        'submission_date',
+    ];
 
     public function mount()
     {

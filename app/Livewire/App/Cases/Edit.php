@@ -126,12 +126,12 @@ class Edit extends Component
                 $this->evidence = [];
             }
 
-            $this->parties = $this->case->parties->mapWithKeys(fn ($party) => [$party->id => $party->toArray()]);
+            $this->parties = $this->case->parties->mapWithKeys(fn($party) => [$party->id => $party->toArray()]);
             $this->dispatch('parties-list', $this->parties);
 
             $this->judgement_outcome = $this->case->judgement_outcome;
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to load case: '.$e->getMessage());
+            $this->notification()->error('Error', 'Failed to load case: ' . $e->getMessage());
         }
     }
 
@@ -210,7 +210,7 @@ class Edit extends Component
 
             // Handle evidence array comparison
             $currentEvidence = is_array($this->case->evidence) ? $this->case->evidence : [];
-            $filteredEvidence = array_filter($this->evidence, fn ($item) => ! empty(trim($item)));
+            $filteredEvidence = array_filter($this->evidence, fn($item) => ! empty(trim($item)));
 
             if ($filteredEvidence !== $currentEvidence) {
                 $caseData['evidence'] = $filteredEvidence;
@@ -229,7 +229,7 @@ class Edit extends Component
 
             $this->closeModal();
         } catch (\Exception $e) {
-            $this->notification()->error('Error', 'Failed to update case: '.$e->getMessage());
+            $this->notification()->error('Error', 'Failed to update case: ' . $e->getMessage());
         }
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App\Complaints\Create;
 
+use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\OffenceCategory;
 use App\Models\SuspectStatus;
@@ -13,6 +14,7 @@ use Livewire\WithFileUploads;
 
 class Suspect extends Component
 {
+    use ValidatesDateInputs;
     use WithFileUploads, WithTempUploadedFiles;
 
     public string $first_name = '';
@@ -87,6 +89,16 @@ class Suspect extends Component
 
     public $surety_passport;
 
+    protected array $dateInputFields = [
+        'date_of_birth',
+        'date_of_creation',
+        'date_of_arrest',
+        'date_of_detention',
+        'date_of_release',
+        'surety_date_of_birth',
+        'date_of_bail',
+    ];
+
     public function mount()
     {
         $this->authorize('create suspect');
@@ -125,7 +137,7 @@ class Suspect extends Component
         ]);
 
         if ($this->passports) {
-            $suspect->images()->createMany(collect($this->passports)->map(fn ($passport) => [
+            $suspect->images()->createMany(collect($this->passports)->map(fn($passport) => [
                 'path' => $this->temporaryUploadedFile($passport, true),
             ])->toArray());
         }
@@ -202,8 +214,8 @@ class Suspect extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
-            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'date_of_birth' => ['nullable'],
             'gender' => ['required'],

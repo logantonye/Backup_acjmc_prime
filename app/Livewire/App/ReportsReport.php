@@ -3,6 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Concerns\ValidatesDateInputs;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -16,6 +17,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ReportsReport extends Component
 {
     use AccessControl;
+    use ValidatesDateInputs;
 
     public $startDate;
 
@@ -30,6 +32,11 @@ class ReportsReport extends Component
     public $profiles = [];
 
     public $chartData = [];
+
+    protected array $dateInputFields = [
+        'startDate',
+        'endDate',
+    ];
 
     public function mount()
     {

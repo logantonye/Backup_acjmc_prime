@@ -3,6 +3,7 @@
 namespace App\Livewire\App\PodReports;
 
 use App\Concerns\AccessControl;
+use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -12,7 +13,9 @@ use Livewire\Component;
 
 class Create extends Component
 {
-    use AccessControl, WithTempUploadedFiles;
+    use AccessControl;
+    use ValidatesDateInputs;
+    use WithTempUploadedFiles;
 
     // Step 1 - Basic Report Information
     public $report_title;
@@ -73,6 +76,12 @@ class Create extends Component
     #[Validate(['required'])]
     public $recipient;
 
+    protected array $dateInputFields = [
+        'date_of_visit',
+        'report_start_date',
+        'report_end_date',
+    ];
+
     public function mount()
     {
         $this->authorize('create pod report');
@@ -86,7 +95,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -123,7 +132,7 @@ class Create extends Component
             'officer_name' => $this->officer_in_charge_name,
         ]);
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -131,7 +140,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
                 'link' => route('pod-reports.detail', $report->id),
             ]);
         }

@@ -2,11 +2,14 @@
 
 namespace App\Livewire\App\NonCustodialReports\PreSentenceSupervisionIntakeForm;
 
+use App\Concerns\ValidatesDateInputs;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Create extends Component
 {
+    use ValidatesDateInputs;
+
     // Officer Information
     public string $officer_name = '';
 
@@ -98,6 +101,12 @@ class Create extends Component
     public string $additional_comments = '';
 
     public string $supervision_date = '';
+
+    protected array $dateInputFields = [
+        'arrest_date',
+        'date_of_birth',
+        'supervision_date',
+    ];
 
     protected function rules(): array
     {
