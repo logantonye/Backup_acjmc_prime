@@ -185,6 +185,9 @@
                                         </path>
                                     </svg>
                                 </a>
+                                @php
+                                    $partyNames = $advice->parties->map->fullName()->filter()->implode(', ');
+                                @endphp
                                 <a class="flex flex-col"
                                    wire:navigate
                                    href="{{ route('legal-advices.detail', ['id' => $advice->id]) }}">
@@ -192,7 +195,7 @@
                                         {{ $advice->court_name }} - {{ $advice->court_number }}
                                     </h3>
                                     <p class="text-xs text-gray-500 md:text-sm">
-                                        {{ $advice->parties->map(fn($party) => $party->fullName())->implode(', ') }}
+                                        {{ $partyNames !== '' ? $partyNames : 'N/A' }}
                                     </p>
                                     <span class="mt-1 text-xs text-gray-500 md:hidden">
                                         Remand App #: {{ $advice->remand_application_number ?? 'N/A' }}

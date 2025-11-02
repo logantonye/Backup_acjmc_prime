@@ -73,8 +73,16 @@ class Party extends Model
         return $this->morphTo();
     }
 
-    public function fullName()
+    public function fullName(): string
     {
-        return "{$this->fname} {$this->mname} {$this->lname}";
+        $name = trim(collect([$this->fname, $this->mname, $this->lname])
+            ->filter(fn(?string $part) => filled($part))
+            ->implode(' '));
+
+        if ($name !== '') {
+            return $name;
+        }
+
+        return $this->prosecutor ?? '';
     }
 }
