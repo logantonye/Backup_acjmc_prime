@@ -27,7 +27,7 @@
                             <input type="text"
                                    wire:model.live.debounce.300ms="search"
                                    class="w-full rounded border-2 p-2 pr-10 md:w-80"
-                                   placeholder="Search by name or offence..."
+                                   placeholder="Search by prosecutor, name, or offence..."
                                    value="" />
                             <div class="absolute right-0 top-0 flex h-full items-center pr-3">
                                 <div wire:loading
@@ -183,15 +183,15 @@
                 <!-- Desktop Table View (hidden on mobile) -->
                 <div class="hidden md:block">
                     <!-- Header Row -->
-                    <div class="grid grid-cols-8 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
+                    <div class="grid grid-cols-7 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
                         <div class="flex items-center justify-center">
                             <!-- Icon column -->
                         </div>
                         <div class="flex items-center">
-                            <button wire:click="sortBy('fname')"
+                            <button wire:click="sortBy('prosecutor')"
                                     class="flex items-center gap-1 hover:text-blue-600">
-                                First Name
-                                @if ($sortBy === 'fname')
+                                Party Name / Prosecutor
+                                @if ($sortBy === 'prosecutor')
                                     <svg class="h-4 w-4"
                                          fill="none"
                                          stroke="currentColor"
@@ -206,10 +206,10 @@
                             </button>
                         </div>
                         <div class="flex items-center">
-                            <button wire:click="sortBy('lname')"
+                            <button wire:click="sortBy('division')"
                                     class="flex items-center gap-1 hover:text-blue-600">
-                                Last Name
-                                @if ($sortBy === 'lname')
+                                Division
+                                @if ($sortBy === 'division')
                                     <svg class="h-4 w-4"
                                          fill="none"
                                          stroke="currentColor"
@@ -223,8 +223,24 @@
                                 @endif
                             </button>
                         </div>
-                        <div>Other Name(s)</div>
-                        <div>Gender</div>
+                        <div class="flex items-center">
+                            <button wire:click="sortBy('gender')"
+                                    class="flex items-center gap-1 hover:text-blue-600">
+                                Gender
+                                @if ($sortBy === 'gender')
+                                    <svg class="h-4 w-4"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M{{ $sortDirection === 'asc' ? '5 12l7-7 7 7' : '5 12l7 7 7-7' }}">
+                                        </path>
+                                    </svg>
+                                @endif
+                            </button>
+                        </div>
                         <div class="flex items-center">
                             <button wire:click="sortBy('dob')"
                                     class="flex items-center gap-1 hover:text-blue-600">
@@ -252,7 +268,7 @@
                     <!-- Data Rows -->
                     <div class="divide-y divide-gray-100 bg-white">
                         @foreach ($this->parties as $party)
-                            <div class="grid grid-cols-8 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
+                            <div class="grid grid-cols-7 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
                                 <div class="flex items-center justify-center">
                                     <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
                                        wire:navigate
@@ -269,19 +285,21 @@
                                         </svg>
                                     </a>
                                 </div>
-                                <div class="flex items-center">{{ $party->fname }}</div>
-                                <div class="flex items-center">{{ $party->lname }}</div>
-                                <div class="flex items-center">{{ $party->mname }}</div>
-                                <div class="flex items-center">{{ $party->gender }}</div>
+                                @php
+                                    $fullName = trim($party->fullName());
+                                    $division = $party->division ?: 'N/A';
+                                    $gender = $party->gender ? \Illuminate\Support\Str::title($party->gender) : 'N/A';
+                                    $offencesList = $party->offences->pluck('name')->implode(', ');
+                                @endphp
+                                <div class="flex items-center">{{ $fullName !== '' ? $fullName : 'N/A' }}</div>
+                                <div class="flex items-center">{{ $division }}</div>
+                                <div class="flex items-center">{{ $gender }}</div>
                                 <div class="flex items-center">
-                                    {{ $party->dob?->format('F jS, Y') }}
+                                    {{ $party->dob?->format('F jS, Y') ?? 'N/A' }}
                                 </div>
                                 <div class="flex items-center">
                                     @if ($party->offences->count() > 0)
-                                        {{ substr($party->offences->pluck('name')->implode(', '), 0, 30) }}
-                                        @if (strlen($party->offences->pluck('name')->implode(', ')) > 30)
-                                            ...
-                                        @endif
+                                        {{ \Illuminate\Support\Str::of($offencesList)->limit(30) }}
                                     @else
                                         -
                                     @endif
@@ -332,11 +350,16 @@
 
                                     <!-- Main Info -->
                                     <div class="min-w-0 flex-1">
+                                        @php
+                                            $fullName = trim($party->fullName());
+                                            $division = $party->division ?: 'N/A';
+                                            $gender = $party->gender
+                                                ? \Illuminate\Support\Str::title($party->gender)
+                                                : 'N/A';
+                                            $offencesList = $party->offences->pluck('name')->implode(', ');
+                                        @endphp
                                         <p class="text-sm font-semibold text-gray-900">
-                                            {{ $party->fname }} {{ $party->lname }}
-                                            @if ($party->mname)
-                                                {{ $party->mname }}
-                                            @endif
+                                            {{ $fullName !== '' ? $fullName : 'N/A' }}
                                         </p>
 
                                         <div class="mt-2 space-y-1">
@@ -350,31 +373,39 @@
                                                           stroke-width="2"
                                                           d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                                 </svg>
-                                                {{ $party->gender }}
+                                                {{ $gender }}
                                             </div>
 
-                                            @if ($party->dob)
-                                                <div class="flex items-center text-xs text-gray-500">
-                                                    <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round"
-                                                              stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                    </svg>
-                                                    Born {{ $party->dob->format('M j, Y') }}
-                                                </div>
-                                            @endif
+                                            <div class="flex items-center text-xs text-gray-500">
+                                                <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
+                                                </svg>
+                                                {{ $party->dob?->format('M j, Y') ?? 'N/A' }}
+                                            </div>
+
+                                            <div class="flex items-center text-xs text-gray-500">
+                                                <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M3 7h6v10H3zM15 7h6v10h-6z" />
+                                                </svg>
+                                                {{ $division }}
+                                            </div>
 
                                             @if ($party->offences->count() > 0)
                                                 <div class="mt-2 text-xs text-gray-600">
                                                     <span class="font-medium">Offences:</span>
-                                                    {{ substr($party->offences->pluck('name')->implode(', '), 0, 50) }}
-                                                    @if (strlen($party->offences->pluck('name')->implode(', ')) > 50)
-                                                        ...
-                                                    @endif
+                                                    {{ \Illuminate\Support\Str::of($offencesList)->limit(50) }}
                                                 </div>
                                             @endif
                                         </div>
@@ -385,8 +416,7 @@
                                 <div class="ml-2">
                                     <x-dropdown>
                                         <x-slot name="trigger">
-                                            <button
-                                                    class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                            <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
                                                 <x-icon name="ellipsis-vertical"
                                                         size="5" />
                                             </button>

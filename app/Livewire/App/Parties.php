@@ -25,7 +25,7 @@ class Parties extends Component
 
     public $endDate = '';
 
-    public $sortBy = 'fname';
+    public $sortBy = 'prosecutor';
 
     public $sortDirection = 'asc';
 
@@ -36,7 +36,7 @@ class Parties extends Component
         'selectedGender' => ['except' => 'all'],
         'startDate' => ['except' => ''],
         'endDate' => ['except' => ''],
-        'sortBy' => ['except' => 'fname'],
+        'sortBy' => ['except' => 'prosecutor'],
         'sortDirection' => ['except' => 'asc'],
     ];
 
@@ -87,7 +87,7 @@ class Parties extends Component
         $this->selectedGender = 'all';
         $this->startDate = '';
         $this->endDate = '';
-        $this->sortBy = 'fname';
+        $this->sortBy = 'prosecutor';
         $this->sortDirection = 'asc';
         $this->resetPage();
     }
@@ -110,11 +110,12 @@ class Parties extends Component
         // Search functionality
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('fname', 'like', '%'.$this->search.'%')
-                    ->orWhere('lname', 'like', '%'.$this->search.'%')
-                    ->orWhere('mname', 'like', '%'.$this->search.'%')
+                $q->where('fname', 'like', '%' . $this->search . '%')
+                    ->orWhere('lname', 'like', '%' . $this->search . '%')
+                    ->orWhere('mname', 'like', '%' . $this->search . '%')
+                    ->orWhere('prosecutor', 'like', '%' . $this->search . '%')
                     ->orWhereHas('offences', function ($offenceQuery) {
-                        $offenceQuery->where('name', 'like', '%'.$this->search.'%');
+                        $offenceQuery->where('name', 'like', '%' . $this->search . '%');
                     });
             });
         }
@@ -130,7 +131,7 @@ class Parties extends Component
         }
 
         if ($this->endDate) {
-            $query->where('created_at', '<=', $this->endDate.' 23:59:59');
+            $query->where('created_at', '<=', $this->endDate . ' 23:59:59');
         }
 
         // Sorting
