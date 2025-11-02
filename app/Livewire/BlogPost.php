@@ -91,7 +91,7 @@ class BlogPost extends Component
             ->with([
                 'replies' => fn($query) => $query->with('replies'),
             ])
-            ->orderByDesc('created_at')
+            // ->orderAsc('created_at')
             ->get();
 
         return view('livewire.blog-post', compact('comments'));
