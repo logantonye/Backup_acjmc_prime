@@ -1,4 +1,5 @@
-<div x-data class="relative flex flex-col gap-2">
+<div x-data
+     class="relative flex flex-col gap-2">
     <label class="font-medium text-gray-700">{{ $label }} (Optional)</label>
 
     <div class="relative gap-4 border border-dashed p-4 text-gray-400">
@@ -8,7 +9,7 @@
 
         <div class="mb-2 flex flex-col space-y-3"
              x-data="{ showViewMore: {{ count($cases) > 5 ? 'true' : 'false' }}, viewMoreModal: false }"
-             x-on:cases-updated.window="showViewMore = ($event.detail[0].length > 5)">
+             x-on:cases-updated.window="if ($event.detail[1] === '{{ $eventPrefix }}') { showViewMore = ($event.detail[0].length > 5); if (!showViewMore) { viewMoreModal = false } }">
             @foreach (array_slice($cases, 0, 5) as $key => $case)
                 <div
                      class="cursor-pointer rounded-lg border border-blue-950 bg-blue-950 p-3 text-white transition-all duration-200">
@@ -55,7 +56,7 @@
                         class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-gray-50 px-4 py-2 text-sm font-medium tracking-wide text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800">
                     <x-icon name='eye'
                             class="h-4 w-4" />
-                    View More ({{ count($cases) - 5 }} additional)
+                    View More ({{ max(count($cases) - 5, 0) }} additional)
                 </button>
             </div>
 
