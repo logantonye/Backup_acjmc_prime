@@ -196,13 +196,32 @@
                         <a wire:navigate
                            href="{{ route('parties.detail', ['id' => $party->id]) }}"
                            class="flex cursor-pointer flex-col items-center gap-1">
+                            @php
+                                $initials = $party->initials ?? null;
+
+                                if (!$initials && method_exists($party, 'initials')) {
+                                    $initials = $party->initials();
+                                }
+
+                                if (!$initials) {
+                                    $fullName = trim($party->fullName());
+                                    $initials = collect(explode(' ', $fullName))
+                                        ->filter()
+                                        ->map(fn($segment) => strtoupper(substr($segment, 0, 1)))
+                                        ->join('');
+                                }
+
+                                $initials = $initials !== '' ? strtoupper(substr($initials, 0, 2)) : 'NA';
+                            @endphp
+
                             @if ($party->image)
                                 <img src="{{ $party->image->file() }}"
                                      class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
                             @else
-                                <button type="button"
-                                        class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
-                                </button>
+                                <div
+                                     class="flex aspect-square h-max w-full items-center justify-center border bg-blue-50 text-lg font-semibold text-blue-950">
+                                    {{ $initials }}
+                                </div>
                             @endif
                             <small class="text-xs">{{ $party->fullName() }}</small>
                         </a>
