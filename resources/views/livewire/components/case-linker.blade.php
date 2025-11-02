@@ -1,4 +1,4 @@
-<div class="relative flex flex-col gap-2">
+<div x-data class="relative flex flex-col gap-2">
     <label class="font-medium text-gray-700">{{ $label }} (Optional)</label>
 
     <div class="relative gap-4 border border-dashed p-4 text-gray-400">
