@@ -99,15 +99,15 @@ class Incidents extends Component
         $incidents = Incident::query()
             ->when($this->search, function ($query) {
                 $query->where(function ($subQuery) {
-                    $subQuery->where('first_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('last_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('email', 'like', '%' . $this->search . '%')
-                        ->orWhere('phone', 'like', '%' . $this->search . '%')
-                        ->orWhere('location', 'like', '%' . $this->search . '%');
+                    $subQuery->where('first_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('last_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('email', 'like', '%'.$this->search.'%')
+                        ->orWhere('phone', 'like', '%'.$this->search.'%')
+                        ->orWhere('location', 'like', '%'.$this->search.'%');
                 });
             })
-            ->when($this->statusFilter === 'pending', fn($query) => $query->whereNull('responded_at'))
-            ->when($this->statusFilter === 'responded', fn($query) => $query->whereNotNull('responded_at'))
+            ->when($this->statusFilter === 'pending', fn ($query) => $query->whereNull('responded_at'))
+            ->when($this->statusFilter === 'responded', fn ($query) => $query->whereNotNull('responded_at'))
             ->latest()
             ->paginate(20);
 

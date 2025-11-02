@@ -115,7 +115,7 @@ class Edit extends Component
             'replyBody' => ['required', 'string', 'max:1000'],
             'replyingToCommentId' => [
                 'required',
-                Rule::exists('blog_post_comments', 'id')->where(fn($query) => $query->where('blog_post_id', $this->post->id)),
+                Rule::exists('blog_post_comments', 'id')->where(fn ($query) => $query->where('blog_post_id', $this->post->id)),
             ],
         ]);
 
@@ -156,7 +156,7 @@ class Edit extends Component
     {
         $comments = $this->post->rootComments()
             ->with([
-                'replies' => fn($query) => $query->with('replies'),
+                'replies' => fn ($query) => $query->with('replies'),
             ])
             ->orderByDesc('created_at')
             ->get();

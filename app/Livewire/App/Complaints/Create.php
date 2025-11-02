@@ -161,7 +161,7 @@ class Create extends Component
             $complaint->suspects()->attach(collect($this->suspects)->pluck('id'));
         }
         if ($this->files) {
-            $complaint->files()->createMany(collect($this->files)->map(fn($file) => [
+            $complaint->files()->createMany(collect($this->files)->map(fn ($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -191,7 +191,7 @@ class Create extends Component
             'date_of_incident' => ['nullable'],
             'location' => ['nullable'],
             'summary' => ['nullable'],
-            'case_status' => ['required', 'exists:' . ComplaintStatus::class . ',id'],
+            'case_status' => ['required', 'exists:'.ComplaintStatus::class.',id'],
             'department_assigned' => ['nullable', 'string'],
             'offences' => ['required'],
             // 'files.*' => ['nullable', File::types([

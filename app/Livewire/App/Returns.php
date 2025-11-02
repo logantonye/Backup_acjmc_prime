@@ -2,6 +2,7 @@
 
 namespace App\Livewire\App;
 
+use App\Concerns\AccessControl;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -10,7 +11,7 @@ use Livewire\WithPagination;
 
 class Returns extends Component
 {
-    use WithPagination;
+    use AccessControl, WithPagination;
 
     #[Url]
     public string $search = '';
@@ -54,7 +55,13 @@ class Returns extends Component
     #[Computed]
     public function receivedReturns()
     {
-        return Auth::user()->returns()
+        if (! is_null($this->division)) {
+            $query = $this->getReturnsQuery();
+        } else {
+            $query = Auth::user()->returns();
+        }
+
+        return $query
             ->with(['type', 'returnable'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {

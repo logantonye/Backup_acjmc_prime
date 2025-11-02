@@ -34,6 +34,6 @@ class CaseController extends Controller
             'case' => $case,
         ])->setPaper('a4');
 
-        return $pdf->stream('case-' . $case->id . '.pdf');
+        return $pdf->stream('case-'.$case->id.'.pdf');
     }
 }

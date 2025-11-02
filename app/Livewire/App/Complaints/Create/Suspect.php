@@ -137,7 +137,7 @@ class Suspect extends Component
         ]);
 
         if ($this->passports) {
-            $suspect->images()->createMany(collect($this->passports)->map(fn($passport) => [
+            $suspect->images()->createMany(collect($this->passports)->map(fn ($passport) => [
                 'path' => $this->temporaryUploadedFile($passport, true),
             ])->toArray());
         }
@@ -214,8 +214,8 @@ class Suspect extends Component
         return [
             'first_name' => ['required'],
             'last_name' => ['required'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['required'],
             'date_of_birth' => ['nullable'],
             'gender' => ['required'],

@@ -76,7 +76,7 @@ class Party extends Model
     public function fullName(): string
     {
         $name = trim(collect([$this->fname, $this->mname, $this->lname])
-            ->filter(fn(?string $part) => filled($part))
+            ->filter(fn (?string $part) => filled($part))
             ->implode(' '));
 
         if ($name !== '') {

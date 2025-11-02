@@ -613,6 +613,13 @@
                 ]
             },
             {
+                "name": "view returns",
+                "models": [
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
+                ]
+            },
+            {
                 "name": "view convicts",
                 "models": [
                     "App\\Models\\Profiles\\MagistrateCourt",

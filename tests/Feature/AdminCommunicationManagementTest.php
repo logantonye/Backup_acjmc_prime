@@ -2,11 +2,11 @@
 
 use App\Livewire\App\Contacts\Contacts as ContactsComponent;
 use App\Livewire\App\Incidents\Incidents as IncidentsComponent;
-use App\Notifications\ContactResponseNotification;
-use App\Notifications\IncidentResponseNotification;
 use App\Models\Contact;
 use App\Models\Incident;
 use App\Models\User;
+use App\Notifications\ContactResponseNotification;
+use App\Notifications\IncidentResponseNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;

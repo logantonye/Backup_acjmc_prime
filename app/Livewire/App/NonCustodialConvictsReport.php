@@ -50,8 +50,8 @@ class NonCustodialConvictsReport extends Component
 
         $convicts = $this->getNonCustodialConvictsQuery()
             ->with('offences:id,name')
-            ->when($this->startDate, fn($query) => $query->whereDate('admitted_at', '>=', $start))
-            ->when($this->endDate, fn($query) => $query->whereDate('admitted_at', '<=', $end))
+            ->when($this->startDate, fn ($query) => $query->whereDate('admitted_at', '>=', $start))
+            ->when($this->endDate, fn ($query) => $query->whereDate('admitted_at', '<=', $end))
             ->get();
 
         if ($convicts->isEmpty()) {
@@ -164,21 +164,21 @@ class NonCustodialConvictsReport extends Component
 
         foreach ($this->offences as $offence) {
             $count = $this->reportData[$offence] ?? 0;
-            $sheet->setCellValue('A' . $currentRow, $offence);
-            $sheet->setCellValue('B' . $currentRow, $count);
+            $sheet->setCellValue('A'.$currentRow, $offence);
+            $sheet->setCellValue('B'.$currentRow, $count);
             $grandTotal += $count;
             $currentRow++;
         }
 
-        $sheet->setCellValue('A' . $currentRow, 'Total');
-        $sheet->setCellValue('B' . $currentRow, $grandTotal);
+        $sheet->setCellValue('A'.$currentRow, 'Total');
+        $sheet->setCellValue('B'.$currentRow, $grandTotal);
         $currentRow++;
 
-        $sheet->setCellValue('A' . $currentRow, 'Total Non-Custodial Convicts');
-        $sheet->setCellValue('B' . $currentRow, $this->totalConvicts);
+        $sheet->setCellValue('A'.$currentRow, 'Total Non-Custodial Convicts');
+        $sheet->setCellValue('B'.$currentRow, $this->totalConvicts);
 
         $sheet->getStyle('A1:B1')->getFont()->setBold(true);
-        $sheet->getStyle('A' . ($currentRow - 1) . ':B' . $currentRow)->getFont()->setBold(true);
+        $sheet->getStyle('A'.($currentRow - 1).':B'.$currentRow)->getFont()->setBold(true);
 
         $sheet->getColumnDimension('A')->setAutoSize(true);
         $sheet->getColumnDimension('B')->setAutoSize(true);
@@ -191,7 +191,7 @@ class NonCustodialConvictsReport extends Component
         $start = $this->startDate ? Carbon::parse($this->startDate)->format('Y-m-d') : now()->format('Y-m-d');
         $end = $this->endDate ? Carbon::parse($this->endDate)->format('Y-m-d') : $start;
 
-        return Str::slug("non custodial convicts report {$start} {$end}") . '.xlsx';
+        return Str::slug("non custodial convicts report {$start} {$end}").'.xlsx';
     }
 
     private function resetReportData(): void

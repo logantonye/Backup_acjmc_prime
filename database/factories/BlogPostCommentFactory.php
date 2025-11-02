@@ -26,7 +26,7 @@ class BlogPostCommentFactory extends Factory
 
     public function forParent(BlogPostComment $parent): static
     {
-        return $this->state(fn() => [
+        return $this->state(fn () => [
             'blog_post_id' => $parent->blog_post_id,
             'parent_id' => $parent->id,
         ]);

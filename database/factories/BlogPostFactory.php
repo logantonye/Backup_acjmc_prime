@@ -30,7 +30,7 @@ class BlogPostFactory extends Factory
 
     public function published(): static
     {
-        return $this->state(fn() => [
+        return $this->state(fn () => [
             'published' => true,
             'published_at' => now(),
         ]);

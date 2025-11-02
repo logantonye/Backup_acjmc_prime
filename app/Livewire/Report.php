@@ -47,7 +47,7 @@ class Report extends Component
             'happened_at' => $this->time,
         ]);
         collect($this->files)->each(function ($file) use ($incident) {
-            if (!is_null($file)) {
+            if (! is_null($file)) {
                 $incident->files()->create([
                     'path' => $file->store('incidents', 'public'),
                 ]);

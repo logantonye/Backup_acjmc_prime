@@ -137,17 +137,17 @@ class Party extends Component
         return [
             'first_name' => ['nullable'],
             'last_name' => ['nullable'],
-            'state' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'state' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'nationality' => ['nullable'],
             'date_of_birth' => ['nullable'],
             'gender' => ['nullable'],
             'email' => ['nullable', 'email'],
             // 'offences' => ['nullable'],
-            'lga' => [Rule::requiredIf(fn() => $this->nationality === 'Nigerian')],
+            'lga' => [Rule::requiredIf(fn () => $this->nationality === 'Nigerian')],
             'status' => ['nullable'],
             'category' => ['required'],
-            'prosecutor' => [Rule::requiredIf(fn() => $this->category == 1)],
-            'division' => [Rule::requiredIf(fn() => $this->category == 1)],
+            'prosecutor' => [Rule::requiredIf(fn () => $this->category == 1)],
+            'division' => [Rule::requiredIf(fn () => $this->category == 1)],
         ];
     }
 }

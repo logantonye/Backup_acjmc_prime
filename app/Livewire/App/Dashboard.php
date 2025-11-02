@@ -34,6 +34,7 @@ class Dashboard extends Component
     {
         if (Auth::user()->roles->first()->name == 'pod') {
             $this->redirect(route('pod-reports'), navigate: true);
+
             return;
         }
         if (Auth::user()->can('view complaints')) {

@@ -18,7 +18,7 @@ class FileUploadController extends Controller
             $file = $request->file('file');
 
             // Generate unique filename
-            $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+            $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
 
             // Store file
             $path = $file->storeAs('uploads/temp', $filename, 'public');
@@ -34,7 +34,7 @@ class FileUploadController extends Controller
         } catch (\Throwable $e) {
             return response()->json([
                 'success' => false,
-                'error' => 'Upload failed: ' . $e->getMessage(),
+                'error' => 'Upload failed: '.$e->getMessage(),
             ], 500);
         }
     }
@@ -57,7 +57,7 @@ class FileUploadController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'error' => 'Delete failed: ' . $e->getMessage(),
+                'error' => 'Delete failed: '.$e->getMessage(),
             ], 500);
         }
     }
