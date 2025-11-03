@@ -49,7 +49,7 @@
                                    wire:model='location'
                                    placeholder="Location of Incident"
                                    type="text">
-                            <input type="datetime-local"
+                            <input type="date"
                                    wire:model='time'
                                    required
                                    placeholder="Time of Incident">

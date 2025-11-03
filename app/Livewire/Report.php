@@ -3,7 +3,9 @@
 namespace App\Livewire;
 
 use App\Concerns\RateLimited;
+use App\Concerns\ValidatesDateInputs;
 use App\Models\Incident;
+use App\Models\User;
 use Illuminate\Validation\Rules\File;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -12,7 +14,7 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 #[Layout('components.layouts.dist')]
 class Report extends Component
 {
-    use RateLimited, WithFileUploads;
+    use RateLimited, WithFileUploads, ValidatesDateInputs;
 
     public $first_name;
 
@@ -31,6 +33,10 @@ class Report extends Component
     public $files;
 
     public $time;
+
+    protected $dateInputFields = [
+        'time'
+    ];
 
     public function submit()
     {
@@ -53,6 +59,25 @@ class Report extends Component
                 ]);
             }
         });
+        try {
+            User::query()
+                ->whereHas('roles', function ($roleQuery) {
+                    $roleQuery->where('name', 'admin')
+                        ->whereHas('permissions', function ($permQuery) {
+                            $permQuery->where('name', 'manage incidents');
+                        });
+                })
+                ->get()->each(function ($user) {
+                    $user->profile->notifications()->create([
+                        'title' => 'New Incident Report',
+                        'is_read' => false,
+                        'link' => route('incidents.manage'),
+                        'message' => "A new incident report has just been submitted for you to look into"
+                    ]);
+                });
+        } catch (\Throwable $th) {
+            logger()->critical($th);
+        }
         $this->reset();
         $this->limiterHit(request()->ip());
         flash()->success(title: 'Submitted', message: 'Your report has been logged successfully');
