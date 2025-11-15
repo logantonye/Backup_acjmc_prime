@@ -14,7 +14,7 @@ use Livewire\Features\SupportFileUploads\WithFileUploads;
 #[Layout('components.layouts.dist')]
 class Report extends Component
 {
-    use RateLimited, WithFileUploads, ValidatesDateInputs;
+    use RateLimited, ValidatesDateInputs, WithFileUploads;
 
     public $first_name;
 
@@ -35,7 +35,7 @@ class Report extends Component
     public $time;
 
     protected $dateInputFields = [
-        'time'
+        'time',
     ];
 
     public function submit()
@@ -72,7 +72,7 @@ class Report extends Component
                         'title' => 'New Incident Report',
                         'is_read' => false,
                         'link' => route('incidents.manage'),
-                        'message' => "A new incident report has just been submitted for you to look into"
+                        'message' => 'A new incident report has just been submitted for you to look into',
                     ]);
                 });
         } catch (\Throwable $th) {

@@ -196,7 +196,10 @@ trait AccessControl
         if (is_null($this->accessCaseFilesQueryModels)) {
             $this->accessCaseFilesQueryModels = $this->getAccessControlModels('view case file');
         }
-        abort_if(empty($this->accessCaseFilesQueryModels), 403);
+
+        if (empty($this->accessCaseFilesQueryModels)) {
+            return Auth::user()->profile->caseFiles();
+        }
 
         return CaseFile::query()
             ->whereIn('fileable_type', $this->accessCaseFilesQueryModels)
