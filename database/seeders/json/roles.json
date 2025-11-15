@@ -679,10 +679,12 @@
                 ]
             },
             {
-                "name": "view case file"
+                "name": "view case file",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             },
             {
-                "name": "view legal advice"
+                "name": "view legal advice",
+                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
             }
         ]
     },

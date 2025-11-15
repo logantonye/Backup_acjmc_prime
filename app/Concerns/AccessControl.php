@@ -186,9 +186,11 @@ trait AccessControl
         abort_if(empty($this->accessLegalAdviceQueryModels), 403);
 
         return LegalAdvice::query()
-            ->whereIn('sendable_type', $this->accessLegalAdviceQueryModels)
-            ->orWhereIn('forwardable_type', $this->accessLegalAdviceQueryModels)
-            ->orWhereIn('receivable_type', $this->accessLegalAdviceQueryModels);
+            ->where(function ($query) {
+                $query->whereIn('sendable_type', $this->accessLegalAdviceQueryModels)
+                    ->orWhereIn('forwardable_type', $this->accessLegalAdviceQueryModels)
+                    ->orWhereIn('receivable_type', $this->accessLegalAdviceQueryModels);
+            });
     }
 
     public function getCaseFilesQuery()
@@ -201,10 +203,14 @@ trait AccessControl
             return Auth::user()->profile->caseFiles();
         }
 
+        $accessibleTypes = $this->accessCaseFilesQueryModels;
+
         return CaseFile::query()
-            ->whereIn('fileable_type', $this->accessCaseFilesQueryModels)
-            ->orWhereIn('forwardable_type', $this->accessCaseFilesQueryModels)
-            ->orWhereIn('receivable_type', $this->accessCaseFilesQueryModels);
+            ->where(function ($query) use ($accessibleTypes) {
+                $query->whereIn('fileable_type', $accessibleTypes)
+                    ->orWhereIn('forwardable_type', $accessibleTypes)
+                    ->orWhereIn('receivable_type', $accessibleTypes);
+            });
     }
 
     public function getDppCaseFilesQuery()
