@@ -15,7 +15,7 @@
         <div class="col-span-3 hidden lg:block"
              aria-hidden="true"></div>
         <div x-on:click.away="isOpen = false"
-             class="flex flex-col bg-white duration-300 ease-out">
+             class="flex max-h-screen flex-col overflow-hidden bg-white duration-300 ease-out">
             <div class="relative flex w-full items-center justify-between bg-blue-950 p-4">
                 <h3 class="text-xl text-white">Notifications</h3>
                 <button x-on:click="isOpen = false"
@@ -34,7 +34,8 @@
                     </svg>
                 </button>
             </div>
-            <ul class="relative flex h-full w-full cursor-pointer flex-col overflow-y-scroll rounded bg-white shadow">
+            <ul
+                class="relative flex h-full w-full flex-1 cursor-pointer flex-col overflow-y-auto rounded bg-white shadow">
                 @forelse ($notifications as $notification)
                     <x-notification-card :notification="$notification" />
                 @empty
