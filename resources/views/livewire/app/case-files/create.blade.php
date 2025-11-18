@@ -41,9 +41,7 @@
                        class="w-full rounded border p-2"
                        value="">
             </div>
-            <div class="flex flex-col gap-2">
-                <livewire:components.party-linker :parties="$parties" />
-            </div>
+            @include('livewire.components.party-manager')
             <div class="flex flex-col gap-2">
                 <x-forms.multi-text-area name="offences"
                                          label="Alleged Offences"

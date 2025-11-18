@@ -3,7 +3,7 @@
 namespace App\Livewire\App\CaseFiles;
 
 use App\Concerns\AccessControl;
-use App\Models\Party;
+use App\Concerns\ManagesParties;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
@@ -12,12 +12,11 @@ use Livewire\Component;
 class Create extends Component
 {
     use AccessControl;
+    use ManagesParties;
 
     public $remand_application_number;
 
     public $ccr_number;
-
-    public $parties = [];
 
     public $offences;
 
@@ -36,6 +35,7 @@ class Create extends Component
     public function mount()
     {
         $this->authorize('send case file');
+        $this->initializePartyManagement();
     }
 
     public function create()
@@ -58,13 +58,20 @@ class Create extends Component
             'magisterial_district' => $this->magisterial_district,
             'sent_at' => $this->date_sent,
         ]);
-        $caseFile->parties()->attach(collect($this->parties)->pluck('id'));
+        $caseFile->parties()->attach(
+            collect($this->parties)
+                ->pluck('id')
+                ->filter()
+                ->unique()
+                ->values()
+        );
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new dpp case file from '.Auth::user()->profile->fullName(),
+            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
             'title' => 'Dpp Case file received',
             'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);
         $this->reset();
+        $this->initializePartyManagement();
         sweetalert()->success("Case file successfully sent to {$eligible->profile->fullName()}");
         $this->redirect(route('case-files-detail', ['id' => $caseFile->id]), navigate: true);
     }
@@ -72,21 +79,13 @@ class Create extends Component
     #[On('party-created-broadcast')]
     public function addParty($party)
     {
-        // Avoid duplicates
-        if (! isset($this->parties[$party['id']])) {
-            $this->parties[$party['id']] = $party;
-            $this->dispatch('parties-updated', $this->parties);
-        }
+        $this->appendPartyFromBroadcast($party);
     }
 
     #[On('parties-updated')]
     public function handlePartiesUpdated($parties)
     {
-        // Update parties array with the data from party Linker
-        $this->parties = [];
-        foreach ($parties as $party) {
-            $this->parties[$party['id']] = $party;
-        }
+        $this->syncPartiesFromLinker($parties);
     }
 
     public function render()
