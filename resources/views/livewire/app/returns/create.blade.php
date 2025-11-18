@@ -26,182 +26,281 @@
     <form wire:submit.prevent='submit'
           class="grid gap-4 p-4 md:grid-cols-2">
         <div class="flex flex-col gap-4 border-r-2 border-gray-300 pr-4">
-            <h3>Part A</h3>
-            <input wire:model='title'
-                   type="text"
-                   name="report_title"
-                   placeholder="Title of Return"
-                   value=""
-                   required />
+            <h3 class="text-lg font-bold text-gray-800">Part A - Basic Information</h3>
+            
+            <!-- Common Fields -->
             <div class="flex flex-col gap-2">
-                <label for="reportType">Return Type</label>
-                <select wire:model='type'
-                        required="">
+                <label for="court_name">Court Name</label>
+                <input wire:model='court_name'
+                       type="text"
+                       placeholder="Enter Court Name"
+                       required />
+            </div>
+
+            @if ($this->isMagistrateCourt())
+                <div class="flex flex-col gap-2">
+                    <label for="magistrate_name">Magistrate Name</label>
+                    <input wire:model='magistrate_name'
+                           type="text"
+                           placeholder="Enter Magistrate Name"
+                           required />
+                </div>
+            @endif
+
+            @if ($this->isHighCourt())
+                <div class="flex flex-col gap-2">
+                    <label for="judge_name">Judge Name</label>
+                    <input wire:model='judge_name'
+                           type="text"
+                           placeholder="Enter Judge Name"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="judicial_division">Judicial Division</label>
+                    <input wire:model='judicial_division'
+                           type="text"
+                           placeholder="Enter Judicial Division"
+                           required />
+                </div>
+            @endif
+
+            <div class="flex flex-col gap-2">
+                <label for="title">Title of Returns</label>
+                <input wire:model='title'
+                       type="text"
+                       placeholder="Title of Return"
+                       required />
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="type">Returns Type</label>
+                <select wire:model='type' required>
                     <option value="">Select Return Type</option>
                     @foreach ($this->types as $t)
                         <option value="{{ $t->id }}">{{ $t->name }}</option>
                     @endforeach
                 </select>
             </div>
+
             <div class="flex flex-col gap-2">
-                <label for="quarter"
-                       class="font-medium">Quarter Assigned</label>
-                <select wire:model="quarter"
-                        class="rounded border border-gray-300 p-2"
-                        required>
+                <label for="quarter">Quarter Covered</label>
+                <select wire:model="quarter" required>
                     <option value="">Select Quarter</option>
-                    @foreach ($this->quarters as $quarter)
-                        <option value="{{ $quarter->id }}">{{ $quarter->name }}</option>
+                    @foreach ($this->quarters as $q)
+                        <option value="{{ $q->id }}">{{ $q->name }}</option>
                     @endforeach
                 </select>
             </div>
-            <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
-                <livewire:components.case-linker :cases="$broughtOver"
-                                                 label="Criminal Case(s) Brought Over from Previous Quarter"
-                                                 event-prefix="broughtover" />
-            </div>
-            <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
-                <livewire:components.case-linker :cases="$currentQuarter"
-                                                 label="Criminal Case(s) from Current Quarter"
-                                                 event-prefix="currentquarter" />
+
+            <div class="flex flex-col gap-2">
+                <label for="period">Period of Returns (Start and End Date)</label>
+                <input wire:model='start_date'
+                       type="date"
+                       max="{{ now()->toDateString() }}"
+                       required />
+                <input wire:model='end_date'
+                       type="date"
+                       max="{{ now()->toDateString() }}"
+                       required />
             </div>
 
-            <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
-                <livewire:components.case-linker :cases="$caseDisposed"
-                                                 label="Criminal Case(s) Disposed Within the Quarter"
+            <!-- Magistrate Court - Brought Forward -->
+            @if ($this->isMagistrateCourt())
+                <h4 class="mt-4 font-semibold text-gray-700">Cases/Applications Brought Forward from Last Quarter</h4>
+                
+                <div class="flex flex-col gap-2">
+                    <label>Criminal Charges Brought Forward</label>
+                    <input wire:model='bf_criminal_charges'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Remand Applications Brought Forward</label>
+                    <input wire:model='bf_remand_applications'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Continued Detention Applications Brought Forward</label>
+                    <input wire:model='bf_continued_detention'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Private Complaints Brought Forward</label>
+                    <input wire:model='bf_private_complaints'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Old DPP Cases Brought Forward</label>
+                    <input wire:model='bf_old_dpp_cases'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+            @endif
+
+            <!-- High Court - Brought Forward -->
+            @if ($this->isHighCourt())
+                <h4 class="mt-4 font-semibold text-gray-700">Cases/Applications Brought Forward</h4>
+                
+                <div class="flex flex-col gap-2">
+                    <label>Criminal Cases Brought Forward</label>
+                    <input wire:model='bf_criminal_cases_hc'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Bail Applications Brought Forward</label>
+                    <input wire:model='bf_bail_applications'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Criminal Appeals Brought Forward</label>
+                    <input wire:model='bf_criminal_appeals'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+            @endif
+        </div>
+
+        <!-- Right Column -->
+        <div class="flex flex-col gap-6">
+            <!-- Part B - Assigned Cases -->
+            <h3 class="text-lg font-bold text-gray-800">Part B - Cases/Applications Assigned within the Quarter</h3>
+            
+            <div class="flex flex-col gap-2">
+                <livewire:components.case-linker :cases="$assignedCases"
+                                                 label="Link Cases Assigned in the Quarter"
+                                                 event-prefix="assigned" />
+            </div>
+
+            <!-- Part C - Disposed Cases -->
+            <h3 class="text-lg font-bold text-gray-800">Part C - Cases/Applications Disposed within the Quarter</h3>
+            
+            <div class="flex flex-col gap-2">
+                <livewire:components.case-linker :cases="$disposedCases"
+                                                 label="Link Cases Disposed in the Quarter"
                                                  event-prefix="disposed" />
             </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Remand Application Brought Forward</label>
-                <input wire:model='remand_applications'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of DPP Cases Brought Forward</label>
-                <input wire:model='dpp_cases'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Private Complaints Brought Forward</label>
-                <input wire:model='private_complaints'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Criminal Cases Brought Forward</label>
-                <input wire:model='criminal_cases'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-        </div>
-        <div class="flex flex-col gap-6">
-            <h3>Part B</h3>
+
+            <!-- Part D - Pending Cases -->
+            <h3 class="text-lg font-bold text-gray-800">Part D - Cases/Applications Pending at End of Quarter</h3>
+
+            @if ($this->isMagistrateCourt())
+                <div class="flex flex-col gap-2">
+                    <label>Criminal Charges Pending</label>
+                    <input wire:model='pending_criminal_charges'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Remand Applications Pending</label>
+                    <input wire:model='pending_remand_applications'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Continued Detention Applications Pending</label>
+                    <input wire:model='pending_continued_detention'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Private Complaints Pending</label>
+                    <input wire:model='pending_private_complaints'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Old DPP Cases Pending</label>
+                    <input wire:model='pending_old_dpp_cases'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+            @endif
+
+            @if ($this->isHighCourt())
+                <div class="flex flex-col gap-2">
+                    <label>Criminal Cases Pending</label>
+                    <input wire:model='pending_criminal_cases_hc'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Bail Applications Pending</label>
+                    <input wire:model='pending_bail_applications'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label>Criminal Appeals Pending</label>
+                    <input wire:model='pending_criminal_appeals'
+                           type="number"
+                           min="0"
+                           placeholder="Enter Number"
+                           required />
+                </div>
+            @endif
+
+            <!-- Additional Fields -->
             <div class="flex flex-col gap-2">
                 <x-forms.file-multi-input wire:model='files'
                                           :multiple="true"
                                           label='Upload files (Optional)' />
             </div>
+
             <div class="flex flex-col gap-2">
-                <label for="reportStatus">Receiving Agency</label>
+                <label for="recipient">Receiving Agency</label>
                 <x-select wire:model='recipient'
                           :options="$this->recipients"
                           option-label="name"
                           option-value="id"
                           placeholder="Select Recipient" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="">Period Of Return (Start and End Date)</label>
-                <input wire:model='start_date'
-                       type="date"
-                       name="report_start"
-                       max="{{ now()->toDateString() }}"
-                       required
-                       value="" />
-                <input wire:model='end_date'
-                       type="date"
-                       required
-                       name="report_end"
-                       max="{{ now()->toDateString() }}"
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Cases/Applications Brought Forward</label>
-                <input wire:model='cases_brought_forward'
-                       type="number"
-                       name="brought_forward_number"
-                       placeholder="Enter Number"
-                       value=""
-                       required />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Cases Disposed During Quater</label>
-                <input wire:model='cases_disposed'
-                       type="number"
-                       name="cases_disposed"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Bail Application Disposed During
-                    Quater</label>
-                <input wire:model='bail_applications'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Disposed Old DPP Cases</label>
-                <input wire:model='disposed_old_dpp_cases'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Disposed Remand Applications</label>
-                <input wire:model='disposed_remand_applications'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Disposed Private Complaints</label>
-                <input wire:model='disposed_private_complaints'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="reportType">Total Number of Disposed Criminal Cases</label>
-                <input wire:model='disposed_criminal_cases'
-                       type="number"
-                       name="bail_applications"
-                       placeholder="Enter Number"
-                       required
-                       value="" />
             </div>
 
             <button wire:loading.class='animate-pulse'
@@ -209,7 +308,7 @@
                     type="submit"
                     class="btn2 md:w-full">
                 <span wire:loading.remove
-                      wire:target='submit'>Create</span>
+                      wire:target='submit'>Create Return</span>
                 <span wire:loading
                       wire:target='submit'>Creating...</span>
                 <svg xmlns="http://www.w3.org/2000/svg"
