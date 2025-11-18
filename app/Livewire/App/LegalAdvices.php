@@ -3,6 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Models\PartyCategory;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -12,6 +13,8 @@ use Livewire\WithPagination;
 class LegalAdvices extends Component
 {
     use AccessControl, WithPagination;
+
+    protected array $categoryIds = [];
 
     public string $type;
 
@@ -45,6 +48,12 @@ class LegalAdvices extends Component
             $this->authorize('view legal advice');
         }
         $this->type = $type;
+
+        $this->categoryIds = [
+            'complainant' => PartyCategory::where('name', 'Complainant')->value('id'),
+            'nominalComplainant' => PartyCategory::where('name', 'Nominal Complainant')->value('id'),
+            'defendant' => PartyCategory::where('name', 'Defendant')->value('id'),
+        ];
     }
 
     public function updatedSearch(): void
@@ -80,15 +89,15 @@ class LegalAdvices extends Component
         $profile = Auth::user()->profile;
 
         if (Auth::user()->can('forward legal advice')) {
-            $query = $profile->legalAdvices()->with(['parties', 'status'])
+            $query = $profile->legalAdvices()->with(['parties.category', 'status'])
                 ->where('sent_at', '!=', null);
         } elseif (Auth::user()->can('receive legal advice')) {
-            $query = $profile->legalAdvices()->with(['parties', 'status'])
+            $query = $profile->legalAdvices()->with(['parties.category', 'status'])
                 ->where('forwarded_at', '!=', null);
         } elseif (Auth::user()->can('send legal advice')) {
-            $query = $profile->legalAdvices()->with(['parties', 'status'])->notOld();
+            $query = $profile->legalAdvices()->with(['parties.category', 'status'])->notOld();
         } else {
-            $query = $this->getLegalAdvicesQuery()->with(['parties', 'status'])->notOld();
+            $query = $this->getLegalAdvicesQuery()->with(['parties.category', 'status'])->notOld();
         }
 
         // Division filter
@@ -158,5 +167,42 @@ class LegalAdvices extends Component
     public function render()
     {
         return view('livewire.app.legal-advices');
+    }
+
+    protected function buildCaseTitle(object $case): string
+    {
+        $complainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['complainant']);
+        $nominalComplainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['nominalComplainant']);
+        $defendantNames = $this->collectPartyNames($case->parties, $this->categoryIds['defendant']);
+
+        $complainants = ! empty($complainantNames)
+            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $complainantNames))
+            : (! empty($nominalComplainantNames)
+                ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $nominalComplainantNames))
+                : 'N/A');
+
+        $defendants = ! empty($defendantNames)
+            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $defendantNames))
+            : 'N/A';
+
+        return "{$complainants} Vs. {$defendants}";
+    }
+
+    protected function collectPartyNames($parties, int $categoryId): array
+    {
+        return $parties
+            ->where('party_category_id', $categoryId)
+            ->pluck('name')
+            ->toArray();
+    }
+
+    protected function formatPartyName(string $name): string
+    {
+        return ucwords(strtolower($name));
+    }
+
+    protected function getCategoryIds(): array
+    {
+        return $this->categoryIds;
     }
 }

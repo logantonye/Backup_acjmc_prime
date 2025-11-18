@@ -3,6 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Models\PartyCategory;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -12,6 +13,8 @@ use Livewire\WithPagination;
 class CaseFiles extends Component
 {
     use AccessControl, WithPagination;
+
+    protected array $categoryIds = [];
 
     public string $type;
 
@@ -45,6 +48,12 @@ class CaseFiles extends Component
             $this->authorize('view case file');
         }
         $this->type = $type;
+
+        $this->categoryIds = [
+            'complainant' => PartyCategory::where('name', 'Complainant')->value('id'),
+            'nominalComplainant' => PartyCategory::where('name', 'Nominal Complainant')->value('id'),
+            'defendant' => PartyCategory::where('name', 'Defendant')->value('id'),
+        ];
     }
 
     public function updatedSearch(): void
@@ -81,7 +90,7 @@ class CaseFiles extends Component
 
         $query = (Auth::user()->can('view case file'))
             ? $this->getCaseFilesQuery()
-            : $profile->caseFiles()->with(['parties']);
+            : $profile->caseFiles()->with(['parties.category']);
 
         // Division filter
         if ($this->division) {
@@ -151,5 +160,42 @@ class CaseFiles extends Component
     public function render()
     {
         return view('livewire.app.case-files');
+    }
+
+    protected function buildCaseTitle(object $case): string
+    {
+        $complainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['complainant']);
+        $nominalComplainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['nominalComplainant']);
+        $defendantNames = $this->collectPartyNames($case->parties, $this->categoryIds['defendant']);
+
+        $complainants = ! empty($complainantNames)
+            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $complainantNames))
+            : (! empty($nominalComplainantNames)
+                ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $nominalComplainantNames))
+                : 'N/A');
+
+        $defendants = ! empty($defendantNames)
+            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $defendantNames))
+            : 'N/A';
+
+        return "{$complainants} Vs. {$defendants}";
+    }
+
+    protected function collectPartyNames($parties, int $categoryId): array
+    {
+        return $parties
+            ->where('party_category_id', $categoryId)
+            ->pluck('name')
+            ->toArray();
+    }
+
+    protected function formatPartyName(string $name): string
+    {
+        return ucwords(strtolower($name));
+    }
+
+    protected function getCategoryIds(): array
+    {
+        return $this->categoryIds;
     }
 }

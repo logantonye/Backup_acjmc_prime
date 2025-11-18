@@ -165,9 +165,6 @@
                                         </path>
                                     </svg>
                                 </a>
-                                @php
-                                    $partyNames = $information->parties->map->fullName()->filter()->implode(', ');
-                                @endphp
                                 <a class="flex flex-col"
                                    wire:navigate
                                    href="{{ route('information-filed.detail', ['id' => $information->id]) }}">
@@ -175,7 +172,7 @@
                                         {{ $information->court_name }} - {{ $information->court_number }}
                                     </h3>
                                     <p class="text-xs text-gray-500 md:text-sm">
-                                        {{ $partyNames !== '' ? $partyNames : 'N/A' }}
+                                        {{ $this->buildCaseTitle($information) }}
                                     </p>
                                 </a>
                             </div>

@@ -166,11 +166,8 @@
                                         {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
                                         ({{ $caseFile->remand_application_number }})
                                     </h3>
-                                    @php
-                                        $partyNames = $caseFile->parties->map->fullName()->filter()->implode(', ');
-                                    @endphp
                                     <p class="text-xs text-gray-500 md:text-sm">
-                                        {{ $partyNames !== '' ? $partyNames : 'N/A' }}
+                                        {{ $this->buildCaseTitle($caseFile) }}
                                     </p>
                                 </a>
                             </div>

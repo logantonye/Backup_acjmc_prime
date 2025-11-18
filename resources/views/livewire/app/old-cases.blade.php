@@ -160,7 +160,7 @@
                                         {{ $advice->court_name }} - {{ $advice->court_number }}
                                     </h3>
                                     <p class="text-xs text-gray-500 md:text-sm">
-                                        {{ $advice->parties->map(fn($party) => $party->fullName())->implode(', ') }}
+                                        {{ $this->buildCaseTitle($advice) }}
                                     </p>
                                 </a>
                             </div>
