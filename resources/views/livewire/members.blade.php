@@ -93,7 +93,8 @@
                     <h1 class="text-white">9</h1>
                 </div>
             </div>
-            <h3 class="md:pt-4">FIDA, Nigeria, Rivers State Branch</h3>
+            <h3 class="md:pt-4">FIDA, Nigeria, Rivers State Branch (Representing Civil Society working on human rights
+                and access to justice or women's rights)</h3>
         </div>
         <div class="flex gap-4 md:flex-col">
             <div class="w-14 md:w-20">
@@ -102,14 +103,6 @@
                 </div>
             </div>
             <h3 class="md:pt-4">The Director of Public Prosecutions</h3>
-        </div>
-        <div class="flex gap-4 md:flex-col">
-            <div class="w-14 md:w-20">
-                <div class="flex aspect-square w-14 items-center justify-center bg-blue-950 md:w-20">
-                    <h1 class="text-white">11</h1>
-                </div>
-            </div>
-            <h3 class="md:pt-4">The Executive ict of the Council.</h3>
         </div>
     </section>
     <section class="relative px-0 py-0"><img src="{{ asset('assets/bg3-6790f8bf.jpg') }}"

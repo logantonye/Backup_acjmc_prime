@@ -173,6 +173,32 @@
                     "App\\Models\\Profiles\\ChiefRegistrar",
                     "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
                 ]
+            },
+            {
+                "name": "view dpp case file",
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\CivilDefence",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Dss"
+                ]
+            },
+            {
+                "name": "view dpp legal advice",
+                "models": [
+                    "App\\Models\\Profiles\\Dpp",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\CivilDefence",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Dss"
+                ]
             }
         ]
     },
