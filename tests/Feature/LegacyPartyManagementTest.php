@@ -59,7 +59,7 @@ it('allows old case creation to reuse the shared party manager', function () {
 
     actingAs($user);
 
-    $selectionKey = base64_encode(Efcc::class.'|'.$efccOffice->id);
+    $selectionKey = base64_encode(Efcc::class . '|' . $efccOffice->id);
 
     $component = Livewire::test(OldCaseCreate::class)
         ->set('selectedAgencyKey', $selectionKey)
@@ -94,7 +94,7 @@ it('ensures case files can leverage the shared party manager features', function
 
     actingAs($user);
 
-    $selectionKey = base64_encode(TacticalDivision::class.'|'.$tacticalDivision->id);
+    $selectionKey = base64_encode(TacticalDivision::class . '|' . $tacticalDivision->id);
 
     $component = Livewire::test(CaseFileCreate::class)
         ->set('prosecutingAgencySelection', $selectionKey)
