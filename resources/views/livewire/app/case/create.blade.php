@@ -17,6 +17,16 @@
                            value="" />
                 </div>
                 <div class="flex flex-col gap-2">
+                    <label for="magisterial_district"
+                           class="font-medium">Magisterial District</label>
+                    <input type="text"
+                           wire:model="magisterial_district"
+                           class="rounded border border-gray-300 p-2"
+                           required=""
+                           placeholder="Enter Magisterial District"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2">
                     <label for="court_name"
                            class="font-medium">Name of Court</label>
                     <input type="text"
@@ -24,6 +34,38 @@
                            class="rounded border border-gray-300 p-2"
                            required=""
                            placeholder="Enter Court Name"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="court_number"
+                           class="font-medium">Court Number</label>
+                    <input type="text"
+                           wire:model="court_number"
+                           class="rounded border border-gray-300 p-2"
+                           required=""
+                           placeholder="Enter Court Number"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="quarter"
+                           class="font-medium">Quarter</label>
+                    <select wire:model="quarter"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Quarter</option>
+                        @foreach ($this->quarters as $quarterOption)
+                            <option value="{{ $quarterOption->id }}">{{ $quarterOption->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="charge_number"
+                           class="font-medium">Charge/Application Number</label>
+                    <input type="text"
+                           wire:model="charge_number"
+                           class="rounded border border-gray-300 p-2"
+                           required=""
+                           placeholder="Enter Charge/Application Number"
                            value="" />
                 </div>
             </div>

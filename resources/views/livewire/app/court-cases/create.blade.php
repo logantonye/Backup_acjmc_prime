@@ -7,7 +7,7 @@
         <div class="flex flex-col gap-4 p-4">
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div class="flex flex-col gap-2">
-                    <label for="magisterial_district"
+                    <label for="judicial_division"
                            class="font-medium">Judicial Division</label><input type="text"
                            wire:model="judicial_division"
                            class="rounded border border-gray-300 p-2"
@@ -33,6 +33,38 @@
                            class="rounded border border-gray-300 p-2"
                            required=""
                            placeholder="Enter Court Name"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="court_number"
+                           class="font-medium">Court Number</label>
+                    <input type="text"
+                           wire:model="court_number"
+                           class="rounded border border-gray-300 p-2"
+                           required=""
+                           placeholder="Enter Court Number"
+                           value="" />
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="quarter"
+                           class="font-medium">Quarter</label>
+                    <select wire:model="quarter"
+                            class="rounded border border-gray-300 p-2"
+                            required>
+                        <option value="">Select Quarter</option>
+                        @foreach ($this->quarters as $quarterOption)
+                            <option value="{{ $quarterOption->id }}">{{ $quarterOption->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="charge_number"
+                           class="font-medium">Charge/Application Number</label>
+                    <input type="text"
+                           wire:model="charge_number"
+                           class="rounded border border-gray-300 p-2"
+                           required=""
+                           placeholder="Enter Charge/Application Number"
                            value="" />
                 </div>
             </div>
