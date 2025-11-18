@@ -3,6 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Models\PartyCategory;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -11,6 +12,8 @@ use Livewire\WithPagination;
 class CourtCases extends Component
 {
     use AccessControl, WithPagination;
+
+    protected array $categoryIds = [];
 
     public string $search = '';
 
@@ -30,6 +33,12 @@ class CourtCases extends Component
     public function mount()
     {
         $this->authorize('view court cases');
+
+        $this->categoryIds = PartyCategory::query()
+            ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
+            ->pluck('id', 'name')
+            ->map(fn($value) => (int) $value)
+            ->toArray();
     }
 
     public function updatedSearch()
@@ -101,13 +110,13 @@ class CourtCases extends Component
     public function cases()
     {
         return $this->getCourtCasesQuery()
-            ->with(['status', 'bailStatus', 'category'])
+            ->with(['status', 'bailStatus', 'category', 'parties.category'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('judge_name', 'like', '%'.$this->search.'%')
-                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
-                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
-                        ->orWhere('charge_number', 'like', '%'.$this->search.'%');
+                    $q->where('judge_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
+                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
+                        ->orWhere('charge_number', 'like', '%' . $this->search . '%');
                 });
             })
             ->when($this->selectedStatus !== 'all', function ($query) {
@@ -148,7 +157,7 @@ class CourtCases extends Component
             ->map(function ($courtCase) {
                 if ($courtCase->caseable) {
                     return [
-                        'value' => $courtCase->caseable_type.':'.$courtCase->caseable_id,
+                        'value' => $courtCase->caseable_type . ':' . $courtCase->caseable_id,
                         'label' => method_exists($courtCase->caseable, 'fullName')
                             ? $courtCase->caseable->fullName()
                             : ($courtCase->caseable->name ?? 'Unknown'),
@@ -178,5 +187,64 @@ class CourtCases extends Component
     public function render()
     {
         return view('livewire.app.court-cases');
+    }
+
+    public function buildCaseTitle($case): string
+    {
+        $complainantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Prosecutor', 'Complainant', 'Nominal Complainant']));
+        $defendantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Defendant']));
+
+        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Nominal Complainant';
+        $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->implode(' & ') : 'Defendants';
+
+        return $complainantTitle . ' Vs. ' . $defendantTitle;
+    }
+
+    protected function collectPartyNames($case, array $categoryIds)
+    {
+        if (empty($categoryIds)) {
+            return collect();
+        }
+
+        return $case->parties
+            ->filter(function ($party) use ($categoryIds) {
+                if (! isset($party->party_category_id)) {
+                    return false;
+                }
+
+                return in_array((int) $party->party_category_id, $categoryIds, true);
+            })
+            ->map(fn($party) => $this->formatPartyName($party))
+            ->filter()
+            ->unique()
+            ->values();
+    }
+
+    protected function formatPartyName($party): ?string
+    {
+        $name = trim($party->fullName());
+
+        if ($name !== '') {
+            return $name;
+        }
+
+        if (! empty($party->prosecutor)) {
+            return $party->prosecutor;
+        }
+
+        if (! empty($party->division)) {
+            return $party->division;
+        }
+
+        return null;
+    }
+
+    protected function getCategoryIds(array $names): array
+    {
+        return collect($names)
+            ->map(fn($name) => $this->categoryIds[$name] ?? null)
+            ->filter()
+            ->values()
+            ->all();
     }
 }
