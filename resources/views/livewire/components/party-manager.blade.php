@@ -294,5 +294,5 @@
         </div>
     </div>
 
-    <livewire:components.party-linker :parties="$parties" />
+    {{-- <livewire:components.party-linker :parties="$parties" /> --}}
 </div>
