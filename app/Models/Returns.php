@@ -19,17 +19,31 @@ class Returns extends Model
         'return_type_id',
         'started_at',
         'ended_at',
-        'cases_forwarded',
-        'cases_disposed',
-        'bail_applications',
-        'dpp_cases',
-        'remand_applications',
-        'private_complaints',
-        'criminal_cases',
-        'd_old_dpp_cases',
-        'd_remand_applications',
-        'd_private_complaints',
-        'd_criminal_cases',
+        // Magistrate Court - Brought Forward
+        'bf_criminal_charges',
+        'bf_remand_applications',
+        'bf_continued_detention',
+        'bf_private_complaints',
+        'bf_old_dpp_cases',
+        // Magistrate Court - Pending
+        'pending_criminal_charges',
+        'pending_remand_applications',
+        'pending_continued_detention',
+        'pending_private_complaints',
+        'pending_old_dpp_cases',
+        // High Court - Brought Forward
+        'bf_criminal_cases_hc',
+        'bf_bail_applications',
+        'bf_criminal_appeals',
+        // High Court - Pending
+        'pending_criminal_cases_hc',
+        'pending_bail_applications',
+        'pending_criminal_appeals',
+        // Common fields
+        'court_name',
+        'magistrate_name',
+        'judge_name',
+        'judicial_division',
     ];
 
     protected function casts()
@@ -73,5 +87,67 @@ class Returns extends Model
     public function recipient()
     {
         return $this->belongsTo(User::class, 'recipient_id');
+    }
+
+    /**
+     * Get cases by section type (brought_forward, assigned, disposed)
+     */
+    public function casesBySection($sectionType)
+    {
+        return $this->cases()->wherePivot('section_type', $sectionType);
+    }
+
+    /**
+     * Get court cases by section type (brought_forward, assigned, disposed)
+     */
+    public function courtCasesBySection($sectionType)
+    {
+        return $this->courtCases()->wherePivot('section_type', $sectionType);
+    }
+
+    /**
+     * Get cases by section and category
+     */
+    public function casesBySectionAndCategory($sectionType, $categoryName)
+    {
+        return $this->cases()
+            ->wherePivot('section_type', $sectionType)
+            ->whereHas('category', function ($query) use ($categoryName) {
+                $query->where('name', $categoryName);
+            });
+    }
+
+    /**
+     * Get court cases by section and category
+     */
+    public function courtCasesBySectionAndCategory($sectionType, $categoryName)
+    {
+        return $this->courtCases()
+            ->wherePivot('section_type', $sectionType)
+            ->whereHas('category', function ($query) use ($categoryName) {
+                $query->where('name', $categoryName);
+            });
+    }
+
+    /**
+     * Check if this return is for a magistrate court
+     */
+    public function isMagistrateCourt()
+    {
+        return in_array($this->returnable_type, [
+            'App\\Models\\Profiles\\MagistrateCourt',
+            'App\\Models\\Profiles\\MagistrateFamilyCourt',
+        ]);
+    }
+
+    /**
+     * Check if this return is for a high court
+     */
+    public function isHighCourt()
+    {
+        return in_array($this->returnable_type, [
+            'App\\Models\\Profiles\\HighCourt',
+            'App\\Models\\Profiles\\HighCourtFamilyCourt',
+        ]);
     }
 }

@@ -25,11 +25,10 @@ class Create extends Component
 
     public $type;
 
-    public $broughtOver = [];
+    // For linking cases - Part B (Assigned) and Part C (Disposed)
+    public $assignedCases = [];
 
-    public $currentQuarter = [];
-
-    public $caseDisposed = [];
+    public $disposedCases = [];
 
     public $files;
 
@@ -37,33 +36,56 @@ class Create extends Component
 
     public $end_date = null;
 
-    public $cases_brought_forward;
-
-    public $cases_disposed;
-
-    public $bail_applications;
-
     public $recipient;
 
     public $role = null;
 
-    public $dpp_cases;
-
-    public $remand_applications;
-
-    public $private_complaints;
-
-    public $criminal_cases;
-
-    public $disposed_old_dpp_cases;
-
-    public $disposed_remand_applications;
-
-    public $disposed_private_complaints;
-
-    public $disposed_criminal_cases;
-
     public $quarter;
+
+    // Magistrate Court - Part A (Brought Forward)
+    public $bf_criminal_charges = 0;
+
+    public $bf_remand_applications = 0;
+
+    public $bf_continued_detention = 0;
+
+    public $bf_private_complaints = 0;
+
+    public $bf_old_dpp_cases = 0;
+
+    // Magistrate Court - Part D (Pending)
+    public $pending_criminal_charges = 0;
+
+    public $pending_remand_applications = 0;
+
+    public $pending_continued_detention = 0;
+
+    public $pending_private_complaints = 0;
+
+    public $pending_old_dpp_cases = 0;
+
+    // High Court - Part A (Brought Forward)
+    public $bf_criminal_cases_hc = 0;
+
+    public $bf_bail_applications = 0;
+
+    public $bf_criminal_appeals = 0;
+
+    // High Court - Part D (Pending)
+    public $pending_criminal_cases_hc = 0;
+
+    public $pending_bail_applications = 0;
+
+    public $pending_criminal_appeals = 0;
+
+    // Common fields
+    public $court_name;
+
+    public $magistrate_name;
+
+    public $judge_name;
+
+    public $judicial_division;
 
     protected array $dateInputFields = [
         'start_date',
@@ -73,52 +95,37 @@ class Create extends Component
     public function mount()
     {
         $this->authorize('create return');
-        $this->broughtOver = [];
-        $this->currentQuarter = [];
-        $this->caseDisposed = [];
+        $this->assignedCases = [];
+        $this->disposedCases = [];
         $this->role = Auth::user()->roles->first()->name;
+    }
+
+    #[On('assigned-selected')]
+    public function assignedSelected($selectedCases)
+    {
+        $this->assignedCases = collect($selectedCases)->toArray();
+        $this->dispatch('cases-updated', $this->assignedCases, 'assigned');
+    }
+
+    #[On('assigned-removed')]
+    public function assignedRemoved($key)
+    {
+        $this->assignedCases = collect($this->assignedCases)->forget($key)->values()->toArray();
+        $this->dispatch('cases-updated', $this->assignedCases, 'assigned');
     }
 
     #[On('disposed-selected')]
     public function disposedSelected($selectedCases)
     {
-        $this->caseDisposed = collect($selectedCases)->toArray();
-        $this->dispatch('cases-updated', $this->caseDisposed, 'disposed');
+        $this->disposedCases = collect($selectedCases)->toArray();
+        $this->dispatch('cases-updated', $this->disposedCases, 'disposed');
     }
 
     #[On('disposed-removed')]
     public function disposedRemoved($key)
     {
-        $this->caseDisposed = collect($this->caseDisposed)->forget($key)->values()->toArray();
-        $this->dispatch('cases-updated', $this->caseDisposed, 'disposed');
-    }
-
-    #[On('broughtover-selected')]
-    public function broughtOverSelected($selectedCases)
-    {
-        $this->broughtOver = collect($selectedCases)->toArray();
-        $this->dispatch('cases-updated', $this->broughtOver, 'broughtover');
-    }
-
-    #[On('broughtover-removed')]
-    public function broughtOverRemoved($key)
-    {
-        $this->broughtOver = collect($this->broughtOver)->forget($key)->values()->toArray();
-        $this->dispatch('cases-updated', $this->broughtOver, 'broughtover');
-    }
-
-    #[On('currentquarter-selected')]
-    public function currentQuarterSelected($selectedCases)
-    {
-        $this->currentQuarter = collect($selectedCases)->toArray();
-        $this->dispatch('cases-updated', $this->currentQuarter, 'currentquarter');
-    }
-
-    #[On('currentquarter-removed')]
-    public function currentQuarterRemoved($key)
-    {
-        $this->currentQuarter = collect($this->currentQuarter)->forget($key)->values()->toArray();
-        $this->dispatch('cases-updated', $this->currentQuarter, 'currentquarter');
+        $this->disposedCases = collect($this->disposedCases)->forget($key)->values()->toArray();
+        $this->dispatch('cases-updated', $this->disposedCases, 'disposed');
     }
 
     #[Computed()]
@@ -135,64 +142,102 @@ class Create extends Component
         ])->toArray();
     }
 
+    public function isMagistrateCourt()
+    {
+        return str_contains($this->role, 'magistrate-court');
+    }
+
+    public function isHighCourt()
+    {
+        return str_contains($this->role, 'high-court');
+    }
+
     public function submit()
     {
         $this->validate();
-        $return = Auth::user()->profile->returns()->create([
+        
+        $returnData = [
             'title' => $this->title,
             'return_type_id' => $this->type,
             'recipient_id' => $this->recipient,
             'started_at' => $this->start_date,
             'ended_at' => $this->end_date,
-            'cases_forwarded' => $this->cases_brought_forward,
-            'cases_disposed' => $this->cases_disposed,
-            'bail_applications' => $this->bail_applications,
-            'dpp_cases' => $this->dpp_cases,
-            'remand_applications' => $this->remand_applications,
-            'private_complaints' => $this->private_complaints,
-            'criminal_cases' => $this->criminal_cases,
-            'd_old_dpp_cases' => $this->disposed_old_dpp_cases,
-            'd_remand_applications' => $this->disposed_remand_applications,
-            'd_private_complaints' => $this->disposed_private_complaints,
-            'd_criminal_cases' => $this->disposed_criminal_cases,
             'quarter_id' => $this->quarter,
-        ]);
-        if (str_contains($this->role, 'high-court')) {
+            'court_name' => $this->court_name,
+        ];
+
+        // Add Magistrate Court specific fields
+        if ($this->isMagistrateCourt()) {
+            $returnData = array_merge($returnData, [
+                'magistrate_name' => $this->magistrate_name,
+                'bf_criminal_charges' => $this->bf_criminal_charges,
+                'bf_remand_applications' => $this->bf_remand_applications,
+                'bf_continued_detention' => $this->bf_continued_detention,
+                'bf_private_complaints' => $this->bf_private_complaints,
+                'bf_old_dpp_cases' => $this->bf_old_dpp_cases,
+                'pending_criminal_charges' => $this->pending_criminal_charges,
+                'pending_remand_applications' => $this->pending_remand_applications,
+                'pending_continued_detention' => $this->pending_continued_detention,
+                'pending_private_complaints' => $this->pending_private_complaints,
+                'pending_old_dpp_cases' => $this->pending_old_dpp_cases,
+            ]);
+        }
+
+        // Add High Court specific fields
+        if ($this->isHighCourt()) {
+            $returnData = array_merge($returnData, [
+                'judge_name' => $this->judge_name,
+                'judicial_division' => $this->judicial_division,
+                'bf_criminal_cases_hc' => $this->bf_criminal_cases_hc,
+                'bf_bail_applications' => $this->bf_bail_applications,
+                'bf_criminal_appeals' => $this->bf_criminal_appeals,
+                'pending_criminal_cases_hc' => $this->pending_criminal_cases_hc,
+                'pending_bail_applications' => $this->pending_bail_applications,
+                'pending_criminal_appeals' => $this->pending_criminal_appeals,
+            ]);
+        }
+
+        $return = Auth::user()->profile->returns()->create($returnData);
+
+        // Determine which case relationship to use
+        if ($this->isHighCourt()) {
             $query = $return->courtCases();
         } else {
             $query = $return->cases();
         }
-        if (! empty($this->broughtOver)) {
-            $query->attach(collect($this->broughtOver)->pluck('id'), attributes: [
-                'additional' => 'broughtOver',
-            ]);
-        }
-        if (! empty($this->currentQuarter)) {
-            $query->attach(collect($this->currentQuarter)->pluck('id'), attributes: [
-                'additional' => 'currentQuarter',
+
+        // Attach assigned cases (Part B)
+        if (! empty($this->assignedCases)) {
+            $query->attach(collect($this->assignedCases)->pluck('id'), [
+                'section_type' => 'assigned',
             ]);
         }
 
-        if (! empty($this->caseDisposed)) {
-            $query->attach(collect($this->caseDisposed)->pluck('id'), attributes: [
-                'additional' => 'disposed',
+        // Attach disposed cases (Part C)
+        if (! empty($this->disposedCases)) {
+            $query->attach(collect($this->disposedCases)->pluck('id'), [
+                'section_type' => 'disposed',
             ]);
         }
 
+        // Attach files
         if ($this->files) {
             $return->files()->createMany(
                 collect($this->files)
                     ->map(fn ($file) => ['path' => $this->temporaryUploadedFile($file)])->toArray()
             );
         }
+
+        // Notify recipient
         $recipient = User::find($this->recipient);
         if ($recipient) {
             $recipient->profile->notifications()->create([
-                'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'title' => 'New Return Received',
+                'message' => 'You have received a new return from '.Auth::user()->profile->fullName(),
                 'link' => route('returns.detail', ['id' => $return->id]),
             ]);
         }
+
         $this->reset();
         $this->dispatch('new_return_added', $return->toArray());
         sweetalert()->success('Return created successfully');
@@ -218,24 +263,47 @@ class Create extends Component
 
     protected function rules()
     {
-        return [
+        $baseRules = [
             'title' => ['required'],
             'type' => ['required'],
             'start_date' => ['required'],
             'end_date' => ['required'],
-            'cases_brought_forward' => ['required'],
-            'cases_disposed' => ['required'],
-            'bail_applications' => ['required'],
             'recipient' => ['required'],
-            'dpp_cases' => ['required'],
-            'remand_applications' => ['required'],
-            'private_complaints' => ['required'],
-            'criminal_cases' => ['required'],
-            'disposed_old_dpp_cases' => ['required'],
-            'disposed_remand_applications' => ['required'],
-            'disposed_private_complaints' => ['required'],
-            'disposed_criminal_cases' => ['required'],
             'quarter' => ['required'],
+            'court_name' => ['required'],
         ];
+
+        // Magistrate Court specific rules
+        if ($this->isMagistrateCourt()) {
+            $baseRules = array_merge($baseRules, [
+                'magistrate_name' => ['required'],
+                'bf_criminal_charges' => ['required', 'integer', 'min:0'],
+                'bf_remand_applications' => ['required', 'integer', 'min:0'],
+                'bf_continued_detention' => ['required', 'integer', 'min:0'],
+                'bf_private_complaints' => ['required', 'integer', 'min:0'],
+                'bf_old_dpp_cases' => ['required', 'integer', 'min:0'],
+                'pending_criminal_charges' => ['required', 'integer', 'min:0'],
+                'pending_remand_applications' => ['required', 'integer', 'min:0'],
+                'pending_continued_detention' => ['required', 'integer', 'min:0'],
+                'pending_private_complaints' => ['required', 'integer', 'min:0'],
+                'pending_old_dpp_cases' => ['required', 'integer', 'min:0'],
+            ]);
+        }
+
+        // High Court specific rules
+        if ($this->isHighCourt()) {
+            $baseRules = array_merge($baseRules, [
+                'judge_name' => ['required'],
+                'judicial_division' => ['required'],
+                'bf_criminal_cases_hc' => ['required', 'integer', 'min:0'],
+                'bf_bail_applications' => ['required', 'integer', 'min:0'],
+                'bf_criminal_appeals' => ['required', 'integer', 'min:0'],
+                'pending_criminal_cases_hc' => ['required', 'integer', 'min:0'],
+                'pending_bail_applications' => ['required', 'integer', 'min:0'],
+                'pending_criminal_appeals' => ['required', 'integer', 'min:0'],
+            ]);
+        }
+
+        return $baseRules;
     }
 }
