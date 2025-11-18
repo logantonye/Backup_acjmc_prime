@@ -42,7 +42,7 @@ trait ManagesParties
 
     protected ?int $defendantCategoryId = null;
 
-    protected ?int $complainantCategoryId = null;
+    protected ?int $nominalComplainantCategoryId = null;
 
     protected function initializePartyManagement(): void
     {
@@ -59,7 +59,7 @@ trait ManagesParties
         if (
             $this->prosecutorCategoryId !== null
             && $this->defendantCategoryId !== null
-            && $this->complainantCategoryId !== null
+            && $this->nominalComplainantCategoryId !== null
         ) {
             return;
         }
@@ -71,9 +71,12 @@ trait ManagesParties
     {
         $this->prosecutorCategoryId = PartyCategory::query()->where('name', 'Prosecutor')->value('id');
         $this->defendantCategoryId = PartyCategory::query()->where('name', 'Defendant')->value('id');
-        $this->complainantCategoryId = PartyCategory::query()->where('name', 'Complainant')->value('id');
+        $this->nominalComplainantCategoryId = PartyCategory::query()
+            ->whereIn('name', ['Nominal Complainant', 'Complainant'])
+            ->orderByRaw("name = 'Nominal Complainant' desc")
+            ->value('id');
 
-        if (! $this->prosecutorCategoryId || ! $this->defendantCategoryId || ! $this->complainantCategoryId) {
+        if (! $this->prosecutorCategoryId || ! $this->defendantCategoryId || ! $this->nominalComplainantCategoryId) {
             throw new RuntimeException('Required party categories are not configured.');
         }
     }
@@ -255,7 +258,7 @@ trait ManagesParties
         ])->validate();
 
         $party = Auth::user()->profile->parties()->create([
-            'party_category_id' => $this->complainantCategoryId,
+            'party_category_id' => $this->nominalComplainantCategoryId,
             'fname' => Str::title($validated['first_name']),
             'mname' => $validated['middle_name'] ? Str::title($validated['middle_name']) : null,
             'lname' => Str::title($validated['last_name']),
@@ -344,7 +347,7 @@ trait ManagesParties
                 continue;
             }
 
-            if ($categoryId === $this->complainantCategoryId) {
+            if ($categoryId === $this->nominalComplainantCategoryId) {
                 $this->victimParties[$party['id']] = $party;
             }
         }
@@ -396,7 +399,7 @@ trait ManagesParties
             return 'Defendant';
         }
 
-        if ($categoryId === $this->complainantCategoryId) {
+        if ($categoryId === $this->nominalComplainantCategoryId) {
             return 'Nominal Complainant';
         }
 

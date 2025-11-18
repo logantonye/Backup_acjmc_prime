@@ -31,7 +31,7 @@ class Detail extends Component
             ->findOrFail($id);
 
         $this->categoryIds = PartyCategory::query()
-            ->whereIn('name', ['Prosecutor', 'Complainant', 'Defendant'])
+            ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
             ->pluck('id', 'name')
             ->map(fn($value) => (int) $value)
             ->toArray();
@@ -46,7 +46,7 @@ class Detail extends Component
 
     protected function buildCaseTitle(): string
     {
-        $complainantNames = $this->collectPartyNames($this->getCategoryIds(['Prosecutor', 'Complainant']));
+        $complainantNames = $this->collectPartyNames($this->getCategoryIds(['Prosecutor', 'Complainant', 'Nominal Complainant']));
         $defendantNames = $this->collectPartyNames($this->getCategoryIds(['Defendant']));
 
         $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Nominal Complainant';

@@ -18,7 +18,7 @@ uses(RefreshDatabase::class);
 
 function seedPartyCategories(): void
 {
-    foreach (['Prosecutor', 'Defendant', 'Complainant'] as $name) {
+    foreach (['Prosecutor', 'Defendant', 'Complainant', 'Nominal Complainant'] as $name) {
         PartyCategory::query()->firstOrCreate(['name' => $name]);
     }
 }
@@ -107,9 +107,11 @@ it('ensures case files can leverage the shared party manager features', function
 
     $prosecutors = $component->get('prosecutingAgencyParties');
     $victims = $component->get('victimParties');
+    $nominalComplainantId = PartyCategory::where('name', 'Nominal Complainant')->value('id');
 
     expect($prosecutors)->toBeArray()
         ->and($prosecutors)->not->toBeEmpty()
         ->and($victims)->toHaveCount(1)
-        ->and($victims[array_key_first($victims)]['display_name'] ?? null)->toBe('Nina Stone');
+        ->and($victims[array_key_first($victims)]['display_name'] ?? null)->toBe('Nina Stone')
+        ->and($victims[array_key_first($victims)]['party_category_id'] ?? null)->toBe($nominalComplainantId);
 });

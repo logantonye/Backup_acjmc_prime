@@ -18,6 +18,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
+use function Pest\Laravel\actingAs;
+
 uses(RefreshDatabase::class);
 
 function bootstrapCourtCaseDependencies(): void
@@ -25,6 +27,7 @@ function bootstrapCourtCaseDependencies(): void
     PartyCategory::query()->create(['name' => 'Prosecutor']);
     PartyCategory::query()->create(['name' => 'Defendant']);
     PartyCategory::query()->create(['name' => 'Complainant']);
+    PartyCategory::query()->create(['name' => 'Nominal Complainant']);
 
     BailStatus::query()->create(['name' => 'Bail Granted']);
     CaseStatus::query()->create(['name' => 'Hearing']);
@@ -59,7 +62,7 @@ it('adds complainant agencies through the dropdown for court cases', function ()
 
     $user->givePermissionTo('create court case');
 
-    $this->actingAs($user);
+    actingAs($user);
 
     $selectionKey = base64_encode(Efcc::class . '|' . $efccOffice->id);
 
@@ -104,7 +107,7 @@ it('links prosecuting divisions for court cases', function () {
 
     $user->givePermissionTo('create court case');
 
-    $this->actingAs($user);
+    actingAs($user);
 
     $selectionKey = base64_encode(TacticalDivision::class . '|' . $tacticalDivision->id);
 
@@ -141,7 +144,7 @@ it('builds the court case title from complainants and defendants', function () {
 
     $user->givePermissionTo('view court cases');
 
-    $this->actingAs($user);
+    actingAs($user);
 
     $courtCase = CourtCase::create([
         'caseable_id' => $highCourt->id,
@@ -204,7 +207,7 @@ it('falls back to the nominal complainant label for court cases without parties'
 
     $user->givePermissionTo('view court cases');
 
-    $this->actingAs($user);
+    actingAs($user);
 
     $courtCase = CourtCase::create([
         'caseable_id' => $highCourt->id,

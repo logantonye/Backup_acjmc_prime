@@ -19,55 +19,18 @@
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="court_name"
-                               class="font-medium">Name of Court</label><input type="text"
-                               @include('livewire.components.party-manager')
-                               <input
-                               type="text"
-                               wire:model="victimForm.phone_number"
-                               class="rounded border border-gray-300 p-2 text-sm"
-                               placeholder="Optional" />
+                               class="font-medium">Name of Court</label>
+                        <input type="text"
+                               wire:model="court_name"
+                               class="rounded border border-gray-300 p-2"
+                               required=""
+                               placeholder="Enter Court Name"
+                               value="" />
                     </div>
-                    <div class="flex flex-col gap-1 md:col-span-2">
-                        <label class="text-sm font-medium text-gray-700">Email</label>
-                        <input type="email"
-                               wire:model="victimForm.email"
-                               class="rounded border border-gray-300 p-2 text-sm"
-                               placeholder="Optional" />
-                    </div>
-                </div>
-                <div class="flex items-center justify-end">
-                    <button type="button"
-                            wire:click="addVictim"
-                            wire:loading.attr="disabled"
-                            class="inline-flex items-center justify-center rounded bg-blue-950 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900">
-                        Add Nominal Complainant
-                    </button>
-                </div>
-                <div class="flex flex-col gap-2">
-                    @forelse ($victimParties as $party)
-                        <div
-                             class="flex items-center justify-between rounded border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-950">
-                            <div class="flex flex-col">
-                                <span class="font-medium">{{ $party['display_name'] }}</span>
-                                @if (!empty($party['phone']))
-                                    <span class="text-xs text-blue-800/80">{{ $party['phone'] }}</span>
-                                @endif
-                            </div>
-                            <button type="button"
-                                    wire:click="removePartyById({{ $party['id'] }})"
-                                    class="text-blue-900 transition hover:text-red-600"
-                                    aria-label="Remove {{ $party['display_name'] }}">
-                                <x-icon name="x-mark"
-                                        class="h-4 w-4" />
-                            </button>
-                        </div>
-                    @empty
-                        <p class="text-sm text-gray-500">No nominal complainant added yet.</p>
-                    @endforelse
                 </div>
             </div>
 
-            <livewire:components.party-linker :parties="$parties" />
+            @include('livewire.components.party-manager')
         </div>
         <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-2"><label for="alleged_offence">Alleged Offence(s)</label>

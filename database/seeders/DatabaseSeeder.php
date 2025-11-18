@@ -141,6 +141,7 @@ class DatabaseSeeder extends Seeder
                     'Prosecutor',
                     'Defendant',
                     'Complainant',
+                    'Nominal Complainant',
                 ],
                 callback: function ($category) {
                     $category = new PartyCategory([
