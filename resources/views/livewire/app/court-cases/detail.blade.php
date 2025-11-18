@@ -2,6 +2,9 @@
      class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="flex flex-col gap-6 pb-6">
         <div class="bg-white p-4 shadow">
+            <h2 class="text-2xl font-semibold text-blue-950">{{ $caseTitle }}</h2>
+        </div>
+        <div class="bg-white p-4 shadow">
             <div class="flex items-center gap-4">
                 <div class="flex items-center gap-4 overflow-x-auto">
                     <h4 x-on:click="selectedTab = 'detail'"
