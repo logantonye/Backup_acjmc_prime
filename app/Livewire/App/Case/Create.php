@@ -9,6 +9,14 @@ use App\Models\CaseStatus;
 use App\Models\DetentionCenter;
 use App\Models\Party;
 use App\Models\PartyCategory;
+use App\Models\Profiles\CivilDefence;
+use App\Models\Profiles\Commissioner;
+use App\Models\Profiles\Dss;
+use App\Models\Profiles\Efcc;
+use App\Models\Profiles\Naptip;
+use App\Models\Profiles\Ndlea;
+use App\Models\Profiles\Police;
+use App\Models\Profiles\TacticalDivision;
 use App\Models\Quarter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -43,7 +51,7 @@ class Create extends Component
 
     public array $defendantParties = [];
 
-    public ?int $prosecutingAgencySelection = null;
+    public ?string $prosecutingAgencySelection = null;
 
     public array $prosecutingAgencyParties = [];
 
@@ -196,22 +204,43 @@ class Create extends Component
 
     public function addAgencyComplainant(): void
     {
+        $options = $this->lawEnforcementAgencies();
+
+        if (empty($options)) {
+            $this->addError('selectedAgencyKey', 'No law enforcement agencies are available to select.');
+
+            return;
+        }
+
         $this->validate([
-            'selectedAgencyKey' => ['required', Rule::in(array_keys($this->lawEnforcementOptions()))],
+            'selectedAgencyKey' => ['required', Rule::in(array_keys($options))],
         ]);
 
-        $option = $this->lawEnforcementOptions()[$this->selectedAgencyKey];
+        $option = $options[$this->selectedAgencyKey] ?? null;
+
+        if (! $option) {
+            $this->addError('selectedAgencyKey', 'Selected agency is no longer available.');
+
+            return;
+        }
+
+        $profile = ($option['model'])::query()->find($option['record_id']);
+
+        if (! $profile) {
+            $this->addError('selectedAgencyKey', 'Selected agency was removed.');
+
+            return;
+        }
 
         $party = Auth::user()->profile->parties()->firstOrCreate(
             [
                 'party_category_id' => $this->prosecutorCategoryId,
-                'prosecutor' => $option['label'],
+                'partyable_type' => $option['model'],
+                'partyable_id' => $profile->id,
                 'division' => null,
             ],
             [
-                'fname' => $option['alias'],
-                'mname' => null,
-                'lname' => null,
+                'prosecutor' => $option['label'],
             ],
         );
 
@@ -222,18 +251,45 @@ class Create extends Component
 
     public function addProsecutingAgency(): void
     {
-        $this->validate([
-            'prosecutingAgencySelection' => ['required', Rule::exists('parties', 'id')->whereNotNull('division')],
-        ]);
+        $options = $this->prosecutingAgencies();
 
-        $party = Party::query()
-            ->where('party_category_id', $this->prosecutorCategoryId)
-            ->whereNotNull('division')
-            ->find($this->prosecutingAgencySelection);
+        if (empty($options)) {
+            $this->addError('prosecutingAgencySelection', 'No prosecuting divisions are configured.');
 
-        if (! $party) {
             return;
         }
+
+        $this->validate([
+            'prosecutingAgencySelection' => ['required', Rule::in(array_keys($options))],
+        ]);
+
+        $option = $options[$this->prosecutingAgencySelection] ?? null;
+
+        if (! $option) {
+            $this->addError('prosecutingAgencySelection', 'Selected division is no longer available.');
+
+            return;
+        }
+
+        $profile = ($option['model'])::query()->find($option['record_id']);
+
+        if (! $profile) {
+            $this->addError('prosecutingAgencySelection', 'Selected division was removed.');
+
+            return;
+        }
+
+        $party = Auth::user()->profile->parties()->firstOrCreate(
+            [
+                'party_category_id' => $this->prosecutorCategoryId,
+                'partyable_type' => $option['model'],
+                'partyable_id' => $profile->id,
+                'division' => $option['division'] ?? $option['label'],
+            ],
+            [
+                'prosecutor' => $option['agency'] ?? $option['label'],
+            ],
+        );
 
         $this->registerParty($party);
 
@@ -307,18 +363,42 @@ class Create extends Component
     #[Computed]
     public function lawEnforcementAgencies(): array
     {
-        return $this->lawEnforcementOptions();
+        return $this->makeAgencyOptions(
+            $this->complainantAgencySources(),
+            function ($record, array $meta, string $model, string $key) {
+                $label = $this->normalizeProfileName($record, $meta);
+
+                return [
+                    'key' => $key,
+                    'label' => $label,
+                    'type' => $meta['label'],
+                    'location' => $record->location,
+                    'model' => $model,
+                    'record_id' => $record->id,
+                ];
+            }
+        );
     }
 
     #[Computed]
-    public function prosecutingAgencies()
+    public function prosecutingAgencies(): array
     {
-        return Party::query()
-            ->select(['id', 'prosecutor', 'division'])
-            ->where('party_category_id', $this->prosecutorCategoryId)
-            ->whereNotNull('division')
-            ->orderBy('prosecutor')
-            ->get();
+        return $this->makeAgencyOptions(
+            $this->prosecutingAgencySources(),
+            function ($record, array $meta, string $model, string $key) {
+                $divisionLabel = $this->normalizeProfileName($record, $meta);
+
+                return [
+                    'key' => $key,
+                    'label' => $divisionLabel,
+                    'agency' => $meta['parent_label'] ?? $meta['label'],
+                    'location' => $record->location,
+                    'division' => $divisionLabel,
+                    'model' => $model,
+                    'record_id' => $record->id,
+                ];
+            }
+        );
     }
 
     protected function registerParty(Party $party): void
@@ -432,43 +512,93 @@ class Create extends Component
         }
 
         if ($categoryId === $this->complainantCategoryId) {
-            return 'Victim';
+            return 'Nominal Complainant';
         }
 
         return 'Party';
     }
 
-    protected function lawEnforcementOptions(): array
+    protected function makeAgencyOptions(array $sources, callable $formatter): array
+    {
+        return collect($sources)
+            ->flatMap(function (array $meta, string $model) use ($formatter) {
+                return $model::query()
+                    ->select(['id', 'name', 'location'])
+                    ->orderBy('name')
+                    ->get()
+                    ->map(function ($record) use ($formatter, $meta, $model) {
+                        $key = $this->formatSelectionKey($model, $record->id);
+
+                        $option = $formatter($record, $meta, $model, $key);
+
+                        $option['key'] = $option['key'] ?? $key;
+
+                        return $option;
+                    });
+            })
+            ->sortBy(fn($option) => $option['label'])
+            ->mapWithKeys(fn($option) => [$option['key'] => $option])
+            ->all();
+    }
+
+    protected function formatSelectionKey(string $model, int $recordId): string
+    {
+        return base64_encode($model . '|' . $recordId);
+    }
+
+    protected function normalizeProfileName($record, array $meta): string
+    {
+        $name = '';
+
+        if (method_exists($record, 'fullName')) {
+            $name = trim((string) $record->fullName());
+        }
+
+        if ($name === '') {
+            $name = trim((string) ($record->name ?? ''));
+        }
+
+        if ($name === '') {
+            $name = $meta['label'] ?? class_basename($record);
+        }
+
+        return $name;
+    }
+
+    protected function complainantAgencySources(): array
     {
         return [
-            'police' => [
-                'label' => 'Nigeria Police Force',
-                'alias' => 'Nigeria Police Force',
+            Police::class => ['label' => 'Nigeria Police Force'],
+            Commissioner::class => ['label' => 'Commissioner of Police'],
+            Efcc::class => ['label' => 'Economic and Financial Crimes Commission'],
+            Ndlea::class => ['label' => 'National Drug Law Enforcement Agency'],
+            Naptip::class => ['label' => 'National Agency for the Prohibition of Trafficking in Persons'],
+            Dss::class => ['label' => 'Department of State Services'],
+            CivilDefence::class => ['label' => 'Nigeria Security and Civil Defence Corps'],
+            TacticalDivision::class => [
+                'label' => 'Tactical Division',
+                'parent_label' => 'Nigeria Police Force',
             ],
-            'commissioner' => [
-                'label' => 'Commissioner of Police',
-                'alias' => 'Commissioner of Police',
+        ];
+    }
+
+    protected function prosecutingAgencySources(): array
+    {
+        return [
+            TacticalDivision::class => [
+                'label' => 'Tactical Division',
+                'parent_label' => 'Nigeria Police Force',
             ],
-            'efcc' => [
-                'label' => 'Economic and Financial Crimes Commission',
-                'alias' => 'EFCC',
+            Police::class => [
+                'label' => 'Police Division',
+                'parent_label' => 'Nigeria Police Force',
             ],
-            'ndlea' => [
-                'label' => 'National Drug Law Enforcement Agency',
-                'alias' => 'NDLEA',
-            ],
-            'naptip' => [
-                'label' => 'National Agency for the Prohibition of Trafficking in Persons',
-                'alias' => 'NAPTIP',
-            ],
-            'dss' => [
-                'label' => 'Department of State Services',
-                'alias' => 'DSS',
-            ],
-            'civil' => [
-                'label' => 'Nigeria Security and Civil Defence Corps',
-                'alias' => 'Civil Defence',
-            ],
+            Efcc::class => ['label' => 'Economic and Financial Crimes Commission'],
+            Ndlea::class => ['label' => 'National Drug Law Enforcement Agency'],
+            Naptip::class => ['label' => 'National Agency for the Prohibition of Trafficking in Persons'],
+            Dss::class => ['label' => 'Department of State Services'],
+            CivilDefence::class => ['label' => 'Nigeria Security and Civil Defence Corps'],
+            Commissioner::class => ['label' => 'Commissioner of Police'],
         ];
     }
 

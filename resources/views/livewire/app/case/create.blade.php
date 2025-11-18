@@ -68,10 +68,21 @@
                     <div class="flex flex-col gap-4 rounded border border-dashed border-blue-950/30 p-4">
                         <div class="flex flex-col gap-2">
                             <h4 class="text-base font-semibold text-blue-950">Complainant (Law Enforcement)</h4>
-                            <p class="text-sm text-gray-500">Select the lead agency that originated this matter.
-                                Divisions and tactical teams are excluded here.</p>
+                            <p class="text-sm text-gray-500">Select the lead law enforcement body or tactical unit
+                                responsible for originating this matter.</p>
                         </div>
                         @php
+                            $selectedAgencyKeys = collect($agencyParties)
+                                ->map(function ($party) {
+                                    if (!empty($party['partyable_type']) && !empty($party['partyable_id'])) {
+                                        return base64_encode($party['partyable_type'] . '|' . $party['partyable_id']);
+                                    }
+
+                                    return null;
+                                })
+                                ->filter()
+                                ->all();
+
                             $selectedAgencyLabels = collect($agencyParties)
                                 ->pluck('prosecutor')
                                 ->filter()
@@ -84,15 +95,23 @@
                                 <option value="">Select law enforcement body</option>
                                 @foreach ($this->lawEnforcementAgencies as $key => $agency)
                                     @php
-                                        $optionDisabled = in_array(
-                                            \Illuminate\Support\Str::lower($agency['label']),
-                                            $selectedAgencyLabels,
-                                            true,
-                                        );
+                                        $optionDisabled =
+                                            in_array($key, $selectedAgencyKeys, true) ||
+                                            in_array(
+                                                \Illuminate\Support\Str::lower($agency['label']),
+                                                $selectedAgencyLabels,
+                                                true,
+                                            );
                                     @endphp
                                     <option value="{{ $key }}"
                                             {{ $optionDisabled ? 'disabled' : '' }}>
-                                        {{ $agency['alias'] }}
+                                        {{ $agency['label'] }}
+                                        @if (!empty($agency['type']) && $agency['type'] !== $agency['label'])
+                                            — {{ $agency['type'] }}
+                                        @endif
+                                        @if (!empty($agency['location']))
+                                            ({{ $agency['location'] }})
+                                        @endif
                                     </option>
                                 @endforeach
                             </select>
@@ -221,16 +240,22 @@
                     <div class="flex flex-col gap-4 rounded border border-dashed border-blue-950/30 p-4">
                         <div class="flex flex-col gap-2">
                             <h4 class="text-base font-semibold text-blue-950">Prosecuting Agency</h4>
-                            <p class="text-sm text-gray-500">Select the division or tactical team responsible for
-                                filing or investigating this case.</p>
+                            <p class="text-sm text-gray-500">Select the division or tactical team that is handling
+                                the prosecution or investigation.</p>
                         </div>
                         <div class="flex flex-col gap-2 sm:flex-row">
                             <select wire:model="prosecutingAgencySelection"
                                     class="w-full rounded border border-gray-300 p-2 text-sm">
                                 <option value="">Select prosecuting division</option>
-                                @foreach ($this->prosecutingAgencies as $agency)
-                                    <option value="{{ $agency->id }}">
-                                        {{ $agency->prosecutor }} — {{ $agency->division }}
+                                @foreach ($this->prosecutingAgencies as $key => $agency)
+                                    <option value="{{ $key }}">
+                                        {{ $agency['label'] }}
+                                        @if (!empty($agency['agency']))
+                                            — {{ $agency['agency'] }}
+                                        @endif
+                                        @if (!empty($agency['location']))
+                                            ({{ $agency['location'] }})
+                                        @endif
                                     </option>
                                 @endforeach
                             </select>
@@ -268,9 +293,9 @@
 
                     <div class="flex flex-col gap-4 rounded border border-dashed border-blue-950/30 p-4">
                         <div class="flex flex-col gap-2">
-                            <h4 class="text-base font-semibold text-blue-950">Criminal Complainant (Victim)</h4>
-                            <p class="text-sm text-gray-500">Capture the victim&apos;s information. Each saved entry is
-                                included in the case parties.</p>
+                            <h4 class="text-base font-semibold text-blue-950">Nominal Complainant</h4>
+                            <p class="text-sm text-gray-500">Capture the nominal complainant&apos;s details. Each saved
+                                entry is included in the case parties.</p>
                         </div>
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                             <div class="flex flex-col gap-1">
@@ -314,7 +339,7 @@
                                     wire:click="addVictim"
                                     wire:loading.attr="disabled"
                                     class="inline-flex items-center justify-center rounded bg-blue-950 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900">
-                                Add Victim
+                                Add Nominal Complainant
                             </button>
                         </div>
                         <div class="flex flex-col gap-2">
@@ -336,7 +361,7 @@
                                     </button>
                                 </div>
                             @empty
-                                <p class="text-sm text-gray-500">No victim added yet.</p>
+                                <p class="text-sm text-gray-500">No nominal complainant added yet.</p>
                             @endforelse
                         </div>
                     </div>
