@@ -1,6 +1,6 @@
 <div x-data="{ parties: @js($parties) }"
      class="relative flex flex-col gap-2">
-    <label class="font-medium text-gray-700">Link Parties/Suspects (Optional)</label>
+    <label class="font-medium text-gray-700">Additional Parties (Optional)</label>
 
     <div class="relative gap-4 border border-dashed p-4 text-gray-400">
         <div class="col-span-4 mb-2 text-sm text-gray-500">
@@ -45,6 +45,10 @@
                     <div class="flex items-center justify-between">
                         <div class="flex w-full items-center justify-between gap-3">
                             <div class="flex flex-col">
+                                @if (!empty($party['role']))
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-white/70">
+                                        {{ $party['role'] }}</p>
+                                @endif
                                 <p class="font-medium leading-tight">
                                     {{ $primaryLabel }}
                                 </p>
@@ -152,6 +156,11 @@
                                     <div class="flex items-center justify-between">
                                         <div class="flex w-full items-center justify-between gap-3">
                                             <div class="flex flex-col">
+                                                @if (!empty($party['role']))
+                                                    <p
+                                                       class="text-xs font-semibold uppercase tracking-wide text-white/70">
+                                                        {{ $party['role'] }}</p>
+                                                @endif
                                                 <p class="font-medium leading-tight">
                                                     {{ $primaryLabel }}
                                                 </p>
