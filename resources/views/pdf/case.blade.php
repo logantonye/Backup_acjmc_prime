@@ -74,7 +74,7 @@
                         <div class="cell value">{{ $case->magisterial_district ?? 'N/A' }}</div>
                     </div>
                     <div class="row">
-                        <div class="cell label">Quarter Covered</div>
+                        <div class="cell label">Quarter Assigned</div>
                         <div class="cell value">{{ $case->quarter->name ?? 'N/A' }}</div>
                     </div>
                     <div class="row">

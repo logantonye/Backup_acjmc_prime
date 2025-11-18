@@ -193,7 +193,7 @@
                                       stroke-width="2"
                                       d="M12 4v16m8-8H4" />
                             </svg>
-                            Add Evidence
+                            Add Stage
                         </button>
                     </div>
 
@@ -222,7 +222,7 @@
                             @endforeach
                         </div>
                     @else
-                        <p class="text-sm text-gray-500">No evidence added yet. Click "Add Evidence" to add
+                        <p class="text-sm text-gray-500">No evidence added yet. Click "Add Stage" to add
                             {{ strtolower($this->evidencePrefix) }} evidence items.</p>
                     @endif
                 </div>

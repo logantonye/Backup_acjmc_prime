@@ -222,7 +222,7 @@
                             <div>Category</div>
                             <div>Case Status</div>
                             <div>Bail Status</div>
-                            <div>Quarter Covered</div>
+                            <div>Quarter Assigned</div>
                             <div class="flex items-center justify-center">
                                 <!-- Actions column -->
                             </div>

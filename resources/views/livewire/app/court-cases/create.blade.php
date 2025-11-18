@@ -201,13 +201,13 @@
                                           stroke-width="2"
                                           d="M12 4v16m8-8H4"></path>
                                 </svg>
-                                Add Evidence
+                                Add Stage
                             </button>
                         </div>
 
                         @if (empty($evidence))
                             <div class="text-sm text-gray-500">
-                                Click "Add Evidence" to start adding {{ strtolower($this->evidencePrefix) }}
+                                Click "Add Stage" to start adding {{ strtolower($this->evidencePrefix) }}
                                 evidence
                                 entries.
                             </div>
@@ -218,7 +218,7 @@
                                         <input type="text"
                                                wire:model="evidence.{{ $index }}"
                                                class="w-full rounded border border-gray-300 p-2"
-                                               placeholder="Add evidence of {{ $this->evidencePrefix }}{{ $index + 1 }}"
+                                               placeholder="Add Stage of {{ $this->evidencePrefix }}{{ $index + 1 }}"
                                                value="{{ $evidenceItem }}" />
                                     </div>
                                     <button type="button"

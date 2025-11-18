@@ -45,7 +45,7 @@
             </div>
             <div class="flex flex-col gap-2">
                 <label for="quarter"
-                       class="font-medium">Quarter Covered</label>
+                       class="font-medium">Quarter Assigned</label>
                 <select wire:model="quarter"
                         class="rounded border border-gray-300 p-2"
                         required>

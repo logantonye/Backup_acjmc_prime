@@ -83,7 +83,7 @@
                     <p class="text-base text-gray-600">{{ $case->magisterial_district }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Quarter Covered</h5>
+                    <h5 class="font-semibold text-blue-950">Quarter Assigned</h5>
                     <p class="text-base text-gray-600">{{ $case->quarter->name }}</p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">

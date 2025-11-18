@@ -110,7 +110,7 @@ it('can add and remove evidence items', function () {
     // Initially no evidence
     expect($component->get('evidence'))->toBe([]);
 
-    // Add evidence
+    // Add Stage
     $component->call('addEvidence');
     expect($component->get('evidence'))->toBe(['']);
 

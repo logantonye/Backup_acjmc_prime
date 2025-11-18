@@ -222,7 +222,7 @@ class DatabaseSeeder extends Seeder
             $this->command->withProgressBar(
                 totalSteps: [
                     'Bail not Granted',
-                    'Bail Granted not Perfected',
+                    'Bail Granted but not perfected',
                     'Bail Granted and Perfected',
                 ],
                 callback: function (string $status) {
