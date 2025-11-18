@@ -26,11 +26,17 @@ trait ManagesParties
 
     public array $agencyParties = [];
 
+    public array $complainantForm = [];
+
+    public array $complainantParties = [];
+
     public array $defendantForm = [];
 
     public array $defendantParties = [];
 
     public ?string $prosecutingAgencySelection = null;
+
+    public string $prosecutingAgencyDivision = '';
 
     public array $prosecutingAgencyParties = [];
 
@@ -40,6 +46,8 @@ trait ManagesParties
 
     protected ?int $prosecutorCategoryId = null;
 
+    protected ?int $complainantCategoryId = null;
+
     protected ?int $defendantCategoryId = null;
 
     protected ?int $nominalComplainantCategoryId = null;
@@ -48,6 +56,7 @@ trait ManagesParties
     {
         $this->ensurePartyCategoriesLoaded();
 
+        $this->complainantForm = $this->defaultComplainantForm();
         $this->defendantForm = $this->defaultDefendantForm();
         $this->victimForm = $this->defaultVictimForm();
 
@@ -58,6 +67,7 @@ trait ManagesParties
     {
         if (
             $this->prosecutorCategoryId !== null
+            && $this->complainantCategoryId !== null
             && $this->defendantCategoryId !== null
             && $this->nominalComplainantCategoryId !== null
         ) {
@@ -70,13 +80,13 @@ trait ManagesParties
     protected function loadPartyCategoryIds(): void
     {
         $this->prosecutorCategoryId = PartyCategory::query()->where('name', 'Prosecutor')->value('id');
+        $this->complainantCategoryId = PartyCategory::query()->where('name', 'Complainant')->value('id');
         $this->defendantCategoryId = PartyCategory::query()->where('name', 'Defendant')->value('id');
         $this->nominalComplainantCategoryId = PartyCategory::query()
-            ->whereIn('name', ['Nominal Complainant', 'Complainant'])
-            ->orderByRaw("name = 'Nominal Complainant' desc")
+            ->where('name', 'Nominal Complainant')
             ->value('id');
 
-        if (! $this->prosecutorCategoryId || ! $this->defendantCategoryId || ! $this->nominalComplainantCategoryId) {
+        if (! $this->prosecutorCategoryId || ! $this->complainantCategoryId || ! $this->defendantCategoryId || ! $this->nominalComplainantCategoryId) {
             throw new RuntimeException('Required party categories are not configured.');
         }
     }
@@ -166,9 +176,68 @@ trait ManagesParties
         $this->selectedAgencyKey = null;
     }
 
+    public function addComplainant(): void
+    {
+        $this->ensurePartyCategoriesLoaded();
+
+        $validated = validator($this->complainantForm, [
+            'name' => ['required', 'string', 'max:255'],
+        ])->validate();
+
+        // Enforce only one complainant: remove existing complainant-category parties
+        $existing = collect($this->parties)
+            ->filter(fn($p) => isset($p['party_category_id']) && (int) $p['party_category_id'] === $this->complainantCategoryId)
+            ->pluck('id')
+            ->filter()
+            ->all();
+
+        foreach ($existing as $id) {
+            $this->removePartyById((int) $id);
+        }
+
+        $division = Str::title($validated['name']);
+
+        $party = Auth::user()->profile->parties()->create([
+            'party_category_id' => $this->complainantCategoryId,
+            'partyable_type' => null,
+            'partyable_id' => null,
+            'division' => $division,
+            'prosecutor' => null,
+        ]);
+
+        $this->registerParty($party);
+
+        $this->complainantForm = $this->defaultComplainantForm();
+    }
+
     public function addProsecutingAgency(): void
     {
         $this->ensurePartyCategoriesLoaded();
+        // Support selecting an existing division or specifying an "Other" division name.
+        if ($this->prosecutingAgencySelection === '__other__') {
+            $validated = validator(['prosecutingAgencyDivision' => $this->prosecutingAgencyDivision], [
+                'prosecutingAgencyDivision' => ['required', 'string', 'max:255'],
+            ])->validate();
+
+            $party = Auth::user()->profile->parties()->firstOrCreate(
+                [
+                    'party_category_id' => $this->prosecutorCategoryId,
+                    'partyable_type' => null,
+                    'partyable_id' => null,
+                    'division' => Str::title($validated['prosecutingAgencyDivision']),
+                ],
+                [
+                    'prosecutor' => null,
+                ]
+            );
+
+            $this->registerParty($party);
+
+            $this->prosecutingAgencySelection = null;
+            $this->prosecutingAgencyDivision = '';
+
+            return;
+        }
 
         $options = $this->prosecutingAgencies();
 
@@ -324,12 +393,21 @@ trait ManagesParties
         $this->parties = $uniqueParties->all();
 
         $this->agencyParties = [];
+        $this->complainantParties = [];
         $this->defendantParties = [];
         $this->prosecutingAgencyParties = [];
         $this->victimParties = [];
 
         foreach ($this->parties as $party) {
             $categoryId = isset($party['party_category_id']) ? (int) $party['party_category_id'] : null;
+
+            if ($categoryId === $this->complainantCategoryId) {
+                if (empty($this->complainantParties)) {
+                    $this->complainantParties[$party['id']] = $party;
+                }
+
+                continue;
+            }
 
             if ($categoryId === $this->prosecutorCategoryId) {
                 if (! empty($party['division'])) {
@@ -349,6 +427,16 @@ trait ManagesParties
 
             if ($categoryId === $this->nominalComplainantCategoryId) {
                 $this->victimParties[$party['id']] = $party;
+            }
+        }
+
+        // Ensure backwards compatibility for legacy prosecutor-only complainants
+        if (empty($this->complainantParties)) {
+            $combined = array_merge($this->agencyParties ?? [], $this->prosecutingAgencyParties ?? []);
+
+            if (! empty($combined)) {
+                $first = reset($combined);
+                $this->complainantParties = [$first['id'] => $first];
             }
         }
     }
@@ -390,6 +478,10 @@ trait ManagesParties
         $this->ensurePartyCategoriesLoaded();
 
         $categoryId = isset($party['party_category_id']) ? (int) $party['party_category_id'] : null;
+
+        if ($categoryId === $this->complainantCategoryId) {
+            return 'Complainant';
+        }
 
         if ($categoryId === $this->prosecutorCategoryId) {
             return empty($party['division']) ? 'Complainant' : 'Prosecuting Agency';
@@ -552,6 +644,13 @@ trait ManagesParties
             'last_name' => '',
             'phone_number' => '',
             'email' => '',
+        ];
+    }
+
+    protected function defaultComplainantForm(): array
+    {
+        return [
+            'name' => '',
         ];
     }
 }

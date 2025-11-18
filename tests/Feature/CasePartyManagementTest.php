@@ -86,6 +86,67 @@ it('adds complainant agencies through the dropdown', function () {
         ->and(count($relatedParties))->toBeGreaterThanOrEqual(1);
 });
 
+it('captures manual complainants independently from prosecuting agencies', function () {
+    bootstrapCaseDependencies();
+
+    Permission::firstOrCreate(['name' => 'create case']);
+
+    $magistrateCourt = MagistrateCourt::create([
+        'name' => 'Magistrate Court Five',
+        'phone' => '08077770000',
+        'id_number' => 'MC-005',
+        'location' => 'Ibadan',
+    ]);
+
+    $user = User::factory()->create([
+        'profileable_id' => $magistrateCourt->id,
+        'profileable_type' => MagistrateCourt::class,
+    ]);
+
+    $user->givePermissionTo('create case');
+
+    actingAs($user);
+
+    $complainantCategoryId = PartyCategory::where('name', 'Complainant')->value('id');
+
+    $component = Livewire::test(Create::class)
+        ->set('complainantForm.name', 'Zone 2 Headquarters')
+        ->call('addComplainant');
+
+    $complainants = $component->get('complainantParties');
+
+    expect($complainants)->toBeArray()
+        ->and(count($complainants))->toBe(1);
+
+    $first = reset($complainants);
+
+    expect($first['party_category_id'] ?? null)->toBe($complainantCategoryId);
+
+    $component
+        ->set('prosecutingAgencySelection', '__other__')
+        ->set('prosecutingAgencyDivision', 'Serious Crimes Unit')
+        ->call('addProsecutingAgency');
+
+    $component
+        ->set('complainantForm.name', 'Metropolitan Police')
+        ->call('addComplainant');
+
+    $updatedComplainants = $component->get('complainantParties');
+
+    expect($updatedComplainants)->toBeArray()
+        ->and(count($updatedComplainants))->toBe(1);
+
+    $current = reset($updatedComplainants);
+
+    expect($current['division'] ?? null)->toBe('Metropolitan Police')
+        ->and($current['party_category_id'] ?? null)->toBe($complainantCategoryId);
+
+    $prosecutingAgencies = $component->get('prosecutingAgencyParties');
+
+    expect($prosecutingAgencies)->toBeArray()
+        ->and(count($prosecutingAgencies))->toBe(1);
+});
+
 it('links prosecuting divisions from tactical profiles', function () {
     bootstrapCaseDependencies();
 
