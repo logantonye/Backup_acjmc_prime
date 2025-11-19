@@ -227,7 +227,7 @@ trait ManagesParties
                     'division' => Str::title($validated['prosecutingAgencyDivision']),
                 ],
                 [
-                    'prosecutor' => null,
+                    'prosecutor' => 'Others',
                 ]
             );
 
@@ -259,23 +259,16 @@ trait ManagesParties
             return;
         }
 
-        $profile = ($option['model'])::query()->find($option['record_id']);
-
-        if (! $profile) {
-            $this->addError('prosecutingAgencySelection', 'Selected division was removed.');
-
-            return;
-        }
-
+        // For hardcoded options, create party with the selected agency name
         $party = Auth::user()->profile->parties()->firstOrCreate(
             [
                 'party_category_id' => $this->prosecutorCategoryId,
-                'partyable_type' => $option['model'],
-                'partyable_id' => $profile->id,
-                'division' => $option['division'] ?? $option['label'],
+                'partyable_type' => null,
+                'partyable_id' => null,
+                'division' => $option['label'],
             ],
             [
-                'prosecutor' => $option['agency'] ?? $option['label'],
+                'prosecutor' => $option['agency'],
             ],
         );
 
@@ -521,22 +514,24 @@ trait ManagesParties
     #[Computed]
     public function prosecutingAgencies(): array
     {
-        return $this->makeAgencyOptions(
-            $this->prosecutingAgencySources(),
-            function ($record, array $meta, string $model, string $key) {
-                $divisionLabel = $this->normalizeProfileName($record, $meta);
-
-                return [
-                    'key' => $key,
-                    'label' => $divisionLabel,
-                    'agency' => $meta['parent_label'] ?? $meta['label'],
-                    'location' => $record->location,
-                    'division' => $divisionLabel,
-                    'model' => $model,
-                    'record_id' => $record->id,
-                ];
-            }
-        );
+        // Hardcoded list as per requirements: Police, DSS, EFCC, and Others (handled separately)
+        return [
+            'police' => [
+                'key' => 'police',
+                'label' => 'Police',
+                'agency' => 'Police',
+            ],
+            'dss' => [
+                'key' => 'dss',
+                'label' => 'DSS',
+                'agency' => 'DSS',
+            ],
+            'efcc' => [
+                'key' => 'efcc',
+                'label' => 'EFCC',
+                'agency' => 'EFCC',
+            ],
+        ];
     }
 
     protected function makeAgencyOptions(array $sources, callable $formatter): array
@@ -605,22 +600,8 @@ trait ManagesParties
 
     protected function prosecutingAgencySources(): array
     {
-        return [
-            TacticalDivision::class => [
-                'label' => 'Tactical Division',
-                'parent_label' => 'Nigeria Police Force',
-            ],
-            Police::class => [
-                'label' => 'Police Division',
-                'parent_label' => 'Nigeria Police Force',
-            ],
-            Efcc::class => ['label' => 'Economic and Financial Crimes Commission'],
-            Ndlea::class => ['label' => 'National Drug Law Enforcement Agency'],
-            Naptip::class => ['label' => 'National Agency for the Prohibition of Trafficking in Persons'],
-            Dss::class => ['label' => 'Department of State Services'],
-            CivilDefence::class => ['label' => 'Nigeria Security and Civil Defence Corps'],
-            Commissioner::class => ['label' => 'Commissioner of Police'],
-        ];
+        // Hardcoded list as per requirements: Police, DSS, EFCC, and Others
+        return [];
     }
 
     protected function defaultDefendantForm(): array

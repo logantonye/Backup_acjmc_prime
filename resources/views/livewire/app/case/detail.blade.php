@@ -205,48 +205,60 @@
                     <h3>Parties Involved</h3>
                 </div>
             </div>
-            <ul class="flex flex-col gap-3 divide-y-2 p-4">
-                <div class="relative grid grid-cols-5 gap-4 border border-dashed border-gray-300 p-4 text-gray-400">
-                    <label class="col-span-5 text-gray-700">Parties</label>
+            <div class="flex flex-col gap-6 p-4">
+                @php
+                    $partiesByCategory = $case->parties->groupBy(fn($party) => $party->category->name ?? 'Uncategorized');
+                    $categoryOrder = ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'];
+                @endphp
 
-                    @forelse ($case->parties as $party)
-                        <a wire:navigate
-                           href="{{ route('parties.detail', ['id' => $party->id]) }}"
-                           class="flex cursor-pointer flex-col items-center gap-1">
-                            @php
-                                $initials = $party->initials ?? null;
+                @foreach ($categoryOrder as $categoryName)
+                    @if (isset($partiesByCategory[$categoryName]) && $partiesByCategory[$categoryName]->isNotEmpty())
+                        <div class="flex flex-col gap-3">
+                            <h4 class="text-base font-semibold text-blue-950">{{ $categoryName }}{{ $partiesByCategory[$categoryName]->count() > 1 ? 's' : '' }}</h4>
+                            <div class="relative grid grid-cols-2 gap-4 border border-dashed border-gray-300 p-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                                @foreach ($partiesByCategory[$categoryName] as $party)
+                                    <a wire:navigate
+                                       href="{{ route('parties.detail', ['id' => $party->id]) }}"
+                                       class="flex cursor-pointer flex-col items-center gap-1">
+                                        @php
+                                            $initials = $party->initials ?? null;
 
-                                if (!$initials && method_exists($party, 'initials')) {
-                                    $initials = $party->initials();
-                                }
+                                            if (!$initials && method_exists($party, 'initials')) {
+                                                $initials = $party->initials();
+                                            }
 
-                                if (!$initials) {
-                                    $fullName = trim($party->fullName());
-                                    $initials = collect(explode(' ', $fullName))
-                                        ->filter()
-                                        ->map(fn($segment) => strtoupper(substr($segment, 0, 1)))
-                                        ->join('');
-                                }
+                                            if (!$initials) {
+                                                $fullName = trim($party->fullName());
+                                                $initials = collect(explode(' ', $fullName))
+                                                    ->filter()
+                                                    ->map(fn($segment) => strtoupper(substr($segment, 0, 1)))
+                                                    ->join('');
+                                            }
 
-                                $initials = $initials !== '' ? strtoupper(substr($initials, 0, 2)) : 'NA';
-                            @endphp
+                                            $initials = $initials !== '' ? strtoupper(substr($initials, 0, 2)) : 'NA';
+                                        @endphp
 
-                            @if ($party->image)
-                                <img src="{{ $party->image->file() }}"
-                                     class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
-                            @else
-                                <div
-                                     class="flex aspect-square h-max w-full items-center justify-center border bg-blue-50 text-lg font-semibold text-blue-950">
-                                    {{ $initials }}
-                                </div>
-                            @endif
-                            <small class="text-xs">{{ $party->fullName() }}</small>
-                        </a>
-                    @empty
-                        <div class="col-span-5 text-center">No parties found.</div>
-                    @endforelse
-                </div>
-            </ul>
+                                        @if ($party->image)
+                                            <img src="{{ $party->image->file() }}"
+                                                 class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
+                                        @else
+                                            <div
+                                                 class="flex aspect-square h-max w-full items-center justify-center border bg-blue-50 text-lg font-semibold text-blue-950">
+                                                {{ $initials }}
+                                            </div>
+                                        @endif
+                                        <small class="text-xs text-center">{{ $party->fullName() }}</small>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
+
+                @if ($case->parties->isEmpty())
+                    <div class="text-center text-gray-500">No parties found.</div>
+                @endif
+            </div>
         </div>
     </div>
 </div>
