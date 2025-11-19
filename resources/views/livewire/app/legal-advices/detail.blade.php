@@ -23,30 +23,50 @@
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div class="col-span-2">
                             <p class="text-sm text-gray-600">Parties Involved</p>
-                            <div class="mt-3 space-y-4">
-                                @forelse ($advice->parties as $party)
-                                    <div
-                                         class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
-                                        <!-- Party Avatar -->
-                                        <div class="flex-shrink-0">
-                                            @if ($party->image)
-                                                <img src="{{ $party->image->file() }}"
-                                                     alt="{{ $party->fullName() }}"
-                                                     class="h-16 w-16 rounded-full border-2 border-white object-cover shadow-sm">
-                                            @else
-                                                <div
-                                                     class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-blue-100 text-lg font-semibold text-blue-900 shadow-sm">
-                                                    {{ substr($party->fname, 0, 1) }}{{ substr($party->lname, 0, 1) }}
-                                                </div>
-                                            @endif
-                                        </div>
+                            <div class="mt-3 space-y-6">
+                                @php
+                                    $groupedParties = $advice->parties->groupBy('party_category_id');
+                                    $categories = ['Complainant', 'Nominal Complainant', 'Defendant', 'Prosecutor'];
+                                @endphp
 
-                                        <!-- Party Details -->
-                                        <div class="min-w-0 flex-1">
-                                            <div class="flex items-center justify-between">
-                                                <h4 class="text-lg font-semibold text-gray-900">{{ $party->fullName() }}
-                                                </h4>
-                                                {{-- <a wire:navigate
+                                @forelse ($categories as $categoryName)
+                                    @php
+                                        $category = \App\Models\PartyCategory::where('name', $categoryName)->first();
+                                        $parties = $category
+                                            ? $groupedParties->get($category->id, collect())
+                                            : collect();
+                                    @endphp
+
+                                    @if ($parties->isNotEmpty())
+                                        <div class="space-y-3">
+                                            <h6
+                                                class="border-b border-blue-200 pb-1 text-sm font-semibold uppercase tracking-wide text-blue-900">
+                                                {{ $categoryName }}{{ $parties->count() > 1 ? 's' : '' }}
+                                            </h6>
+                                            @foreach ($parties as $party)
+                                                <div
+                                                     class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
+                                                    <!-- Party Avatar -->
+                                                    <div class="flex-shrink-0">
+                                                        @if ($party->image)
+                                                            <img src="{{ $party->image->file() }}"
+                                                                 alt="{{ $party->fullName() }}"
+                                                                 class="h-16 w-16 rounded-full border-2 border-white object-cover shadow-sm">
+                                                        @else
+                                                            <div
+                                                                 class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-blue-100 text-lg font-semibold text-blue-900 shadow-sm">
+                                                                {{ substr($party->fname, 0, 1) }}{{ substr($party->lname, 0, 1) }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
+
+                                                    <!-- Party Details -->
+                                                    <div class="min-w-0 flex-1">
+                                                        <div class="flex items-center justify-between">
+                                                            <h4 class="text-lg font-semibold text-gray-900">
+                                                                {{ $party->fullName() }}
+                                                            </h4>
+                                                            {{-- <a wire:navigate
                                                    href="{{ route('parties.detail', ['id' => $party->id]) }}"
                                                    class="inline-flex items-center gap-1 rounded-full bg-blue-600 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-blue-700">
                                                     <svg class="h-3 w-3"
@@ -64,92 +84,97 @@
                                                     </svg>
                                                     View Details
                                                 </a> --}}
-                                            </div>
+                                                        </div>
 
-                                            <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                                                @if ($party->gender)
-                                                    <div class="flex items-center text-sm text-gray-600">
-                                                        <svg class="mr-2 h-4 w-4 text-gray-400"
-                                                             fill="none"
-                                                             stroke="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round"
-                                                                  stroke-linejoin="round"
-                                                                  stroke-width="2"
-                                                                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                                        </svg>
-                                                        {{ ucfirst($party->gender) }}
+                                                        <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                                            @if ($party->gender)
+                                                                <div class="flex items-center text-sm text-gray-600">
+                                                                    <svg class="mr-2 h-4 w-4 text-gray-400"
+                                                                         fill="none"
+                                                                         stroke="currentColor"
+                                                                         viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round"
+                                                                              stroke-linejoin="round"
+                                                                              stroke-width="2"
+                                                                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                                    </svg>
+                                                                    {{ ucfirst($party->gender) }}
+                                                                </div>
+                                                            @endif
+
+                                                            @if ($party->dob)
+                                                                <div class="flex items-center text-sm text-gray-600">
+                                                                    <svg class="mr-2 h-4 w-4 text-gray-400"
+                                                                         fill="none"
+                                                                         stroke="currentColor"
+                                                                         viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round"
+                                                                              stroke-linejoin="round"
+                                                                              stroke-width="2"
+                                                                              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                                    </svg>
+                                                                    Born {{ $party->dob->format('M j, Y') }}
+                                                                </div>
+                                                            @endif
+
+                                                            @if ($party->phone)
+                                                                <div class="flex items-center text-sm text-gray-600">
+                                                                    <svg class="mr-2 h-4 w-4 text-gray-400"
+                                                                         fill="none"
+                                                                         stroke="currentColor"
+                                                                         viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round"
+                                                                              stroke-linejoin="round"
+                                                                              stroke-width="2"
+                                                                              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                                                    </svg>
+                                                                    {{ $party->phone }}
+                                                                </div>
+                                                            @endif
+
+                                                            @if ($party->address)
+                                                                <div
+                                                                     class="flex items-start text-sm text-gray-600 sm:col-span-2">
+                                                                    <svg class="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400"
+                                                                         fill="none"
+                                                                         stroke="currentColor"
+                                                                         viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round"
+                                                                              stroke-linejoin="round"
+                                                                              stroke-width="2"
+                                                                              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                                                        <path stroke-linecap="round"
+                                                                              stroke-linejoin="round"
+                                                                              stroke-width="2"
+                                                                              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                                    </svg>
+                                                                    <span
+                                                                          class="break-words">{{ $party->address }}</span>
+                                                                </div>
+                                                            @endif
+                                                        </div>
+
+                                                        @if ($party->occupation || $party->nationality)
+                                                            <div class="mt-3 flex flex-wrap gap-2">
+                                                                @if ($party->occupation)
+                                                                    <span
+                                                                          class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
+                                                                        {{ $party->occupation }}
+                                                                    </span>
+                                                                @endif
+                                                                @if ($party->nationality)
+                                                                    <span
+                                                                          class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                                                                        {{ $party->nationality }}
+                                                                    </span>
+                                                                @endif
+                                                            </div>
+                                                        @endif
                                                     </div>
-                                                @endif
-
-                                                @if ($party->dob)
-                                                    <div class="flex items-center text-sm text-gray-600">
-                                                        <svg class="mr-2 h-4 w-4 text-gray-400"
-                                                             fill="none"
-                                                             stroke="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round"
-                                                                  stroke-linejoin="round"
-                                                                  stroke-width="2"
-                                                                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                        </svg>
-                                                        Born {{ $party->dob->format('M j, Y') }}
-                                                    </div>
-                                                @endif
-
-                                                @if ($party->phone)
-                                                    <div class="flex items-center text-sm text-gray-600">
-                                                        <svg class="mr-2 h-4 w-4 text-gray-400"
-                                                             fill="none"
-                                                             stroke="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round"
-                                                                  stroke-linejoin="round"
-                                                                  stroke-width="2"
-                                                                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                                                        </svg>
-                                                        {{ $party->phone }}
-                                                    </div>
-                                                @endif
-
-                                                @if ($party->address)
-                                                    <div class="flex items-start text-sm text-gray-600 sm:col-span-2">
-                                                        <svg class="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400"
-                                                             fill="none"
-                                                             stroke="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round"
-                                                                  stroke-linejoin="round"
-                                                                  stroke-width="2"
-                                                                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                                            <path stroke-linecap="round"
-                                                                  stroke-linejoin="round"
-                                                                  stroke-width="2"
-                                                                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                        </svg>
-                                                        <span class="break-words">{{ $party->address }}</span>
-                                                    </div>
-                                                @endif
-                                            </div>
-
-                                            @if ($party->occupation || $party->nationality)
-                                                <div class="mt-3 flex flex-wrap gap-2">
-                                                    @if ($party->occupation)
-                                                        <span
-                                                              class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
-                                                            {{ $party->occupation }}
-                                                        </span>
-                                                    @endif
-                                                    @if ($party->nationality)
-                                                        <span
-                                                              class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
-                                                            {{ $party->nationality }}
-                                                        </span>
-                                                    @endif
                                                 </div>
-                                            @endif
+                                            @endforeach
                                         </div>
-                                    </div>
+                                    @endif
                                 @empty
                                     <div
                                          class="flex items-center justify-center rounded-lg border border-gray-200 bg-gray-50 p-8 text-center">

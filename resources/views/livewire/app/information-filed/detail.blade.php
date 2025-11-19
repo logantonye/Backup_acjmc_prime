@@ -22,9 +22,30 @@
                     <h5 class="text-zinc-500">Summary of Case Details</h5>
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div>
-                            <p class="text-sm text-gray-600">Names of Parties</p>
+                            <p class="text-sm text-gray-600">Parties Involved</p>
+                            @php
+                                $groupedParties = $information->parties->groupBy('party_category_id');
+                                $categories = ['Complainant', 'Nominal Complainant', 'Defendant', 'Prosecutor'];
+                                $partiesByCategory = [];
+
+                                foreach ($categories as $categoryName) {
+                                    $category = \App\Models\PartyCategory::where('name', $categoryName)->first();
+                                    if ($category) {
+                                        $parties = $groupedParties->get($category->id, collect());
+                                        if ($parties->isNotEmpty()) {
+                                            $partiesByCategory[] =
+                                                '<strong>' .
+                                                $categoryName .
+                                                ($parties->count() > 1 ? 's' : '') .
+                                                ':</strong> ' .
+                                                $parties->map(fn($party) => $party->fullName())->implode(', ');
+                                        }
+                                    }
+                                }
+                            @endphp
                             <p class="break-words text-start text-base font-medium">
-                                {{ $information->parties->map(fn($party) => $party->fullName())->implode(', ') }}</p>
+                                {!! empty($partiesByCategory) ? 'No parties recorded' : implode('<br>', $partiesByCategory) !!}
+                            </p>
                             <p class="mt-4 text-sm text-gray-600">Alleged Offence(s)</p>
                             <p class="break-words text-base font-medium">
                                 {{ collect(json_decode($information->offences, true))->implode(', ') }}</p>
