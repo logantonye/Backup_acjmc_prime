@@ -1,6 +1,6 @@
 <div class="max-h-[95%] w-full max-w-6xl overflow-y-auto bg-white">
     <div class="grid grid-cols-3 items-center justify-between border-b-2 border-gray-300 p-4">
-        <h3>Create Return</h3>
+        <h3 class="text-sm md:text-base">Create Return</h3>
         <div class="flex justify-center gap-2">
             <button class="h-4 w-4 rounded-full bg-blue-950"></button>
         </div>
@@ -25,7 +25,7 @@
     <x-layouts.errors />
     <form wire:submit.prevent='submit'
           class="grid gap-4 p-4 md:grid-cols-2">
-        <div class="flex flex-col gap-4 border-r-2 border-gray-300 pr-4">
+        <div class="flex flex-col gap-4 md:border-r-2 md:border-gray-300 md:pr-4">
             <h3 class="text-lg font-bold text-gray-800">Part A - Basic Information</h3>
             
             <!-- Common Fields -->
@@ -189,7 +189,7 @@
         </div>
 
         <!-- Right Column -->
-        <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-6 md:pl-4">
             <!-- Part B - Assigned Cases -->
             <h3 class="text-lg font-bold text-gray-800">Part B - Cases/Applications Assigned within the Quarter</h3>
             
