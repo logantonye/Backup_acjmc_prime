@@ -35,9 +35,9 @@
         </footer>
 
         <div class="main-content">
-            <!-- Part A Card -->
+            <!-- Court Information Card -->
             <div class="card">
-                <h3>Part A</h3>
+                <h3>Court Information</h3>
                 <div class="grid">
                     <div class="row">
                         <div class="cell">
@@ -50,87 +50,175 @@
                                 {{ $return->ended_at->format('F jS, Y') }}</p>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Remand Applications Brought Forward</h5>
-                            <p class="value">{{ $return->remand_applications }}</p>
+                    @if ($return->isMagistrateCourt())
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Court Name</h5>
+                                <p class="value">{{ $return->court_name ?? 'N/A' }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Magistrate Name</h5>
+                                <p class="value">{{ $return->magistrate_name ?? 'N/A' }}</p>
+                            </div>
                         </div>
-                        <div class="cell">
-                            <h5>DPP Cases Brought Forward</h5>
-                            <p class="value">{{ $return->dpp_cases }}</p>
+                    @endif
+                    @if ($return->isHighCourt())
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Court Name</h5>
+                                <p class="value">{{ $return->court_name ?? 'N/A' }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Judge Name</h5>
+                                <p class="value">{{ $return->judge_name ?? 'N/A' }}</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Private Complaints Brought Forward</h5>
-                            <p class="value">{{ $return->private_complaints }}</p>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Judicial Division</h5>
+                                <p class="value">{{ $return->judicial_division ?? 'N/A' }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Status</h5>
+                                <p class="status-badge status-{{ $return->status }}">
+                                    {{ str($return->status)->replace('_', ' ')->title() }}
+                                </p>
+                            </div>
                         </div>
-                        <div class="cell">
-                            <h5>Criminal Cases Brought Forward</h5>
-                            <p class="value">{{ $return->criminal_cases }}</p>
-                        </div>
-                    </div>
+                    @endif
                 </div>
             </div>
 
-            <!-- Part B Card -->
-            <div class="card">
-                <h3>Part B</h3>
-                <div class="grid">
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Cases/Applications Brought Forward</h5>
-                            <p class="value">{{ $return->cases_forwarded }}</p>
+            @if ($return->isMagistrateCourt())
+                <!-- Part A - Magistrate Court - Brought Forward -->
+                <div class="card">
+                    <h3>Part A - Criminal Cases/Applications/Private Complaints/Old DPP Cases Brought Forward</h3>
+                    <div class="grid">
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Criminal Charges Brought Forward</h5>
+                                <p class="value">{{ $return->bf_criminal_charges }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Remand Applications Brought Forward</h5>
+                                <p class="value">{{ $return->bf_remand_applications }}</p>
+                            </div>
                         </div>
-                        <div class="cell">
-                            <h5>Cases Disposed During Quarter</h5>
-                            <p class="value">{{ $return->cases_disposed }}</p>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Continued Detention Applications Brought Forward</h5>
+                                <p class="value">{{ $return->bf_continued_detention }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Private Complaints Brought Forward</h5>
+                                <p class="value">{{ $return->bf_private_complaints }}</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Bail Applications Disposed During Quarter</h5>
-                            <p class="value">{{ $return->bail_applications }}</p>
-                        </div>
-                        <div class="cell">
-                            <h5>Status</h5>
-                            <p class="status-badge status-{{ $return->status }}">
-                                {{ str($return->status)->replace('_', ' ')->title() }}
-                            </p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Disposed Old DPP Cases</h5>
-                            <p class="value">{{ $return->d_old_dpp_cases }}</p>
-                        </div>
-                        <div class="cell">
-                            <h5>Disposed Remand Applications</h5>
-                            <p class="value">{{ $return->d_remand_applications }}</p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="cell">
-                            <h5>Disposed Private Complaints</h5>
-                            <p class="value">{{ $return->d_private_complaints }}</p>
-                        </div>
-                        <div class="cell">
-                            <h5>Disposed Criminal Cases</h5>
-                            <p class="value">{{ $return->d_criminal_cases }}</p>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Old DPP Cases Brought Forward</h5>
+                                <p class="value">{{ $return->bf_old_dpp_cases }}</p>
+                            </div>
+                            <div class="cell"></div>
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <!-- Part D - Magistrate Court - Pending -->
+                <div class="card">
+                    <h3>Part D - Criminal Cases/Applications/Private Complaints/Old DPP Cases Pending at End of Quarter
+                    </h3>
+                    <div class="grid">
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Criminal Charges Pending</h5>
+                                <p class="value">{{ $return->pending_criminal_charges }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Remand Applications Pending</h5>
+                                <p class="value">{{ $return->pending_remand_applications }}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Continued Detention Applications Pending</h5>
+                                <p class="value">{{ $return->pending_continued_detention }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Private Complaints Pending</h5>
+                                <p class="value">{{ $return->pending_private_complaints }}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Old DPP Cases Pending</h5>
+                                <p class="value">{{ $return->pending_old_dpp_cases }}</p>
+                            </div>
+                            <div class="cell"></div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            @if ($return->isHighCourt())
+                <!-- Part A - High Court - Brought Forward -->
+                <div class="card">
+                    <h3>Part A - Criminal Cases/Bail Applications/Criminal Appeals Brought Forward</h3>
+                    <div class="grid">
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Criminal Cases Brought Forward</h5>
+                                <p class="value">{{ $return->bf_criminal_cases_hc }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Bail Applications Brought Forward</h5>
+                                <p class="value">{{ $return->bf_bail_applications }}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Criminal Appeals Brought Forward</h5>
+                                <p class="value">{{ $return->bf_criminal_appeals }}</p>
+                            </div>
+                            <div class="cell"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part D - High Court - Pending -->
+                <div class="card">
+                    <h3>Part D - Criminal Cases/Bail Applications/Criminal Appeals Pending at End of Quarter</h3>
+                    <div class="grid">
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Criminal Cases Pending</h5>
+                                <p class="value">{{ $return->pending_criminal_cases_hc }}</p>
+                            </div>
+                            <div class="cell">
+                                <h5>Bail Applications Pending</h5>
+                                <p class="value">{{ $return->pending_bail_applications }}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Criminal Appeals Pending</h5>
+                                <p class="value">{{ $return->pending_criminal_appeals }}</p>
+                            </div>
+                            <div class="cell"></div>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
             <!-- Cases Information -->
             @if ($return->cases->isNotEmpty())
-                <!-- Cases Brought Over from Previous Quarter -->
-                @php $broughtOverCases = $return->cases->filter(fn($case) => $case->pivot->additional == 'broughtOver') @endphp
-                @if ($broughtOverCases->isNotEmpty())
+                <!-- Part B - Cases Assigned in the Quarter -->
+                @php $assignedCases = $return->cases->filter(fn($case) => $case->pivot->section_type == 'assigned') @endphp
+                @if ($assignedCases->isNotEmpty())
                     <div class="card">
-                        <h3>Cases Brought Over from Previous Quarter</h3>
+                        <h3>Part B - Criminal Cases/Applications Assigned in the Quarter</h3>
                         <div class="cases-grid">
-                            @foreach ($broughtOverCases as $case)
+                            @foreach ($assignedCases as $case)
                                 <div class="case-row">
                                     <div class="case-cell case-title">{{ $case->charge_number }} -
                                         {{ $case->court_number }}</div>
@@ -169,56 +257,11 @@
                     </div>
                 @endif
 
-                <!-- Cases from Current Quarter -->
-                @php $currentQuarterCases = $return->cases->filter(fn($case) => $case->pivot->additional == 'currentQuarter') @endphp
-                @if ($currentQuarterCases->isNotEmpty())
-                    <div class="card">
-                        <h3>Cases from Current Quarter</h3>
-                        <div class="cases-grid">
-                            @foreach ($currentQuarterCases as $case)
-                                <div class="case-row">
-                                    <div class="case-cell case-title">{{ $case->charge_number }} -
-                                        {{ $case->court_number }}</div>
-                                    <div class="case-cell">{{ $case->status->name }}</div>
-                                </div>
-                                @if ($case->parties->isNotEmpty())
-                                    <div class="case-row">
-                                        <div class="case-cell"
-                                             style="padding-left: 20px;">
-                                            <strong>Parties:</strong>
-                                            @foreach ($case->parties as $party)
-                                                {{ $party->fullName() }}@if (!$loop->last)
-                                                    ,
-                                                @endif
-                                            @endforeach
-                                        </div>
-                                        <div class="case-cell"></div>
-                                    </div>
-                                @endif
-                                @if ($case->offences->isNotEmpty())
-                                    <div class="case-row">
-                                        <div class="case-cell"
-                                             style="padding-left: 20px;">
-                                            <strong>Offences:</strong>
-                                            @foreach ($case->offences as $offence)
-                                                {{ $offence->name }}@if (!$loop->last)
-                                                    ,
-                                                @endif
-                                            @endforeach
-                                        </div>
-                                        <div class="case-cell"></div>
-                                    </div>
-                                @endif
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                <!-- Criminal Cases Disposed Within the Quarter -->
-                @php $disposedCases = $return->cases->filter(fn($case) => $case->pivot->additional == 'disposed') @endphp
+                <!-- Part C - Criminal Cases Disposed Within the Quarter -->
+                @php $disposedCases = $return->cases->filter(fn($case) => $case->pivot->section_type == 'disposed') @endphp
                 @if ($disposedCases->isNotEmpty())
                     <div class="card">
-                        <h3>Criminal Cases Disposed Within the Quarter</h3>
+                        <h3>Part C - Criminal Cases/Applications Disposed Within the Quarter</h3>
                         <div class="cases-grid">
                             @foreach ($disposedCases as $case)
                                 <div class="case-row">
@@ -262,13 +305,13 @@
 
             <!-- Court Cases Information -->
             @if ($return->courtCases->isNotEmpty())
-                <!-- Court Cases Brought Over from Previous Quarter -->
-                @php $broughtOverCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->additional == 'broughtOver') @endphp
-                @if ($broughtOverCourtCases->isNotEmpty())
+                <!-- Part B - Court Cases Assigned in the Quarter -->
+                @php $assignedCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->section_type == 'assigned') @endphp
+                @if ($assignedCourtCases->isNotEmpty())
                     <div class="card">
-                        <h3>Court Cases Brought Over from Previous Quarter</h3>
+                        <h3>Part B - Criminal Cases/Bail Applications/Criminal Appeals Assigned in the Quarter</h3>
                         <div class="cases-grid">
-                            @foreach ($broughtOverCourtCases as $case)
+                            @foreach ($assignedCourtCases as $case)
                                 <div class="case-row">
                                     <div class="case-cell case-title">{{ $case->charge_number }} -
                                         {{ $case->court_number }}</div>
@@ -307,56 +350,11 @@
                     </div>
                 @endif
 
-                <!-- Court Cases from Current Quarter -->
-                @php $currentQuarterCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->additional == 'currentQuarter') @endphp
-                @if ($currentQuarterCourtCases->isNotEmpty())
-                    <div class="card">
-                        <h3>Court Cases from Current Quarter</h3>
-                        <div class="cases-grid">
-                            @foreach ($currentQuarterCourtCases as $case)
-                                <div class="case-row">
-                                    <div class="case-cell case-title">{{ $case->charge_number }} -
-                                        {{ $case->court_number }}</div>
-                                    <div class="case-cell">{{ $case->status->name }}</div>
-                                </div>
-                                @if ($case->parties->isNotEmpty())
-                                    <div class="case-row">
-                                        <div class="case-cell"
-                                             style="padding-left: 20px;">
-                                            <strong>Parties:</strong>
-                                            @foreach ($case->parties as $party)
-                                                {{ $party->fullName() }}@if (!$loop->last)
-                                                    ,
-                                                @endif
-                                            @endforeach
-                                        </div>
-                                        <div class="case-cell"></div>
-                                    </div>
-                                @endif
-                                @if ($case->offences->isNotEmpty())
-                                    <div class="case-row">
-                                        <div class="case-cell"
-                                             style="padding-left: 20px;">
-                                            <strong>Offences:</strong>
-                                            @foreach ($case->offences as $offence)
-                                                {{ $offence->name }}@if (!$loop->last)
-                                                    ,
-                                                @endif
-                                            @endforeach
-                                        </div>
-                                        <div class="case-cell"></div>
-                                    </div>
-                                @endif
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                <!-- Court Criminal Cases Disposed Within the Quarter -->
-                @php $disposedCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->additional == 'disposed') @endphp
+                <!-- Part C - Court Criminal Cases Disposed Within the Quarter -->
+                @php $disposedCourtCases = $return->courtCases->filter(fn($case) => $case->pivot->section_type == 'disposed') @endphp
                 @if ($disposedCourtCases->isNotEmpty())
                     <div class="card">
-                        <h3>Court Criminal Cases Disposed Within the Quarter</h3>
+                        <h3>Part C - Criminal Cases/Bail Applications/Criminal Appeals Disposed Within the Quarter</h3>
                         <div class="cases-grid">
                             @foreach ($disposedCourtCases as $case)
                                 <div class="case-row">
