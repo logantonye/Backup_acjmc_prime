@@ -207,47 +207,59 @@
             </div>
             <div class="flex flex-col gap-6 p-4">
                 @php
-                    $partiesByCategory = $case->parties->groupBy(fn($party) => $party->category->name ?? 'Uncategorized');
-                    $categoryOrder = ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'];
+                    $partiesByCategory = $case->parties->groupBy(
+                        fn($party) => $party->category->name ?? 'Uncategorized',
+                    );
+                    $categoryOrder = ['Complainant', 'Prosecutor', 'Defendant', 'Nominal Complainant'];
                 @endphp
 
                 @foreach ($categoryOrder as $categoryName)
                     @if (isset($partiesByCategory[$categoryName]) && $partiesByCategory[$categoryName]->isNotEmpty())
                         <div class="flex flex-col gap-3">
-                            <h4 class="text-base font-semibold text-blue-950">{{ $categoryName }}{{ $partiesByCategory[$categoryName]->count() > 1 ? 's' : '' }}</h4>
-                            <div class="relative grid grid-cols-2 gap-4 border border-dashed border-gray-300 p-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                            <h4
+                                class="border-b border-blue-200 pb-2 text-base font-semibold uppercase tracking-wide text-blue-900">
+                                {{ $categoryName }}{{ $partiesByCategory[$categoryName]->count() > 1 ? 's' : '' }}
+                            </h4>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                 @foreach ($partiesByCategory[$categoryName] as $party)
                                     <a wire:navigate
                                        href="{{ route('parties.detail', ['id' => $party->id]) }}"
-                                       class="flex cursor-pointer flex-col items-center gap-1">
+                                       class="group flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 p-3 transition-all hover:border-blue-500 hover:bg-blue-50 hover:shadow-md">
                                         @php
-                                            $initials = $party->initials ?? null;
-
-                                            if (!$initials && method_exists($party, 'initials')) {
-                                                $initials = $party->initials();
-                                            }
-
-                                            if (!$initials) {
-                                                $fullName = trim($party->fullName());
-                                                $initials = collect(explode(' ', $fullName))
-                                                    ->filter()
-                                                    ->map(fn($segment) => strtoupper(substr($segment, 0, 1)))
-                                                    ->join('');
-                                            }
-
-                                            $initials = $initials !== '' ? strtoupper(substr($initials, 0, 2)) : 'NA';
+                                            $fullName = trim($party->fullName());
+                                            $initials = collect(explode(' ', $fullName))
+                                                ->filter()
+                                                ->map(fn($segment) => strtoupper(substr($segment, 0, 1)))
+                                                ->take(2)
+                                                ->join('');
+                                            $initials = $initials !== '' ? $initials : 'NA';
                                         @endphp
 
-                                        @if ($party->image)
-                                            <img src="{{ $party->image->file() }}"
-                                                 class="flex aspect-square h-max w-full flex-col items-center justify-center border text-blue-950">
-                                        @else
-                                            <div
-                                                 class="flex aspect-square h-max w-full items-center justify-center border bg-blue-50 text-lg font-semibold text-blue-950">
-                                                {{ $initials }}
-                                            </div>
-                                        @endif
-                                        <small class="text-xs text-center">{{ $party->fullName() }}</small>
+                                        <div
+                                             class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-900 group-hover:bg-blue-200">
+                                            {{ $initials }}
+                                        </div>
+
+                                        <div class="min-w-0 flex-1">
+                                            <p class="truncate font-semibold text-gray-900 group-hover:text-blue-900">
+                                                {{ $fullName }}
+                                            </p>
+                                            @if ($party->phone)
+                                                <p class="truncate text-xs text-gray-600">{{ $party->phone }}</p>
+                                            @elseif ($party->division && $party->prosecutor)
+                                                <p class="truncate text-xs text-gray-600">{{ $party->division }}</p>
+                                            @endif
+                                        </div>
+
+                                        <svg class="h-5 w-5 flex-shrink-0 text-gray-400 transition-colors group-hover:text-blue-600"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M9 5l7 7-7 7" />
+                                        </svg>
                                     </a>
                                 @endforeach
                             </div>
@@ -256,7 +268,20 @@
                 @endforeach
 
                 @if ($case->parties->isEmpty())
-                    <div class="text-center text-gray-500">No parties found.</div>
+                    <div
+                         class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 py-12 text-center">
+                        <svg class="mb-3 h-12 w-12 text-gray-400"
+                             fill="none"
+                             stroke="currentColor"
+                             viewBox="0 0 24 24">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2"
+                                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <p class="text-sm font-medium text-gray-600">No parties found</p>
+                        <p class="text-xs text-gray-500">No parties have been added to this case</p>
+                    </div>
                 @endif
             </div>
         </div>
