@@ -38,6 +38,8 @@ trait ManagesParties
 
     public string $prosecutingAgencyDivision = '';
 
+    public string $prosecutingAgencyName = '';
+
     public array $prosecutingAgencyParties = [];
 
     public array $victimForm = [];
@@ -215,7 +217,11 @@ trait ManagesParties
         $this->ensurePartyCategoriesLoaded();
         // Support selecting an existing division or specifying an "Other" division name.
         if ($this->prosecutingAgencySelection === '__other__') {
-            $validated = validator(['prosecutingAgencyDivision' => $this->prosecutingAgencyDivision], [
+            $validated = validator([
+                'prosecutingAgencyName' => $this->prosecutingAgencyName,
+                'prosecutingAgencyDivision' => $this->prosecutingAgencyDivision,
+            ], [
+                'prosecutingAgencyName' => ['required', 'string', 'max:255'],
                 'prosecutingAgencyDivision' => ['required', 'string', 'max:255'],
             ])->validate();
 
@@ -227,13 +233,14 @@ trait ManagesParties
                     'division' => Str::title($validated['prosecutingAgencyDivision']),
                 ],
                 [
-                    'prosecutor' => 'Others',
+                    'prosecutor' => Str::title($validated['prosecutingAgencyName']),
                 ]
             );
 
             $this->registerParty($party);
 
             $this->prosecutingAgencySelection = null;
+            $this->prosecutingAgencyName = '';
             $this->prosecutingAgencyDivision = '';
 
             return;
@@ -249,6 +256,7 @@ trait ManagesParties
 
         $this->validate([
             'prosecutingAgencySelection' => ['required', Rule::in(array_keys($options))],
+            'prosecutingAgencyDivision' => ['required', 'string', 'max:255'],
         ]);
 
         $option = $options[$this->prosecutingAgencySelection] ?? null;
@@ -259,13 +267,13 @@ trait ManagesParties
             return;
         }
 
-        // For hardcoded options, create party with the selected agency name
+        // For hardcoded options, create party with the selected agency name and division
         $party = Auth::user()->profile->parties()->firstOrCreate(
             [
                 'party_category_id' => $this->prosecutorCategoryId,
                 'partyable_type' => null,
                 'partyable_id' => null,
-                'division' => $option['label'],
+                'division' => Str::title($this->prosecutingAgencyDivision),
             ],
             [
                 'prosecutor' => $option['agency'],
@@ -275,6 +283,7 @@ trait ManagesParties
         $this->registerParty($party);
 
         $this->prosecutingAgencySelection = null;
+        $this->prosecutingAgencyDivision = '';
     }
 
     public function addDefendant(): void
@@ -287,7 +296,7 @@ trait ManagesParties
             'last_name' => ['required', 'string', 'max:255'],
             'gender' => ['required', Rule::in(['Male', 'Female'])],
             'phone_number' => ['nullable', 'string', 'max:50'],
-            'email' => ['nullable', 'email', 'max:255'],
+            'email' => ['nullable', 'email:rfc', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
         ])->validate();
 
@@ -316,7 +325,7 @@ trait ManagesParties
             'middle_name' => ['nullable', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'phone_number' => ['nullable', 'string', 'max:50'],
-            'email' => ['nullable', 'email', 'max:255'],
+            'email' => ['nullable', 'email:rfc', 'max:255'],
         ])->validate();
 
         $party = Auth::user()->profile->parties()->create([

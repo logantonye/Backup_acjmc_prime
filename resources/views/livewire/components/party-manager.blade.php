@@ -138,40 +138,53 @@
     <div class="flex flex-col gap-4 rounded border border-dashed border-blue-950/30 p-4">
         <div class="flex flex-col gap-2">
             <h4 class="text-base font-semibold text-blue-950">Prosecuting Agency</h4>
-            <p class="text-sm text-gray-500">Select the division or tactical team that is handling the prosecution or
+            <p class="text-sm text-gray-500">Select the agency and specify the division or unit that is handling the
+                prosecution or
                 investigation.</p>
         </div>
-        <div class="flex flex-col gap-2 sm:flex-row">
-            <select wire:model.live="prosecutingAgencySelection"
-                    class="w-full rounded border border-gray-300 p-2 text-sm">
-                <option value="">Select prosecuting division</option>
-                @foreach ($this->prosecutingAgencies as $key => $agency)
-                    <option value="{{ $key }}">
-                        {{ $agency['label'] }}
-                        @if (!empty($agency['agency']))
-                            — {{ $agency['agency'] }}
-                        @endif
-                        @if (!empty($agency['location']))
-                            ({{ $agency['location'] }})
-                        @endif
-                    </option>
-                @endforeach
-                <option value="__other__">Other (specify)</option>
-            </select>
-            <div class="flex w-full gap-2">
-                <button type="button"
-                        wire:click="addProsecutingAgency"
-                        wire:loading.attr="disabled"
-                        class="inline-flex items-center justify-center rounded bg-blue-950 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900">
-                    Add Division
-                </button>
-                @if ($prosecutingAgencySelection === '__other__')
+        <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-gray-700">Select Agency</label>
+                <select wire:model.live="prosecutingAgencySelection"
+                        class="w-full rounded border border-gray-300 p-2 text-sm">
+                    <option value="">Select prosecuting agency</option>
+                    @foreach ($this->prosecutingAgencies as $key => $agency)
+                        <option value="{{ $key }}">
+                            {{ $agency['label'] }}
+                        </option>
+                    @endforeach
+                    <option value="__other__">Other (specify)</option>
+                </select>
+            </div>
+
+            @if ($prosecutingAgencySelection === '__other__')
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-gray-700">Agency Name</label>
+                    <input type="text"
+                           wire:model="prosecutingAgencyName"
+                           class="w-full rounded border border-gray-300 p-2 text-sm"
+                           placeholder="Enter agency name (e.g., ICPC, Customs)" />
+                </div>
+            @endif
+
+            @if ($prosecutingAgencySelection)
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-gray-700">Division / Unit Name</label>
                     <input type="text"
                            wire:model="prosecutingAgencyDivision"
-                           class="flex-1 rounded border border-gray-300 p-2 text-sm"
-                           placeholder="Type division name (e.g. Zone, Unit, Dept)" />
-                @endif
-            </div>
+                           class="w-full rounded border border-gray-300 p-2 text-sm"
+                           placeholder="Enter division name (e.g., Zone 2, SCID, Anti-Fraud Unit)" />
+                </div>
+
+                <div class="flex items-center justify-end">
+                    <button type="button"
+                            wire:click="addProsecutingAgency"
+                            wire:loading.attr="disabled"
+                            class="inline-flex items-center justify-center rounded bg-blue-950 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900">
+                        Add Agency Division
+                    </button>
+                </div>
+            @endif
         </div>
         <div class="flex flex-col gap-2">
             @forelse ($prosecutingAgencyParties ?? [] as $party)
