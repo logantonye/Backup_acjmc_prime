@@ -22,6 +22,7 @@
     nonCustodialConvict: false,
     caseSelectBroughtover: false,
     caseSelectCurrentquarter: false,
+    caseSelectAssigned: false,
     caseSelectDisposed: false,
     sendCaseFile: false,
     podReport: false,
@@ -64,6 +65,7 @@
      x-on:show-create-non-custodial-convict.window="nonCustodialConvict = true"
      x-on:show-select-case-broughtover.window="caseSelectBroughtover = true"
      x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true"
+     x-on:show-select-case-assigned.window="caseSelectAssigned = true"
      x-on:show-select-case-disposed.window="caseSelectDisposed = true"
      x-on:show-send-case-file.window="sendCaseFile = true"
      x-on:show-send-dpp-case-file.window="sendDppCaseFile = true"
@@ -376,6 +378,21 @@
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
                 <livewire:app.case.create.cases event-prefix="currentquarter" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectAssigned"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectAssigned"
+             x-on:keydown.esc.window="caseSelectAssigned = false"
+             x-on:click.self="caseSelectAssigned = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="assigned" />
             </div>
         </div>
 

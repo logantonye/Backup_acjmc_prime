@@ -23,12 +23,13 @@ class ReturnController extends Controller
             ->with([
                 'type',
                 'files',
+                'quarter',
                 'cases' => fn ($query) => $query->withPivot([
-                    'additional',
-                ])->with(['parties', 'offences', 'status']),
+                    'section_type',
+                ])->with(['parties', 'offences', 'status', 'category']),
                 'courtCases' => fn ($query) => $query->withPivot([
-                    'additional',
-                ])->with(['parties', 'offences', 'status']),
+                    'section_type',
+                ])->with(['parties', 'offences', 'status', 'category']),
                 'returnable',
             ])
             ->findOrFail($id);

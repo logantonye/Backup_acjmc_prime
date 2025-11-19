@@ -23,11 +23,11 @@ class Detail extends Component
                 'files',
                 'returnable' => ['user'],
                 'cases' => fn ($query) => $query->withPivot([
-                    'additional',
-                ]),
+                    'section_type',
+                ])->with('category'),
                 'courtCases' => fn ($query) => $query->withPivot([
-                    'additional',
-                ]),
+                    'section_type',
+                ])->with('category'),
             ])->findOrFail($id);
         if (
             $this->return->returnable_type != Auth::user()->profileable_type
