@@ -49,10 +49,17 @@ class CaseFiles extends Component
         }
         $this->type = $type;
 
+        $this->categoryIds = PartyCategory::query()
+            ->whereIn('name', ['Complainant', 'Nominal Complainant', 'Defendant'])
+            ->pluck('id', 'name')
+            ->map(fn($value) => (int) $value)
+            ->toArray();
+
+        // Ensure all required keys exist with fallback to 0
         $this->categoryIds = [
-            'complainant' => PartyCategory::where('name', 'Complainant')->value('id'),
-            'nominalComplainant' => PartyCategory::where('name', 'Nominal Complainant')->value('id'),
-            'defendant' => PartyCategory::where('name', 'Defendant')->value('id'),
+            'complainant' => $this->categoryIds['Complainant'] ?? 0,
+            'nominalComplainant' => $this->categoryIds['Nominal Complainant'] ?? 0,
+            'defendant' => $this->categoryIds['Defendant'] ?? 0,
         ];
     }
 
@@ -164,19 +171,19 @@ class CaseFiles extends Component
 
     protected function buildCaseTitle(object $case): string
     {
-        $complainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['complainant']);
-        $nominalComplainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['nominalComplainant']);
-        $defendantNames = $this->collectPartyNames($case->parties, $this->categoryIds['defendant']);
+        $complainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['complainant'] ?? 0);
+        $nominalComplainantNames = $this->collectPartyNames($case->parties, $this->categoryIds['nominalComplainant'] ?? 0);
+        $defendantNames = $this->collectPartyNames($case->parties, $this->categoryIds['defendant'] ?? 0);
 
         $complainants = ! empty($complainantNames)
-            ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $complainantNames))
+            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $complainantNames))
             : (! empty($nominalComplainantNames)
-                ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $nominalComplainantNames))
-                : 'N/A');
+                ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $nominalComplainantNames))
+                : 'Complainant');
 
         $defendants = ! empty($defendantNames)
-            ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $defendantNames))
-            : 'N/A';
+            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $defendantNames))
+            : 'Defendant';
 
         return "{$complainants} Vs. {$defendants}";
     }
@@ -185,8 +192,8 @@ class CaseFiles extends Component
     {
         return $parties
             ->where('party_category_id', $categoryId)
-            ->map(fn ($party) => $party->fullName())
-            ->filter(fn ($name) => filled($name))
+            ->map(fn($party) => $party->fullName())
+            ->filter(fn($name) => filled($name))
             ->toArray();
     }
 
