@@ -185,7 +185,8 @@ class CaseFiles extends Component
     {
         return $parties
             ->where('party_category_id', $categoryId)
-            ->pluck('name')
+            ->map(fn($party) => $party->fullName())
+            ->filter(fn($name) => filled($name))
             ->toArray();
     }
 
