@@ -2,11 +2,11 @@
     <div class="flex flex-col gap-4 rounded border border-dashed border-blue-950/30 p-4">
         <div class="flex flex-col gap-2">
             <h4 class="text-base font-semibold text-blue-950">Complainant</h4>
-            <p class="text-sm text-gray-500">Enter the complainant division name. Only one complainant is allowed.</p>
+            {{-- <p class="text-sm text-gray-500">Enter the complainant division name. Only one complainant is allowed.</p> --}}
         </div>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div class="flex flex-col gap-1 md:col-span-2">
-                <label class="text-sm font-medium text-gray-700">Division / Agency Name</label>
+                {{-- <label class="text-sm font-medium text-gray-700">Division / Agency Name</label> --}}
                 <input type="text"
                        wire:model="complainantForm.name"
                        class="w-full rounded border border-gray-300 p-2 text-sm"
@@ -142,7 +142,7 @@
                 investigation.</p>
         </div>
         <div class="flex flex-col gap-2 sm:flex-row">
-            <select wire:model="prosecutingAgencySelection"
+            <select wire:model.live="prosecutingAgencySelection"
                     class="w-full rounded border border-gray-300 p-2 text-sm">
                 <option value="">Select prosecuting division</option>
                 @foreach ($this->prosecutingAgencies as $key => $agency)
