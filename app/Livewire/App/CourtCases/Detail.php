@@ -12,7 +12,7 @@ class Detail extends Component
 
     public $case;
 
-    public string $caseTitle = 'Nominal Complainant Vs. Defendants';
+    public string $caseTitle = 'Complainant Vs. Defendants';
 
     protected array $categoryIds = [];
 
@@ -48,7 +48,7 @@ class Detail extends Component
         $complainantNames = $this->collectPartyNames($this->getCategoryIds(['Prosecutor', 'Complainant', 'Nominal Complainant']));
         $defendantNames = $this->collectPartyNames($this->getCategoryIds(['Defendant']));
 
-        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Nominal Complainant';
+        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Complainant';
         $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->implode(' & ') : 'Defendants';
 
         return $complainantTitle . ' Vs. ' . $defendantTitle;

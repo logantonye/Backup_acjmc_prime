@@ -194,7 +194,7 @@ class CourtCases extends Component
         $complainantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Prosecutor', 'Complainant', 'Nominal Complainant']));
         $defendantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Defendant']));
 
-        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Nominal Complainant';
+        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Complainant';
         $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->implode(' & ') : 'Defendants';
 
         return $complainantTitle . ' Vs. ' . $defendantTitle;
