@@ -64,7 +64,7 @@ it('adds complainant agencies through the dropdown', function () {
 
     actingAs($user);
 
-    $selectionKey = base64_encode(Efcc::class . '|' . $efccOffice->id);
+    $selectionKey = base64_encode(Efcc::class.'|'.$efccOffice->id);
 
     $component = Livewire::test(Create::class)
         ->set('selectedAgencyKey', $selectionKey)
@@ -175,7 +175,7 @@ it('links prosecuting divisions from tactical profiles', function () {
 
     actingAs($user);
 
-    $selectionKey = base64_encode(TacticalDivision::class . '|' . $tacticalDivision->id);
+    $selectionKey = base64_encode(TacticalDivision::class.'|'.$tacticalDivision->id);
 
     $component = Livewire::test(Create::class)
         ->set('prosecutingAgencySelection', $selectionKey)

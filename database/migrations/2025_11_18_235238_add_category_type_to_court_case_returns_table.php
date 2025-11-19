@@ -21,7 +21,7 @@ return new class extends Migration
         DB::table('court_case_returns')
             ->where('section_type', 'broughtOver')
             ->update(['section_type' => 'brought_forward']);
-        
+
         DB::table('court_case_returns')
             ->where('section_type', 'currentQuarter')
             ->update(['section_type' => 'assigned']);

@@ -41,7 +41,7 @@ class Cases extends Component
         $this->categoryIds = PartyCategory::query()
             ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
             ->pluck('id', 'name')
-            ->map(fn($value) => (int) $value)
+            ->map(fn ($value) => (int) $value)
             ->toArray();
     }
 
@@ -136,10 +136,10 @@ class Cases extends Component
                 'quarter',
             ])->when($this->search, function ($query) {
                 $query->where(function ($q) {
-                    $q->where('magistrate_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_name', 'like', '%' . $this->search . '%')
-                        ->orWhere('court_number', 'like', '%' . $this->search . '%')
-                        ->orWhere('charge_number', 'like', '%' . $this->search . '%');
+                    $q->where('magistrate_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('court_number', 'like', '%'.$this->search.'%')
+                        ->orWhere('charge_number', 'like', '%'.$this->search.'%');
                 });
             })
             ->when($this->selectedCategory !== 'all', function ($query) {
@@ -185,7 +185,7 @@ class Cases extends Component
             ->map(function ($case) {
                 if ($case->caseable) {
                     return [
-                        'value' => $case->caseable_type . ':' . $case->caseable_id,
+                        'value' => $case->caseable_type.':'.$case->caseable_id,
                         'label' => method_exists($case->caseable, 'fullName')
                             ? $case->caseable->fullName()
                             : ($case->caseable->name ?? 'Unknown'),
@@ -231,7 +231,7 @@ class Cases extends Component
         $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->first() : 'Complainant';
         $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->first() : 'Defendant';
 
-        return $complainantTitle . ' Vs. ' . $defendantTitle;
+        return $complainantTitle.' Vs. '.$defendantTitle;
     }
 
     protected function collectPartyNames($case, array $categoryIds)
@@ -248,7 +248,7 @@ class Cases extends Component
 
                 return in_array((int) $party->party_category_id, $categoryIds, true);
             })
-            ->map(fn($party) => $this->formatPartyName($party))
+            ->map(fn ($party) => $this->formatPartyName($party))
             ->filter()
             ->unique()
             ->values();
@@ -276,7 +276,7 @@ class Cases extends Component
     protected function getCategoryIds(array $names): array
     {
         return collect($names)
-            ->map(fn($name) => $this->categoryIds[$name] ?? null)
+            ->map(fn ($name) => $this->categoryIds[$name] ?? null)
             ->filter()
             ->values()
             ->all();

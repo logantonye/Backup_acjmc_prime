@@ -155,7 +155,7 @@ class Create extends Component
     public function submit()
     {
         $this->validate();
-        
+
         $returnData = [
             'title' => $this->title,
             'return_type_id' => $this->type,

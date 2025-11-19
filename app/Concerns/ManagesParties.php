@@ -111,7 +111,7 @@ trait ManagesParties
         $this->parties = Party::query()
             ->whereIn('id', $ids)
             ->get()
-            ->map(fn(Party $party) => $this->formatPartyForState($party))
+            ->map(fn (Party $party) => $this->formatPartyForState($party))
             ->values()
             ->all();
 
@@ -188,7 +188,7 @@ trait ManagesParties
 
         // Enforce only one complainant: remove existing complainant-category parties
         $existing = collect($this->parties)
-            ->filter(fn($p) => isset($p['party_category_id']) && (int) $p['party_category_id'] === $this->complainantCategoryId)
+            ->filter(fn ($p) => isset($p['party_category_id']) && (int) $p['party_category_id'] === $this->complainantCategoryId)
             ->pluck('id')
             ->filter()
             ->all();
@@ -345,7 +345,7 @@ trait ManagesParties
     public function removePartyById(int $partyId): void
     {
         $this->parties = collect($this->parties)
-            ->reject(fn($party) => (int) ($party['id'] ?? 0) === $partyId)
+            ->reject(fn ($party) => (int) ($party['id'] ?? 0) === $partyId)
             ->values()
             ->all();
 
@@ -358,7 +358,7 @@ trait ManagesParties
     {
         $this->ensurePartyCategoriesLoaded();
 
-        $exists = collect($this->parties)->contains(fn($item) => (int) ($item['id'] ?? 0) === $party->id);
+        $exists = collect($this->parties)->contains(fn ($item) => (int) ($item['id'] ?? 0) === $party->id);
 
         if (! $exists) {
             $this->parties[] = $this->formatPartyForState($party);
@@ -374,7 +374,7 @@ trait ManagesParties
         $this->ensurePartyCategoriesLoaded();
 
         $uniqueParties = collect($this->parties)
-            ->filter(fn($party) => isset($party['id']))
+            ->filter(fn ($party) => isset($party['id']))
             ->unique('id')
             ->map(function ($party) {
                 if ($party instanceof Party) {
@@ -561,14 +561,14 @@ trait ManagesParties
                         return $option;
                     });
             })
-            ->sortBy(fn($option) => $option['label'])
-            ->mapWithKeys(fn($option) => [$option['key'] => $option])
+            ->sortBy(fn ($option) => $option['label'])
+            ->mapWithKeys(fn ($option) => [$option['key'] => $option])
             ->all();
     }
 
     protected function formatSelectionKey(string $model, int $recordId): string
     {
-        return base64_encode($model . '|' . $recordId);
+        return base64_encode($model.'|'.$recordId);
     }
 
     protected function normalizeProfileName($record, array $meta): string

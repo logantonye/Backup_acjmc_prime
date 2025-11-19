@@ -32,7 +32,7 @@ class Detail extends Component
         $this->categoryIds = PartyCategory::query()
             ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
             ->pluck('id', 'name')
-            ->map(fn($value) => (int) $value)
+            ->map(fn ($value) => (int) $value)
             ->toArray();
 
         $this->caseTitle = $this->buildCaseTitle();
@@ -51,7 +51,7 @@ class Detail extends Component
         $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->first() : 'Complainant';
         $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->first() : 'Defendant';
 
-        return $complainantTitle . ' Vs. ' . $defendantTitle;
+        return $complainantTitle.' Vs. '.$defendantTitle;
     }
 
     protected function collectPartyNames(array $categoryIds)
@@ -68,7 +68,7 @@ class Detail extends Component
 
                 return in_array((int) $party->party_category_id, $categoryIds, true);
             })
-            ->map(fn($party) => $this->formatPartyName($party))
+            ->map(fn ($party) => $this->formatPartyName($party))
             ->filter()
             ->unique()
             ->values();
@@ -96,7 +96,7 @@ class Detail extends Component
     protected function getCategoryIds(array $names): array
     {
         return collect($names)
-            ->map(fn($name) => $this->categoryIds[$name] ?? null)
+            ->map(fn ($name) => $this->categoryIds[$name] ?? null)
             ->filter()
             ->values()
             ->all();

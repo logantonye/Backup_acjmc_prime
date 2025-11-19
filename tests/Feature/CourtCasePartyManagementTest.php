@@ -64,7 +64,7 @@ it('adds complainant agencies through the dropdown for court cases', function ()
 
     actingAs($user);
 
-    $selectionKey = base64_encode(Efcc::class . '|' . $efccOffice->id);
+    $selectionKey = base64_encode(Efcc::class.'|'.$efccOffice->id);
 
     $component = Livewire::test(CourtCaseCreate::class)
         ->set('selectedAgencyKey', $selectionKey)
@@ -109,7 +109,7 @@ it('links prosecuting divisions for court cases', function () {
 
     actingAs($user);
 
-    $selectionKey = base64_encode(TacticalDivision::class . '|' . $tacticalDivision->id);
+    $selectionKey = base64_encode(TacticalDivision::class.'|'.$tacticalDivision->id);
 
     $component = Livewire::test(CourtCaseCreate::class)
         ->set('prosecutingAgencySelection', $selectionKey)

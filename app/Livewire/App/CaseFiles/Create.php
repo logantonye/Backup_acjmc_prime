@@ -66,7 +66,7 @@ class Create extends Component
                 ->values()
         );
         $eligible->profile->notifications()->create([
-            'message' => 'You have received a new dpp case file from ' . Auth::user()->profile->fullName(),
+            'message' => 'You have received a new dpp case file from '.Auth::user()->profile->fullName(),
             'title' => 'Dpp Case file received',
             'link' => route('case-files-detail', ['id' => $caseFile->id]),
         ]);

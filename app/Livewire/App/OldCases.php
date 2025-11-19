@@ -131,13 +131,13 @@ class OldCases extends Component
         $defendantNames = $this->collectPartyNames($case->parties, $this->categoryIds['defendant']);
 
         $complainants = ! empty($complainantNames)
-            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $complainantNames))
+            ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $complainantNames))
             : (! empty($nominalComplainantNames)
-                ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $nominalComplainantNames))
+                ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $nominalComplainantNames))
                 : 'N/A');
 
         $defendants = ! empty($defendantNames)
-            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $defendantNames))
+            ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $defendantNames))
             : 'N/A';
 
         return "{$complainants} Vs. {$defendants}";
@@ -147,8 +147,8 @@ class OldCases extends Component
     {
         return $parties
             ->where('party_category_id', $categoryId)
-            ->map(fn($party) => $party->fullName())
-            ->filter(fn($name) => filled($name))
+            ->map(fn ($party) => $party->fullName())
+            ->filter(fn ($name) => filled($name))
             ->toArray();
     }
 
