@@ -189,9 +189,9 @@ class CaseFiles extends Component
             ->toArray();
     }
 
-    protected function formatPartyName(string $name): string
+    protected function formatPartyName(string|null $name): string
     {
-        return ucwords(strtolower($name));
+        return ucwords(strtolower($name ?? 'N/A'));
     }
 
     protected function getCategoryIds(): array
