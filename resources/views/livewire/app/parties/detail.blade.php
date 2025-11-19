@@ -122,7 +122,7 @@
                 }
             @endphp
             <ul class="flex grid-cols-3 flex-col gap-6 p-4 md:grid">
-                <div class="flex flex-col gap-2">
+                {{-- <div class="flex flex-col gap-2">
                     <h5 class="font-semibold text-blue-950">Photo</h5>
                     @if ($party->image)
                         <div class="aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-gray-300">
@@ -139,8 +139,8 @@
                     @if ($secondaryLabel !== '')
                         <p class="rounded bg-blue-50 px-3 py-1 text-sm text-blue-600">{{ $secondaryLabel }}</p>
                     @endif
-                </div>
-                <div class="col-span-2 flex flex-col gap-3 divide-y-2 divide-gray-300">
+                </div> --}}
+                <div class="col-span-3 flex flex-col gap-3 divide-y-2 divide-gray-300">
                     @forelse ($detailRows as $row)
                         <div class="{{ $loop->first ? '' : 'pt-3' }} grid grid-cols-2 gap-2">
                             <h5 class="font-semibold text-blue-950">{{ $row['label'] }}</h5>

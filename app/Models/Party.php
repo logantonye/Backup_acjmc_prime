@@ -76,13 +76,21 @@ class Party extends Model
     public function fullName(): string
     {
         $name = trim(collect([$this->fname, $this->mname, $this->lname])
-            ->filter(fn (?string $part) => filled($part))
+            ->filter(fn(?string $part) => filled($part))
             ->implode(' '));
 
         if ($name !== '') {
             return $name;
         }
 
-        return $this->prosecutor ?? '';
+        if (filled($this->prosecutor)) {
+            return $this->prosecutor;
+        }
+
+        if (filled($this->division)) {
+            return $this->division;
+        }
+
+        return '';
     }
 }
