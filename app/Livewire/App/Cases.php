@@ -225,11 +225,11 @@ class Cases extends Component
 
     public function buildCaseTitle($case): string
     {
-        $complainantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Prosecutor', 'Complainant', 'Nominal Complainant']));
+        $complainantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Complainant']));
         $defendantNames = $this->collectPartyNames($case, $this->getCategoryIds(['Defendant']));
 
-        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->implode(' & ') : 'Complainant';
-        $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->implode(' & ') : 'Defendants';
+        $complainantTitle = $complainantNames->isNotEmpty() ? $complainantNames->first() : 'Complainant';
+        $defendantTitle = $defendantNames->isNotEmpty() ? $defendantNames->first() : 'Defendant';
 
         return $complainantTitle . ' Vs. ' . $defendantTitle;
     }
