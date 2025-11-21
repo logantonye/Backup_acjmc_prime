@@ -209,7 +209,7 @@
                                     <div class="{{ $isSentByCurrentUser ? 'justify-end' : 'justify-start' }} flex">
                                         <div
                                              class="{{ $isSentByCurrentUser ? 'bg-blue-500 text-white' : 'bg-white text-gray-800' }} max-w-xs rounded-lg px-4 py-2 shadow lg:max-w-md">
-                                            <p class="text-sm">{{ $message->content }}</p>
+                                            <p class="break-words text-sm">{{ $message->content }}</p>
                                             <div class="mt-1 flex items-center justify-between">
                                                 <p
                                                    class="{{ $isSentByCurrentUser ? 'text-blue-100' : 'text-gray-500' }} text-xs">
@@ -265,19 +265,29 @@
 
                             <!-- Message Input -->
                             <form wire:submit="sendMessage"
-                                  x-data="{ message: @entangle('newMessage') }"
+                                  x-data="{
+                                      message: @entangle('newMessage'),
+                                      autoResize() {
+                                          const textarea = this.$refs.messageInput;
+                                          textarea.style.height = 'auto';
+                                          textarea.style.height = Math.min(textarea.scrollHeight, 150) + 'px';
+                                      }
+                                  }"
                                   class="border-t border-gray-200 bg-white p-4">
-                                <div class="flex items-center space-x-3">
+                                <div class="flex items-end space-x-3">
                                     <div class="relative flex-1">
-                                        <input type="text"
-                                               x-model="message"
-                                               placeholder="Type a message..."
-                                               class="w-full rounded-full border border-gray-300 px-4 py-2 pr-12 focus:border-blue-500 focus:outline-none"
-                                               maxlength="1000">
+                                        <textarea x-ref="messageInput"
+                                                  x-model="message"
+                                                  x-on:input="autoResize()"
+                                                  x-init="autoResize()"
+                                                  placeholder="Type a message..."
+                                                  rows="1"
+                                                  class="max-h-[150px] w-full resize-none overflow-y-auto rounded-2xl border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                                                  maxlength="1000"></textarea>
                                     </div>
                                     <button type="submit"
                                             x-bind:disabled="!message?.trim()"
-                                            class="rounded-full bg-blue-500 p-2 text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50">
+                                            class="mb-0.5 flex-shrink-0 rounded-full bg-blue-500 p-2 text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50">
                                         <div wire:loading
                                              wire:target="sendMessage"
                                              class="animate-spin">
@@ -401,9 +411,9 @@
 
         });
 
-        // Handle Enter key to send message
+        // Handle Enter key to send message (Shift+Enter for new line)
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && e.target.matches('input[wire\\:model="newMessage"]')) {
+            if (e.key === 'Enter' && !e.shiftKey && e.target.matches('textarea[x-ref="messageInput"]')) {
                 e.preventDefault();
                 if (e.target.value.trim()) {
                     @this.sendMessage();
