@@ -27,7 +27,7 @@
           class="grid gap-4 p-4 md:grid-cols-2">
         <div class="flex flex-col gap-4 md:border-r-2 md:border-gray-300 md:pr-4">
             <h3 class="text-lg font-bold text-gray-800">Part A - Basic Information</h3>
-            
+
             <!-- Common Fields -->
             <div class="flex flex-col gap-2">
                 <label for="court_name">Court Name</label>
@@ -75,7 +75,8 @@
 
             <div class="flex flex-col gap-2">
                 <label for="type">Returns Type</label>
-                <select wire:model='type' required>
+                <select wire:model='type'
+                        required>
                     <option value="">Select Return Type</option>
                     @foreach ($this->types as $t)
                         <option value="{{ $t->id }}">{{ $t->name }}</option>
@@ -84,8 +85,9 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <label for="quarter">Quarter Covered</label>
-                <select wire:model="quarter" required>
+                <label for="quarter">Quarter Assigned</label>
+                <select wire:model="quarter"
+                        required>
                     <option value="">Select Quarter</option>
                     @foreach ($this->quarters as $q)
                         <option value="{{ $q->id }}">{{ $q->name }}</option>
@@ -108,7 +110,7 @@
             <!-- Magistrate Court - Brought Forward -->
             @if ($this->isMagistrateCourt())
                 <h4 class="mt-4 font-semibold text-gray-700">Cases/Applications Brought Forward from Last Quarter</h4>
-                
+
                 <div class="flex flex-col gap-2">
                     <label>Criminal Charges Brought Forward</label>
                     <input wire:model='bf_criminal_charges'
@@ -158,7 +160,7 @@
             <!-- High Court - Brought Forward -->
             @if ($this->isHighCourt())
                 <h4 class="mt-4 font-semibold text-gray-700">Cases/Applications Brought Forward</h4>
-                
+
                 <div class="flex flex-col gap-2">
                     <label>Criminal Cases Brought Forward</label>
                     <input wire:model='bf_criminal_cases_hc'
@@ -192,7 +194,7 @@
         <div class="flex flex-col gap-6 md:pl-4">
             <!-- Part B - Assigned Cases -->
             <h3 class="text-lg font-bold text-gray-800">Part B - Cases/Applications Assigned within the Quarter</h3>
-            
+
             <div class="flex flex-col gap-2">
                 <livewire:components.case-linker :cases="$assignedCases"
                                                  label="Link Cases Assigned in the Quarter"
@@ -201,7 +203,7 @@
 
             <!-- Part C - Disposed Cases -->
             <h3 class="text-lg font-bold text-gray-800">Part C - Cases/Applications Disposed within the Quarter</h3>
-            
+
             <div class="flex flex-col gap-2">
                 <livewire:components.case-linker :cases="$disposedCases"
                                                  label="Link Cases Disposed in the Quarter"

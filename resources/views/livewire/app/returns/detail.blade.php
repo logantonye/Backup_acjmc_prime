@@ -44,7 +44,7 @@
                 <!-- Part A - Basic Information -->
                 <div class="col-span-2 pb-3 pt-3">
                     <h4 class="mb-4 text-lg font-bold text-blue-950">Part A - Basic Information</h4>
-                    
+
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <h5 class="font-semibold text-blue-950">Court Name</h5>
@@ -80,14 +80,15 @@
                         </div>
 
                         <div>
-                            <h5 class="font-semibold text-blue-950">Quarter Covered</h5>
+                            <h5 class="font-semibold text-blue-950">Quarter Assigned</h5>
                             <p class="text-gray-600">{{ $return->quarter?->name ?? 'N/A' }}</p>
                         </div>
 
                         <div>
                             <h5 class="font-semibold text-blue-950">Period of Returns</h5>
                             <p class="text-gray-600">
-                                {{ $return->started_at?->format('M d, Y') }} - {{ $return->ended_at?->format('M d, Y') }}
+                                {{ $return->started_at?->format('M d, Y') }} -
+                                {{ $return->ended_at?->format('M d, Y') }}
                             </p>
                         </div>
                     </div>
@@ -145,7 +146,8 @@
 
                 <!-- Part B - Assigned Cases -->
                 <div class="col-span-2 pb-3 pt-3">
-                    <h4 class="mb-4 text-lg font-bold text-blue-950">Part B - Cases/Applications Assigned within the Quarter</h4>
+                    <h4 class="mb-4 text-lg font-bold text-blue-950">Part B - Cases/Applications Assigned within the
+                        Quarter</h4>
                     @if ($return->cases->isNotEmpty())
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             @foreach ($return->cases->filter(fn($case) => $case->pivot->section_type == 'assigned') as $case)
@@ -153,8 +155,10 @@
                                    href="{{ route('case.detail', ['id' => $case->id]) }}"
                                    class="flex items-center gap-4 rounded-lg border border-gray-300 p-4 hover:border-blue-950">
                                     <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} - {{ $case->court_number }}</p>
-                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} - {{ $case->status?->name }}</p>
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}</p>
+                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} -
+                                            {{ $case->status?->name }}</p>
                                     </div>
                                 </a>
                             @endforeach
@@ -166,8 +170,10 @@
                                    href="{{ route('case.court.detail', ['id' => $case->id]) }}"
                                    class="flex items-center gap-4 rounded-lg border border-gray-300 p-4 hover:border-blue-950">
                                     <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} - {{ $case->court_number }}</p>
-                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} - {{ $case->status?->name }}</p>
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}</p>
+                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} -
+                                            {{ $case->status?->name }}</p>
                                     </div>
                                 </a>
                             @endforeach
@@ -179,7 +185,8 @@
 
                 <!-- Part C - Disposed Cases -->
                 <div class="col-span-2 pb-3 pt-3">
-                    <h4 class="mb-4 text-lg font-bold text-blue-950">Part C - Cases/Applications Disposed within the Quarter</h4>
+                    <h4 class="mb-4 text-lg font-bold text-blue-950">Part C - Cases/Applications Disposed within the
+                        Quarter</h4>
                     @if ($return->cases->isNotEmpty())
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             @foreach ($return->cases->filter(fn($case) => $case->pivot->section_type == 'disposed') as $case)
@@ -187,8 +194,10 @@
                                    href="{{ route('case.detail', ['id' => $case->id]) }}"
                                    class="flex items-center gap-4 rounded-lg border border-gray-300 p-4 hover:border-blue-950">
                                     <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} - {{ $case->court_number }}</p>
-                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} - {{ $case->status?->name }}</p>
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}</p>
+                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} -
+                                            {{ $case->status?->name }}</p>
                                     </div>
                                 </a>
                             @endforeach
@@ -200,8 +209,10 @@
                                    href="{{ route('case.court.detail', ['id' => $case->id]) }}"
                                    class="flex items-center gap-4 rounded-lg border border-gray-300 p-4 hover:border-blue-950">
                                     <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} - {{ $case->court_number }}</p>
-                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} - {{ $case->status?->name }}</p>
+                                        <p class="font-semibold">{{ $case->charge_number }} -
+                                            {{ $case->court_number }}</p>
+                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} -
+                                            {{ $case->status?->name }}</p>
                                     </div>
                                 </a>
                             @endforeach
@@ -213,8 +224,9 @@
 
                 <!-- Part D - Pending Cases -->
                 <div class="col-span-2 pb-3 pt-3">
-                    <h4 class="mb-4 text-lg font-bold text-blue-950">Part D - Cases/Applications Pending at End of Quarter</h4>
-                    
+                    <h4 class="mb-4 text-lg font-bold text-blue-950">Part D - Cases/Applications Pending at End of
+                        Quarter</h4>
+
                     @if ($return->isMagistrateCourt())
                         <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
                             <div>
