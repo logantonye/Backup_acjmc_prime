@@ -83,7 +83,7 @@
                     <p class="text-base text-gray-600">{{ implode(' ,', json_decode($case->sections_of_law, true)) }}
                     </p>
                 </div>
-                @if ($case->caseable)
+                {{-- @if ($case->caseable)
                     <div class="grid grid-cols-2 pt-3">
                         <h5 class="font-semibold text-blue-950">Related To</h5>
                         <p class="text-base text-gray-600">
@@ -91,7 +91,7 @@
                             {{ $case->caseable->name ?? ($case->caseable->fullName() ?? ($case->caseable->title ?? 'N/A')) }}
                         </p>
                     </div>
-                @endif
+                @endif --}}
             </ul>
         </div>
 

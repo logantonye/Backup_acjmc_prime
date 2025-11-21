@@ -140,7 +140,7 @@
                        value="" />
             </div>
             <div class="flex flex-col gap-2">
-                <label for="alleged_offence">Alleged Offence(s)</label>
+                <label for="alleged_offence">Offence(s)</label>
                 <div class="relative">
                     <x-select wire:model='offences'
                               placeholder="Search or Select offence(s)"

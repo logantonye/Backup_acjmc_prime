@@ -72,7 +72,7 @@
                             {{ $sections ? implode(', ', array_filter($sections)) : 'N/A' }}
                         </div>
                     </div>
-                    @if ($case->caseable)
+                    {{-- @if ($case->caseable)
                         <div class="row">
                             <div class="cell label">Related To</div>
                             <div class="cell value">
@@ -80,7 +80,7 @@
                                 {{ $case->caseable->name ?? ($case->caseable->fullName() ?? ($case->caseable->title ?? 'N/A')) }}
                             </div>
                         </div>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
 
