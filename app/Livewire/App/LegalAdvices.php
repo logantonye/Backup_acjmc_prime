@@ -52,7 +52,7 @@ class LegalAdvices extends Component
         $this->categoryIds = PartyCategory::query()
             ->whereIn('name', ['Complainant', 'Nominal Complainant', 'Defendant'])
             ->pluck('id', 'name')
-            ->map(fn($value) => (int) $value)
+            ->map(fn ($value) => (int) $value)
             ->toArray();
 
         // Ensure all required keys exist with fallback to 0
@@ -183,13 +183,13 @@ class LegalAdvices extends Component
         $defendantNames = $this->collectPartyNames($case->parties, $this->categoryIds['defendant'] ?? 0);
 
         $complainants = ! empty($complainantNames)
-            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $complainantNames))
+            ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $complainantNames))
             : (! empty($nominalComplainantNames)
-                ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $nominalComplainantNames))
+                ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $nominalComplainantNames))
                 : 'Complainant');
 
         $defendants = ! empty($defendantNames)
-            ? implode(', ', array_map(fn($name) => $this->formatPartyName($name), $defendantNames))
+            ? implode(', ', array_map(fn ($name) => $this->formatPartyName($name), $defendantNames))
             : 'Defendant';
 
         return "{$complainants} Vs. {$defendants}";
@@ -199,8 +199,8 @@ class LegalAdvices extends Component
     {
         return $parties
             ->where('party_category_id', $categoryId)
-            ->map(fn($party) => $party->fullName())
-            ->filter(fn($name) => filled($name))
+            ->map(fn ($party) => $party->fullName())
+            ->filter(fn ($name) => filled($name))
             ->toArray();
     }
 
