@@ -13,11 +13,11 @@
                         :class="selectedTab == 'statistics' ? 'text-blue-950' : 'text-gray-400'"
                         class="cursor-pointer whitespace-nowrap">
                         Statistics</h4>
-                    <span class="text-gray-400">|</span>
+                    {{-- <span class="text-gray-400">|</span>
                     <h4 x-on:click="selectedTab = 'directives'"
                         :class="selectedTab == 'directives' ? 'text-blue-950' : 'text-gray-400'"
                         class="cursor-pointer whitespace-nowrap">
-                        Directives & Orders</h4>
+                        Directives & Orders</h4> --}}
                     <span class="text-gray-400">|</span>
                     <h4 x-on:click="selectedTab = 'inspection'"
                         :class="selectedTab == 'inspection' ? 'text-blue-950' : 'text-gray-400'"
@@ -153,16 +153,16 @@
                         <p class="mt-2 text-2xl font-bold text-gray-900">{{ $report->in_detention_count ?? 0 }}</p>
                     </div>
 
-                    <div class="rounded-lg border border-gray-200 p-4">
+                    {{-- <div class="rounded-lg border border-gray-200 p-4">
                         <h5 class="font-semibold text-blue-950">Directives Affected</h5>
                         <p class="mt-2 text-2xl font-bold text-gray-900">{{ $report->directive_affected ?? 0 }}</p>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>
 
-        <!-- Directives & Orders Tab -->
-        <div x-cloak
+        <!-- Directives & Orders Tab (COMMENTED OUT) -->
+        {{-- <div x-cloak
              x-show="selectedTab === 'directives'"
              class="h-max bg-white shadow md:col-span-2">
             <div class="flex justify-between border-b-2 border-gray-300 p-4">
@@ -230,7 +230,7 @@
                     </div>
                 @endif
             </div>
-        </div>
+        </div> --}}
 
         <!-- Police Inspection Tab -->
         <div x-cloak
@@ -267,10 +267,10 @@
                     <div class="mt-6">
                         <h5 class="font-semibold text-blue-950">Remarks</h5>
                         <div class="mt-2 rounded-lg border border-gray-200 p-4">
-                            <p class="whitespace-pre-wrap text-gray-600">{{ $report->remark }}</p>
+                            <p class="text-gray-700">{{ $report->remark }}</p>
                         </div>
                     </div>
-                @endif
+                @endif --}}
             </div>
         </div>
     </div>

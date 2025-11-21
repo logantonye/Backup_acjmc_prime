@@ -215,11 +215,11 @@
                        placeholder="Directive for the Separation of Minors from Adult Detention Cell"
                        min="0">
             </div> --}}
-            <div class="flex flex-col gap-2">
+            {{-- <div class="flex flex-col gap-2">
                 <label for="general_comments">General Comments and Observations</label>
                 <textarea wire:model="general_comments"
                           placeholder="General Comments and Observations"></textarea>
-            </div>
+            </div> --}}
             <x-forms.file-multi-input name='files'
                                       label="Files Relating To Report"
                                       multiple />

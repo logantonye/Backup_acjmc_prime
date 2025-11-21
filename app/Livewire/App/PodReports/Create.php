@@ -59,7 +59,7 @@ class Create extends Component
 
     // public $directive_separation_minors;
 
-    public $general_comments;
+    // public $general_comments;
 
     // Step 2 - Police Inspection
     public $action_taken_by_magistrate;
@@ -126,7 +126,7 @@ class Create extends Component
             // 'order_bail' => $this->order_granting_bail,
             // 'order_illegal' => $this->order_releasing_illegally_detained,
             // 'directive_separation' => $this->directive_separation_minors,
-            'comments' => $this->general_comments,
+            // 'comments' => $this->general_comments,
             'remark' => $this->remark,
             'magistrate_name' => $this->magistrate_name,
             'magistrate_action' => $this->action_taken_by_magistrate,
@@ -177,7 +177,7 @@ class Create extends Component
             // 'order_granting_bail' => ['required', 'integer', 'min:0'],
             // 'order_releasing_illegally_detained' => ['required', 'integer', 'min:0'],
             // 'directive_separation_minors' => ['required', 'integer', 'min:0'],
-            'general_comments' => ['nullable', 'string'],
+            // 'general_comments' => ['nullable', 'string'],
 
             // Step 2 - Police Inspection
             'action_taken_by_magistrate' => ['required', 'string'],
