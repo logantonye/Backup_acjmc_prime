@@ -414,11 +414,11 @@
                                                              href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
                                                              icon="eye"
                                                              label="View" />
-                                            @can('create convict')
+                                            {{-- @can('create convict')
                                                 <x-dropdown.item x-on:click="$dispatch('show-edit-convict', { convictId: {{ $convict->id }} })"
                                                                  icon="pencil"
                                                                  label="Edit" />
-                                            @endcan
+                                            @endcan --}}
                                         </x-dropdown>
                                     </div>
                                 </div>
@@ -520,11 +520,11 @@
                                                          href="{{ route('convicts.detail', ['id' => $convict->id]) }}"
                                                          icon="eye"
                                                          label="View" />
-                                        @can('create convict')
+                                        {{-- @can('create convict')
                                             <x-dropdown.item x-on:click="$dispatch('show-edit-convict', { convictId: {{ $convict->id }} })"
                                                              icon="pencil"
                                                              label="Edit" />
-                                        @endcan
+                                        @endcan --}}
                                     </x-dropdown>
                                 </div>
                             </div>

@@ -142,7 +142,7 @@
             </div>
         </div>
         <div class="flex flex-col gap-6">
-            <h3 class="border-t pt-4 md:border-t-0 md:pt-0">Order/Directives</h3>
+            {{-- <h3 class="border-t pt-4 md:border-t-0 md:pt-0">Order/Directives</h3>
             <div class="flex flex-col gap-2">
                 <label for="number_of_directives_affected">Number of Directives Affected</label>
                 <input required
@@ -214,7 +214,7 @@
                        wire:model="directive_separation_minors"
                        placeholder="Directive for the Separation of Minors from Adult Detention Cell"
                        min="0">
-            </div>
+            </div> --}}
             <div class="flex flex-col gap-2">
                 <label for="general_comments">General Comments and Observations</label>
                 <textarea wire:model="general_comments"

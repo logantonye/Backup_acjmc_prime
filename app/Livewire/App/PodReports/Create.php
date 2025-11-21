@@ -40,24 +40,24 @@ class Create extends Component
 
     public $number_of_suspects_in_detention;
 
-    // Step 1 - Orders/Directives
-    public $number_of_directives_affected;
+    // Step 1 - Orders/Directives (COMMENTED OUT - may be requested back)
+    // public $number_of_directives_affected;
 
-    public $order_of_remand;
+    // public $order_of_remand;
 
-    public $directive_improved_healthcare;
+    // public $directive_improved_healthcare;
 
-    public $directive_release_unknown_offences;
+    // public $directive_release_unknown_offences;
 
-    public $directive_release_minors;
+    // public $directive_release_minors;
 
-    public $order_of_arraignment;
+    // public $order_of_arraignment;
 
-    public $order_granting_bail;
+    // public $order_granting_bail;
 
-    public $order_releasing_illegally_detained;
+    // public $order_releasing_illegally_detained;
 
-    public $directive_separation_minors;
+    // public $directive_separation_minors;
 
     public $general_comments;
 
@@ -95,7 +95,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -116,15 +116,16 @@ class Create extends Component
             'transferred_count' => $this->number_of_transferred_cases,
             'in_detention_count' => $this->number_of_suspects_in_detention,
             'facility_name' => $this->facility_name,
-            'directive_affected' => $this->number_of_directives_affected,
-            'remand_in_correctional' => $this->order_of_remand,
-            'directives_health_care' => $this->directive_improved_healthcare,
-            'unknown_to_law' => $this->directive_release_unknown_offences,
-            'directive_minors' => $this->directive_release_minors,
-            'order_arraignment' => $this->order_of_arraignment,
-            'order_bail' => $this->order_granting_bail,
-            'order_illegal' => $this->order_releasing_illegally_detained,
-            'directive_separation' => $this->directive_separation_minors,
+            // Directives fields commented out - may be requested back
+            // 'directive_affected' => $this->number_of_directives_affected,
+            // 'remand_in_correctional' => $this->order_of_remand,
+            // 'directives_health_care' => $this->directive_improved_healthcare,
+            // 'unknown_to_law' => $this->directive_release_unknown_offences,
+            // 'directive_minors' => $this->directive_release_minors,
+            // 'order_arraignment' => $this->order_of_arraignment,
+            // 'order_bail' => $this->order_granting_bail,
+            // 'order_illegal' => $this->order_releasing_illegally_detained,
+            // 'directive_separation' => $this->directive_separation_minors,
             'comments' => $this->general_comments,
             'remark' => $this->remark,
             'magistrate_name' => $this->magistrate_name,
@@ -132,7 +133,7 @@ class Create extends Component
             'officer_name' => $this->officer_in_charge_name,
         ]);
         if ($this->files) {
-            $report->files()->createMany(collect($this->files)->map(fn ($file) => [
+            $report->files()->createMany(collect($this->files)->map(fn($file) => [
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -140,7 +141,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-                'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
                 'link' => route('pod-reports.detail', $report->id),
             ]);
         }
@@ -166,16 +167,16 @@ class Create extends Component
             'number_of_transferred_cases' => ['required', 'integer', 'min:0'],
             'number_of_suspects_in_detention' => ['required', 'integer', 'min:0'],
 
-            // Step 1 - Orders/Directives
-            'number_of_directives_affected' => ['required', 'integer', 'min:0'],
-            'order_of_remand' => ['required', 'integer', 'min:0'],
-            'directive_improved_healthcare' => ['required', 'integer', 'min:0'],
-            'directive_release_unknown_offences' => ['required', 'integer', 'min:0'],
-            'directive_release_minors' => ['required', 'integer', 'min:0'],
-            'order_of_arraignment' => ['required', 'integer', 'min:0'],
-            'order_granting_bail' => ['required', 'integer', 'min:0'],
-            'order_releasing_illegally_detained' => ['required', 'integer', 'min:0'],
-            'directive_separation_minors' => ['required', 'integer', 'min:0'],
+            // Step 1 - Orders/Directives (COMMENTED OUT - may be requested back)
+            // 'number_of_directives_affected' => ['required', 'integer', 'min:0'],
+            // 'order_of_remand' => ['required', 'integer', 'min:0'],
+            // 'directive_improved_healthcare' => ['required', 'integer', 'min:0'],
+            // 'directive_release_unknown_offences' => ['required', 'integer', 'min:0'],
+            // 'directive_release_minors' => ['required', 'integer', 'min:0'],
+            // 'order_of_arraignment' => ['required', 'integer', 'min:0'],
+            // 'order_granting_bail' => ['required', 'integer', 'min:0'],
+            // 'order_releasing_illegally_detained' => ['required', 'integer', 'min:0'],
+            // 'directive_separation_minors' => ['required', 'integer', 'min:0'],
             'general_comments' => ['nullable', 'string'],
 
             // Step 2 - Police Inspection
