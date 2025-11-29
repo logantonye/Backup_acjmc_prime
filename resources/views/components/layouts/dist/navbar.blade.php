@@ -5,9 +5,9 @@
                 Council
             </p>
             <ul class="flex items-center gap-6 font-semibold">
-                <li><a class=""
+                {{-- <li><a class=""
                        wire:navigate
-                       href="/">Search Records</a></li>
+                       href="/">Search Records</a></li> --}}
                 <li><a class=""
                        wire:navigate
                        href="{{ route('members') }}">Members</a></li>
