@@ -135,7 +135,7 @@
                     @endif
                     @if ($case->evidence)
                         <div class="row">
-                            <div class="cell label">Evidence</div>
+                            <div class="cell label">Stage</div>
                             <div class="cell value">
                                 @if (is_array($case->evidence))
                                     <ul class="offences-list">

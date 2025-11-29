@@ -196,7 +196,7 @@
 
                             <!-- Messages Area -->
                             <div class="flex-1 space-y-4 overflow-y-auto bg-gray-50 p-4"
-                                 style="height: calc(100vh - 220px);"
+                                 style="height: 60vh;"
                                  id="messages-container">
                                 @forelse ($messages as $message)
                                     @php
