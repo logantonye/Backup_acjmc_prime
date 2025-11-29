@@ -30,6 +30,7 @@ class Convict extends Model
         'convicted_at',
         'court_name',
         'court_number',
+        'charge_number',
         'sentence',
     ];
 

@@ -227,6 +227,13 @@
                        value="" />
             </div>
             <div class="flex flex-col gap-2">
+                <input wire:model='charge_number'
+                       type="text"
+                       placeholder="Charge Number"
+                       required=""
+                       value="" />
+            </div>
+            <div class="flex flex-col gap-2">
                 <input wire:model='magistrate_judge'
                        type="text"
                        @if (str_contains($role, 'high-court')) placeholder="Judge Name"

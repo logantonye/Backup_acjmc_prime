@@ -149,6 +149,12 @@
                         <p class="text-base text-gray-600">{{ $convict->court_number }}</p>
                     </div>
                 @endif
+                @if ($convict->charge_number)
+                    <div class="grid grid-cols-2 gap-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Charge Number</h5>
+                        <p class="text-base text-gray-600">{{ $convict->charge_number }}</p>
+                    </div>
+                @endif
                 @if ($convict->court_name)
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="font-semibold text-blue-950">Court Name</h5>
@@ -171,6 +177,12 @@
                     <div class="grid grid-cols-2 gap-2 pt-3">
                         <h5 class="font-semibold text-blue-950">Date of Conviction</h5>
                         <p class="text-base text-gray-600">{{ $convict->convicted_at->format('F jS, Y') }}</p>
+                    </div>
+                @endif
+                @if ($convict->sentence)
+                    <div class="grid grid-cols-2 gap-2 pt-3">
+                        <h5 class="font-semibold text-blue-950">Sentence Information</h5>
+                        <p class="text-base text-gray-600">{{ $convict->sentence }}</p>
                     </div>
                 @endif
                 {{-- @endif --}}

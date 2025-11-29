@@ -196,6 +196,16 @@
                         </div>
                     @endif
 
+                    @if ($convict->charge_number)
+                        <div class="row">
+                            <div class="cell">
+                                <h5>Charge Number</h5>
+                                <p class="value">{{ $convict->charge_number }}</p>
+                            </div>
+                            <div class="cell"></div>
+                        </div>
+                    @endif
+
                     @if ($convict->magistrate_judge || $convict->convicted_at)
                         <div class="row">
                             @if ($convict->magistrate_judge)
@@ -214,6 +224,16 @@
                             @else
                                 <div class="cell"></div>
                             @endif
+                        </div>
+                    @endif
+
+                    @if ($convict->sentence)
+                        <div class="row">
+                            <div class="cell"
+                                 colspan="2">
+                                <h5>Sentence Information</h5>
+                                <p class="value">{{ $convict->sentence }}</p>
+                            </div>
                         </div>
                     @endif
                     {{-- @endif --}}

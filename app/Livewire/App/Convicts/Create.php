@@ -61,6 +61,8 @@ class Create extends Component
 
     public $court_number;
 
+    public $charge_number;
+
     public $role;
 
     public $sentence;
@@ -101,6 +103,7 @@ class Create extends Component
             'convicted_at' => $this->date_of_conviction,
             'court_name' => $this->court_name,
             'court_number' => $this->court_number,
+            'charge_number' => $this->charge_number,
             'sentence' => $this->sentence,
         ]);
         if ($this->passport) {
@@ -171,6 +174,7 @@ class Create extends Component
             'date_of_conviction' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
             'court_name' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
             'court_number' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
+            'charge_number' => Rule::requiredIf(fn () => $this->category != AppConvictCategory::SEX_OFFENDER->value),
         ];
     }
 }
