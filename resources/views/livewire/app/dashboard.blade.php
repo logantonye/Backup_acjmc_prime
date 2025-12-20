@@ -17,7 +17,7 @@
                                                :value="$statsData['open_complaints']"
                                                icon="document-text"
                                                color="red"
-                                               :route="route('complaints.opened')" />
+                                               :route="route('complaints', ['filter' => 'open'])" />
                     @endif
 
                     @if (auth()->user()->can('view convicts'))
@@ -48,7 +48,7 @@
                     @endif
 
                     @if (auth()->user()->can('view transferred complaints'))
-                        <x-dashboard.stat-card title="Complaints Transferred"
+                        <x-dashboard.stat-card title="Transferred Complaints"
                                                :value="$statsData['transferred_complaints']"
                                                icon="arrow-right"
                                                color="orange"
@@ -56,11 +56,11 @@
                     @endif
 
                     @if (auth()->user()->can('view complaints'))
-                        <x-dashboard.stat-card title="Complaints Closed"
+                        <x-dashboard.stat-card title="Closed Complaints"
                                                :value="$statsData['closed_complaints']"
                                                icon="document-check"
                                                color="blue"
-                                               :route="route('complaints.closed')" />
+                                               :route="route('complaints', ['filter' => 'closed'])" />
                     @endif
 
                     <!-- Second Row -->
@@ -77,11 +77,11 @@
                                                :value="$statsData['charged_to_court']"
                                                icon="scale"
                                                color="green"
-                                               :route="route('complaints.court')" />
+                                               :route="route('complaints', ['filter' => 'charged_to_court'])" />
                     @endif
 
                     @if (auth()->user()->can('view suspects'))
-                        <x-dashboard.stat-card title="Arrest(s) Made With Warrant"
+                        <x-dashboard.stat-card title="Search Warrant"
                                                :value="$statsData['arrests_with_warrant']"
                                                icon="exclamation-triangle"
                                                color="blue"

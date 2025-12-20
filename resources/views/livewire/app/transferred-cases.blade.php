@@ -8,7 +8,7 @@
                             <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
                             <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                             <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Complaint
-                                Title
+                                Crime Registration Number
                             </th>
                             <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Alleged
                                 Offence
@@ -50,7 +50,7 @@
                                             </path>
                                         </svg></a>
                                 </td>
-                                <td class="whitespace-nowrap px-4 py-3">{{ $complaint->title }}</td>
+                                <td class="whitespace-nowrap px-4 py-3">{{ $complaint->crime_number }}</td>
                                 <td class="whitespace-nowrap px-4 py-3">{{ $complaint->offences->first()->name }}</td>
                                 {{-- <td class="px-4 py-3 whitespace-nowrap">Transferred from John Doe to Environenta...
                             </td> --}}
