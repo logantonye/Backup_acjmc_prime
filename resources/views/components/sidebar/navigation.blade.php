@@ -283,6 +283,7 @@
             $label = match (auth()->user()->roles->first()->name) {
                 'chief-registrar' => 'Magisterial Districts',
                 'attorney-general' => 'Departments',
+                'commissioner' => 'Divisions / Teams',
                 default => 'Divisions / Department',
             };
         @endphp
