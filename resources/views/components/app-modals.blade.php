@@ -24,6 +24,16 @@
     caseSelectCurrentquarter: false,
     caseSelectAssigned: false,
     caseSelectDisposed: false,
+    caseSelectAssignedCriminalCharges: false,
+    caseSelectAssignedRemandApplications: false,
+    caseSelectAssignedContinuedDetention: false,
+    caseSelectAssignedPrivateComplaints: false,
+    caseSelectAssignedOldDppCases: false,
+    caseSelectDisposedCriminalCharges: false,
+    caseSelectDisposedRemandApplications: false,
+    caseSelectDisposedContinuedDetention: false,
+    caseSelectDisposedPrivateComplaints: false,
+    caseSelectDisposedOldDppCases: false,
     sendCaseFile: false,
     podReport: false,
     oldCase: false,
@@ -67,6 +77,16 @@
      x-on:show-select-case-currentquarter.window="caseSelectCurrentquarter = true"
      x-on:show-select-case-assigned.window="caseSelectAssigned = true"
      x-on:show-select-case-disposed.window="caseSelectDisposed = true"
+     x-on:show-select-case-assigned-criminal-charges.window="caseSelectAssignedCriminalCharges = true"
+     x-on:show-select-case-assigned-remand-applications.window="caseSelectAssignedRemandApplications = true"
+     x-on:show-select-case-assigned-continued-detention.window="caseSelectAssignedContinuedDetention = true"
+     x-on:show-select-case-assigned-private-complaints.window="caseSelectAssignedPrivateComplaints = true"
+     x-on:show-select-case-assigned-old-dpp-cases.window="caseSelectAssignedOldDppCases = true"
+     x-on:show-select-case-disposed-criminal-charges.window="caseSelectDisposedCriminalCharges = true"
+     x-on:show-select-case-disposed-remand-applications.window="caseSelectDisposedRemandApplications = true"
+     x-on:show-select-case-disposed-continued-detention.window="caseSelectDisposedContinuedDetention = true"
+     x-on:show-select-case-disposed-private-complaints.window="caseSelectDisposedPrivateComplaints = true"
+     x-on:show-select-case-disposed-old-dpp-cases.window="caseSelectDisposedOldDppCases = true"
      x-on:show-send-case-file.window="sendCaseFile = true"
      x-on:show-send-dpp-case-file.window="sendDppCaseFile = true"
      x-on:show-create-pod-report.window="podReport = true"
@@ -408,6 +428,158 @@
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
                 <livewire:app.case.create.cases event-prefix="disposed" />
+            </div>
+        </div>
+
+        <!-- Part B - Assigned Cases by Category -->
+        <div x-cloak
+             x-show="caseSelectAssignedCriminalCharges"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectAssignedCriminalCharges"
+             x-on:keydown.esc.window="caseSelectAssignedCriminalCharges = false"
+             x-on:click.self="caseSelectAssignedCriminalCharges = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="assigned-criminal-charges" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectAssignedRemandApplications"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectAssignedRemandApplications"
+             x-on:keydown.esc.window="caseSelectAssignedRemandApplications = false"
+             x-on:click.self="caseSelectAssignedRemandApplications = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="assigned-remand-applications" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectAssignedContinuedDetention"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectAssignedContinuedDetention"
+             x-on:keydown.esc.window="caseSelectAssignedContinuedDetention = false"
+             x-on:click.self="caseSelectAssignedContinuedDetention = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="assigned-continued-detention" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectAssignedPrivateComplaints"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectAssignedPrivateComplaints"
+             x-on:keydown.esc.window="caseSelectAssignedPrivateComplaints = false"
+             x-on:click.self="caseSelectAssignedPrivateComplaints = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="assigned-private-complaints" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectAssignedOldDppCases"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectAssignedOldDppCases"
+             x-on:keydown.esc.window="caseSelectAssignedOldDppCases = false"
+             x-on:click.self="caseSelectAssignedOldDppCases = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="assigned-old-dpp-cases" />
+            </div>
+        </div>
+
+        <!-- Part C - Disposed Cases by Category -->
+        <div x-cloak
+             x-show="caseSelectDisposedCriminalCharges"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectDisposedCriminalCharges"
+             x-on:keydown.esc.window="caseSelectDisposedCriminalCharges = false"
+             x-on:click.self="caseSelectDisposedCriminalCharges = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="disposed-criminal-charges" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectDisposedRemandApplications"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectDisposedRemandApplications"
+             x-on:keydown.esc.window="caseSelectDisposedRemandApplications = false"
+             x-on:click.self="caseSelectDisposedRemandApplications = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="disposed-remand-applications" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectDisposedContinuedDetention"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectDisposedContinuedDetention"
+             x-on:keydown.esc.window="caseSelectDisposedContinuedDetention = false"
+             x-on:click.self="caseSelectDisposedContinuedDetention = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="disposed-continued-detention" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectDisposedPrivateComplaints"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectDisposedPrivateComplaints"
+             x-on:keydown.esc.window="caseSelectDisposedPrivateComplaints = false"
+             x-on:click.self="caseSelectDisposedPrivateComplaints = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="disposed-private-complaints" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="caseSelectDisposedOldDppCases"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="caseSelectDisposedOldDppCases"
+             x-on:keydown.esc.window="caseSelectDisposedOldDppCases = false"
+             x-on:click.self="caseSelectDisposedOldDppCases = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.case.create.cases event-prefix="disposed-old-dpp-cases" />
             </div>
         </div>
     @endif
