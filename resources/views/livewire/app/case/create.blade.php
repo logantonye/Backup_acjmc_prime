@@ -187,8 +187,8 @@
                 <!-- Evidence Section (Hearing/Defence Status) -->
                 @if ($this->needsEvidence)
                     <div class="flex flex-col gap-2">
-                        <div class="flex items-center justify-between">
-                            <label class="font-medium">{{ $this->evidencePrefix }} Evidence</label>
+                        <div class="flex items-center justify-end">
+                            {{-- <label class="font-medium">{{ $this->evidencePrefix }} Evidence</label> --}}
                             <button type="button"
                                     wire:click="addEvidence"
                                     class="flex items-center gap-1 rounded bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700">

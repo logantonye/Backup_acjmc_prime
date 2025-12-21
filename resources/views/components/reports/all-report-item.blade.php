@@ -21,11 +21,16 @@
             </svg>
         </a>
     </td>
-    <td class="whitespace-nowrap px-4 py-3">{{ $report->type->name }}</td>
-    <td class="whitespace-nowrap px-4 py-3">
-        {{ substr($report->description, 0, 20) }}{{ strlen($report->description) > 20 ? '...' : '' }}</td>
-    <td class="whitespace-nowrap px-4 py-3">{{ $report->created_at->format('F jS, Y') }}</td>
-    <td class="whitespace-nowrap px-4 py-3">
+    <td class="px-4 py-3 max-w-[150px]">
+        <div class="truncate">{{ $report->type->name }}</div>
+    </td>
+    <td class="px-4 py-3 max-w-[200px]">
+        <div class="truncate">{{ $report->description }}</div>
+    </td>
+    <td class="whitespace-nowrap px-4 py-3 max-w-[120px]">
+        <div class="truncate">{{ $report->created_at->format('M j, Y') }}</div>
+    </td>
+    <td class="px-4 py-3 max-w-[130px]">
         <div class="flex items-center gap-1 text-gray-700">
             @if ($report->status === 'not_opened')
                 <x-icon name="clock"
@@ -34,11 +39,11 @@
                 <x-icon name="check"
                         class="size-5 text-green-500" />
             @endif
-            <span class="text-sm">{{ Str::of($report->status)->replace('_', ' ')->title()->toString() }}</span>
+            <span class="truncate text-sm">{{ Str::of($report->status)->replace('_', ' ')->title()->toString() }}</span>
         </div>
     </td>
-    <td class="whitespace-nowrap px-4 py-3">
-        <div class="flex flex-col">
+    <td class="px-4 py-3 max-w-[140px]">
+        <div class="flex flex-col truncate">
             @if ($report->started_at && $report->ended_at)
                 <div class="text-sm text-gray-700">{{ $report->started_at->format('M j, Y') }}</div>
                 <div class="text-xs text-gray-500">to</div>
@@ -53,8 +58,8 @@
             @endif
         </div>
     </td>
-    <td class="whitespace-nowrap px-4 py-3">
-        <div class="text-sm text-blue-900">{{ $report->recipient->profile->fullName() }}</div>
+    <td class="px-4 py-3 max-w-[150px]">
+        <div class="truncate text-sm text-blue-900">{{ $report->recipient->profile->fullName() }}</div>
     </td>
     <td class="whitespace-nowrap px-4 py-3">
         <a wire:navigate

@@ -21,11 +21,16 @@
             </svg>
         </a>
     </td>
-    <td class="whitespace-nowrap px-4 py-3">{{ $report->type->name }}</td>
-    <td class="whitespace-nowrap px-4 py-3">
-        {{ substr($report->description, 0, 20) }}{{ strlen($report->description) > 20 ? '...' : '' }}</td>
-    <td class="whitespace-nowrap px-4 py-3">{{ $report->created_at->format('F jS, Y') }}</td>
-    <td class="whitespace-nowrap px-4 py-3">
+    <td class="px-4 py-3 max-w-[150px]">
+        <div class="truncate">{{ $report->type->name }}</div>
+    </td>
+    <td class="px-4 py-3 max-w-[200px]">
+        <div class="truncate">{{ $report->description }}</div>
+    </td>
+    <td class="whitespace-nowrap px-4 py-3 max-w-[120px]">
+        <div class="truncate">{{ $report->created_at->format('M j, Y') }}</div>
+    </td>
+    <td class="px-4 py-3 max-w-[130px]">
         <div class="flex items-center gap-1 text-gray-700">
             @if ($report->status === 'not_opened')
                 <x-icon name="clock"
@@ -34,19 +39,19 @@
                 <x-icon name="check"
                         class="size-5 text-green-500" />
             @endif
-            <span class="text-sm">{{ Str::of($report->status)->replace('_', ' ')->title()->toString() }}</span>
+            <span class="truncate text-sm">{{ Str::of($report->status)->replace('_', ' ')->title()->toString() }}</span>
         </div>
     </td>
     @if ($received)
-        <td class="whitespace-nowrap px-4 py-3">
-            <div class="hidden flex-col md:flex">
-                <div class="text-sm text-blue-900">{{ $report->reportable->fullName() }}</div>
+        <td class="px-4 py-3 max-w-[150px]">
+            <div class="hidden truncate flex-col md:flex">
+                <div class="truncate text-sm text-blue-900">{{ $report->reportable->fullName() }}</div>
             </div>
         </td>
     @else
-        <td class="whitespace-nowrap px-4 py-3">
-            <div class="hidden flex-col md:flex">
-                <div class="text-sm text-blue-900">{{ $report->recipient->profile->fullName() }}</div>
+        <td class="px-4 py-3 max-w-[150px]">
+            <div class="hidden truncate flex-col md:flex">
+                <div class="truncate text-sm text-blue-900">{{ $report->recipient->profile->fullName() }}</div>
             </div>
         </td>
     @endif

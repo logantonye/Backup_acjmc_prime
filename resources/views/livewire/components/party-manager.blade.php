@@ -47,7 +47,7 @@
 
     <div class="flex flex-col gap-4 rounded border border-dashed border-blue-950/30 p-4">
         <div class="flex flex-col gap-2">
-            <h4 class="text-base font-semibold text-blue-950">Defendant</h4>
+            <h4 class="text-base font-semibold text-blue-950">Defendant/Suspect</h4>
             <p class="text-sm text-gray-500">Capture defendant details and add each entry using the button below.</p>
         </div>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">

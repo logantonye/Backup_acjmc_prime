@@ -278,6 +278,7 @@ class DatabaseSeeder extends Seeder
                     'Addresses',
                     'Ruling',
                     'Judgement/Sentence',
+                    'Mention'
                 ],
                 callback: function (string $status) {
                     $status = new CaseStatus(['name' => $status]);
@@ -454,7 +455,7 @@ class DatabaseSeeder extends Seeder
             $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
             $this->command->newLine(1);
             $this->command->withProgressBar(
-                totalSteps: collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true))->filter(fn ($user) => $user['role'] == 'admin')->toArray(),
+                totalSteps: collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true))->filter(fn($user) => $user['role'] == 'admin')->toArray(),
                 callback: function ($user) {
                     $profile = new static::$rolesMap[$user['role']]([
                         'name' => $user['name'],
