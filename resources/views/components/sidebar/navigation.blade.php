@@ -189,7 +189,7 @@
 
     @if (auth()->user()->can('send dpp case file'))
         <x-sidebar.nav-item icon="folder"
-                            label="Forward Case File"
+                            label="DPP Case Files"
                             route="dpp-case-files"
                             routeParams='sent' />
     @endif
