@@ -136,7 +136,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-        return $query->get()->map(fn ($user) => [
+        return $query->get()->map(fn($user) => [
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -224,7 +224,7 @@ class Create extends Component
         if ($this->files) {
             $return->files()->createMany(
                 collect($this->files)
-                    ->map(fn ($file) => ['path' => $this->temporaryUploadedFile($file)])->toArray()
+                    ->map(fn($file) => ['path' => $this->temporaryUploadedFile($file)])->toArray()
             );
         }
 
@@ -233,7 +233,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Return Received',
-                'message' => 'You have received a new return from '.Auth::user()->profile->fullName(),
+                'message' => 'You have received a new return from ' . Auth::user()->profile->fullName(),
                 'link' => route('returns.detail', ['id' => $return->id]),
             ]);
         }
@@ -269,7 +269,7 @@ class Create extends Component
             'start_date' => ['required'],
             'end_date' => ['required'],
             'recipient' => ['required'],
-            'quarter' => ['required'],
+            'quarter' => ['nullable'],
             'court_name' => ['required'],
         ];
 
