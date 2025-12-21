@@ -38,45 +38,23 @@
         </div>
     </td>
     <td class="whitespace-nowrap px-4 py-3">
-        <div class="hidden flex-col md:flex">
-            @if ($report->report_direction === 'received')
-                <div class="text-sm text-blue-900">{{ $report->reportable->fullName() }}</div>
-                <div class="text-xs text-gray-500">From</div>
+        <div class="flex flex-col">
+            @if ($report->started_at && $report->ended_at)
+                <div class="text-sm text-gray-700">{{ $report->started_at->format('M j, Y') }}</div>
+                <div class="text-xs text-gray-500">to</div>
+                <div class="text-sm text-gray-700">{{ $report->ended_at->format('M j, Y') }}</div>
+            @elseif ($report->started_at)
+                <div class="text-sm text-gray-700">{{ $report->started_at->format('M j, Y') }}</div>
+                <div class="text-xs text-gray-500">onwards</div>
+            @elseif ($report->ended_at)
+                <div class="text-sm text-gray-700">Until {{ $report->ended_at->format('M j, Y') }}</div>
             @else
-                <div class="text-sm text-blue-900">{{ $report->recipient->profile->fullName() }}</div>
-                <div class="text-xs text-gray-500">To</div>
+                <div class="text-sm text-gray-400">N/A</div>
             @endif
         </div>
     </td>
     <td class="whitespace-nowrap px-4 py-3">
-        <span
-              class="{{ $report->report_direction === 'sent' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800' }} inline-flex items-center rounded-full px-2 py-1 text-xs font-medium">
-            @if ($report->report_direction === 'sent')
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke-width="1.5"
-                     stroke="currentColor"
-                     class="mr-1 h-3 w-3">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-                </svg>
-                Sent
-            @else
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke-width="1.5"
-                     stroke="currentColor"
-                     class="mr-1 h-3 w-3">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15M9 12l2 2 4-4m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-                Received
-            @endif
-        </span>
+        <div class="text-sm text-blue-900">{{ $report->recipient->profile->fullName() }}</div>
     </td>
     <td class="whitespace-nowrap px-4 py-3">
         <a wire:navigate
