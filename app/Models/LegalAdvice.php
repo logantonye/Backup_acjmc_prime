@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\CaseFileCategory;
 use Illuminate\Database\Eloquent\Model;
 
 class LegalAdvice extends Model
 {
     protected $fillable = [
+        'category',
         'status_id',
         'sendable_id',
         'sendable_type',
@@ -35,6 +37,7 @@ class LegalAdvice extends Model
     protected function casts()
     {
         return [
+            'category' => CaseFileCategory::class,
             'sent_at' => 'datetime',
             'forwarded_at' => 'datetime',
             'received_at' => 'datetime',
@@ -68,7 +71,12 @@ class LegalAdvice extends Model
 
     public function parties()
     {
-        return $this->belongsToMany(Party::class, 'legal_advice_party', 'legal_advice_id', 'party_id');
+        return $this->belongsToMany(
+            Party::class,
+            'legal_advice_party',
+            'legal_advice_id',
+            'party_id',
+        );
     }
 
     public function scopeOld($query)
