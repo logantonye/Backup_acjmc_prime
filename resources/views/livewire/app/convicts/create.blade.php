@@ -229,7 +229,7 @@
             <div class="flex flex-col gap-2">
                 <input wire:model='charge_number'
                        type="text"
-                       placeholder="Charge Number"
+                       placeholder="Charge/Application Number"
                        required=""
                        value="" />
             </div>
