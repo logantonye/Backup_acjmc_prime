@@ -19,7 +19,7 @@
             <h3 class="text-lg font-semibold">Link Cases (Optional)</h3>
             <div class="flex gap-6">
                 <button type="button"
-                        x-on:click="caseSelect{{ ucfirst($eventPrefix) }} = false"
+                        x-on:click="caseSelect{{ Str::studly($eventPrefix) }} = false"
                         class="text-gray-500 hover:text-gray-700">
                     <svg xmlns="http://www.w3.org/2000/svg"
                          viewBox="0 0 24 24"
@@ -226,7 +226,7 @@
         <div class="absolute bottom-4 right-4 flex w-full justify-end gap-4">
             <button type="button"
                     wire:click="done"
-                    x-on:click="caseSelect{{ ucfirst($eventPrefix) }} = false"
+                    x-on:click="caseSelect{{ Str::studly($eventPrefix) }} = false"
                     wire:loading.attr="disabled"
                     :disabled="selections.length === 0"
                     @class([
