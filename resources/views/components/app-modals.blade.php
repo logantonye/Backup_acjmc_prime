@@ -34,6 +34,12 @@
     caseSelectDisposedContinuedDetention: false,
     caseSelectDisposedPrivateComplaints: false,
     caseSelectDisposedOldDppCases: false,
+    courtCaseSelectAssignedCriminalCasesHc: false,
+    courtCaseSelectAssignedBailApplicationsHc: false,
+    courtCaseSelectAssignedCriminalAppealsHc: false,
+    courtCaseSelectDisposedCriminalCasesHc: false,
+    courtCaseSelectDisposedBailApplicationsHc: false,
+    courtCaseSelectDisposedCriminalAppealsHc: false,
     sendCaseFile: false,
     podReport: false,
     oldCase: false,
@@ -87,6 +93,12 @@
      x-on:show-select-case-disposed-continued-detention.window="caseSelectDisposedContinuedDetention = true"
      x-on:show-select-case-disposed-private-complaints.window="caseSelectDisposedPrivateComplaints = true"
      x-on:show-select-case-disposed-old-dpp-cases.window="caseSelectDisposedOldDppCases = true"
+     x-on:show-select-court-case-assigned-criminal-cases-hc.window="courtCaseSelectAssignedCriminalCasesHc = true"
+     x-on:show-select-court-case-assigned-bail-applications-hc.window="courtCaseSelectAssignedBailApplicationsHc = true"
+     x-on:show-select-court-case-assigned-criminal-appeals-hc.window="courtCaseSelectAssignedCriminalAppealsHc = true"
+     x-on:show-select-court-case-disposed-criminal-cases-hc.window="courtCaseSelectDisposedCriminalCasesHc = true"
+     x-on:show-select-court-case-disposed-bail-applications-hc.window="courtCaseSelectDisposedBailApplicationsHc = true"
+     x-on:show-select-court-case-disposed-criminal-appeals-hc.window="courtCaseSelectDisposedCriminalAppealsHc = true"
      x-on:show-send-case-file.window="sendCaseFile = true"
      x-on:show-send-dpp-case-file.window="sendDppCaseFile = true"
      x-on:show-create-pod-report.window="podReport = true"
@@ -580,6 +592,100 @@
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
                 <livewire:app.case.create.cases event-prefix="disposed-old-dpp-cases" />
+            </div>
+        </div>
+    @endif
+
+    @if (auth()->user()->can('view court cases'))
+        <!-- High Court - Part B - Assigned Court Cases by Category -->
+        <div x-cloak
+             x-show="courtCaseSelectAssignedCriminalCasesHc"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="courtCaseSelectAssignedCriminalCasesHc"
+             x-on:keydown.esc.window="courtCaseSelectAssignedCriminalCasesHc = false"
+             x-on:click.self="courtCaseSelectAssignedCriminalCasesHc = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.court-case.create.court-cases event-prefix="assigned-criminal-cases-hc" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="courtCaseSelectAssignedBailApplicationsHc"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="courtCaseSelectAssignedBailApplicationsHc"
+             x-on:keydown.esc.window="courtCaseSelectAssignedBailApplicationsHc = false"
+             x-on:click.self="courtCaseSelectAssignedBailApplicationsHc = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.court-case.create.court-cases event-prefix="assigned-bail-applications-hc" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="courtCaseSelectAssignedCriminalAppealsHc"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="courtCaseSelectAssignedCriminalAppealsHc"
+             x-on:keydown.esc.window="courtCaseSelectAssignedCriminalAppealsHc = false"
+             x-on:click.self="courtCaseSelectAssignedCriminalAppealsHc = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.court-case.create.court-cases event-prefix="assigned-criminal-appeals-hc" />
+            </div>
+        </div>
+
+        <!-- High Court - Part C - Disposed Court Cases by Category -->
+        <div x-cloak
+             x-show="courtCaseSelectDisposedCriminalCasesHc"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="courtCaseSelectDisposedCriminalCasesHc"
+             x-on:keydown.esc.window="courtCaseSelectDisposedCriminalCasesHc = false"
+             x-on:click.self="courtCaseSelectDisposedCriminalCasesHc = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.court-case.create.court-cases event-prefix="disposed-criminal-cases-hc" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="courtCaseSelectDisposedBailApplicationsHc"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="courtCaseSelectDisposedBailApplicationsHc"
+             x-on:keydown.esc.window="courtCaseSelectDisposedBailApplicationsHc = false"
+             x-on:click.self="courtCaseSelectDisposedBailApplicationsHc = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.court-case.create.court-cases event-prefix="disposed-bail-applications-hc" />
+            </div>
+        </div>
+
+        <div x-cloak
+             x-show="courtCaseSelectDisposedCriminalAppealsHc"
+             x-transition.opacity.duration.200ms
+             x-trap.inert.noscroll="courtCaseSelectDisposedCriminalAppealsHc"
+             x-on:keydown.esc.window="courtCaseSelectDisposedCriminalAppealsHc = false"
+             x-on:click.self="courtCaseSelectDisposedCriminalAppealsHc = false"
+             class="z-5 fixed inset-0 flex w-full items-center justify-center bg-black/20 p-4 pb-8 backdrop-blur-md lg:p-8"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="defaultModalTitle">
+            <div class="h-full w-full">
+                <livewire:app.court-case.create.court-cases event-prefix="disposed-criminal-appeals-hc" />
             </div>
         </div>
     @endif

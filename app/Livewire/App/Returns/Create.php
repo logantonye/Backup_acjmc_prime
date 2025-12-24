@@ -47,6 +47,20 @@ class Create extends Component
 
     public $disposed_old_dpp_cases = [];
 
+    // High Court - Part B (Assigned) by category
+    public $assigned_criminal_cases_hc = [];
+
+    public $assigned_bail_applications_hc = [];
+
+    public $assigned_criminal_appeals_hc = [];
+
+    // High Court - Part C (Disposed) by category
+    public $disposed_criminal_cases_hc = [];
+
+    public $disposed_bail_applications_hc = [];
+
+    public $disposed_criminal_appeals_hc = [];
+
     public $files;
 
     public $start_date = null;
@@ -119,6 +133,13 @@ class Create extends Component
         $this->disposed_continued_detention = [];
         $this->disposed_private_complaints = [];
         $this->disposed_old_dpp_cases = [];
+        // High Court
+        $this->assigned_criminal_cases_hc = [];
+        $this->assigned_bail_applications_hc = [];
+        $this->assigned_criminal_appeals_hc = [];
+        $this->disposed_criminal_cases_hc = [];
+        $this->disposed_bail_applications_hc = [];
+        $this->disposed_criminal_appeals_hc = [];
         $this->role = Auth::user()->roles->first()->name;
     }
 
@@ -406,6 +427,182 @@ class Create extends Component
         );
     }
 
+    // High Court - Assigned Criminal Cases
+    #[On('assigned-criminal-cases-hc-selected')]
+    public function assignedCriminalCasesHcSelected($selectedCases)
+    {
+        $this->assigned_criminal_cases_hc = collect($selectedCases)->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->assigned_criminal_cases_hc,
+            'assigned-criminal-cases-hc',
+        );
+    }
+
+    #[On('assigned-criminal-cases-hc-removed')]
+    public function assignedCriminalCasesHcRemoved($key)
+    {
+        $this->assigned_criminal_cases_hc = collect(
+            $this->assigned_criminal_cases_hc,
+        )
+            ->forget($key)
+            ->values()
+            ->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->assigned_criminal_cases_hc,
+            'assigned-criminal-cases-hc',
+        );
+    }
+
+    // High Court - Assigned Bail Applications
+    #[On('assigned-bail-applications-hc-selected')]
+    public function assignedBailApplicationsHcSelected($selectedCases)
+    {
+        $this->assigned_bail_applications_hc = collect(
+            $selectedCases,
+        )->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->assigned_bail_applications_hc,
+            'assigned-bail-applications-hc',
+        );
+    }
+
+    #[On('assigned-bail-applications-hc-removed')]
+    public function assignedBailApplicationsHcRemoved($key)
+    {
+        $this->assigned_bail_applications_hc = collect(
+            $this->assigned_bail_applications_hc,
+        )
+            ->forget($key)
+            ->values()
+            ->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->assigned_bail_applications_hc,
+            'assigned-bail-applications-hc',
+        );
+    }
+
+    // High Court - Assigned Criminal Appeals
+    #[On('assigned-criminal-appeals-hc-selected')]
+    public function assignedCriminalAppealsHcSelected($selectedCases)
+    {
+        $this->assigned_criminal_appeals_hc = collect(
+            $selectedCases,
+        )->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->assigned_criminal_appeals_hc,
+            'assigned-criminal-appeals-hc',
+        );
+    }
+
+    #[On('assigned-criminal-appeals-hc-removed')]
+    public function assignedCriminalAppealsHcRemoved($key)
+    {
+        $this->assigned_criminal_appeals_hc = collect(
+            $this->assigned_criminal_appeals_hc,
+        )
+            ->forget($key)
+            ->values()
+            ->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->assigned_criminal_appeals_hc,
+            'assigned-criminal-appeals-hc',
+        );
+    }
+
+    // High Court - Disposed Criminal Cases
+    #[On('disposed-criminal-cases-hc-selected')]
+    public function disposedCriminalCasesHcSelected($selectedCases)
+    {
+        $this->disposed_criminal_cases_hc = collect($selectedCases)->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->disposed_criminal_cases_hc,
+            'disposed-criminal-cases-hc',
+        );
+    }
+
+    #[On('disposed-criminal-cases-hc-removed')]
+    public function disposedCriminalCasesHcRemoved($key)
+    {
+        $this->disposed_criminal_cases_hc = collect(
+            $this->disposed_criminal_cases_hc,
+        )
+            ->forget($key)
+            ->values()
+            ->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->disposed_criminal_cases_hc,
+            'disposed-criminal-cases-hc',
+        );
+    }
+
+    // High Court - Disposed Bail Applications
+    #[On('disposed-bail-applications-hc-selected')]
+    public function disposedBailApplicationsHcSelected($selectedCases)
+    {
+        $this->disposed_bail_applications_hc = collect(
+            $selectedCases,
+        )->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->disposed_bail_applications_hc,
+            'disposed-bail-applications-hc',
+        );
+    }
+
+    #[On('disposed-bail-applications-hc-removed')]
+    public function disposedBailApplicationsHcRemoved($key)
+    {
+        $this->disposed_bail_applications_hc = collect(
+            $this->disposed_bail_applications_hc,
+        )
+            ->forget($key)
+            ->values()
+            ->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->disposed_bail_applications_hc,
+            'disposed-bail-applications-hc',
+        );
+    }
+
+    // High Court - Disposed Criminal Appeals
+    #[On('disposed-criminal-appeals-hc-selected')]
+    public function disposedCriminalAppealsHcSelected($selectedCases)
+    {
+        $this->disposed_criminal_appeals_hc = collect(
+            $selectedCases,
+        )->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->disposed_criminal_appeals_hc,
+            'disposed-criminal-appeals-hc',
+        );
+    }
+
+    #[On('disposed-criminal-appeals-hc-removed')]
+    public function disposedCriminalAppealsHcRemoved($key)
+    {
+        $this->disposed_criminal_appeals_hc = collect(
+            $this->disposed_criminal_appeals_hc,
+        )
+            ->forget($key)
+            ->values()
+            ->toArray();
+        $this->dispatch(
+            'court-cases-updated',
+            $this->disposed_criminal_appeals_hc,
+            'disposed-criminal-appeals-hc',
+        );
+    }
+
     #[Computed]
     public function recipients()
     {
@@ -533,17 +730,15 @@ class Create extends Component
 
         // Attach files
         if ($this->files) {
-            $return
-                ->files()
-                ->createMany(
-                    collect($this->files)
-                        ->map(
-                            fn ($file) => [
-                                'path' => $this->temporaryUploadedFile($file),
-                            ],
-                        )
-                        ->toArray(),
-                );
+            $return->files()->createMany(
+                collect($this->files)
+                    ->map(
+                        fn ($file) => [
+                            'path' => $this->temporaryUploadedFile($file),
+                        ],
+                    )
+                    ->toArray(),
+            );
         }
 
         // Notify recipient
