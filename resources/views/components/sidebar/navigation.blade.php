@@ -126,7 +126,7 @@
 
     @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
         <x-sidebar.nav-item icon="light-bulb"
-                            label="Old DPP Cases"
+                            label="Received Old DPP Case Files"
                             route="old-cases" />
     @endif
 
@@ -217,7 +217,7 @@
 
     @if (auth()->user()->can('receive case file'))
         <x-sidebar.nav-item icon="folder"
-                            label="Received DPP Case Files"
+                            label="Received Remand Application Case Files"
                             route="case-files"
                             routeParams='received' />
     @endif
@@ -281,7 +281,7 @@
     @if (auth()->user()->can('view divisions'))
         @php
             $label = match (auth()->user()->roles->first()->name) {
-                'chief-registrar' => 'Magisterial Districts',
+                'chief-registrar' => 'Courts/Magisterial Districts',
                 'attorney-general' => 'Departments',
                 'commissioner' => 'Divisions / Teams',
                 default => 'Divisions / Department',
