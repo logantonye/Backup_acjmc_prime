@@ -7,7 +7,7 @@
                     <h3>Old DPP Cases</h3>
                     @if (auth()->user()->can('create old case file'))
                         <button x-on:click="$dispatch('show-send-old-case-file')"
-                                class="hidden h-max items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-4 text-xs font-semibold text-white md:flex">
+                                class="h-max items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-xs font-semibold text-white md:flex md:pr-4">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                  fill="none"
                                  viewBox="0 0 24 24"
@@ -21,7 +21,7 @@
                                       d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
                                 </path>
                             </svg>
-                            Send Old DPP Case
+                            <span class="hidden md:inline">Send Old DPP Case</span>
                         </button>
                     @endif
                 </div>
@@ -46,7 +46,7 @@
                                   d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <div wire:loading.delay.shortest
-                             wire:target="search"
+                             wire:target="search,startDate,endDate,status"
                              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</div>
                     </div>
                     <div class="w-full md:w-48">
@@ -97,21 +97,21 @@
                              x-transition:leave-start="transform opacity-100 scale-100"
                              x-transition:leave-end="transform opacity-0 scale-95"
                              @click.away="openDate = false"
-                             class="absolute left-0 top-full z-10 mt-2 w-72 rounded-lg border border-gray-200 bg-white p-4 shadow-lg"
+                             class="absolute right-0 z-20 mt-2 w-72 origin-top-right rounded-lg bg-white p-4 shadow-lg ring-1 ring-black/10"
                              style="display: none;">
-                            <div class="space-y-3 text-sm text-gray-600">
+                            <div class="flex flex-col gap-3 text-sm text-gray-500">
                                 <div class="flex flex-col gap-1">
                                     <span class="text-xs font-semibold uppercase tracking-wide">Start Date</span>
                                     <input type="date"
                                            wire:model.live="startDate"
-                                           class="rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+                                           class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
                                            max="{{ $endDate ?? now()->toDateString() }}">
                                 </div>
                                 <div class="flex flex-col gap-1">
                                     <span class="text-xs font-semibold uppercase tracking-wide">End Date</span>
                                     <input type="date"
                                            wire:model.live="endDate"
-                                           class="rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+                                           class="rounded border px-3 py-2 focus:border-blue-900 focus:outline-none"
                                            min="{{ $startDate ?? '' }}">
                                 </div>
                                 <div class="flex items-center justify-between pt-2">
@@ -174,12 +174,12 @@
                                              viewBox="0 0 24 24"
                                              stroke-width="1.5"
                                              stroke="currentColor"
-                                             class="size-3">
+                                             class="h-3 w-3">
                                             <path stroke-linecap="round"
                                                   stroke-linejoin="round"
-                                                  d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                                  d="M12 9v3.75m0 3.75h.008v.008H12V16.5zm9-4.5a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        Draft
+                                        Pending
                                     </span>
                                 @else
                                     <span
@@ -196,11 +196,6 @@
                                     </span>
                                 @endif
                             </div>
-                            {{-- <div
-                                 class="col-span-1 mt-2 flex flex-col items-start justify-center text-sm md:col-span-2 md:mt-0">
-                                <h3 class="text-xs font-semibold">Read Receipt</h3>
-                                <div class="text-sm text-green-700">Opened</div>
-                            </div> --}}
                             <div class="col-span-1 mt-2 flex items-center justify-between gap-6 md:col-span-2 md:mt-0">
                                 <div class="hidden flex-col md:flex">
                                     <h3 class="text-xs font-semibold">
@@ -222,10 +217,6 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- <div class="ml-16 hidden gap-2 px-4 md:flex">
-                        <h3 class="text-xs font-semibold">Legal Advice Status:</h3>
-                        <div class="text-xs text-green-700">Acknowledged</div>
-                    </div> --}}
                     </li>
                 @empty
                     <li class="mt-2 flex w-full items-center justify-center">
@@ -237,17 +228,5 @@
                 {{ $this->cases->links() }}
             </div>
         </div>
-        {{-- <div class="sticky top-28 flex h-max flex-col bg-white shadow">
-            <div class="border-b-2 border-gray-300 p-4">
-                <h3>Filter</h3>
-            </div>
-            <div class="flex h-full flex-col gap-6 p-4">
-                <div class="flex flex-col gap-2">
-                    <label for="">Status</label><select class="w-full rounded border p-2">
-                        <option value="">Select Status</option>
-                    </select>
-                </div>
-            </div>
-        </div> --}}
     </div>
 </div>
