@@ -905,6 +905,13 @@
             {
                 "name": "create report",
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
+            },
+            {
+                "name": "receive legal advice"
+            },
+            {
+                "name": "send case file",
+                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             }
         ]
     },

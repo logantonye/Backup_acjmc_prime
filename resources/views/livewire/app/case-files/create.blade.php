@@ -23,6 +23,18 @@
     <div class="grid gap-4 p-4 md:grid-cols-2">
         <div class="flex flex-col gap-4 border-r-2 border-gray-300 pr-4">
             <div class="flex flex-col gap-2">
+                <label for="category">Category</label>
+                <select id="category"
+                        wire:model="category"
+                        required
+                        class="w-full rounded border p-2">
+                    <option value="">Select Category</option>
+                    @foreach ($this->categories as $cat)
+                        <option value="{{ $cat->value }}">{{ $cat->label() }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="flex flex-col gap-2">
                 <label for="remand_application_number">Charge/Remand Application
                     Number</label>
                 <input type="text"

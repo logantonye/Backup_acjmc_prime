@@ -52,8 +52,17 @@
                                   d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <div wire:loading.delay.shortest
-                             wire:target="search,startDate,endDate,status"
+                             wire:target="search,startDate,endDate,status,category"
                              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</div>
+                    </div>
+                    <div class="w-full md:w-48">
+                        <select wire:model.live="category"
+                                class="w-full rounded border p-2 text-sm">
+                            <option value="">All Categories</option>
+                            @foreach ($this->categories as $cat)
+                                <option value="{{ $cat->value }}">{{ $cat->label() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="w-full md:w-48">
                         <select wire:model.live="status"
@@ -162,10 +171,17 @@
                                 <a class="flex flex-col"
                                    wire:navigate
                                    href="{{ route('case-files-detail', ['id' => $caseFile->id]) }}">
-                                    <h3 class="text-xs font-semibold">
-                                        {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
-                                        ({{ $caseFile->remand_application_number }})
-                                    </h3>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xs font-semibold">
+                                            {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
+                                            ({{ $caseFile->remand_application_number }})
+                                        </h3>
+                                        @if ($caseFile->category)
+                                            <span class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-medium text-blue-800">
+                                                {{ $caseFile->category->label() }}
+                                            </span>
+                                        @endif
+                                    </div>
                                     <p class="text-xs text-gray-500 md:text-sm">
                                         {{ $this->buildCaseTitle($caseFile) }}
                                     </p>
