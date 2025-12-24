@@ -161,17 +161,16 @@
                 <div class="relative">
                     <!-- Desktop Table View (hidden on mobile) -->
                     <div class="hidden md:block">
-                        <!-- Header -->
-                        <div
-                             class="grid grid-cols-8 gap-4 border-b border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
+                        <!-- Header Row -->
+                        <div class="grid grid-cols-9 gap-4 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700">
                             <div class="flex items-center justify-center">
                                 <!-- Icon column -->
                             </div>
                             <div class="flex items-center">
-                                <button wire:click="sortBy('judge_name')"
+                                <button wire:click="sortBy('charge_number')"
                                         class="flex items-center gap-1 hover:text-blue-600">
-                                    Judge Name
-                                    @if ($sortBy === 'judge_name')
+                                    Charge Number
+                                    @if ($sortBy === 'charge_number')
                                         <svg class="h-4 w-4"
                                              fill="none"
                                              stroke="currentColor"
@@ -185,11 +184,11 @@
                                     @endif
                                 </button>
                             </div>
-                            <div>Alleged Offence(s)</div>
+                            <div>Parties(s)</div>
                             <div class="flex items-center">
                                 <button wire:click="sortBy('filled_at')"
                                         class="flex items-center gap-1 hover:text-blue-600">
-                                    Date of Filing
+                                    Alleged Offences
                                     @if ($sortBy === 'filled_at')
                                         <svg class="h-4 w-4"
                                              fill="none"
@@ -207,15 +206,17 @@
                             <div>Category</div>
                             <div>Case Status</div>
                             <div>Bail Status</div>
-                            <div class="flex items-center justify-center">Actions</div>
+                            <div>Date Filed</div>
+                            <div class="flex items-center justify-center">
+                                <!-- Actions column -->
+                            </div>
                         </div>
 
-                        <!-- Rows -->
+                        <!-- Data Rows -->
                         <div class="divide-y divide-gray-100 bg-white">
                             @foreach ($this->cases as $case)
                                 <div
-                                     class="grid grid-cols-8 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
-                                    <!-- Icon -->
+                                     class="grid grid-cols-9 gap-4 px-4 py-3 text-sm transition-colors hover:bg-gray-50">
                                     <div class="flex items-center justify-center">
                                         <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
                                            wire:navigate
@@ -235,40 +236,19 @@
                                             </svg>
                                         </a>
                                     </div>
-
-                                    <!-- Judge Name -->
+                                    <div class="flex items-center">{{ $case->charge_number }}</div>
                                     <div class="flex items-center">
-                                        <span class="truncate">{{ $case->judge_name }}</span>
+                                        {{ Str::of($this->buildCaseTitle($case))->limit(30) }}
                                     </div>
-
-                                    <!-- Alleged Offences -->
                                     <div class="flex items-center">
-                                        <span
-                                              class="truncate">{{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...</span>
+                                        {{ Str::of(implode(', ', $case->offences->pluck('name')->toArray()))->substr(0, 30) }}...
                                     </div>
-
-                                    <!-- Date of Filing -->
+                                    <div class="flex items-center">{{ $case->category?->name }}</div>
+                                    <div class="flex items-center">{{ $case->status?->name }}</div>
+                                    <div class="flex items-center">{{ $case->bailStatus?->name }}</div>
                                     <div class="flex items-center">
-                                        <span
-                                              class="truncate">{{ $case->filled_at?->format('F jS, Y') ?: $case->created_at?->format('F jS, Y') }}</span>
+                                        {{ $case->filled_at?->format('M j, Y') ?: $case->created_at?->format('M j, Y') }}
                                     </div>
-
-                                    <!-- Category -->
-                                    <div class="flex items-center">
-                                        <span class="truncate">{{ $case->category?->name }}</span>
-                                    </div>
-
-                                    <!-- Case Status -->
-                                    <div class="flex items-center">
-                                        <span class="truncate">{{ $case->status?->name }}</span>
-                                    </div>
-
-                                    <!-- Bail Status -->
-                                    <div class="flex items-center">
-                                        <span class="truncate">{{ $case->bailStatus?->name }}</span>
-                                    </div>
-
-                                    <!-- Actions -->
                                     <div class="flex items-center justify-center">
                                         <x-dropdown>
                                             <x-slot name="trigger">
@@ -279,11 +259,11 @@
                                                              href="{{ route('case.court.detail', ['id' => $case->id]) }}"
                                                              icon="eye"
                                                              label="View" />
-                                            @if (auth()->user()->can('create court case'))
+                                            @can('create court case')
                                                 <x-dropdown.item x-on:click="$dispatch('show-edit-court-case', {id: {{ $case->id }}})"
                                                                  icon="pencil"
                                                                  label="Edit" />
-                                            @endif
+                                            @endcan
                                         </x-dropdown>
                                     </div>
                                 </div>
@@ -319,10 +299,24 @@
                                         <!-- Main Info -->
                                         <div class="min-w-0 flex-1">
                                             <p class="text-sm font-semibold text-gray-900">
-                                                Judge: {{ $case->judge_name }}
+                                                {{ $case->charge_number }}
                                             </p>
 
                                             <div class="mt-2 space-y-1">
+                                                <div class="flex items-start text-xs text-gray-500">
+                                                    <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
+                                                         fill="none"
+                                                         stroke="currentColor"
+                                                         viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round"
+                                                              stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                    </svg>
+                                                    <span
+                                                          class="break-words">{{ $this->buildCaseTitle($case) }}</span>
+                                                </div>
+
                                                 @if ($case->offences->count() > 0)
                                                     <div class="flex items-start text-xs text-gray-500">
                                                         <svg class="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400"
@@ -350,7 +344,6 @@
                                                                   stroke-width="2"
                                                                   d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                         </svg>
-                                                        Filed
                                                         {{ $case->filled_at?->format('M j, Y') ?: $case->created_at?->format('M j, Y') }}
                                                     </div>
                                                 @endif
@@ -393,11 +386,11 @@
                                                              href="{{ route('case.court.detail', ['id' => $case->id]) }}"
                                                              icon="eye"
                                                              label="View" />
-                                            @if (auth()->user()->can('create court case'))
+                                            @can('create court case')
                                                 <x-dropdown.item x-on:click="$dispatch('show-edit-court-case', {id: {{ $case->id }}})"
                                                                  icon="pencil"
                                                                  label="Edit" />
-                                            @endif
+                                            @endcan
                                         </x-dropdown>
                                     </div>
                                 </div>
