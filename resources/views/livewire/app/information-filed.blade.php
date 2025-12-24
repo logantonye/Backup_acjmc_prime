@@ -12,7 +12,7 @@
                     <a wire:navigate
                        href="{{ route('dpp-information-filed') }}"
                        class="whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                        From Other Divisions
+                        From Police/Other Divisions
                     </a>
                 </nav>
             </div>

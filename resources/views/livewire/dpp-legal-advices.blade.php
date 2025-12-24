@@ -12,7 +12,7 @@
                     </a>
                     <a wire:navigate
                        class="whitespace-nowrap border-b-2 border-blue-500 px-1 py-2 text-sm font-medium text-blue-600">
-                        For Other Divisions
+                        For Police/Other Divisions
                     </a>
                 </nav>
             </div>

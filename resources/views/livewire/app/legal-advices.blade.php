@@ -37,7 +37,7 @@
                     <a wire:navigate
                        href="{{ route('dpp-legal-advice', 'view') }}"
                        class="whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                        For Other Divisions
+                        For Police/Other Divisions
                     </a>
                 </nav>
             </div>
