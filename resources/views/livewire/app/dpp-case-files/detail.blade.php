@@ -19,6 +19,10 @@
                         <div>
                             <p class="text-sm text-gray-600">IPO Name</p>
                             <p class="text-base font-medium">{{ $file->ipo }}</p>
+                            @if ($file->sendable)
+                                <p class="mt-4 text-sm text-gray-600">Sent From</p>
+                                <p class="text-base font-medium">{{ $file->sendable->fullName() }}</p>
+                            @endif
                         </div>
                     </div>
                 </div>
