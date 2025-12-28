@@ -87,10 +87,10 @@
                 <input required
                        type="date"
                        wire:model="report_start_date"
-                       max="2025-09-19"><input required
+                       ><input required
                        type="date"
                        wire:model="report_end_date"
-                       max="2025-09-19">
+                       >
             </div>
             {{-- <div class="flex flex-col gap-2">
                 <label for="detention_place">Detention Place</label>

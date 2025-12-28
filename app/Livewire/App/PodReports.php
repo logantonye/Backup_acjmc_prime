@@ -21,7 +21,11 @@ class PodReports extends Component
 
     public function mount()
     {
-        abort_unless(Auth::user()->can('create pod report') || Auth::user()->can('view pod reports'), 403);
+        abort_unless(
+            Auth::user()->can('create pod report') ||
+                Auth::user()->can('view pod reports'),
+            403,
+        );
     }
 
     public function updatedSearch()
@@ -29,13 +33,15 @@ class PodReports extends Component
         $this->resetPage();
     }
 
-    #[Computed()]
+    #[Computed]
     public function reports()
     {
         return $this->getPodReportsQuery()
             ->with('recipient.profile')
             ->when($this->division, function ($query) {
-                $query->whereHasMorph('reportable', '*', function ($reportableQuery) {
+                $query->whereHasMorph('reportable', '*', function (
+                    $reportableQuery,
+                ) {
                     $reportableQuery->whereHas('user', function ($userQuery) {
                         $userQuery->where('id', $this->division);
                     });
@@ -44,14 +50,34 @@ class PodReports extends Component
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('title', 'like', '%'.$this->search.'%')
-                        ->orWhere('facility_name', 'like', '%'.$this->search.'%')
+                        ->orWhere(
+                            'facility_name',
+                            'like',
+                            '%'.$this->search.'%',
+                        )
+                        ->orWhere(
+                            'magistrate_name',
+                            'like',
+                            '%'.$this->search.'%',
+                        )
                         ->orWhere('pod', 'like', '%'.$this->search.'%')
                         ->orWhere('comments', 'like', '%'.$this->search.'%')
                         ->orWhere('remark', 'like', '%'.$this->search.'%')
                         ->orWhereHas('recipient', function ($recipientQuery) {
-                            $recipientQuery->where('email', 'like', '%'.$this->search.'%')
-                                ->orWhereHas('profile', function ($profileQuery) {
-                                    $profileQuery->where('name', 'like', '%'.$this->search.'%');
+                            $recipientQuery
+                                ->where(
+                                    'email',
+                                    'like',
+                                    '%'.$this->search.'%',
+                                )
+                                ->orWhereHas('profile', function (
+                                    $profileQuery,
+                                ) {
+                                    $profileQuery->where(
+                                        'name',
+                                        'like',
+                                        '%'.$this->search.'%',
+                                    );
                                 });
                         });
                 });
