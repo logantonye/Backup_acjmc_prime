@@ -340,6 +340,8 @@ class DatabaseSeeder extends Seeder
                     'Parole',
                     'Probation',
                     'Restorative Justice',
+                    'Juvenile',
+                    'Adult',
                 ],
                 callback: function ($category) {
                     $category = new NonCustodialConvictCategory(['name' => $category]);
@@ -393,6 +395,7 @@ class DatabaseSeeder extends Seeder
                     'Sentence Term Completed',
                     'Still Serving',
                     'Absconded',
+                    'Defaulter',
                 ],
                 callback: function (string $status) {
                     $status = new NonCustodialConvictStatus(['name' => $status]);

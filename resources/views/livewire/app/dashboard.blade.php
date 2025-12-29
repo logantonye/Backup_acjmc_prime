@@ -187,31 +187,31 @@
                     @endif
 
                     @if (auth()->user()->can('view non custodial convicts'))
-                        <x-dashboard.stat-card title="Non Custodial Community Service"
+                        <x-dashboard.stat-card title="Community Service"
                                                :value="$statsData['non_custodial_convicts_community_service']"
                                                icon="users"
                                                color="blue"
                                                :route="route('non-custodial-convicts')" />
 
-                        <x-dashboard.stat-card title="Non Custodial Parole"
+                        <x-dashboard.stat-card title="Parole"
                                                :value="$statsData['non_custodial_convicts_parole']"
                                                icon="flag"
                                                color="green"
                                                :route="route('non-custodial-convicts')" />
 
-                        <x-dashboard.stat-card title="Non Custodial Probation"
+                        <x-dashboard.stat-card title="Probation"
                                                :value="$statsData['non_custodial_convicts_probation']"
                                                icon="chart-bar"
                                                color="red"
                                                :route="route('non-custodial-convicts')" />
 
-                        <x-dashboard.stat-card title="Non Custodial Restorative Justice"
+                        <x-dashboard.stat-card title="Restorative Justice"
                                                :value="$statsData['non_custodial_convicts_restorative_justice']"
                                                icon="hand-thumb-up"
                                                color="purple"
                                                :route="route('non-custodial-convicts')" />
 
-                        <x-dashboard.stat-card title="Non Custodial Convicts Converted Sentence"
+                        <x-dashboard.stat-card title="Convicts Converted Sentence"
                                                :value="$statsData['non_custodial_convicts_converted_sentence']"
                                                icon="archive-box"
                                                color="yellow"

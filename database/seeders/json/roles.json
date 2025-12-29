@@ -1486,7 +1486,8 @@
                 "models": [
                     "App\\Models\\Profiles\\CentralCriminalRecordRegistry",
                     "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Commissioner"
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
                 ]
             },
             {

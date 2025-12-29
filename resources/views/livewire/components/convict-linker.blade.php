@@ -4,7 +4,7 @@
 
     <div class="relative gap-4 border border-dashed p-4 text-gray-400">
         <div class="col-span-4 mb-2 text-sm text-gray-500">
-            Linked Convicts: {{ count($convicts) }}
+            Linked Convicts/Offenders: {{ count($convicts) }}
         </div>
 
         <div class="mb-2 flex flex-col space-y-3"
