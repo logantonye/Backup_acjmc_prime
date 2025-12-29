@@ -6,6 +6,7 @@ use App\Concerns\ValidatesDateInputs;
 use App\Concerns\WithTempUploadedFiles;
 use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
+use App\Models\NonCustodialConvictType;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -60,6 +61,8 @@ class Create extends Component
 
     public $status;
 
+    public $type;
+
     public $sentence;
 
     public $remark;
@@ -90,6 +93,8 @@ class Create extends Component
 
     public $surety_image;
 
+    public $date_of_arraignment;
+
     protected array $dateInputFields = [
         'date_of_admission',
         'date_of_release',
@@ -109,6 +114,7 @@ class Create extends Component
         $convict = Auth::user()->profile->convicts()->create([
             'convict_status_id' => $this->status,
             'convict_category_id' => $this->category,
+            'convict_type_id' => $this->type,
             // 'custody_number' => $this->custody_number,
             'name' => $this->name,
             'admitted_at' => $this->date_of_admission,
@@ -130,6 +136,7 @@ class Create extends Component
             'prosecuting_agency' => $this->prosecuting_agency,
             'remark' => $this->remark,
             'judicial_division' => $this->judicial_division,
+            'arraigned_at' => $this->date_of_arraignment,
         ]);
         if ($this->offences) {
             $convict->offences()->attach($this->offences);
@@ -209,6 +216,12 @@ class Create extends Component
     }
 
     #[Computed()]
+    public function types()
+    {
+        return NonCustodialConvictType::all(['id', 'name']);
+    }
+
+    #[Computed()]
     public function categories()
     {
         return NonCustodialConvictCategory::all(['id', 'name']);
@@ -219,7 +232,7 @@ class Create extends Component
     {
         return User::query()->where('profileable_type', 'like', '%court%')
             ->get()
-            ->map(fn ($user) => [
+            ->map(fn($user) => [
                 'value' => $user->profileable_type,
                 'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
             ])
@@ -240,7 +253,7 @@ class Create extends Component
             ->where('profileable_type', $this->court_name)
             ->with('profile')
             ->get()
-            ->map(fn ($user) => [
+            ->map(fn($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
             ])
@@ -278,14 +291,15 @@ class Create extends Component
             'section_of_law' => 'required',
             'category' => 'required',
             'status' => 'required',
+            'type' => 'required',
             'sentence' => 'required',
             'remark' => 'nullable',
             'date_of_release' => 'nullable|date',
             'prosecuting_agency' => 'nullable',
             'surety_name' => 'nullable|string',
             'surety_gender' => 'nullable|string|required_with:surety_name',
-            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
-            'surety_lga' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_state' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_lga' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
             'surety_nationality' => 'nullable|string|required_with:surety_name',
             'surety_dob' => 'nullable|date|required_with:surety_name',
             'surety_occupation' => 'nullable|string|required_with:surety_name',

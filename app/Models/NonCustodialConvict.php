@@ -12,9 +12,11 @@ class NonCustodialConvict extends Model
         'convictable_type',
         'convict_status_id',
         'convict_category_id',
+        'convict_type_id',
         // 'custody_number',
         'name',
         'admitted_at',
+        'arraigned_at',
         'gender',
         'marital_status',
         'contact_address',
@@ -41,6 +43,7 @@ class NonCustodialConvict extends Model
         return [
             'admitted_at' => 'datetime',
             'released_at' => 'datetime',
+            'arraigned_at' => 'datetime',
         ];
     }
 
@@ -52,6 +55,11 @@ class NonCustodialConvict extends Model
     public function category()
     {
         return $this->belongsTo(NonCustodialConvictCategory::class, 'convict_category_id');
+    }
+
+    public function type()
+    {
+        return $this->belongsTo(NonCustodialConvictType::class, 'convict_type_id');
     }
 
     public function convictable()

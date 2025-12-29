@@ -306,10 +306,24 @@
                     <option value="{{ $s->id }}">{{ $s->name }}</option>
                 @endforeach
             </select>
+            <select wire:model="type"
+                    required="">
+                <option value="">Select Status of Convict</option>
+                @foreach ($this->types as $t)
+                    <option value="{{ $t->id }}">{{ $t->name }}</option>
+                @endforeach
+            </select>
             <div class="flex flex-col gap-1">
-                <label>Date of Completion of Sentence</label>
+                <label>Date of Sentence</label>
                 <input type="date"
                        wire:model="date_of_release"
+                       max="{{ now()->toDateString() }}"
+                       value="">
+            </div>
+            <div class="flex flex-col gap-1">
+                <label>Date of Arraignment</label>
+                <input type="date"
+                       wire:model="date_of_arraignment"
                        max="{{ now()->toDateString() }}"
                        value="">
             </div>

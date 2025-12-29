@@ -16,6 +16,7 @@ use App\Models\InmateStatus;
 use App\Models\LegalAdviceStatus;
 use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
+use App\Models\NonCustodialConvictType;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\PartyCategory;
@@ -399,6 +400,24 @@ class DatabaseSeeder extends Seeder
                 ],
                 callback: function (string $status) {
                     $status = new NonCustodialConvictStatus(['name' => $status]);
+                    $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (NonCustodialConvictType::count() === 0) {
+            $this->command->info('🌱 Seeding non custodial convicts types....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Community Service',
+                    'Probation',
+                    'Compensation',
+                    'Damages',
+                    'Rehabilitation',
+                    'Confinement',
+                ],
+                callback: function (string $status) {
+                    $status = new NonCustodialConvictType(['name' => $status]);
                     $status->save();
                 }
             );
