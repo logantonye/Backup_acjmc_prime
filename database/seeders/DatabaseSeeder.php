@@ -356,7 +356,7 @@ class DatabaseSeeder extends Seeder
             $this->command->withProgressBar(
                 totalSteps: [
                     'Remand Application',
-                    'Awaiting Trial',
+                    // 'Awaiting Trial',
                     'Convicted',
                 ],
                 callback: function (string $status) {

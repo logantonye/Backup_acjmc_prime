@@ -365,6 +365,10 @@
                     <h5 class="font-semibold text-blue-950">Created By</h5>
                     <p class="text-base text-gray-600">{{ $report->reportable->fullName() }}</p>
                 </div>
+                <div class="grid grid-cols-2 gap-2 pt-3">
+                    <h5 class="font-semibold text-blue-950">Name of Reporting Officer</h5>
+                    <p class="text-base text-gray-600">{{ $report->officer }}</p>
+                </div>
             </div>
         </div>
 
