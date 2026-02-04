@@ -118,6 +118,12 @@
                             label="Reports" />
     @endif
 
+    @if (auth()->user()->can('generate reports'))
+        <x-sidebar.nav-item route="admin.reports.generate"
+                            icon="document-chart-bar"
+                            label="Generate Reports" />
+    @endif
+
     @if (auth()->user()->can('create pod report') || auth()->user()->can('view pod reports'))
         <x-sidebar.nav-item route="pod-reports"
                             icon="clipboard-document-list"
