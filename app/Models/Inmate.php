@@ -35,6 +35,8 @@ class Inmate extends Model
         'prosecuting_agency',
         'remark',
         'judicial_division',
+        'arraigned_at',
+        'sentenced_at',
     ];
 
     protected function casts()
@@ -42,6 +44,8 @@ class Inmate extends Model
         return [
             'admitted_at' => 'datetime',
             'released_at' => 'datetime',
+            'arraigned_at' => 'datetime',
+            'sentenced_at' => 'datetime',
         ];
     }
 

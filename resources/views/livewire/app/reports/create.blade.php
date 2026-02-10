@@ -99,7 +99,7 @@
                                       label="Files Relating To Report"
                                       multiple />
             <div class="flex flex-col gap-2">
-                <label for="reportStatus">Receiving Agency</label>
+                <label for="reportStatus">Receiver</label>
                 <x-select wire:model='recipient'
                           :options="$this->recipients"
                           option-label="name"
@@ -118,7 +118,12 @@
                        name="report_end"
                        max="{{ now()->toDateString() }}"
                        value="">
+                <input wire:model='officer'
+                       type="text"
+                       placeholder="Name of Reporting Officer"
+                       value="">
             </div>
+
         </div>
         <div class="flex flex-col gap-6">
             <button x-on:click="reportStep = 1"

@@ -11,7 +11,17 @@
                     <h5 class="mb-2 text-lg font-semibold text-blue-950">Basic Information</h5>
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div>
-                            <p class="text-sm text-gray-600">Remand Application Number</p>
+                            <p class="text-sm text-gray-600">Category</p>
+                            <p class="text-base font-medium">
+                                @if ($file->category)
+                                    <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-sm font-medium text-blue-800">
+                                        {{ $file->category->label() }}
+                                    </span>
+                                @else
+                                    <span class="text-gray-400">Not Set</span>
+                                @endif
+                            </p>
+                            <p class="mt-4 text-sm text-gray-600">Remand Application Number</p>
                             <p class="text-base font-medium">{{ $file->remand_application_number }}</p>
                             <p class="mt-4 text-sm text-gray-600">CCR Number</p>
                             <p class="text-base font-medium">{{ $file->ccr_number }}</p>

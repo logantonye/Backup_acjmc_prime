@@ -13,7 +13,7 @@
                     @endif
                     @if (auth()->user()->can('send case file'))
                         <button x-on:click="$dispatch('show-send-case-file')"
-                                class="hidden h-max items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-4 text-xs font-semibold text-white md:flex">
+                                class="h-max items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 md:pr-4 text-xs font-semibold text-white md:flex">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                  fill="none"
                                  viewBox="0 0 24 24"
@@ -27,7 +27,7 @@
                                       d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z">
                                 </path>
                             </svg>
-                            Send New DPP Case File
+                            <span class="hidden md:inline">Send New DPP Case File</span>
                         </button>
                     @endif
                 </div>
@@ -52,8 +52,17 @@
                                   d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <div wire:loading.delay.shortest
-                             wire:target="search,startDate,endDate,status"
+                             wire:target="search,startDate,endDate,status,category"
                              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</div>
+                    </div>
+                    <div class="w-full md:w-48">
+                        <select wire:model.live="category"
+                                class="w-full rounded border p-2 text-sm">
+                            <option value="">All Categories</option>
+                            @foreach ($this->categories as $cat)
+                                <option value="{{ $cat->value }}">{{ $cat->label() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="w-full md:w-48">
                         <select wire:model.live="status"
@@ -162,10 +171,17 @@
                                 <a class="flex flex-col"
                                    wire:navigate
                                    href="{{ route('case-files-detail', ['id' => $caseFile->id]) }}">
-                                    <h3 class="text-xs font-semibold">
-                                        {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
-                                        ({{ $caseFile->remand_application_number }})
-                                    </h3>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-xs font-semibold">
+                                            {{ $caseFile->court_name }} - {{ $caseFile->court_number }}
+                                            ({{ $caseFile->remand_application_number }})
+                                        </h3>
+                                        @if ($caseFile->category)
+                                            <span class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-medium text-blue-800">
+                                                {{ $caseFile->category->label() }}
+                                            </span>
+                                        @endif
+                                    </div>
                                     <p class="text-xs text-gray-500 md:text-sm">
                                         {{ $this->buildCaseTitle($caseFile) }}
                                     </p>

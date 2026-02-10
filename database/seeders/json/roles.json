@@ -166,6 +166,12 @@
                 "name": "message",
                 "models": [
                     "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Dss",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\CivilDefence",
                     "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\Acjmc",
                     "App\\Models\\Profiles\\AttorneyGeneral",
@@ -504,7 +510,18 @@
                     "App\\Models\\Profiles\\AttorneyGeneral",
                     "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\ChiefJudge"
+                    "App\\Models\\Profiles\\ChiefJudge",
+                    "App\\Models\\Profiles\\Police",
+                    "App\\Models\\Profiles\\TacticalDivision",
+                    "App\\Models\\Profiles\\Efcc",
+                    "App\\Models\\Profiles\\Dss",
+                    "App\\Models\\Profiles\\CivilDefence",
+                    "App\\Models\\Profiles\\Ndlea",
+                    "App\\Models\\Profiles\\Naptip",
+                    "App\\Models\\Profiles\\HighCourt",
+                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
+                    "App\\Models\\Profiles\\MagistrateCourt",
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
                 ]
             },
             {
@@ -572,7 +589,9 @@
                     "App\\Models\\Profiles\\HighCourt",
                     "App\\Models\\Profiles\\HighCourtFamilyCourt",
                     "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
+                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
+                    "App\\Models\\Profiles\\Acjmc",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
                 ]
             },
             {
@@ -898,6 +917,13 @@
             },
             {
                 "name": "create report",
+                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
+            },
+            {
+                "name": "receive legal advice"
+            },
+            {
+                "name": "send case file",
                 "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
             }
         ]
@@ -1460,7 +1486,8 @@
                 "models": [
                     "App\\Models\\Profiles\\CentralCriminalRecordRegistry",
                     "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Commissioner"
+                    "App\\Models\\Profiles\\Commissioner",
+                    "App\\Models\\Profiles\\ChiefRegistrar"
                 ]
             },
             {

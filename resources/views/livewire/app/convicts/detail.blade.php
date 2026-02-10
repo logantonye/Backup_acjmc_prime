@@ -138,7 +138,7 @@
                     </div>
                 @endif
                 <div class="grid grid-cols-2 gap-2 pt-3">
-                    <h5 class="font-semibold text-blue-950">Convicted Court</h5>
+                    <h5 class="font-semibold text-blue-950">Convicted Location</h5>
                     <p class="text-base text-gray-600">
                         {{ $convict->convictable?->name ?? $convict->convictable?->fullName() }}</p>
                 </div>
@@ -190,10 +190,10 @@
                     <h5 class="font-semibold text-blue-950">Date Added</h5>
                     <p class="text-base text-gray-600">{{ $convict->created_at->format('F jS, Y') }}</p>
                 </div>
-                <div class="grid grid-cols-2 gap-2 pt-3">
+                {{-- <div class="grid grid-cols-2 gap-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Last Updated</h5>
                     <p class="text-base text-gray-600">{{ $convict->updated_at->format('F jS, Y') }}</p>
-                </div>
+                </div> --}}
             </div>
         </div>
         {{-- End Info --}}

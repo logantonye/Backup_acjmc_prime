@@ -148,21 +148,47 @@
                 <div class="col-span-2 pb-3 pt-3">
                     <h4 class="mb-4 text-lg font-bold text-blue-950">Part B - Cases/Applications Assigned within the
                         Quarter</h4>
-                    @if ($return->cases->isNotEmpty())
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                            @foreach ($return->cases->filter(fn($case) => $case->pivot->section_type == 'assigned') as $case)
-                                <a wire:navigate
-                                   href="{{ route('case.detail', ['id' => $case->id]) }}"
-                                   class="flex items-center gap-4 rounded-lg border border-gray-300 p-4 hover:border-blue-950">
-                                    <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} -
-                                            {{ $case->court_number }}</p>
-                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} -
-                                            {{ $case->status?->name }}</p>
+
+                    @if ($return->isMagistrateCourt())
+                        @php
+                            $assignedCategories = [
+                                'Criminal Case' => 'i. Criminal Charges Assigned',
+                                'Remand Application' => 'ii. Remand Applications Assigned',
+                                'Continued Detention' => 'iii. Continued Detention Applications Assigned',
+                                'Private Complaints' => 'iv. Private Complaints Assigned',
+                                'Old DPP Case' => 'v. Old DPP Cases Assigned',
+                            ];
+                        @endphp
+
+                        @foreach ($assignedCategories as $categoryType => $categoryLabel)
+                            @php
+                                $categoryCases = $return->cases->filter(fn($case) =>
+                                    $case->pivot->section_type == 'assigned' &&
+                                    $case->pivot->category_type == $categoryType
+                                );
+                            @endphp
+                            <div class="mb-4">
+                                <h5 class="mb-2 font-semibold text-gray-700">{{ $categoryLabel }}</h5>
+                                @if ($categoryCases->isNotEmpty())
+                                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                                        @foreach ($categoryCases as $case)
+                                            <a wire:navigate
+                                               href="{{ route('case.detail', ['id' => $case->id]) }}"
+                                               class="flex items-center gap-4 rounded-lg border border-gray-300 p-3 hover:border-blue-950">
+                                                <div class="flex flex-col gap-1">
+                                                    <p class="font-semibold">{{ $case->charge_number }} -
+                                                        {{ $case->court_number }}</p>
+                                                    <p class="text-sm text-gray-600">{{ $case->category?->name }} -
+                                                        {{ $case->status?->name }}</p>
+                                                </div>
+                                            </a>
+                                        @endforeach
                                     </div>
-                                </a>
-                            @endforeach
-                        </div>
+                                @else
+                                    <p class="text-sm text-gray-500">No cases linked</p>
+                                @endif
+                            </div>
+                        @endforeach
                     @elseif ($return->courtCases->isNotEmpty())
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             @foreach ($return->courtCases->filter(fn($case) => $case->pivot->section_type == 'assigned') as $case)
@@ -187,21 +213,47 @@
                 <div class="col-span-2 pb-3 pt-3">
                     <h4 class="mb-4 text-lg font-bold text-blue-950">Part C - Cases/Applications Disposed within the
                         Quarter</h4>
-                    @if ($return->cases->isNotEmpty())
-                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                            @foreach ($return->cases->filter(fn($case) => $case->pivot->section_type == 'disposed') as $case)
-                                <a wire:navigate
-                                   href="{{ route('case.detail', ['id' => $case->id]) }}"
-                                   class="flex items-center gap-4 rounded-lg border border-gray-300 p-4 hover:border-blue-950">
-                                    <div class="flex flex-col gap-1">
-                                        <p class="font-semibold">{{ $case->charge_number }} -
-                                            {{ $case->court_number }}</p>
-                                        <p class="text-sm text-gray-600">{{ $case->category?->name }} -
-                                            {{ $case->status?->name }}</p>
+
+                    @if ($return->isMagistrateCourt())
+                        @php
+                            $disposedCategories = [
+                                'Criminal Case' => 'vi. Criminal Charges Disposed',
+                                'Remand Application' => 'vii. Remand Applications Disposed',
+                                'Continued Detention' => 'viii. Continued Detention Applications Disposed',
+                                'Private Complaints' => 'ix. Private Complaints Disposed',
+                                'Old DPP Case' => 'x. Old DPP Cases Disposed',
+                            ];
+                        @endphp
+
+                        @foreach ($disposedCategories as $categoryType => $categoryLabel)
+                            @php
+                                $categoryCases = $return->cases->filter(fn($case) =>
+                                    $case->pivot->section_type == 'disposed' &&
+                                    $case->pivot->category_type == $categoryType
+                                );
+                            @endphp
+                            <div class="mb-4">
+                                <h5 class="mb-2 font-semibold text-gray-700">{{ $categoryLabel }}</h5>
+                                @if ($categoryCases->isNotEmpty())
+                                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                                        @foreach ($categoryCases as $case)
+                                            <a wire:navigate
+                                               href="{{ route('case.detail', ['id' => $case->id]) }}"
+                                               class="flex items-center gap-4 rounded-lg border border-gray-300 p-3 hover:border-blue-950">
+                                                <div class="flex flex-col gap-1">
+                                                    <p class="font-semibold">{{ $case->charge_number }} -
+                                                        {{ $case->court_number }}</p>
+                                                    <p class="text-sm text-gray-600">{{ $case->category?->name }} -
+                                                        {{ $case->status?->name }}</p>
+                                                </div>
+                                            </a>
+                                        @endforeach
                                     </div>
-                                </a>
-                            @endforeach
-                        </div>
+                                @else
+                                    <p class="text-sm text-gray-500">No cases linked</p>
+                                @endif
+                            </div>
+                        @endforeach
                     @elseif ($return->courtCases->isNotEmpty())
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             @foreach ($return->courtCases->filter(fn($case) => $case->pivot->section_type == 'disposed') as $case)

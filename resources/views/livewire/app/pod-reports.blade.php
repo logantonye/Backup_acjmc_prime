@@ -92,12 +92,12 @@
                     <tr>
                         <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Title</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Facility</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Pod/Detention
-                            Place</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date Range</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Name of Magistrate</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Facility Visited</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Period Covered</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date of Visit</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Sent To</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Created</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date Created</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
@@ -108,28 +108,35 @@
                             <td class="px-4 py-4">
                                 <div class="flex flex-col">
                                     <h4 class="font-medium text-blue-950">{{ $report->title }}</h4>
-                                    {{-- <p class="text-sm text-gray-500">Report ID: #{{ $report->id }}</p> --}}
                                 </div>
                             </td>
+                            <td class="px-4 py-4 text-gray-600">{{ $report->magistrate_name ?? 'N/A' }}</td>
                             <td class="px-4 py-4 text-gray-600">{{ $report->facility_name ?? 'N/A' }}</td>
-                            <td class="px-4 py-4 text-gray-600">{{ $report->pod ?? 'N/A' }}</td>
                             <td class="px-4 py-4">
                                 <div class="flex flex-col text-sm">
                                     @if ($report->start_at && $report->end_at)
                                         <span class="text-gray-600">{{ $report->start_at->format('M d, Y') }}</span>
                                         <span class="text-gray-500">to {{ $report->end_at->format('M d, Y') }}</span>
                                     @elseif ($report->start_at)
-                                        <span class="text-gray-600">From
-                                            {{ $report->start_at->format('M d, Y') }}</span>
+                                        <span class="text-gray-600">From {{ $report->start_at->format('M d, Y') }}</span>
                                     @else
-                                        <span class="text-gray-500">No date specified</span>
+                                        <span class="text-gray-500">N/A</span>
                                     @endif
                                 </div>
+                            </td>
+                            <td class="px-4 py-4 text-sm text-gray-600">
+                                @if ($report->visit_at)
+                                    {{ $report->visit_at->format('M d, Y') }}
+                                @else
+                                    <span class="text-gray-500">N/A</span>
+                                @endif
                             </td>
                             <td class="px-4 py-4">
                                 @if ($report->recipient)
                                     <p class="text-sm font-medium text-gray-900">
                                         {{ $report->recipient->profile->fullName() }}</p>
+                                @else
+                                    <span class="text-gray-500">N/A</span>
                                 @endif
                             </td>
                             <td class="px-4 py-4 text-sm text-gray-600">
@@ -149,7 +156,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8"
+                            <td colspan="9"
                                 class="px-4 py-8 text-center text-gray-500">
                                 @if ($search ?? false)
                                     No pod reports found matching "{{ $search }}"

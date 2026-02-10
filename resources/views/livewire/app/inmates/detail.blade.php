@@ -54,6 +54,14 @@
                     <p class="text-lg">{{ $inmate->admitted_at?->format('F jS, Y') }}</p>
                 </div>
                 <div class="flex flex-col gap-2">
+                    <h5 class="text-zinc-500">Date of Arraignment</h5>
+                    <p class="text-lg">{{ $inmate->arraigned_at?->format('F jS, Y') }}</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h5 class="text-zinc-500">Date of Sentence</h5>
+                    <p class="text-lg">{{ $inmate->sentenced_at?->format('F jS, Y') }}</p>
+                </div>
+                <div class="flex flex-col gap-2">
                     <h5 class="text-zinc-500">Judicial Division</h5>
                     <p class="text-lg">{{ $inmate->judicial_division ?? 'N/A' }}</p>
                 </div>

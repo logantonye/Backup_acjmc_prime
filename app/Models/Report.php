@@ -20,6 +20,7 @@ class Report extends Model
         'started_at',
         'ended_at',
         'status',
+        'officer',
     ];
 
     protected function casts()

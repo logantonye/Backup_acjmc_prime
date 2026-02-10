@@ -185,7 +185,7 @@
                             <div class="flex items-center">
                                 <button wire:click="sortBy('magistrate_name')"
                                         class="flex items-center gap-1 hover:text-blue-600">
-                                    Charge Number
+                                    Charge/Application Number
                                     @if ($sortBy === 'magistrate_name')
                                         <svg class="h-4 w-4"
                                              fill="none"
@@ -222,7 +222,7 @@
                             <div>Category</div>
                             <div>Case Status</div>
                             <div>Bail Status</div>
-                            <div>Quarter Assigned</div>
+                            <div>Date Assigned</div>
                             <div class="flex items-center justify-center">
                                 <!-- Actions column -->
                             </div>

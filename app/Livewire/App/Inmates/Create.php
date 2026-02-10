@@ -25,6 +25,10 @@ class Create extends Component
 
     public $date_of_admission;
 
+    public $date_of_arraignment;
+
+    public $date_of_sentence;
+
     public $gender;
 
     public $marital_status;
@@ -87,6 +91,8 @@ class Create extends Component
     protected array $dateInputFields = [
         'date_of_admission',
         'date_of_release',
+        'date_of_arraignment',
+        'date_of_sentence',
     ];
 
     public function mount()
@@ -130,6 +136,8 @@ class Create extends Component
             'custody_number' => $this->custody_number,
             'name' => $this->name,
             'admitted_at' => $this->date_of_admission,
+            'arraigned_at' => $this->date_of_arraignment,
+            'sentenced_at' => $this->date_of_sentence,
             'gender' => $this->gender,
             'marital_status' => $this->marital_status,
             'contact_address' => $this->contact_address,
@@ -199,7 +207,7 @@ class Create extends Component
     {
         return User::query()->where('profileable_type', 'like', '%court%')
             ->get()
-            ->map(fn ($user) => [
+            ->map(fn($user) => [
                 'value' => $user->profileable_type,
                 'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
             ])
@@ -220,7 +228,7 @@ class Create extends Component
             ->where('profileable_type', $this->court_name)
             ->with('profile')
             ->get()
-            ->map(fn ($user) => [
+            ->map(fn($user) => [
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
             ])
@@ -240,6 +248,8 @@ class Create extends Component
             'custody_number' => 'required',
             'name' => 'required',
             'date_of_admission' => 'required|date',
+            'date_of_arraignment' => 'required|date',
+            'date_of_sentence' => 'required|date',
             'gender' => 'required',
             'marital_status' => 'required',
             'contact_address' => 'required',

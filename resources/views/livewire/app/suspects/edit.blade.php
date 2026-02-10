@@ -62,7 +62,7 @@
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
                                 Basic Information
                             </button>
-                            <button @click="activeTab = 'personal'"
+                            {{-- <button @click="activeTab = 'personal'"
                                     :class="activeTab === 'personal' ? 'border-blue-500 text-blue-600' :
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
@@ -79,7 +79,7 @@
                                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                     class="whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium">
                                 Surety Information
-                            </button>
+                            </button> --}}
                         </nav>
                     </div>
 
@@ -105,7 +105,7 @@
                             </div>
 
                             <!-- Location of Arrest -->
-                            <div class="space-y-2">
+                            {{-- <div class="space-y-2">
                                 <label class="block text-sm font-medium text-gray-700">Location of Arrest</label>
                                 <input type="text"
                                        wire:model="location_of_arrest"
@@ -118,10 +118,10 @@
                                 @error('location_of_arrest')
                                     <p class="text-sm text-red-600">{{ $message }}</p>
                                 @enderror
-                            </div>
+                            </div> --}}
 
                             <!-- Date of Detention -->
-                            <div class="space-y-2">
+                            {{-- <div class="space-y-2">
                                 <label class="block text-sm font-medium text-gray-700">Date of Detention</label>
                                 <input type="date"
                                        wire:model="detained_at"
@@ -135,10 +135,10 @@
                                 @error('detained_at')
                                     <p class="text-sm text-red-600">{{ $message }}</p>
                                 @enderror
-                            </div>
+                            </div> --}}
 
                             <!-- Date of Release -->
-                            <div class="space-y-2">
+                            {{-- <div class="space-y-2">
                                 <label class="block text-sm font-medium text-gray-700">Date of Release</label>
                                 <input type="date"
                                        wire:model="released_at"
@@ -153,7 +153,7 @@
                                 @error('released_at')
                                     <p class="text-sm text-red-600">{{ $message }}</p>
                                 @enderror
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
 

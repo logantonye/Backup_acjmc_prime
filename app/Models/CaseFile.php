@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CaseFileCategory;
 use App\Observers\CaseFileObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 class CaseFile extends Model
 {
     protected $fillable = [
+        'category',
         'fileable_id',
         'fileable_type',
         'forwardable_id',
@@ -36,6 +38,7 @@ class CaseFile extends Model
     protected function casts()
     {
         return [
+            'category' => CaseFileCategory::class,
             'sent_at' => 'datetime',
             'forwarded_at' => 'datetime',
             'received_at' => 'datetime',
@@ -63,6 +66,11 @@ class CaseFile extends Model
 
     public function parties()
     {
-        return $this->belongsToMany(Party::class, 'case_file_party', 'case_file_id', 'party_id');
+        return $this->belongsToMany(
+            Party::class,
+            'case_file_party',
+            'case_file_id',
+            'party_id',
+        );
     }
 }

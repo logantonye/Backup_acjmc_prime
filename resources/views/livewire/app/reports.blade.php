@@ -222,12 +222,14 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Description
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Title
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date Sent</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Contact</th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Direction</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Period Covered
+                        </th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Receiving Agency
+                        </th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
@@ -267,9 +269,9 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Description
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Title
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date Sent</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Sent To</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
@@ -316,9 +318,9 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Type
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Description
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Report Title
                         </th>
-                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Date Sent</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Status</th>
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Received From
                         </th>

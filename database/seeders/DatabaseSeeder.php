@@ -16,6 +16,7 @@ use App\Models\InmateStatus;
 use App\Models\LegalAdviceStatus;
 use App\Models\NonCustodialConvictCategory;
 use App\Models\NonCustodialConvictStatus;
+use App\Models\NonCustodialConvictType;
 use App\Models\Offence;
 use App\Models\OffenceCategory;
 use App\Models\PartyCategory;
@@ -278,6 +279,7 @@ class DatabaseSeeder extends Seeder
                     'Addresses',
                     'Ruling',
                     'Judgement/Sentence',
+                    'Mention'
                 ],
                 callback: function (string $status) {
                     $status = new CaseStatus(['name' => $status]);
@@ -339,6 +341,8 @@ class DatabaseSeeder extends Seeder
                     'Parole',
                     'Probation',
                     'Restorative Justice',
+                    'Juvenile',
+                    'Adult',
                 ],
                 callback: function ($category) {
                     $category = new NonCustodialConvictCategory(['name' => $category]);
@@ -352,7 +356,7 @@ class DatabaseSeeder extends Seeder
             $this->command->withProgressBar(
                 totalSteps: [
                     'Remand Application',
-                    'Awaiting Trial',
+                    // 'Awaiting Trial',
                     'Convicted',
                 ],
                 callback: function (string $status) {
@@ -392,9 +396,28 @@ class DatabaseSeeder extends Seeder
                     'Sentence Term Completed',
                     'Still Serving',
                     'Absconded',
+                    'Defaulter',
                 ],
                 callback: function (string $status) {
                     $status = new NonCustodialConvictStatus(['name' => $status]);
+                    $status->save();
+                }
+            );
+            $this->command->newLine();
+        }
+        if (NonCustodialConvictType::count() === 0) {
+            $this->command->info('🌱 Seeding non custodial convicts types....');
+            $this->command->withProgressBar(
+                totalSteps: [
+                    'Community Service',
+                    'Probation',
+                    'Compensation',
+                    'Damages',
+                    'Rehabilitation',
+                    'Confinement',
+                ],
+                callback: function (string $status) {
+                    $status = new NonCustodialConvictType(['name' => $status]);
                     $status->save();
                 }
             );
@@ -454,7 +477,7 @@ class DatabaseSeeder extends Seeder
             $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
             $this->command->newLine(1);
             $this->command->withProgressBar(
-                totalSteps: collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true))->filter(fn ($user) => $user['role'] == 'admin')->toArray(),
+                totalSteps: collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true))->filter(fn($user) => $user['role'] == 'admin')->toArray(),
                 callback: function ($user) {
                     $profile = new static::$rolesMap[$user['role']]([
                         'name' => $user['name'],

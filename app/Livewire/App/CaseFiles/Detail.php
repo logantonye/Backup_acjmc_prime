@@ -59,6 +59,7 @@ class Detail extends Component
                 'link' => route('case-files-detail', ['id' => $this->file->id]),
             ]);
             $legalAdvice = Auth::user()->profile->legalAdvices()->create([
+             'category' => $this->category,
                 'forwardable_id' => $this->file->forwardable->id,
                 'forwardable_type' => $this->file->forwardable::class,
                 'receivable_id' => $this->file->fileable->id,

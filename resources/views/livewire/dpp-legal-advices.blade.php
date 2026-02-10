@@ -12,14 +12,14 @@
                     </a>
                     <a wire:navigate
                        class="whitespace-nowrap border-b-2 border-blue-500 px-1 py-2 text-sm font-medium text-blue-600">
-                        For Other Divisions
+                        For Police/Other Divisions
                     </a>
                 </nav>
             </div>
         </div>
     @endcan
 
-    @can('view dpp legal advice')
+    {{-- @can('view dpp legal advice')
         <div class="rounded-lg bg-white shadow">
             <div class="border-b border-gray-200">
                 <nav class="flex space-x-8 p-4"
@@ -36,7 +36,7 @@
                 </nav>
             </div>
         </div>
-    @endcan
+    @endcan --}}
     <div class="grid gap-6 md:grid-cols-3">
         <div class="h-max bg-white shadow md:col-span-3">
             <div class="border-b-2 border-gray-300 p-4">

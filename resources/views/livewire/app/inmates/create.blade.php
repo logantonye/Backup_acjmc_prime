@@ -53,6 +53,22 @@
                        required=""
                        value="">
             </div>
+            <div class="flex flex-col gap-1">
+                <label>Date of Arraignment</label>
+                <input type="date"
+                       wire:model="date_of_arraignment"
+                       max="{{ now()->toDateString() }}"
+                       required=""
+                       value="">
+            </div>
+            <div class="flex flex-col gap-1">
+                <label>Date of Sentence</label>
+                <input type="date"
+                       wire:model="date_of_sentence"
+                       max="{{ now()->toDateString() }}"
+                       required=""
+                       value="">
+            </div>
             <select wire:model="gender"
                     required="">
                 <option value="">Select Gender</option>
@@ -74,7 +90,7 @@
                    value="">
             <div class="flex flex-col gap-2">
                 <input type="text"
-                       placeholder="Permanent Residential Address"
+                       placeholder="Permanent Home Address"
                        wire:model="permanent_address"
                        required=""
                        value="">

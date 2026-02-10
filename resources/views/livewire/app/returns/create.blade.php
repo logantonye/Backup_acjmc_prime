@@ -195,20 +195,136 @@
             <!-- Part B - Assigned Cases -->
             <h3 class="text-lg font-bold text-gray-800">Part B - Cases/Applications Assigned within the Quarter</h3>
 
-            <div class="flex flex-col gap-2">
-                <livewire:components.case-linker :cases="$assignedCases"
-                                                 label="Link Cases Assigned in the Quarter"
-                                                 event-prefix="assigned" />
-            </div>
+            @if ($this->isMagistrateCourt())
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">i. Criminal Charges Assigned</h4>
+                        <livewire:components.case-linker :cases="$assigned_criminal_charges"
+                                                         label="Link Criminal Charges"
+                                                         event-prefix="assigned-criminal-charges" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">ii. Remand Applications Assigned</h4>
+                        <livewire:components.case-linker :cases="$assigned_remand_applications"
+                                                         label="Link Remand Applications"
+                                                         event-prefix="assigned-remand-applications" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">iii. Continued Detention Applications Assigned</h4>
+                        <livewire:components.case-linker :cases="$assigned_continued_detention"
+                                                         label="Link Continued Detention Applications"
+                                                         event-prefix="assigned-continued-detention" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">iv. Private Complaints Assigned</h4>
+                        <livewire:components.case-linker :cases="$assigned_private_complaints"
+                                                         label="Link Private Complaints"
+                                                         event-prefix="assigned-private-complaints" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">v. Old DPP Cases Assigned</h4>
+                        <livewire:components.case-linker :cases="$assigned_old_dpp_cases"
+                                                         label="Link Old DPP Cases"
+                                                         event-prefix="assigned-old-dpp-cases" />
+                    </div>
+                </div>
+            @endif
+
+            @if ($this->isHighCourt())
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">i. Criminal Cases Assigned within the Quarter</h4>
+                        <livewire:components.court-case-linker :cases="$assigned_criminal_cases_hc"
+                                                               label="Link Criminal Cases"
+                                                               event-prefix="assigned-criminal-cases-hc" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">ii. Bail Applications Assigned within the Quarter</h4>
+                        <livewire:components.court-case-linker :cases="$assigned_bail_applications_hc"
+                                                               label="Link Bail Applications"
+                                                               event-prefix="assigned-bail-applications-hc" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">iii. Criminal Appeals Assigned within the Quarter</h4>
+                        <livewire:components.court-case-linker :cases="$assigned_criminal_appeals_hc"
+                                                               label="Link Criminal Appeals"
+                                                               event-prefix="assigned-criminal-appeals-hc" />
+                    </div>
+                </div>
+            @endif
 
             <!-- Part C - Disposed Cases -->
             <h3 class="text-lg font-bold text-gray-800">Part C - Cases/Applications Disposed within the Quarter</h3>
 
-            <div class="flex flex-col gap-2">
-                <livewire:components.case-linker :cases="$disposedCases"
-                                                 label="Link Cases Disposed in the Quarter"
-                                                 event-prefix="disposed" />
-            </div>
+            @if ($this->isMagistrateCourt())
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">vi. Criminal Charges Disposed</h4>
+                        <livewire:components.case-linker :cases="$disposed_criminal_charges"
+                                                         label="Link Criminal Charges"
+                                                         event-prefix="disposed-criminal-charges" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">vii. Remand Applications Disposed</h4>
+                        <livewire:components.case-linker :cases="$disposed_remand_applications"
+                                                         label="Link Remand Applications"
+                                                         event-prefix="disposed-remand-applications" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">viii. Continued Detention Applications Disposed</h4>
+                        <livewire:components.case-linker :cases="$disposed_continued_detention"
+                                                         label="Link Continued Detention Applications"
+                                                         event-prefix="disposed-continued-detention" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">ix. Private Complaints Disposed</h4>
+                        <livewire:components.case-linker :cases="$disposed_private_complaints"
+                                                         label="Link Private Complaints"
+                                                         event-prefix="disposed-private-complaints" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">x. Old DPP Cases Disposed</h4>
+                        <livewire:components.case-linker :cases="$disposed_old_dpp_cases"
+                                                         label="Link Old DPP Cases"
+                                                         event-prefix="disposed-old-dpp-cases" />
+                    </div>
+                </div>
+            @endif
+
+            @if ($this->isHighCourt())
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">i. Criminal Cases Disposed</h4>
+                        <livewire:components.court-case-linker :cases="$disposed_criminal_cases_hc"
+                                                               label="Link Criminal Cases"
+                                                               event-prefix="disposed-criminal-cases-hc" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">ii. Bail Applications Disposed</h4>
+                        <livewire:components.court-case-linker :cases="$disposed_bail_applications_hc"
+                                                               label="Link Bail Applications"
+                                                               event-prefix="disposed-bail-applications-hc" />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <h4 class="font-semibold text-gray-700">iii. Criminal Appeals Disposed</h4>
+                        <livewire:components.court-case-linker :cases="$disposed_criminal_appeals_hc"
+                                                               label="Link Criminal Appeals"
+                                                               event-prefix="disposed-criminal-appeals-hc" />
+                    </div>
+                </div>
+            @endif
 
             <!-- Part D - Pending Cases -->
             <h3 class="text-lg font-bold text-gray-800">Part D - Cases/Applications Pending at End of Quarter</h3>

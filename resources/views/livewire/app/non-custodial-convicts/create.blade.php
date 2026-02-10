@@ -1,7 +1,7 @@
 <div x-data="convictForm(@js($this->states))"
      class="max-h-[95%] w-full max-w-4xl overflow-y-auto bg-white">
     <div class="sticky top-0 grid grid-cols-3 border-b-2 border-gray-300 bg-white p-4">
-        <h3>Create Convict</h3>
+        <h3>Create Convict/Offender</h3>
         <div class="flex items-center justify-center gap-2">
             <template x-for="i in 4"
                       :key="i">
@@ -72,7 +72,7 @@
                    value="">
             <div class="flex flex-col gap-2">
                 <input type="text"
-                       placeholder="Permanent Residential Address"
+                       placeholder="Permanent Address"
                        wire:model="permanent_address"
                        required=""
                        value="">
@@ -89,7 +89,7 @@
                    required=""
                    value="">
         </div>
-        <x-forms.image-multi-input label="Image of Convict"
+        <x-forms.image-multi-input label="Image of Convict/Offender"
                                    name="image"
                                    accept="image/*" />
         <button x-on:click="convictStep = 2"
@@ -185,7 +185,7 @@
             <div class="flex flex-col gap-2">
                 <x-datetime-picker wire:model='surety_date_of_bail'
                                    label="Date Of Bail"
-                                   placeholder="Date Of Bail"
+                                   placeholder="Date Of Guarantee"
                                    :max="now()"
                                    without-time />
                 <span class="text-xs text-red-500">Leave blank if not applicable</span>
@@ -294,7 +294,7 @@
                    value="">
             <select wire:model="category"
                     required="">
-                <option value="">Select Category of Convict</option>
+                <option value="">Select Category of Convict/Offender</option>
                 @foreach ($this->categories as $c)
                     <option value="{{ $c->id }}">{{ $c->name }}</option>
                 @endforeach
@@ -306,10 +306,24 @@
                     <option value="{{ $s->id }}">{{ $s->name }}</option>
                 @endforeach
             </select>
+            <select wire:model="type"
+                    required="">
+                <option value="">Select Status of Convict</option>
+                @foreach ($this->types as $t)
+                    <option value="{{ $t->id }}">{{ $t->name }}</option>
+                @endforeach
+            </select>
             <div class="flex flex-col gap-1">
-                <label>Date of Completion of Sentence</label>
+                <label>Date of Sentence</label>
                 <input type="date"
                        wire:model="date_of_release"
+                       max="{{ now()->toDateString() }}"
+                       value="">
+            </div>
+            <div class="flex flex-col gap-1">
+                <label>Date of Arraignment</label>
+                <input type="date"
+                       wire:model="date_of_arraignment"
                        max="{{ now()->toDateString() }}"
                        value="">
             </div>

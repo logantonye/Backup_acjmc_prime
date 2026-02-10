@@ -11,7 +11,7 @@
                     </a>
                     <a wire:navigate
                        class="whitespace-nowrap border-b-2 border-blue-500 px-1 py-2 text-sm font-medium text-blue-600">
-                        From Other Divisions
+                        From Police/Other Divisions
                     </a>
                 </nav>
             </div>
