@@ -193,6 +193,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
         Route::get('in-detention', Detention::class)->name('suspects.detention');
     });
     Route::prefix('reports')->group(function () {
+        Route::get('generate', \App\Livewire\App\Admin\GenerateReport::class)->name('admin.reports.generate');
         Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');
         Route::get('pdf/{id}', ReportController::class)->name('report.pdf');
         Route::get('report', ReportsReport::class)->name('reports.report');
