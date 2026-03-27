@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Free"
+    },
+    {
+        "name": "In Detention"
+    },
+    {
+        "name": "Transferred to Other Division"
+    },
+    {
+        "name": "Charged to Court"
+    },
+    {
+        "name": "Released on Bail"
+    },
+    {
+        "name": "Arrest Has Been Made"
+    }
+]

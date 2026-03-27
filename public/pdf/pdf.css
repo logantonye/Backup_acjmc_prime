@@ -1,0 +1,426 @@
+@page {
+    margin: 110px 30px 70px 30px;
+}
+
+body {
+    font-family: DejaVu Sans, sans-serif;
+    font-size: 12px;
+    color: #374151;
+}
+
+h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+    border-bottom: 2px solid #d1d5db;
+    padding-bottom: 5px;
+    color: #1e3a8a;
+}
+
+h5 {
+    font-size: 14px;
+    margin: 10px 0 5px;
+    color: #1e3a8a;
+}
+
+p {
+    margin: 0;
+    color: #4b5563;
+    word-wrap: break-word;
+}
+
+.main-content {
+    margin-top: 40px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+}
+
+.grid {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.row {
+    display: table-row;
+}
+
+.cell {
+    display: table-cell;
+    padding: 6px 10px;
+    vertical-align: top;
+    width: 50%;
+}
+
+.label {
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.value {
+    color: #4b5563;
+}
+
+.description {
+    padding: 10px 0;
+    line-height: 1.6;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.description-page {
+    page-break-before: always;
+    min-height: 500px;
+}
+
+.description-content {
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: justify;
+    color: #374151;
+    padding: 20px 0;
+}
+
+.page-break {
+    page-break-before: auto;
+}
+
+.files-container,
+.images-container {
+    page-break-inside: avoid;
+}
+
+header {
+    position: fixed;
+    top: -90px;
+    left: 0;
+    right: 0;
+    height: 90px;
+    text-align: center;
+    color: #1e3a8a;
+}
+
+.pdf-header-table {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pdf-header-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.pdf-header-logo {
+    height: 40px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.pdf-header-text {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: left;
+    margin-left: 12px;
+    max-width: 460px;
+}
+
+.pdf-header-app {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+    display: block;
+    line-height: 1.4;
+}
+
+.pdf-header-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e3a8a;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.pdf-header-meta {
+    font-size: 12px;
+    color: #4b5563;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+footer {
+    position: fixed;
+    bottom: -50px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    text-align: center;
+    border-top: 1px solid #d1d5db;
+    font-size: 12px;
+    line-height: 40px;
+    color: #6b7280;
+}
+
+footer .pagenum:before {
+    content: counter(page);
+}
+
+.image-main {
+    width: 200px;
+    height: 250px;
+    border: 1px solid #cccccc;
+    margin-bottom: 10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.image-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+
+.initials-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #f3f4f6;
+    font-size: 48px;
+    font-weight: bold;
+    color: #9ca3af;
+}
+
+.parties-section {
+    margin-top: 15px;
+}
+
+.parties-grid,
+.entities-grid,
+.suspects-grid,
+.cases-grid {
+    display: table;
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.party-row,
+.entity-row,
+.suspect-row,
+.case-row {
+    display: table-row;
+}
+
+.party-cell,
+.entity-cell,
+.suspect-cell,
+.case-cell {
+    display: table-cell;
+    padding: 5px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+.party-cell {
+    width: 16.66%;
+    font-size: 10px;
+}
+
+.party-cell.label {
+    background-color: #f9fafb;
+    font-weight: bold;
+    color: #1e3a8a;
+    border-bottom: 2px solid #d1d5db;
+}
+
+.party-name,
+.entity-name,
+.suspect-name,
+.case-title {
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.party-images,
+.files-grid,
+.images-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.party-image,
+.file-item,
+.image-item {
+    border: 1px solid #cccccc;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.party-image {
+    width: 80px;
+    height: 80px;
+}
+
+.file-item,
+.image-item {
+    width: 150px;
+    height: 150px;
+}
+
+.party-image img,
+.file-item img,
+.image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.party-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #f3f4f6;
+    font-size: 18px;
+    font-weight: bold;
+    color: #9ca3af;
+}
+
+.file-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #f3f4f6;
+    padding: 10px;
+    box-sizing: border-box;
+    color: #9ca3af;
+    font-size: 12px;
+    text-align: center;
+}
+
+.file-type-icon {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 5px;
+}
+
+.file-name {
+    font-size: 10px;
+    color: #374151;
+    line-height: 1.2;
+    max-height: 40px;
+    overflow: hidden;
+}
+
+.file-size {
+    font-size: 9px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.two-column {
+    display: table;
+    width: 100%;
+}
+
+.column-left,
+.column-right {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+}
+
+.column-left {
+    padding-right: 10px;
+}
+
+.column-right {
+    padding-left: 10px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.offences-list {
+    margin: 0;
+    padding: 0 0 0 20px;
+}
+
+.offences-list li {
+    margin-bottom: 5px;
+    color: #4b5563;
+}
+
+.offences-container {
+    line-height: 1.6;
+}
+
+.offence-badge {
+    display: inline-block;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    padding: 4px 8px;
+    margin: 2px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-approved {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.no-files {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    color: #1e3a8a;
+    font-weight: 600;
+}

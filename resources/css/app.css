@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "../../vendor/wireui/wireui/ts/global.css";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../vendor/wireui/wireui';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+@layer base {
+    /* width */
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+        cursor: pointer;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        @apply bg-zinc-950;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        @apply bg-blue-800 rounded-lg;
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-blue-900;
+    }
+
+    html,
+    body,
+    #root {
+        height: 100%;
+        font-family: "Montserrat", sans-serif;
+        @apply text-gray-700 bg-blue-50 scroll-smooth;
+    }
+
+    h1,
+    h2 {
+        /* font-family: "Kalnia", serif; */
+        font-weight: 500;
+    }
+
+    h1 {
+        @apply text-3xl md:text-5xl;
+    }
+
+    h2 {
+        @apply text-2xl md:text-3xl;
+    }
+
+    h3 {
+        @apply text-lg md:text-2xl;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply text-blue-950;
+    }
+
+    hr {
+        @apply border border-gray-300 bg-gray-200;
+    }
+
+    img {
+        object-fit: cover;
+    }
+
+    section {
+        @apply py-10 md:py-20 px-4 md:px-0;
+    }
+
+    .mw {
+        @apply max-w-7xl mx-auto;
+    }
+
+    input {
+        @apply text-base border-gray-300 h-max w-full px-4 py-2 border-b-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
+    }
+
+    select {
+        @apply text-base bg-gray-200 border-gray-300 h-max w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none;
+    }
+
+    textarea,
+    .file {
+        @apply text-base border-gray-300 h-32 w-full px-4 py-2 border-2 focus:border-blue-950 focus:placeholder:text-blue-950 outline-none resize-none;
+    }
+
+    .btn1 {
+        @apply text-lg md:text-2xl font-semibold bg-white md:px-32 py-4 h-max text-blue-950 relative w-full md:w-max block text-center;
+    }
+
+    .btn2 {
+        @apply text-lg md:text-2xl font-semibold text-white md:px-32 py-4 h-max bg-blue-950 relative w-full md:w-max block text-center;
+    }
+
+    .print-grid {
+        display: none;
+    }
+
+    @media print {
+        .print-grid {
+            display: grid;
+        }
+
+        .hidden-print {
+            display: none;
+        }
+
+        /* Hide everything by default */
+        body * {
+            visibility: hidden;
+        }
+
+        /* Show only the printable content */
+        .printable-content,
+        .printable-content * {
+            visibility: visible;
+        }
+
+        /* Position the printable content */
+        .printable-content {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+        }
+
+        /* Remove shadows and adjust spacing for print */
+        .printable-content .shadow,
+        .printable-content .shadow-sm {
+            box-shadow: none !important;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Optimize text for print */
+        .printable-content {
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+
+        /* Page breaks */
+        .print-section {
+            break-inside: avoid;
+            margin-bottom: 20pt;
+        }
+
+        /* Header styling for print */
+        .print-header {
+            border-bottom: 2pt solid #1e40af;
+            margin-bottom: 20pt;
+            padding-bottom: 10pt;
+        }
+
+        /* Print-specific adjustments */
+        .printable-content h1,
+        .printable-content h2,
+        .printable-content h3 {
+            color: #1e40af !important;
+        }
+
+        /* Ensure proper spacing for form sections */
+        .printable-content .space-y-8 > * + * {
+            margin-top: 2rem !important;
+        }
+
+        /* Better background colors for print */
+        .printable-content .bg-gray-50 {
+            background-color: #f9fafb !important;
+        }
+    }
+}

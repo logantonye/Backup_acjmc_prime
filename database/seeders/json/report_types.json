@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Monthly Report",
+        "description": "Regular monthly status report"
+    },
+    {
+        "name": "Quarterly Returns",
+        "description": "Quarterly performance and status report"
+    },
+    {
+        "name": "Bi-Annual Returns",
+        "description": "Semi-annual comprehensive report"
+    },
+    {
+        "name": "Annual Returns",
+        "description": "Annual summary and performance report"
+    }
+]

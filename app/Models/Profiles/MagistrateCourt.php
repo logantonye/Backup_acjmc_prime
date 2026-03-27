@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Models\Profiles;
+
+use App\Concerns\Models\SharedRelations;
+use App\Concerns\ProfileNameTrait;
+use App\Models\CaseFile;
+use App\Models\Convict;
+use App\Models\LegalAdvice;
+use App\Models\Report;
+use App\Models\Returns;
+use Illuminate\Database\Eloquent\Model;
+
+class MagistrateCourt extends Model
+{
+    use ProfileNameTrait, SharedRelations;
+
+    protected $fillable = [
+        'name',
+        'phone',
+        'id_number',
+        'location',
+    ];
+
+    public function user()
+    {
+        return $this->morphOne(\App\Models\User::class, 'profileable');
+    }
+
+    public function caseFiles()
+    {
+        return $this->morphMany(CaseFile::class, 'fileable');
+    }
+
+    public function legalAdvices()
+    {
+        return $this->morphMany(LegalAdvice::class, 'receivable');
+    }
+
+    public function cases()
+    {
+        return $this->morphMany(\App\Models\Cases::class, 'caseable');
+    }
+
+    public function parties()
+    {
+        return $this->morphMany(\App\Models\Party::class, 'partyable');
+    }
+
+    public function convicts()
+    {
+        return $this->morphMany(Convict::class, 'convictable');
+    }
+
+    public function returns()
+    {
+        return $this->morphMany(Returns::class, 'returnable');
+    }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
+}
