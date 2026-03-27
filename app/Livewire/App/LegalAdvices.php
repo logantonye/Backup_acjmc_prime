@@ -49,14 +49,47 @@ class LegalAdvices extends Component
                 $type != 'view',
             404,
         );
+
+        // Check if viewing a specific division
+        $isDivisionView = request()->has('division');
+
         if ($type == 'sent') {
-            $this->authorize('send legal advice');
+            // For division view, check if user can view divisions instead of requiring send permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('send legal advice');
+            }
         } elseif ($type == 'received') {
-            $this->authorize('receive legal advice');
+            // For division view, check if user can view divisions instead of requiring receive permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('receive legal advice');
+            }
         } elseif ($type == 'forwarded') {
-            $this->authorize('forward legal advice');
+            // For division view, check if user can view divisions instead of requiring forward permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('forward legal advice');
+            }
         } else {
-            $this->authorize('view legal advice');
+            // type == 'view'
+            // For division view, check if user can view divisions instead of requiring view legal advice permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('view legal advice');
+            }
         }
         $this->type = $type;
 
@@ -115,7 +148,16 @@ class LegalAdvices extends Component
     {
         $profile = Auth::user()->profile;
 
-        if (Auth::user()->can('forward legal advice') || Auth::user()->can('receive legal advice') || Auth::user()->can('send legal advice')) {
+        // If viewing a specific division and user doesn't have legal advice permissions
+        if ($this->division && !Auth::user()->can('view legal advice') && !Auth::user()->can('forward legal advice') && !Auth::user()->can('receive legal advice') && !Auth::user()->can('send legal advice')) {
+            // Use view divisions permission to get legal advices for that division
+            $allowedTypes = $this->getAccessControlModels('view divisions');
+            
+            $query = \App\Models\LegalAdvice::query()
+                ->whereIn('sendable_type', $allowedTypes)
+                ->with(['parties.category', 'status'])
+                ->notOld();
+        } elseif (Auth::user()->can('forward legal advice') || Auth::user()->can('receive legal advice') || Auth::user()->can('send legal advice')) {
             $query = \App\Models\LegalAdvice::where(function ($q) use ($profile) {
                 $q->where(function ($sq) use ($profile) {
                     $sq->where('forwardable_id', $profile->id)
