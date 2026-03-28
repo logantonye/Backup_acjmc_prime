@@ -299,11 +299,7 @@
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
-<<<<<<< HEAD
             {{-- <livewire:app.case.create.party /> --}}
-=======
-            <livewire:app.case.create.party />
->>>>>>> main
         </div>
     @endif
 
@@ -334,11 +330,7 @@
              role="dialog"
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
-<<<<<<< HEAD
             {{-- <livewire:app.case.create.parties /> --}}
-=======
-            <livewire:app.case.create.parties />
->>>>>>> main
         </div>
     @endif
 
@@ -402,11 +394,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="broughtover" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="broughtover" />
->>>>>>> main
             </div>
         </div>
 
@@ -421,11 +409,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="currentquarter" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="currentquarter" />
->>>>>>> main
             </div>
         </div>
 
@@ -440,11 +424,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="assigned" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="assigned" />
->>>>>>> main
             </div>
         </div>
 
@@ -459,11 +439,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="disposed" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="disposed" />
->>>>>>> main
             </div>
         </div>
 
@@ -479,11 +455,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="assigned-criminal-charges" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="assigned-criminal-charges" />
->>>>>>> main
             </div>
         </div>
 
@@ -498,11 +470,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="assigned-remand-applications" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="assigned-remand-applications" />
->>>>>>> main
             </div>
         </div>
 
@@ -517,11 +485,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="assigned-continued-detention" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="assigned-continued-detention" />
->>>>>>> main
             </div>
         </div>
 
@@ -536,11 +500,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="assigned-private-complaints" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="assigned-private-complaints" />
->>>>>>> main
             </div>
         </div>
 
@@ -555,11 +515,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="assigned-old-dpp-cases" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="assigned-old-dpp-cases" />
->>>>>>> main
             </div>
         </div>
 
@@ -575,11 +531,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="disposed-criminal-charges" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="disposed-criminal-charges" />
->>>>>>> main
             </div>
         </div>
 
@@ -594,11 +546,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="disposed-remand-applications" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="disposed-remand-applications" />
->>>>>>> main
             </div>
         </div>
 
@@ -613,11 +561,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="disposed-continued-detention" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="disposed-continued-detention" />
->>>>>>> main
             </div>
         </div>
 
@@ -632,11 +576,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="disposed-private-complaints" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="disposed-private-complaints" />
->>>>>>> main
             </div>
         </div>
 
@@ -651,11 +591,7 @@
              aria-modal="true"
              aria-labelledby="defaultModalTitle">
             <div class="h-full w-full">
-<<<<<<< HEAD
                 {{-- <livewire:app.case.create.cases event-prefix="disposed-old-dpp-cases" /> --}}
-=======
-                <livewire:app.case.create.cases event-prefix="disposed-old-dpp-cases" />
->>>>>>> main
             </div>
         </div>
     @endif

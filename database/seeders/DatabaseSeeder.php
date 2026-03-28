@@ -99,12 +99,7 @@ class DatabaseSeeder extends Seeder
         if (Offence::count() === 0) {
             $this->command->info('🌱 Seeding offences....');
             $this->command->withProgressBar(
-<<<<<<< HEAD
-                // totalSteps: json_decode(file_get_contents(database_path('seeders/json/offences.json')), associative: true),
-                totalSteps: [],
-=======
                 totalSteps: json_decode(file_get_contents(database_path('seeders/json/offences.json')), associative: true),
->>>>>>> main
                 callback: function (array $offence) {
                     $offence = new Offence($offence);
                     $offence->save();
@@ -481,13 +476,9 @@ class DatabaseSeeder extends Seeder
             $this->command->info('🌱 Starting users seeder and roles assigning... Hold on this might take a while...');
             $this->command->newLine(1);
             $this->command->withProgressBar(
-<<<<<<< HEAD
-                totalSteps: collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true))->filter(fn ($user) => $user['role'] == 'admin')->toArray(),
-=======
                 totalSteps: collect(json_decode(file_get_contents(database_path('seeders/json/users.json')), associative: true))
                 // ->filter(fn ($user) => $user['role'] == 'admin')
-                ->toArray(),
->>>>>>> main
+                    ->toArray(),
                 callback: function ($user) {
                     $profile = new static::$rolesMap[$user['role']]([
                         'name' => $user['name'],

@@ -23,13 +23,10 @@
                                 <p class="mt-4 text-sm text-gray-600">Sent From</p>
                                 <p class="text-base font-medium">{{ $file->sendable->fullName() }}</p>
                             @endif
-<<<<<<< HEAD
                             @if ($file->sent_at)
                                 <p class="mt-4 text-sm text-gray-600">Sent On</p>
                                 <p class="text-base font-medium">{{ $file->sent_at->format('F jS, Y \a\t g:i A') }}</p>
                             @endif
-=======
->>>>>>> main
                         </div>
                     </div>
                 </div>
@@ -175,7 +172,6 @@
                     </div>
 
                     @if (Auth::user()->can('receive dpp case file'))
-<<<<<<< HEAD
                         <button x-on:click="$wireui.confirmDialog({
                                     title: 'Please confirm',
                                     description: 'Are you sure you have physically received this case file?',
@@ -184,16 +180,6 @@
                                             execute: () => $wire.call('acknowledge')
                                         },
                                 })"
-=======
-                        <button x-on:confirm="{
-                                    title: 'Please confirm',
-                                    description: 'Are you sure you have physically received this case file?',
-                                    accept: {
-                                            label: 'Yes, I confirm',
-                                            execute: () => $wire.call('acknowledge')
-                                        },
-                                }"
->>>>>>> main
                                 wire:loading.attr="disabled"
                                 class="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50">
                             <span wire:loading.remove

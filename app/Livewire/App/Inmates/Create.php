@@ -207,11 +207,7 @@ class Create extends Component
     {
         return User::query()->where('profileable_type', 'like', '%court%')
             ->get()
-<<<<<<< HEAD
             ->map(fn ($user) => [
-=======
-            ->map(fn($user) => [
->>>>>>> main
                 'value' => $user->profileable_type,
                 'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
             ])
@@ -232,11 +228,7 @@ class Create extends Component
             ->where('profileable_type', $this->court_name)
             ->with('profile')
             ->get()
-<<<<<<< HEAD
             ->map(fn ($user) => [
-=======
-            ->map(fn($user) => [
->>>>>>> main
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
             ])

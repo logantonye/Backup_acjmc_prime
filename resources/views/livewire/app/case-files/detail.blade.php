@@ -36,11 +36,7 @@
                             <div class="mt-3 space-y-6">
                                 @php
                                     $groupedParties = $file->parties->groupBy('party_category_id');
-<<<<<<< HEAD
                                     $categories = ['Complainant', 'Nominal Complainant', 'Defendant/Suspect', 'Prosecuting Agency'];
-=======
-                                    $categories = ['Complainant', 'Nominal Complainant', 'Defendant', 'Prosecutor'];
->>>>>>> main
                                 @endphp
 
                                 @forelse ($categories as $categoryName)
@@ -111,11 +107,7 @@
                                                 <div
                                                      class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
                                                     <!-- Party Avatar -->
-<<<<<<< HEAD
                                                     <div class="shrink-0">
-=======
-                                                    <div class="flex-shrink-0">
->>>>>>> main
                                                         @if ($party->image)
                                                             <img src="{{ $party->image->file() }}"
                                                                  alt="{{ $primaryLabel }}"
@@ -209,11 +201,7 @@
                                                             @if ($party->prosecutor)
                                                                 <div class="flex items-center text-sm text-gray-600">
                                                                     <span
-<<<<<<< HEAD
                                                                           class="mr-2 font-semibold text-gray-500">Prosecuting Agency:</span>
-=======
-                                                                          class="mr-2 font-semibold text-gray-500">Prosecutor:</span>
->>>>>>> main
                                                                     {{ $party->prosecutor }}
                                                                 </div>
                                                             @endif
@@ -229,11 +217,7 @@
                                                             @if ($party->address)
                                                                 <div
                                                                      class="flex items-start text-sm text-gray-600 sm:col-span-2">
-<<<<<<< HEAD
                                                                     <svg class="mr-2 mt-0.5 h-4 w-4 shrink-0 text-gray-400"
-=======
-                                                                    <svg class="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400"
->>>>>>> main
                                                                          fill="none"
                                                                          stroke="currentColor"
                                                                          viewBox="0 0 24 24">
@@ -247,11 +231,7 @@
                                                                               d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                                                     </svg>
                                                                     <span
-<<<<<<< HEAD
                                                                           class="wrap-break-word">{{ $party->address }}</span>
-=======
-                                                                          class="break-words">{{ $party->address }}</span>
->>>>>>> main
                                                                 </div>
                                                             @endif
                                                         </div>
@@ -298,11 +278,7 @@
                                 @endforelse
                             </div>
                             <p class="mt-4 text-sm text-gray-600">Alleged Offence(s)</p>
-<<<<<<< HEAD
                             <p class="wrap-break-word text-base font-medium">
-=======
-                            <p class="break-words text-base font-medium">
->>>>>>> main
                                 {{ collect(json_decode($file->offences, true))->implode(', ') }}</p>
                         </div>
                     </div>

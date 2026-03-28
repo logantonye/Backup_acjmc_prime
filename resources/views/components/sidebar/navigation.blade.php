@@ -70,11 +70,7 @@
                             route="cases.court" />
     @endif
 
-<<<<<<< HEAD
     @if ((auth()->user()->can('view returns') || auth()->user()->can('create return')) && auth()->user()->roles->first()->name !== 'chief-registrar')
-=======
-    @if (auth()->user()->can('view returns') || auth()->user()->can('create return'))
->>>>>>> main
         <x-sidebar.nav-item icon="document"
                             label="Returns"
                             route="returns" />
@@ -239,7 +235,6 @@
                             routeParams='view' />
     @endif
 
-<<<<<<< HEAD
 @if (auth()->user()->can('send legal advice') && !auth()->user()->can('receive dpp legal advice'))
             <li class="flex flex-col gap-2">
                 <div class="flex flex-row space-x-2">
@@ -261,29 +256,6 @@
                                     route="legal-advice"
                                     routeParams='view' />
             @endif
-=======
-    @if (auth()->user()->can('send legal advice'))
-        <li class="flex flex-col gap-2">
-            <div class="flex flex-row space-x-2">
-                <a class="{{ request()->routeIs('legal-advice') ? 'text-blue-950 border-blue-950' : '' }} relative flex items-center gap-3 border-l-4 border-transparent p-4 text-gray-500"
-                   wire:navigate
-                   href="{{ route('legal-advice', ['type' => 'sent']) }}">
-                    <x-icon name="light-bulb"
-                            class="h-6" />
-                    Legal Advice
-                </a>
-                <livewire:components.legal-advice-badge />
-            </div>
-        </li>
-    @endif
-
-    @if (auth()->user()->can('view legal advice') && $role != 'chief-registrar')
-        <x-sidebar.nav-item icon="light-bulb"
-                            label="Legal Advice"
-                            route="legal-advice"
-                            routeParams='view' />
-    @endif
->>>>>>> main
 
     @if (auth()->user()->can('forward legal advice'))
         <x-sidebar.nav-item icon="light-bulb"
@@ -315,10 +287,7 @@
     @if (auth()->user()->can('view divisions'))
         @php
             $label = match (auth()->user()->roles->first()->name) {
-<<<<<<< HEAD
                 'chief-judge' => 'All Court',
-=======
->>>>>>> main
                 'chief-registrar' => 'Courts/Magisterial Districts',
                 'attorney-general' => 'Departments',
                 'commissioner' => 'Divisions / Teams',
@@ -331,11 +300,7 @@
     @endif
 
     @if (auth()->user()->can('receive case file') || auth()->user()->can('view case file'))
-<<<<<<< HEAD
         <x-sidebar.nav-item :route="in_array($role, ['police', 'tactical-division']) ? 'dpp-information-filed' : 'information-filed'"
-=======
-        <x-sidebar.nav-item route="information-filed"
->>>>>>> main
                             icon="document-text"
                             label="Information Filed" />
     @endif

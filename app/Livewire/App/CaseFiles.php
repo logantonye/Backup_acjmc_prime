@@ -4,10 +4,7 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use App\Enums\CaseFileCategory;
-<<<<<<< HEAD
 use App\Models\CaseFile;
-=======
->>>>>>> main
 use App\Models\PartyCategory;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -53,7 +50,6 @@ class CaseFiles extends Component
                 $type != 'view',
             404,
         );
-<<<<<<< HEAD
 
         // Check if viewing a specific division's files
         $isDivisionView = request()->has('division');
@@ -103,17 +99,6 @@ class CaseFiles extends Component
             }
         }
 
-=======
-        if ($type == 'sent') {
-            $this->authorize('send case file');
-        } elseif ($type == 'received') {
-            $this->authorize('receive case file');
-        } elseif ($type == 'forwarded') {
-            $this->authorize('forward case file');
-        } else {
-            $this->authorize('view case file');
-        }
->>>>>>> main
         $this->type = $type;
 
         $this->categoryIds = PartyCategory::query()
@@ -171,7 +156,6 @@ class CaseFiles extends Component
     {
         $profile = Auth::user()->profile;
 
-<<<<<<< HEAD
         // If user has division parameter but doesn't have 'view case file' permission,
         // build query based on 'view divisions' permission instead
         if ($this->division && ! Auth::user()->can('view case file')) {
@@ -185,11 +169,6 @@ class CaseFiles extends Component
                 ? $this->getCaseFilesQuery()
                 : $profile->caseFiles()->with(['parties.category']);
         }
-=======
-        $query = Auth::user()->can('view case file')
-            ? $this->getCaseFilesQuery()
-            : $profile->caseFiles()->with(['parties.category']);
->>>>>>> main
 
         // Category filter
         if ($this->category !== null) {

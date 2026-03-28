@@ -4,6 +4,7 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use App\Models\ConvictCategory;
+use App\Models\User;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -103,20 +104,17 @@ class Convicts extends Component
         $this->resetPage();
     }
 
-<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
         if (! $this->division) {
             return null;
         }
-        $user = \App\Models\User::find($this->division);
+        $user = User::find($this->division);
 
         return $user?->profile?->fullName();
     }
 
-=======
->>>>>>> main
     #[Computed()]
     public function convicts()
     {

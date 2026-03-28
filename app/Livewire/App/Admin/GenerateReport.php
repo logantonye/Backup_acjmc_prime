@@ -14,7 +14,6 @@ class GenerateReport extends Component
     use ValidatesDateInputs;
 
     public string $reportCategory = '';
-<<<<<<< HEAD
 
     public string $filterType = 'all';
 
@@ -28,15 +27,6 @@ class GenerateReport extends Component
 
     public bool $showPreview = false;
 
-=======
-    public string $filterType = 'all';
-    public ?string $specificId = null;
-    public ?string $startDate = null;
-    public ?string $endDate = null;
-
-    public array $previewData = [];
-    public bool $showPreview = false;
->>>>>>> main
     public string $reportTitle = '';
 
     protected array $dateInputFields = ['startDate', 'endDate'];
@@ -77,11 +67,7 @@ class GenerateReport extends Component
         $this->validate();
 
         $this->previewData = $this->fetchReportData();
-<<<<<<< HEAD
         $this->showPreview = ! empty($this->previewData);
-=======
-        $this->showPreview = !empty($this->previewData);
->>>>>>> main
         $this->reportTitle = $this->categories[$this->reportCategory] ?? 'Report';
 
         if (empty($this->previewData)) {
@@ -321,10 +307,7 @@ class GenerateReport extends Component
                 title: 'Error',
                 message: 'Generate a preview first before downloading.'
             );
-<<<<<<< HEAD
 
-=======
->>>>>>> main
             return;
         }
 
@@ -338,15 +321,9 @@ class GenerateReport extends Component
             ],
         ])->setPaper('a4', 'landscape');
 
-<<<<<<< HEAD
         $filename = str($this->reportTitle)->slug().'-'.now()->format('Y-m-d').'.pdf';
 
         return response()->streamDownload(fn () => print ($pdf->output()), $filename, [
-=======
-        $filename = str($this->reportTitle)->slug() . '-' . now()->format('Y-m-d') . '.pdf';
-
-        return response()->streamDownload(fn () => print($pdf->output()), $filename, [
->>>>>>> main
             'Content-Type' => 'application/pdf',
         ]);
     }

@@ -40,7 +40,6 @@ class Complaint extends Model
             'complaint_at' => 'datetime',
             'court_at' => 'datetime',
             'transferred_at' => 'datetime',
-<<<<<<< HEAD
             'officers' => 'array',
         ];
     }
@@ -60,11 +59,6 @@ class Complaint extends Model
         return is_array($officers) ? implode(', ', $officers) : '';
     }
 
-=======
-        ];
-    }
-
->>>>>>> main
     public function status()
     {
         return $this->belongsTo(ComplaintStatus::class, 'complaint_status_id');

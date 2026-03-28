@@ -3,6 +3,7 @@
 namespace App\Livewire\App\CaseFiles;
 
 use App\Concerns\AccessControl;
+use App\Models\CaseFile;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
@@ -17,7 +18,6 @@ class Detail extends Component
 
     public function mount(int $id)
     {
-<<<<<<< HEAD
         // Check if user has any case file permissions OR view divisions permission
         $hasCaseFilePermission = Auth::user()->can('send case file')
             || Auth::user()->can('forward case file')
@@ -39,21 +39,12 @@ class Detail extends Component
             $allowedTypes = $this->getAccessControlModels('view divisions');
             abort_if(empty($allowedTypes), 403, 'You do not have access to view this case file.');
 
-            $this->file = \App\Models\CaseFile::query()
+            $this->file = CaseFile::query()
                 ->whereIn('fileable_type', $allowedTypes)
                 ->with(['parties', 'forwardable', 'receivable', 'fileable'])
                 ->findOrFail($id);
         }
 
-=======
-        abort_if(Auth::user()->cannot('send case file')
-            && Auth::user()->cannot('forward case file')
-            && Auth::user()->cannot('receive case file')
-            && Auth::user()->cannot('view case file'), 403);
-        $this->file = $this->getCaseFilesQuery()
-            ->with(['parties', 'forwardable', 'receivable', 'fileable'])
-            ->findOrFail($id);
->>>>>>> main
         if (Auth::user()->can('forward case file')) {
             $this->receiver = collect($this->getAccessControlModels('forward case file'))
                 ->map(function ($model) {
@@ -89,11 +80,7 @@ class Detail extends Component
                 'link' => route('case-files-detail', ['id' => $this->file->id]),
             ]);
             $legalAdvice = Auth::user()->profile->legalAdvices()->create([
-<<<<<<< HEAD
                 'category' => $this->file->category,
-=======
-             'category' => $this->category,
->>>>>>> main
                 'forwardable_id' => $this->file->forwardable->id,
                 'forwardable_type' => $this->file->forwardable::class,
                 'receivable_id' => $this->file->fileable->id,
