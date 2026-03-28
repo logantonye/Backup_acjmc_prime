@@ -39,6 +39,10 @@ class Dashboard extends Component
         }
         if (Auth::user()->can('view complaints')) {
             $this->statsData = array_merge($this->statsData, [
+<<<<<<< HEAD
+                'total_complaints' => $this->getComplaintsQuery()->count(),
+=======
+>>>>>>> main
                 'open_complaints' => $this->getComplaintsQuery()->whereIn('complaint_status_id', [
                     ComplaintStatus::UNDER_INVESTIGATION->value,
                     ComplaintStatus::CONCLUDED_INVESTIGATION->value,
@@ -55,12 +59,29 @@ class Dashboard extends Component
         }
         if (Auth::user()->can('view divisions')) {
             $this->statsData['divisions_data'] = collect($this->getAccessControlModels('view divisions'))
+<<<<<<< HEAD
+                ->filter(function ($profileable) {
+                    // Exclude CentralCriminalRecordRegistry as it has its own dedicated card
+                    return $profileable !== 'App\\Models\\Profiles\\CentralCriminalRecordRegistry';
+                })
+=======
+>>>>>>> main
                 ->map(function ($profileable) {
                     $data = [];
                     $data['value'] = $profileable::count();
                     $data['model'] = $profileable;
                     $data['color'] = $this->colors[random_int(0, 4)];
+<<<<<<< HEAD
+                    $baseTitle = split_by_capitals(Str::of($profileable)->explode('\\')->last());
+                    // Custom display names
+                    $data['title'] = match ($baseTitle) {
+                        'Police' => Str::plural('Police Division', $data['value']),
+                        'Tactical Division' => Str::plural('Tactical Teams', $data['value']),
+                        default => Str::plural($baseTitle, $data['value']),
+                    };
+=======
                     $data['title'] = Str::plural(split_by_capitals(Str::of($profileable)->explode('\\')->last()), $data['value']);
+>>>>>>> main
 
                     return $data;
                 })->toArray();
@@ -136,6 +157,17 @@ class Dashboard extends Component
             $this->statsData['published_blog_posts'] = \App\Models\BlogPost::where('published', true)->count();
             $this->statsData['draft_blog_posts'] = \App\Models\BlogPost::where('published', false)->count();
         }
+<<<<<<< HEAD
+
+        if (Auth::user()->roles->first()->name === 'commissioner') {
+            $this->statsData['commissioner_reports'] = \App\Models\Report::count();
+            $this->statsData['commissioner_ccrr'] = \App\Models\Convict::count();
+            $this->statsData['commissioner_dpp_cases'] = \App\Models\DppCaseFile::count();
+            $this->statsData['commissioner_legal_advices'] = \App\Models\DppLegalAdvice::count();
+            $this->statsData['commissioner_information_filed'] = \App\Models\DppInformationFiled::count();
+        }
+=======
+>>>>>>> main
     }
 
     #[Computed]

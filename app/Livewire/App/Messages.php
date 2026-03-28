@@ -96,10 +96,17 @@ class Messages extends Component
             })->count();
         });
 
+<<<<<<< HEAD
+        // Sort users alphabetically by profile name
+        return $users->sortBy(function ($user) {
+            return $user->profile?->name ?? '';
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+=======
         // Sort users by last message timestamp (latest first)
         return $users->sortByDesc(function ($user) {
             return $user->lastMessage ? $user->lastMessage->created_at : null;
         })->values();
+>>>>>>> main
     }
 
     public function selectProfile($profileId, $profileType)

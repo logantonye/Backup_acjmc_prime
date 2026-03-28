@@ -23,7 +23,11 @@
         <!-- Modal Dialog -->
         <x-card class="min-w-sm sm:min-w-lg">
             <x-slot name="title"
+<<<<<<< HEAD
+                    class="font-bold!">
+=======
                     class="!font-bold">
+>>>>>>> main
                 <h3>Transfer Complaint</h3>
             </x-slot>
             <x-select wire:model='recipient'
@@ -38,6 +42,16 @@
                           label="Cancel"
                           flat />
 
+<<<<<<< HEAD
+                <x-button x-on:click="$wireui.confirmDialog({
+                            title: 'Are you sure?',
+                            description: 'This will transfer the complaint to the selected division. This action cannot be undone.',
+                            accept: {
+                                label: 'Yes, Transfer',
+                                execute: () => $wire.call('transfer', getComplaint())
+                            },
+                        })"
+=======
                 <x-button x-on:confirm="{
                             title: 'Are you sure?',
                             description: 'This will transfer the complaint to the selected division. This action cannot be undone.',
@@ -50,6 +64,7 @@
                                 label: 'Cancel'
                             }
                         }"
+>>>>>>> main
                           label="Transfer"
                           primary
                           spinner />

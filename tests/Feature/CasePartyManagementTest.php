@@ -1,7 +1,12 @@
 <?php
 
+<<<<<<< HEAD
+use App\Livewire\App\CourtCase\Create;
+use App\Livewire\App\CourtCase\Detail;
+=======
 use App\Livewire\App\Case\Create;
 use App\Livewire\App\Case\Detail;
+>>>>>>> main
 use App\Models\BailStatus;
 use App\Models\CaseCategory;
 use App\Models\Cases;

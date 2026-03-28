@@ -40,9 +40,31 @@ class Complaint extends Model
             'complaint_at' => 'datetime',
             'court_at' => 'datetime',
             'transferred_at' => 'datetime',
+<<<<<<< HEAD
+            'officers' => 'array',
         ];
     }
 
+    public function formattedOfficers(): string
+    {
+        $officers = $this->officers;
+        if (is_string($officers)) {
+            $decoded = json_decode($officers, true);
+            if (is_array($decoded)) {
+                return implode(', ', $decoded);
+            }
+
+            return $officers;
+        }
+
+        return is_array($officers) ? implode(', ', $officers) : '';
+    }
+
+=======
+        ];
+    }
+
+>>>>>>> main
     public function status()
     {
         return $this->belongsTo(ComplaintStatus::class, 'complaint_status_id');

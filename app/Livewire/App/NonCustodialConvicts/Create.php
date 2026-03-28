@@ -232,7 +232,11 @@ class Create extends Component
     {
         return User::query()->where('profileable_type', 'like', '%court%')
             ->get()
+<<<<<<< HEAD
+            ->map(fn ($user) => [
+=======
             ->map(fn($user) => [
+>>>>>>> main
                 'value' => $user->profileable_type,
                 'name' => split_by_capitals(class_basename($user->profileable_type)) ?? class_basename($user->profileable_type),
             ])
@@ -253,7 +257,11 @@ class Create extends Component
             ->where('profileable_type', $this->court_name)
             ->with('profile')
             ->get()
+<<<<<<< HEAD
+            ->map(fn ($user) => [
+=======
             ->map(fn($user) => [
+>>>>>>> main
                 'id' => $user->id,
                 'name' => $user->profile->fullName(),
             ])
@@ -298,8 +306,13 @@ class Create extends Component
             'prosecuting_agency' => 'nullable',
             'surety_name' => 'nullable|string',
             'surety_gender' => 'nullable|string|required_with:surety_name',
+<<<<<<< HEAD
+            'surety_state' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+            'surety_lga' => [Rule::requiredIf(fn () => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+=======
             'surety_state' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
             'surety_lga' => [Rule::requiredIf(fn() => $this->surety_name && $this->surety_nationality === 'Nigerian')],
+>>>>>>> main
             'surety_nationality' => 'nullable|string|required_with:surety_name',
             'surety_dob' => 'nullable|date|required_with:surety_name',
             'surety_occupation' => 'nullable|string|required_with:surety_name',

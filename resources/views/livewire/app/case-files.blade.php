@@ -4,7 +4,19 @@
         <div class="h-max bg-white shadow md:col-span-3">
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex items-center justify-between">
+<<<<<<< HEAD
+                    @if ($division)
+                        @if ($category == 1)
+                            <h3>Old DPP Cases</h3>
+                        @elseif ($category == 2)
+                            <h3>Remand Applications</h3>
+                        @else
+                            <h3>Case Files</h3>
+                        @endif
+                    @elseif ($type == 'sent')
+=======
                     @if ($type == 'sent')
+>>>>>>> main
                         <h3>Sent DPP Case File</h3>
                     @elseif ($type == 'forwarded')
                         <h3>Forwarded DPP Case File</h3>

@@ -1,7 +1,14 @@
+<<<<<<< HEAD
+@props(['report', 'iteration'])
+
+<tr class="transition-colors hover:bg-gray-50">
+    <td class="whitespace-nowrap px-4 py-3 text-gray-700">{{ $iteration }}</td>
+=======
 @props(['report'])
 
 <tr class="transition-colors hover:bg-gray-50">
     <td class="whitespace-nowrap px-4 py-3 text-gray-700">{{ $report->id }}</td>
+>>>>>>> main
     <td class="whitespace-nowrap px-4 py-3">
         <a class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900"
            wire:navigate

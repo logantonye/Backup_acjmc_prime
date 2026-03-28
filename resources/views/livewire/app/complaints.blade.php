@@ -265,12 +265,21 @@
                         <div
                              class="hidden bg-gray-50 px-4 py-3 md:grid md:grid-cols-12 md:gap-4 md:text-sm md:font-semibold md:text-gray-700">
                             <div class="md:col-span-1">S/N</div>
+<<<<<<< HEAD
+                            <div class="md:col-span-2">Crime Registration Number</div>
+                            <div class="md:col-span-2">Alleged Offence(s)</div>
+                            <div class="md:col-span-2">Date Incidented</div>
+                            <div class="md:col-span-2">Department Assigned</div>
+                            <div class="md:col-span-1">Complaint Status</div>
+                            <div class="md:col-span-1">Bail Status</div>
+=======
                             <div class="md:col-span-2">Title</div>
                             <div class="md:col-span-2">Case Summary</div>
                             <div class="md:col-span-2">Alleged Offence(s)</div>
                             <div class="md:col-span-2">Date of Filing</div>
                             <div class="md:col-span-1">Status</div>
                             <div class="md:col-span-1">Bail</div>
+>>>>>>> main
                             <div class="md:col-span-1">Actions</div>
                         </div>
 

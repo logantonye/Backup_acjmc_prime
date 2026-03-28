@@ -27,6 +27,20 @@ class DppLegalAdvices extends Component
 
     public ?string $endDate = null;
 
+<<<<<<< HEAD
+    #[Computed]
+    public function divisionName()
+    {
+        if (! $this->division) {
+            return null;
+        }
+        $user = \App\Models\User::find($this->division);
+
+        return $user?->profile?->fullName();
+    }
+
+=======
+>>>>>>> main
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -75,6 +89,32 @@ class DppLegalAdvices extends Component
     #[Computed]
     public function dppLegalAdvices()
     {
+<<<<<<< HEAD
+        // If filtering by division, get advices from that division
+        if ($this->division) {
+            $divisionUser = \App\Models\User::find($this->division);
+            if ($divisionUser && $divisionUser->profile) {
+                $query = $divisionUser->profile->dppLegalAdvices()->with(['status'])
+                    ->where('sent_at', '!=', null);
+            } else {
+                $query = $this->getDppLegalAdvicesQuery()->with(['status']);
+            }
+        } else {
+            $profile = Auth::user()->profile;
+
+            if (Auth::user()->can('receive dpp legal advice')) {
+                $query = $profile->dppLegalAdvices()->with(['status'])
+                    ->where('sent_at', '!=', null);
+            } elseif (Auth::user()->can('send dpp legal advice')) {
+                $query = $profile->dppLegalAdvices()->with(['status']);
+            } else {
+                $query = $this->getDppLegalAdvicesQuery()->with(['status']);
+            }
+        }
+
+        // Status filter (acknowledged/unacknowledged) - only when not filtering by division
+        if (! $this->division && $this->status !== '') {
+=======
         $profile = Auth::user()->profile;
 
         if (Auth::user()->can('receive dpp legal advice')) {
@@ -103,6 +143,7 @@ class DppLegalAdvices extends Component
 
         // Status filter (acknowledged/unacknowledged)
         if ($this->status !== '') {
+>>>>>>> main
             $column = match ($this->type) {
                 'sent' => 'receivable_acknowledged',
                 'received' => 'receivable_acknowledged',

@@ -4,7 +4,20 @@
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-4 text-gray-500">
+<<<<<<< HEAD
+                        @php
+                            $label = match(auth()->user()->roles->first()->name) {
+                                'chief-judge' => 'All Court',
+                                'chief-registrar' => 'Courts/Magisterial Districts',
+                                'attorney-general' => 'Departments',
+                                'commissioner' => 'Divisions / Teams',
+                                default => 'Divisions / Department',
+                            };
+                        @endphp
+                        <h3 class="cursor-pointer">{{ $label }}</h3>
+=======
                         <h3 class="cursor-pointer">Divisions / Departments</h3>
+>>>>>>> main
                     </div>
                     <div class="text-sm text-gray-500">
                         @if ($search || $roleFilter)
@@ -124,8 +137,22 @@
                             class="rounded border-2 border-gray-300 p-2">
                         <option value="">All</option>
                         @foreach ($this->profiles as $profile)
+<<<<<<< HEAD
+                            @php
+                                $profileName = split_by_capitals(Str::of($profile)->explode('\\')->last());
+                                // Custom display names
+                                $profileName = match($profileName) {
+                                    'Police' => 'Police Division',
+                                    'Tactical Division' => 'Tactical Teams',
+                                    default => $profileName,
+                                };
+                            @endphp
+                            <option value="{{ $profile }}">
+                                {{ $profileName }}</option>
+=======
                             <option value="{{ $profile }}">
                                 {{ split_by_capitals(Str::of($profile)->explode('\\')->last()) }}</option>
+>>>>>>> main
                         @endforeach
                     </select>
                 </div>
@@ -151,9 +178,24 @@
                                 </span>
                             @endif
                             @if ($roleFilter)
+<<<<<<< HEAD
+                                @php
+                                    $activeFilterName = split_by_capitals(Str::of($roleFilter)->explode('\\')->last());
+                                    // Custom display names for active filters
+                                    $activeFilterName = match($activeFilterName) {
+                                        'Police' => 'Police Division',
+                                        'Tactical Division' => 'Tactical Teams',
+                                        default => $activeFilterName,
+                                    };
+                                @endphp
+                                <span
+                                      class="inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
+                                    Role: {{ $activeFilterName }}
+=======
                                 <span
                                       class="inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
                                     Role: {{ split_by_capitals(Str::of($roleFilter)->explode('\\')->last()) }}
+>>>>>>> main
                                     <button wire:click="$set('roleFilter', '')"
                                             class="ml-1 text-green-600 hover:text-green-800">
                                         <svg class="h-3 w-3"

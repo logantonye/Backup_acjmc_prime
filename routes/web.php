@@ -16,10 +16,19 @@ use App\Livewire\About;
 use App\Livewire\App\Blog\BlogPosts;
 use App\Livewire\App\Blog\Create as BlogCreate;
 use App\Livewire\App\Blog\Edit as BlogEdit;
+<<<<<<< HEAD
+use App\Livewire\App\CourtCases\Create as CaseCreate;
+use App\Livewire\App\CourtCases\Detail as CaseDetail;
+use App\Livewire\App\CaseFiles;
+use App\Livewire\App\CaseFiles\Detail as CaseFilesDetail;
+use App\Livewire\App\CourtCaseFiles;
+use App\Livewire\App\CourtCases;
+=======
 use App\Livewire\App\Case\Create as CaseCreate;
 use App\Livewire\App\Case\Detail as CaseDetail;
 use App\Livewire\App\CaseFiles;
 use App\Livewire\App\CaseFiles\Detail as CaseFilesDetail;
+>>>>>>> main
 use App\Livewire\App\Cases;
 use App\Livewire\App\Complaints;
 use App\Livewire\App\Complaints\Closed;
@@ -31,7 +40,10 @@ use App\Livewire\App\Contacts\Contacts as ContactsManager;
 use App\Livewire\App\Convicts;
 use App\Livewire\App\Convicts\Detail as ConvictsDetail;
 use App\Livewire\App\ConvictsReport;
+<<<<<<< HEAD
+=======
 use App\Livewire\App\CourtCases;
+>>>>>>> main
 use App\Livewire\App\CourtCases\Create as CourtCasesCreate;
 use App\Livewire\App\CourtCases\Detail as CourtCasesDetail;
 use App\Livewire\App\Dashboard;

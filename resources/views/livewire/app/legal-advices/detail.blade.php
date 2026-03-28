@@ -36,7 +36,11 @@
                             <div class="mt-3 space-y-6">
                                 @php
                                     $groupedParties = $advice->parties->groupBy('party_category_id');
+<<<<<<< HEAD
+                                    $categories = ['Complainant', 'Nominal Complainant', 'Defendant/Suspect', 'Prosecuting Agency'];
+=======
                                     $categories = ['Complainant', 'Nominal Complainant', 'Defendant', 'Prosecutor'];
+>>>>>>> main
                                 @endphp
 
                                 @forelse ($categories as $categoryName)
@@ -57,7 +61,11 @@
                                                 <div
                                                      class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
                                                     <!-- Party Avatar -->
+<<<<<<< HEAD
+                                                    <div class="shrink-0">
+=======
                                                     <div class="flex-shrink-0">
+>>>>>>> main
                                                         @if ($party->image)
                                                             <img src="{{ $party->image->file() }}"
                                                                  alt="{{ $party->fullName() }}"
@@ -145,7 +153,11 @@
                                                             @if ($party->address)
                                                                 <div
                                                                      class="flex items-start text-sm text-gray-600 sm:col-span-2">
+<<<<<<< HEAD
+                                                                    <svg class="mr-2 mt-0.5 h-4 w-4 shrink-0 text-gray-400"
+=======
                                                                     <svg class="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400"
+>>>>>>> main
                                                                          fill="none"
                                                                          stroke="currentColor"
                                                                          viewBox="0 0 24 24">
@@ -159,7 +171,11 @@
                                                                               d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                                                     </svg>
                                                                     <span
+<<<<<<< HEAD
+                                                                          class="wrap-break-word">{{ $party->address }}</span>
+=======
                                                                           class="break-words">{{ $party->address }}</span>
+>>>>>>> main
                                                                 </div>
                                                             @endif
                                                         </div>
@@ -206,7 +222,11 @@
                                 @endforelse
                             </div>
                             <p class="mt-4 text-sm text-gray-600">Alleged Offence(s)</p>
+<<<<<<< HEAD
+                            <p class="wrap-break-word text-base font-medium">
+=======
                             <p class="break-words text-base font-medium">
+>>>>>>> main
                                 {{ collect(json_decode($advice->offences, true))->implode(', ') }}</p>
                         </div>
                     </div>
@@ -214,9 +234,15 @@
                 @if (!is_null($advice->status))
                     <hr class="my-2">
                     <div class="flex flex-col gap-2">
+<<<<<<< HEAD
+                        <h5 class="text-zinc-500">Recommended Advice</h5>
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <p class="wrap-break-word text-start text-base font-medium">
+=======
                         <h5 class="text-zinc-500">{{ $advice->sendable->fullName() }}'s advice</h5>
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <p class="break-words text-start text-base font-medium">
+>>>>>>> main
                                 {{ $advice->status?->name }}</p>
                         </div>
                     </div>
@@ -284,11 +310,20 @@
                     <p class="text-base font-medium">{{ $advice->updated_at->format('F jS, Y, H:i A') }}</p>
                 </div>
                 @if (auth()->user()->can('send legal advice'))
+<<<<<<< HEAD
+                    @if (is_null($advice->received_at))
+                        <x-dialog z-index="z-5"
+                                  title="Select Legal Advice Status"
+                                  align="center"
+                                  id="custom"
+                                  x-on:close-status-modal.window="$wireui.dialog.close('custom')">
+=======
                     @if (is_null($advice->sent_at) && is_null($advice->status_id))
                         <x-dialog z-index="z-5"
                                   title="Select Legal Advice Status"
                                   align="center"
                                   id="custom">
+>>>>>>> main
                             <x-select placeholder="Legal Advice Status"
                                       wire:model.live='status'
                                       :options="$this->statuses"
@@ -312,6 +347,81 @@
                                     <x-input label="Charge Number"
                                              wire:model.live="charge_number"
                                              placeholder="Enter charge number" />
+<<<<<<< HEAD
+
+                                    @if (!$receivable_id || $advice->receivable_type == \App\Models\Profiles\ChiefRegistrar::class)
+                                        <x-select label="Magistrate Court"
+                                                  placeholder="Select target court"
+                                                  wire:model.live="receivable_id"
+                                                  :options="$this->courts"
+                                                  option-value="id"
+                                                  option-label="name" />
+                                    @endif
+                                </div>
+                             @endif
+                             @if ($status)
+                                 <div class="mt-4">
+                                     <x-button primary
+                                               spinner="send"
+                                               full
+                                               wire:click="send"
+                                               label="Yes, Confirm Status Update" />
+                                 </div>
+                             @endif
+                         </x-dialog>
+                        <div class="mt-4 flex flex-col gap-4 border-t border-gray-300 pt-4">
+                            <x-layouts.errors />
+                            @if ($advice->sent_at)
+                                <div class="flex flex-col gap-2">
+                                    <h5 class="flex items-center gap-2 font-bold text-black-500">
+                                        <svg class="h-5 w-5 text-green-500"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        {{ $advice->status?->name ?? 'Updated' }}
+                                    </h5>
+                                    @if ($this->informationFiled)
+                                        <a href="{{ route('information-filed.detail', ['id' => $this->informationFiled->id]) }}"
+                                           class="inline-flex items-center justify-center rounded bg-blue-100 px-4 py-2 text-blue-900 transition-colors hover:bg-blue-200">
+                                            <svg class="mr-2 h-4 w-4"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round"
+                                                      stroke-linejoin="round"
+                                                      stroke-width="2"
+                                                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            View Filed Information
+                                        </a>
+                                    @else
+                                        <div class="rounded border border-green-200 bg-green-50 px-4 py-2 text-sm font-medium text-green-800">
+                                            This legal advice has been updated and forwarded.
+                                        </div>
+                                    @endif
+                                </div>
+                            @elseif (is_null($advice->received_at))
+                                <div class="flex flex-col gap-2">
+                                    <h5 class="text-black-500 font-bold">Update Status</h5>
+                                     <button x-on:click="$wireui.dialog({
+                                                 id: 'custom'
+                                             })"
+                                            wire:loading.class='animate-pulse'
+                                            wire:target='send'
+                                            class="rounded bg-blue-950 px-4 py-2 text-white transition-colors hover:bg-blue-900">
+                                        <span wire:loading.remove
+                                              wire:target='send'>Update Status</span>
+                                        <span wire:loading
+                                              wire:target='send'>Updating...</span>
+                                    </button>
+                                </div>
+                            @endif
+=======
                                 </div>
                             @endif
                             @isset($status)
@@ -349,6 +459,7 @@
                                           wire:target='send'>Updating...</span>
                                 </button>
                             </div>
+>>>>>>> main
                         </div>
                     @else
                         @if ($advice->status_id = 1)
@@ -410,12 +521,38 @@
                     <div class="mt-4 flex flex-col gap-4 border-t border-gray-300 pt-4">
                         @if (is_null($advice->forwarded_at) && !$advice->forwarded_acknowledged)
                             <div class="flex flex-col gap-2">
+<<<<<<< HEAD
+                                <h5 class="font-bold text-black-500 text-lg">Acknowledge &amp; Forward</h5>
+                                @php
+                                    $showCourtSelect = false;
+                                @endphp
+                                @if ($showCourtSelect)
+                                    <div class="mb-4">
+                                        <x-select label="Target Magistrate Court"
+                                                  placeholder="Select target court"
+                                                  wire:model.live="receivable_id"
+                                                  :options="$this->courts"
+                                                  option-value="id"
+                                                  option-label="name" />
+                                        <p class="mt-1 text-xs text-gray-500">Please select the court where the physical file
+                                            will be forwarded.</p>
+                                    </div>
+                                @endif
+                                <p class="text-sm text-red-600">By clicking this button, you acknowledge receipt and
+                                    will forward the legal advice to the
+                                    {{ $receivable_id ? collect($this->courts)->firstWhere('id', $receivable_id)['name'] : ($advice->court_name ?: ($advice->receivable ? $advice->receivable->fullName() : 'Recipient')) }}.
+                                </p>
+                                <button x-on:click="$wireui.confirmDialog({
+                                                     title: 'Confirm Forward',
+                                                     description: 'Are you sure you have received and want to forward the advice?',
+=======
                                 <h5 class="text-black-500 font-bold">Acknowledge &amp; Forward</h5>
                                 <p class="text-sm text-red-600">By clicking this button, you acknowledge receipt and
                                     will forward the legal advice to the {{ $advice->receivable->fullName() }}.</p>
                                 <button x-on:click="$wireui.confirmDialog({
                                                     title: 'Confirm Forward to {{ $advice->receivable->fullName() }}',
                                                     description: 'Are you sure you have received and want to forward the advice to {{ $advice->receivable->fullName() }}?',
+>>>>>>> main
                                                     accept: {
                                                             label: 'Yes, I Confirm',
                                                             execute: () => $wire.call('forward')
@@ -426,7 +563,11 @@
                                         class="rounded bg-blue-950 px-4 py-2 text-white transition-colors hover:bg-blue-900">
                                     <span wire:loading.remove
                                           wire:target='forward'>Acknowledge
+<<<<<<< HEAD
+                                        and Forward</span>
+=======
                                         and Forward to {{ $advice->receivable->fullName() }}</span>
+>>>>>>> main
                                     <span wire:loading
                                           wire:target='forward'>Forwarding...</span>
                                 </button>

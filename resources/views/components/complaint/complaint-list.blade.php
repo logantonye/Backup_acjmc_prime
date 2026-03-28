@@ -22,10 +22,17 @@
                 </svg>
             </a>
             <div>
+<<<<<<< HEAD
+                <h3 class="font-medium text-gray-900">{{ $complaint->crime_registration_number }}</h3>
+                {{-- <p class="text-sm text-gray-500">
+                    {{ substr($complaint->description, 0, 50) }}{{ strlen($complaint->description) > 50 ? '...' : '' }}
+                </p> --}}
+=======
                 <h3 class="font-medium text-gray-900">{{ $complaint->title }}</h3>
                 <p class="text-sm text-gray-500">
                     {{ substr($complaint->description, 0, 50) }}{{ strlen($complaint->description) > 50 ? '...' : '' }}
                 </p>
+>>>>>>> main
                 <div class="mt-1 flex flex-wrap gap-2 text-xs text-gray-500">
                     <span>{{ $complaint->offences->first()->name ?? 'N/A' }}</span>
                     <span>•</span>
@@ -65,7 +72,11 @@
     <div class="flex items-center md:col-span-1">
         <span class="font-medium text-gray-700">{{ $index }}</span>
     </div>
+<<<<<<< HEAD
+    {{-- <div class="flex items-center md:col-span-2">
+=======
     <div class="flex items-center md:col-span-2">
+>>>>>>> main
         <div class="flex items-center gap-3">
             <a class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-900"
                wire:navigate
@@ -90,7 +101,11 @@
                 {{ $complaint->title }}
             </a>
         </div>
+<<<<<<< HEAD
+    </div> --}}
+=======
     </div>
+>>>>>>> main
     <div class="flex items-center md:col-span-2">
         <span
               class="text-gray-700">{{ substr($complaint->description, 0, 40) }}{{ strlen($complaint->description) > 40 ? '...' : '' }}</span>
@@ -99,7 +114,14 @@
         <span class="text-gray-700">{{ $complaint->offences->first()->name ?? 'N/A' }}</span>
     </div>
     <div class="flex items-center md:col-span-2">
+<<<<<<< HEAD
+        <span class="text-gray-700">{{ $complaint->created_at->format('M j, Y') }}</span>
+    </div>
+    <div class="flex items-center md:col-span-2">
+        <span class="text-gray-700">{{ $complaint->department ?? 'N/A' }}</span>
+=======
         <span class="text-gray-700">{{ $complaint->created_at->format('F jS, Y h:i A') }}</span>
+>>>>>>> main
     </div>
     <div class="flex items-center md:col-span-1">
         <span class="inline-flex rounded-full px-2 py-1 text-xs font-medium">

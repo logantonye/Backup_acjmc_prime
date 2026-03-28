@@ -81,9 +81,15 @@ trait ManagesParties
 
     protected function loadPartyCategoryIds(): void
     {
+<<<<<<< HEAD
+        $this->prosecutorCategoryId = PartyCategory::query()->where('name', 'Prosecuting Agency')->value('id');
+        $this->complainantCategoryId = PartyCategory::query()->where('name', 'Complainant')->value('id');
+        $this->defendantCategoryId = PartyCategory::query()->where('name', 'Defendant/Suspect')->value('id');
+=======
         $this->prosecutorCategoryId = PartyCategory::query()->where('name', 'Prosecutor')->value('id');
         $this->complainantCategoryId = PartyCategory::query()->where('name', 'Complainant')->value('id');
         $this->defendantCategoryId = PartyCategory::query()->where('name', 'Defendant')->value('id');
+>>>>>>> main
         $this->nominalComplainantCategoryId = PartyCategory::query()
             ->where('name', 'Nominal Complainant')
             ->value('id');

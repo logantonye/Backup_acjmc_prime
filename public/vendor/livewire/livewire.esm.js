@@ -8261,6 +8261,10 @@ import_alpinejs2.default.magic("wire", (el, { cleanup }) => {
   let component;
   return new Proxy({}, {
     get(target, property) {
+<<<<<<< HEAD
+      if (!component)
+        component = closestComponent(el);
+=======
       if (!component) {
         try {
           component = closestComponent(el);
@@ -8269,12 +8273,17 @@ import_alpinejs2.default.magic("wire", (el, { cleanup }) => {
           };
         }
       }
+>>>>>>> main
       if (["$entangle", "entangle"].includes(property)) {
         return generateEntangleFunction(component, cleanup);
       }
       return component.$wire[property];
     },
     set(target, property, value) {
+<<<<<<< HEAD
+      if (!component)
+        component = closestComponent(el);
+=======
       if (!component) {
         try {
           component = closestComponent(el);
@@ -8282,6 +8291,7 @@ import_alpinejs2.default.magic("wire", (el, { cleanup }) => {
           return true;
         }
       }
+>>>>>>> main
       component.$wire[property] = value;
       return true;
     }
@@ -10322,8 +10332,11 @@ function getPooledCommits(pools) {
 function colocateCommitsByComponent(pools, component, foreignComponent) {
   let pool = findPoolWithComponent(pools, component);
   let foreignPool = findPoolWithComponent(pools, foreignComponent);
+<<<<<<< HEAD
+=======
   if (!foreignPool)
     return;
+>>>>>>> main
   let foreignCommit = foreignPool.findCommitByComponent(foreignComponent);
   foreignPool.delete(foreignCommit);
   pool.add(foreignCommit);

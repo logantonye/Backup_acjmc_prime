@@ -17,7 +17,11 @@ class Detail extends Component
         if (Auth::user()->cannot('view reports') && Auth::user()->cannot('create report')) {
             abort(403);
         }
+<<<<<<< HEAD
+        $this->report = \App\Models\Report::query()
+=======
         $this->report = $this->getReportsQuery()
+>>>>>>> main
             ->with([
                 'suspects',
                 'convicts',
@@ -27,6 +31,19 @@ class Detail extends Component
                 'nonCustodialConvicts',
                 'reportable' => ['user'],
             ])->findOrFail($id);
+<<<<<<< HEAD
+
+        // Only allow access if user can view all reports, or if it belongs to them
+        $userCanViewAll = Auth::user()->can('view reports') || Auth::user()->can('create report');
+        $isOwn = Auth::user()->profileable_id == $this->report->reportable_id
+            && Auth::user()->profileable_type == $this->report->reportable_type;
+
+        if (! $userCanViewAll && ! $isOwn) {
+            abort(404);
+        }
+
+=======
+>>>>>>> main
         if (
             $this->report->reportable_type != Auth::user()->profileable_type
             && Auth::id() != $this->report->reportable->user->id

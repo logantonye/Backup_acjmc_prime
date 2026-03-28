@@ -1,7 +1,12 @@
 <?php
 
+<<<<<<< HEAD
+use App\Livewire\App\CourtCase\Create\Parties;
+use App\Livewire\App\CourtCase\Create\Party;
+=======
 use App\Livewire\App\Case\Create\Parties;
 use App\Livewire\App\Case\Create\Party;
+>>>>>>> main
 use App\Livewire\Components\PartyLinker;
 use App\Models\User;
 use Livewire\Livewire;

@@ -103,6 +103,20 @@ class Convicts extends Component
         $this->resetPage();
     }
 
+<<<<<<< HEAD
+    #[Computed]
+    public function divisionName()
+    {
+        if (! $this->division) {
+            return null;
+        }
+        $user = \App\Models\User::find($this->division);
+
+        return $user?->profile?->fullName();
+    }
+
+=======
+>>>>>>> main
     #[Computed()]
     public function convicts()
     {

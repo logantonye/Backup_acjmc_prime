@@ -47,9 +47,15 @@
                     @if ($convict->image)
                         <img src="{{ $convict->image->file() }}"
                              alt="{{ $convict->fullName() }}"
+<<<<<<< HEAD
+                             class="aspect-3/4 w-full rounded-lg border border-gray-300 object-cover" />
+                    @else
+                        <div class="aspect-3/4 w-full rounded-lg border border-gray-300 bg-gray-100 p-4">
+=======
                              class="aspect-[3/4] w-full rounded-lg border border-gray-300 object-cover" />
                     @else
                         <div class="aspect-[3/4] w-full rounded-lg border border-gray-300 bg-gray-100 p-4">
+>>>>>>> main
                             <div class="flex h-full items-center justify-center">
                                 <p class="text-6xl font-bold text-gray-400">
                                     {{ substr($convict->fname, 0, 1) }}{{ substr($convict->lname, 0, 1) }}</p>

@@ -4,7 +4,13 @@
         <div class="h-max bg-white shadow md:col-span-3">
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex items-center justify-between">
+<<<<<<< HEAD
+                    @if ($division)
+                        <h3 class="text-xl font-semibold text-blue-900">{{ $this->divisionName ?? 'Division' }} DPP Case Files</h3>
+                    @elseif ($type == 'sent')
+=======
                     @if ($type == 'sent')
+>>>>>>> main
                         <h3>Sent DPP Case Files</h3>
                     @elseif ($type == 'view')
                         <h3>All DPP Case Files</h3>

@@ -27,6 +27,20 @@ class DppCaseFiles extends Component
 
     public ?string $endDate = null;
 
+<<<<<<< HEAD
+    #[Computed]
+    public function divisionName()
+    {
+        if (! $this->division) {
+            return null;
+        }
+        $user = \App\Models\User::find($this->division);
+
+        return $user?->profile?->fullName();
+    }
+
+=======
+>>>>>>> main
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -75,6 +89,33 @@ class DppCaseFiles extends Component
     #[Computed]
     public function dppCaseFiles()
     {
+<<<<<<< HEAD
+        // If filtering by division, get case files from that division
+        if ($this->division) {
+            $divisionUser = \App\Models\User::find($this->division);
+            if ($divisionUser && $divisionUser->profile) {
+                $query = $divisionUser->profile->dppCaseFiles()
+                    ->with(['suspects']);
+            } else {
+                $query = $this->getDppCaseFilesQuery()
+                    ->with(['suspects']);
+            }
+        } else {
+            $profile = Auth::user()->profile;
+
+            $query = (Auth::user()->can('view dpp case file'))
+                ? $this->getDppCaseFilesQuery()
+                : $profile->dppCaseFiles()->with(['suspects']);
+        }
+
+        // Division filter - only apply if not already filtered by division param
+        if (! $this->division) {
+            // Original division filter logic removed as we now handle it above
+        }
+
+        // Status filter (acknowledged/unacknowledged) - only when not filtering by division
+        if (! $this->division && $this->status !== '') {
+=======
         $profile = Auth::user()->profile;
 
         $query = (Auth::user()->can('view dpp case file'))
@@ -98,6 +139,7 @@ class DppCaseFiles extends Component
 
         // Status filter (acknowledged/unacknowledged)
         if ($this->status !== '') {
+>>>>>>> main
             $column = 'receivable_acknowledged';
             if ($this->status === 'ack') {
                 $query->where($column, true);

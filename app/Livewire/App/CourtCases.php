@@ -3,6 +3,10 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+<<<<<<< HEAD
+use App\Models\CourtCase;
+=======
+>>>>>>> main
 use App\Models\PartyCategory;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -32,7 +36,24 @@ class CourtCases extends Component
 
     public function mount()
     {
+<<<<<<< HEAD
+        // Allow access if user has 'view court cases' permission OR
+        // if they have 'view divisions' permission and are viewing a specific division
+        if ($this->division) {
+            // User is viewing court cases for a specific division
+            // Check if they have access to view divisions
+            $this->authorize('view divisions');
+
+            // Verify the division they're trying to view is in their allowed list
+            $allowedTypes = $this->getAccessControlModels('view divisions');
+            abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+        } else {
+            // User is viewing all court cases, require 'view court cases' permission
+            $this->authorize('view court cases');
+        }
+=======
         $this->authorize('view court cases');
+>>>>>>> main
 
         $this->categoryIds = PartyCategory::query()
             ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
@@ -106,9 +127,71 @@ class CourtCases extends Component
         $this->resetPage();
     }
 
+<<<<<<< HEAD
+    #[Computed]
+    public function divisionName()
+    {
+        if (! $this->division) {
+            return null;
+        }
+        $user = \App\Models\User::find($this->division);
+
+        return $user?->profile?->fullName();
+    }
+
     #[Computed()]
     public function cases()
     {
+        // If user has division parameter but doesn't have 'view court cases' permission,
+        // build query based on 'view divisions' permission instead
+        if ($this->division && ! auth()->user()->can('view court cases')) {
+            $allowedTypes = $this->getAccessControlModels('view divisions');
+
+            return CourtCase::query()
+                ->whereIn('caseable_type', $allowedTypes)
+                ->with(['status', 'bailStatus', 'category', 'parties.category'])
+                ->when($this->search, function ($query) {
+                    $query->where(function ($q) {
+                        $q->where('judge_name', 'like', '%'.$this->search.'%')
+                            ->orWhere('court_name', 'like', '%'.$this->search.'%')
+                            ->orWhere('court_number', 'like', '%'.$this->search.'%')
+                            ->orWhere('charge_number', 'like', '%'.$this->search.'%');
+                    });
+                })
+                ->when($this->selectedStatus !== 'all', function ($query) {
+                    $query->whereHas('status', function ($q) {
+                        $q->where('name', $this->selectedStatus);
+                    });
+                })
+                ->when($this->selectedBailStatus !== 'all', function ($query) {
+                    $query->whereHas('bailStatus', function ($q) {
+                        $q->where('name', $this->selectedBailStatus);
+                    });
+                })
+                ->when($this->selectedOwner !== 'all', function ($query) {
+                    // Parse the selectedOwner which is in format "type:id"
+                    $parts = explode(':', $this->selectedOwner);
+                    if (count($parts) === 2) {
+                        $query->where('caseable_type', $parts[0])
+                            ->where('caseable_id', $parts[1]);
+                    }
+                })
+                ->when($this->division, function ($query) {
+                    $query->whereHasMorph('caseable', '*', function ($caseableQuery) {
+                        $caseableQuery->whereHas('user', function ($userQuery) {
+                            $userQuery->where('id', $this->division);
+                        });
+                    });
+                })
+                ->orderBy($this->sortBy, $this->sortDirection)
+                ->paginate(15);
+        }
+
+=======
+    #[Computed()]
+    public function cases()
+    {
+>>>>>>> main
         return $this->getCourtCasesQuery()
             ->with(['status', 'bailStatus', 'category', 'parties.category'])
             ->when($this->search, function ($query) {
@@ -151,6 +234,36 @@ class CourtCases extends Component
     #[Computed()]
     public function owners()
     {
+<<<<<<< HEAD
+        // If user doesn't have 'view court cases' permission but has division parameter,
+        // use the view divisions permission instead
+        if ($this->division && ! auth()->user()->can('view court cases')) {
+            $allowedTypes = $this->getAccessControlModels('view divisions');
+
+            return CourtCase::query()
+                ->whereIn('caseable_type', $allowedTypes)
+                ->with('caseable')
+                ->get()
+                ->map(function ($courtCase) {
+                    if ($courtCase->caseable) {
+                        return [
+                            'value' => $courtCase->caseable_type.':'.$courtCase->caseable_id,
+                            'label' => method_exists($courtCase->caseable, 'fullName')
+                                ? $courtCase->caseable->fullName()
+                                : ($courtCase->caseable->name ?? 'Unknown'),
+                        ];
+                    }
+
+                    return null;
+                })
+                ->filter()
+                ->unique('value')
+                ->values()
+                ->toArray();
+        }
+
+=======
+>>>>>>> main
         return $this->getCourtCasesQuery()
             ->with('caseable')
             ->get()

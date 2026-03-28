@@ -24,7 +24,20 @@
                 <div>
                     <h4 class="font-bold">{{ $division->profile->fullName() }}</h4>
                     <p class="text-xs">
+<<<<<<< HEAD
+                        @php
+                            $profileType = split_by_capitals(Str::of($division->profileable_type)->explode('\\')->last());
+                            // Custom display names
+                            $profileType = match($profileType) {
+                                'Police' => 'Police Division',
+                                'Tactical Division' => 'Tactical Teams',
+                                default => $profileType,
+                            };
+                        @endphp
+                        {{ $profileType }},
+=======
                         {{ split_by_capitals(Str::of($division->profileable_type)->explode('\\')->last()) }},
+>>>>>>> main
                         {{ $division->profile->location }}
                     </p>
                 </div>

@@ -49,6 +49,49 @@ class LegalAdvices extends Component
                 $type != 'view',
             404,
         );
+<<<<<<< HEAD
+
+        // Check if viewing a specific division
+        $isDivisionView = request()->has('division');
+
+        if ($type == 'sent') {
+            // For division view, check if user can view divisions instead of requiring send permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('send legal advice');
+            }
+        } elseif ($type == 'received') {
+            // For division view, check if user can view divisions instead of requiring receive permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('receive legal advice');
+            }
+        } elseif ($type == 'forwarded') {
+            // For division view, check if user can view divisions instead of requiring forward permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('forward legal advice');
+            }
+        } else {
+            // type == 'view'
+            // For division view, check if user can view divisions instead of requiring view legal advice permission
+            if ($isDivisionView) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            } else {
+                $this->authorize('view legal advice');
+            }
+=======
         if ($type == 'sent') {
             $this->authorize('send legal advice');
         } elseif ($type == 'received') {
@@ -57,6 +100,7 @@ class LegalAdvices extends Component
             $this->authorize('forward legal advice');
         } else {
             $this->authorize('view legal advice');
+>>>>>>> main
         }
         $this->type = $type;
 
@@ -115,6 +159,38 @@ class LegalAdvices extends Component
     {
         $profile = Auth::user()->profile;
 
+<<<<<<< HEAD
+        // If viewing a specific division and user doesn't have legal advice permissions
+        if ($this->division && !Auth::user()->can('view legal advice') && !Auth::user()->can('forward legal advice') && !Auth::user()->can('receive legal advice') && !Auth::user()->can('send legal advice')) {
+            // Use view divisions permission to get legal advices for that division
+            $allowedTypes = $this->getAccessControlModels('view divisions');
+            
+            $query = \App\Models\LegalAdvice::query()
+                ->whereIn('sendable_type', $allowedTypes)
+                ->with(['parties.category', 'status'])
+                ->notOld();
+        } elseif (Auth::user()->can('forward legal advice') || Auth::user()->can('receive legal advice') || Auth::user()->can('send legal advice')) {
+            $query = \App\Models\LegalAdvice::where(function ($q) use ($profile) {
+                $q->where(function ($sq) use ($profile) {
+                    $sq->where('forwardable_id', $profile->id)
+                        ->where('forwardable_type', get_class($profile));
+                })->orWhere(function ($sq) use ($profile) {
+                    $sq->where('receivable_id', $profile->id)
+                        ->where('receivable_type', get_class($profile));
+                })->orWhere(function ($sq) use ($profile) {
+                    $sq->where('sendable_id', $profile->id)
+                        ->where('sendable_type', get_class($profile));
+                });
+            })->with(['parties.category', 'status']);
+
+            if (Auth::user()->can('forward legal advice')) {
+                $query->where('sent_at', '!=', null);
+            } elseif (Auth::user()->can('receive legal advice')) {
+                $query->where('forwarded_at', '!=', null);
+            } elseif (Auth::user()->can('send legal advice')) {
+                $query->notOld();
+            }
+=======
         if (Auth::user()->can('forward legal advice')) {
             $query = $profile
                 ->legalAdvices()
@@ -130,6 +206,7 @@ class LegalAdvices extends Component
                 ->legalAdvices()
                 ->with(['parties.category', 'status'])
                 ->notOld();
+>>>>>>> main
         } else {
             $query = $this->getLegalAdvicesQuery()
                 ->with(['parties.category', 'status'])

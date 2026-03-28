@@ -12,8 +12,51 @@
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
                 @if ($role !== 'admin')
                     <!-- First Row -->
+<<<<<<< HEAD
+                    @if ($role === 'commissioner')
+                        <x-dashboard.stat-card title="Report"
+                                               :value="$statsData['commissioner_reports'] ?? 0"
+                                               icon="clipboard-document-list"
+                                               color="blue"
+                                               :route="route('reports')" />
+
+                        <x-dashboard.stat-card title="Central Criminal Record Registry"
+                                               :value="$statsData['commissioner_ccrr'] ?? 0"
+                                               icon="archive-box"
+                                               color="red"
+                                               :route="route('divisions', ['roleFilter' => 'App\\Models\\Profiles\\CentralCriminalRecordRegistry'])" />
+
+                        <x-dashboard.stat-card title="DPP Cases"
+                                               :value="$statsData['commissioner_dpp_cases'] ?? 0"
+                                               icon="folder"
+                                               color="green"
+                                               :route="route('dpp-case-files', 'view')" />
+
+                        <x-dashboard.stat-card title="Legal Advice"
+                                               :value="$statsData['commissioner_legal_advices'] ?? 0"
+                                               icon="light-bulb"
+                                               color="yellow"
+                                               :route="route('dpp-legal-advice', 'view')" />
+
+                        <x-dashboard.stat-card title="Information Filed"
+                                               :value="$statsData['commissioner_information_filed'] ?? 0"
+                                               icon="archive-box"
+                                               color="blue"
+                                               :route="route('dpp-information-filed')" />
+                    @endif
+
+                    @if (auth()->user()->can('view complaints'))
+                        <x-dashboard.stat-card title="Complaints"
+                                               :value="$statsData['total_complaints']"
+                                               icon="document-text"
+                                               color="blue"
+                                               :route="route('complaints')" />
+
+                        <x-dashboard.stat-card title="Open Complaints"
+=======
                     @if (auth()->user()->can('view complaints'))
                         <x-dashboard.stat-card title="Complaint(s)"
+>>>>>>> main
                                                :value="$statsData['open_complaints']"
                                                icon="document-text"
                                                color="red"
@@ -250,7 +293,11 @@
                                                :route="route('case-files', 'view')" />
                     @endif
 
+<<<<<<< HEAD
+                    @if (auth()->user()->can('send legal advice') && $role !== 'commissioner')
+=======
                     @if (auth()->user()->can('send legal advice'))
+>>>>>>> main
                         <x-dashboard.stat-card title="Legal Advice"
                                                :value="$statsData['legal_advice']"
                                                icon="archive-box"
@@ -264,7 +311,11 @@
                                                :route="route('information-filed')" />
                     @endif
 
+<<<<<<< HEAD
+                    @if (auth()->user()->can('view legal advice') && $role !== 'commissioner')
+=======
                     @if (auth()->user()->can('view legal advice'))
+>>>>>>> main
                         <x-dashboard.stat-card title="Legal Advice"
                                                :value="$statsData['legal_advice']"
                                                icon="archive-box"

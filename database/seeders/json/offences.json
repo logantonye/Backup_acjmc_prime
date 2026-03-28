@@ -1,4 +1,1510 @@
 [
+<<<<<<< HEAD
+    {
+        "section": "161 CC",
+        "name": "Stopping mails"
+    },
+    {
+        "section": "162 CC",
+        "name": "Intercepting telegrams or postal matter"
+    },
+    {
+        "section": "163 CC",
+        "name": "Tampering with telegrams or postal matter"
+    },
+    {
+        "section": "164 CC",
+        "name": "Willful mis delivery of telegrams or postal matter"
+    },
+    {
+        "section": "165 CC",
+        "name": "Obtaining telegrams or postal matter by false pretenses"
+    },
+    {
+        "section": "166 CC",
+        "name": "Secreting letters and telegrams"
+    },
+    {
+        "section": "167 CC",
+        "name": "Fraudulent issue of money orders and postal orders"
+    },
+    {
+        "section": "168 CC",
+        "name": "Fraudulent messages respecting money orders"
+    },
+    {
+        "section": "169 CC",
+        "name": "Unlawful franking of letters"
+    },
+    {
+        "section": "170 CC",
+        "name": "Sending dangerous or obscene things by post"
+    },
+    {
+        "section": "171 CC",
+        "name": "Retarding delivery of telegrams or postal matter"
+    },
+    {
+        "section": "172 CC",
+        "name": "Obstructing mails"
+    },
+    {
+        "section": "173 CC",
+        "name": "Penalty on loitering, carelessness in delivery of mails, etc."
+    },
+    {
+        "section": "174 CC",
+        "name": "Fraudulently removing stamps"
+    },
+    {
+        "section": "175 CC",
+        "name": "Fraudulent evasion of postal laws"
+    },
+    {
+        "section": "176 CC",
+        "name": "Carrying letters otherwise than by post"
+    },
+    {
+        "section": "177 CC",
+        "name": "Illegally making postal envelopes or setting up post office or office for sale of stamps, or imitating post office"
+    },
+    {
+        "section": "178 CC",
+        "name": "Destroying or damaging letter box"
+    },
+    {
+        "section": "179 CC",
+        "name": "Placing injurious substances in or against letter box"
+    },
+    {
+        "section": "180 CC",
+        "name": "Defacing post office or letter box"
+    },
+    {
+        "section": "181 CC",
+        "name": "Obstructing post and telegraph offices"
+    },
+    {
+        "section": "182 CC",
+        "name": "Obstructing post and telegraph officers in the execution of duty"
+    },
+    {
+        "section": "183 CC",
+        "name": "Contravening exclusive privilege of the Nigerian Postal Services Department"
+    },
+    {
+        "section": "186 CC",
+        "name": "Negligently injuring telegraphs"
+    },
+    {
+        "section": "187 CC",
+        "name": "Violation of secrecy. Resisting officers"
+    },
+    {
+        "section": "189 CC",
+        "name": "Laying property in postal matter and telegraph works"
+    },
+    {
+        "section": "190 CC",
+        "name": "False declaration as to execution of sentence of death"
+    },
+    {
+        "section": "190 CC",
+        "name": "False statements in application for passports"
+    },
+    {
+        "section": "191 CC",
+        "name": "False statements in statements required to be under oath or solemn declaration"
+    },
+    {
+        "section": "192 CC",
+        "name": "False declarations and statements"
+    },
+    {
+        "section": "193 CC",
+        "name": "Evidence"
+    },
+    {
+        "section": "194 CC",
+        "name": "Shooting at customs boats or officers"
+    },
+    {
+        "section": "195 CC",
+        "name": "Resisting officers engaged in preventing smuggling"
+    },
+    {
+        "section": "196 CC",
+        "name": "Resisting customs officers"
+    },
+    {
+        "section": "197 CC",
+        "name": "Resisting public officers"
+    },
+    {
+        "section": "198 CC",
+        "name": "Refusal by public officer to perform duty"
+    },
+    {
+        "section": "199 CC",
+        "name": "Neglect of peace officer to suppress riot"
+    },
+    {
+        "section": "200 CC",
+        "name": "Neglect to aid in suppressing riot"
+    },
+    {
+        "section": "201 CC",
+        "name": "Neglect to aid in arresting offenders"
+    },
+    {
+        "section": "202 CC",
+        "name": "Disobedience to Act, Law, or Statute"
+    },
+    {
+        "section": "203 CC",
+        "name": "Disobedience to lawful order issued by constituted authority"
+    },
+    {
+        "section": "204 CC",
+        "name": "Insult to a religion"
+    },
+    {
+        "section": "205 CC",
+        "name": "Offering violence to officiating ministers of religion"
+    },
+    {
+        "section": "206 CC",
+        "name": "Disturbing religious worship"
+    },
+    {
+        "section": "207 CC",
+        "name": "Unlawful trial by ordeal: prohibited juju"
+    },
+    {
+        "section": "208 CC",
+        "name": "Directing, etc., unlawful trial by ordeal"
+    },
+    {
+        "section": "209 CC",
+        "name": "Being present at, or making poison for, unlawful trial by ordeal"
+    },
+    {
+        "section": "210 CC",
+        "name": "Offences in relation to witchcraft and juju"
+    },
+    {
+        "section": "211 CC",
+        "name": "Chiefs permitting unlawful ordeal and prohibited juju worship"
+    },
+    {
+        "section": "212 CC",
+        "name": "Destruction of place where unlawful ordeal or prohibited juju worship is held"
+    },
+    {
+        "section": "213 CC",
+        "name": "Criminal charms"
+    },
+    {
+        "section": "214 CC",
+        "name": "Unnatural offences"
+    },
+    {
+        "section": "215 CC",
+        "name": "Attempt to commit unnatural offences"
+    },
+    {
+        "section": "216 CC",
+        "name": "Indecent treatment of boys under fourteen"
+    },
+    {
+        "section": "217 CC",
+        "name": "Indecent practices between males"
+    },
+    {
+        "section": "218 CC",
+        "name": "Defilement of girls under thirteen"
+    },
+    {
+        "section": "219 CC",
+        "name": "Householder permitting defilement of young girls on his premises"
+    },
+    {
+        "section": "220 CC",
+        "name": "Defense to charge under preceding section"
+    },
+    {
+        "section": "221 CC",
+        "name": "Defilement of girls under sixteen and above thirteen, and of idiots"
+    },
+    {
+        "section": "222 CC",
+        "name": "Indecent treatment of girls under sixteen"
+    },
+    {
+        "section": "222A CC",
+        "name": "Causing or encouraging the seduction or prostitution of a girl under sixteen"
+    },
+    {
+        "section": "222B CC",
+        "name": "Allowing persons under sixteen be brothels"
+    },
+    {
+        "section": "222C CC",
+        "name": "Restriction on defense of reasonable belief"
+    },
+    {
+        "section": "223 CC",
+        "name": "Procuration"
+    },
+    {
+        "section": "224 CC",
+        "name": "Procuring defilement of woman by threats or fraud, or administering drugs"
+    },
+    {
+        "section": "225 CC",
+        "name": "Abduction of girl under eighteen with intent to have carnal knowledge"
+    },
+    {
+        "section": "225A CC",
+        "name": "Persons trading in prostitution"
+    },
+    {
+        "section": "225B CC",
+        "name": "Keeping a brothel"
+    },
+    {
+        "section": "226 CC",
+        "name": "Unlawful detention with intent to defile, or in a brothel"
+    },
+    {
+        "section": "227 CC",
+        "name": "Conspiracy to defile"
+    },
+    {
+        "section": "228 CC",
+        "name": "Attempts to procure abortion"
+    },
+    {
+        "section": "229 CC",
+        "name": "Attempt to procure own miscarriage"
+    },
+    {
+        "section": "230 CC",
+        "name": "Supplying drugs or instruments to procure abortion"
+    },
+    {
+        "section": "231 CC",
+        "name": "Indecent acts"
+    },
+    {
+        "section": "233 CC",
+        "name": "Knowledge of age immaterial"
+    },
+    {
+        "section": "233A CC",
+        "name": "Deportation of non-citizens of Nigeria"
+    },
+    {
+        "section": "233B CC",
+        "name": "Interpretation"
+    },
+    {
+        "section": "233C CC",
+        "name": "Test of obscenity"
+    },
+    {
+        "section": "233D CC",
+        "name": "Prohibition of publication of obscene matter"
+    },
+    {
+        "section": "233E CC",
+        "name": "Power of search and seizure"
+    },
+    {
+        "section": "233F CC",
+        "name": "Defense of public good"
+    },
+    {
+        "section": "234 CC",
+        "name": "Common nuisance"
+    },
+    {
+        "section": "236 CC",
+        "name": "Gaming houses. (2) Unlawful gaming"
+    },
+    {
+        "section": "237 CC",
+        "name": "Police may be authorized to enter gaming houses, etc. (2) Obstructing entry of police to be evidence of unlawful gaming"
+    },
+    {
+        "section": "238 CC",
+        "name": "Indemnity of witnesses"
+    },
+    {
+        "section": "239 CC",
+        "name": "Betting houses"
+    },
+    {
+        "section": "239A CC",
+        "name": "Pool betting"
+    },
+    {
+        "section": "240 CC",
+        "name": "Definitions: lottery: lottery ticket: public lottery"
+    },
+    {
+        "section": "240A CC",
+        "name": "Offences relating to lotteries"
+    },
+    {
+        "section": "240B CC",
+        "name": "Recovery of money paid for lottery tickets"
+    },
+    {
+        "section": "240C CC",
+        "name": "Contract for sale of lottery ticket void"
+    },
+    {
+        "section": "240D CC",
+        "name": "Saving of certain race club lotteries and sweepstakes"
+    },
+    {
+        "section": "240E CC",
+        "name": "Lotteries carried on in clubs with approval of Minister"
+    },
+    {
+        "section": "241 CC",
+        "name": "Acting as keeper of brothels, gaming houses, and betting houses"
+    },
+    {
+        "section": "242 CC",
+        "name": "Misconduct with regard to corpses"
+    },
+    {
+        "section": "243 CC",
+        "name": "Exposing for sale things unfit for food or drink. (2) Adulteration of food or drink intended for sale"
+    },
+    {
+        "section": "244 CC",
+        "name": "Dealing in diseased meat"
+    },
+    {
+        "section": "245 CC",
+        "name": "Fouling water"
+    },
+    {
+        "section": "246 CC",
+        "name": "Burials in houses"
+    },
+    {
+        "section": "247 CC",
+        "name": "Noxious acts"
+    },
+    {
+        "section": "248 CC",
+        "name": "Sale of matches made with white phosphorus: use of white phosphorus in manufacture of matches"
+    },
+    {
+        "section": "249 CC",
+        "name": "Idle and disorderly persons"
+    },
+    {
+        "section": "250 CC",
+        "name": "Rogues and vagabonds"
+    },
+    {
+        "section": "251 CC",
+        "name": "Bringing contempt on uniform"
+    },
+    {
+        "section": "252 CC",
+        "name": "Definition of assault"
+    },
+    {
+        "section": "253 CC",
+        "name": "Assaults unlawful"
+    },
+    {
+        "section": "254 CC",
+        "name": "Execution of sentence"
+    },
+    {
+        "section": "255 CC",
+        "name": "Execution of process"
+    },
+    {
+        "section": "256 CC",
+        "name": "Execution of warrant"
+    },
+    {
+        "section": "257 CC",
+        "name": "Erroneous sentence or process or warrant"
+    },
+    {
+        "section": "258 CC",
+        "name": "Sentence or process or warrant without jurisdiction"
+    },
+    {
+        "section": "259 CC",
+        "name": "Arrest of wrong person"
+    },
+    {
+        "section": "260 CC",
+        "name": "Irregular process or warrant"
+    },
+    {
+        "section": "261 CC",
+        "name": "Force used in executing process or in arrest"
+    },
+    {
+        "section": "271 CC",
+        "name": "Peace officer preventing escape from arrest"
+    },
+    {
+        "section": "272 CC",
+        "name": "Other cases of preventing escape from arrest"
+    },
+    {
+        "section": "273 CC",
+        "name": "Preventing escape or rescue after arrest"
+    },
+    {
+        "section": "275 CC",
+        "name": "Preventing a breach of the peace"
+    },
+    {
+        "section": "276 CC",
+        "name": "Suppression of riot"
+    },
+    {
+        "section": "277 CC",
+        "name": "Suppression of riot by peace officers"
+    },
+    {
+        "section": "278 CC",
+        "name": "Suppression of riot by person acting under lawful orders"
+    },
+    {
+        "section": "279 CC",
+        "name": "Suppression of riot by person acting without order in case of emergency"
+    },
+    {
+        "section": "280 CC",
+        "name": "Riot: persons subject to military law or members of the police forces"
+    },
+    {
+        "section": "281 CC",
+        "name": "Prevention of offences for which an offender may be arrested without warrant: prevention of violence by persons of unsound mind"
+    },
+    {
+        "section": "282 CC",
+        "name": "Defense of dwelling-house"
+    },
+    {
+        "section": "283 CC",
+        "name": "Provocation"
+    },
+    {
+        "section": "284 CC",
+        "name": "Defense of provocation"
+    },
+    {
+        "section": "285 CC",
+        "name": "Prevention of repetition of insult"
+    },
+    {
+        "section": "286 CC",
+        "name": "Self-defense against unprovoked assault"
+    },
+    {
+        "section": "287 CC",
+        "name": "Self-defense against provoked assault"
+    },
+    {
+        "section": "288 CC",
+        "name": "Aiding in self-defense"
+    },
+    {
+        "section": "289 CC",
+        "name": "Defense of movable property against trespassers"
+    },
+    {
+        "section": "290 CC",
+        "name": "Defence of movable property with claim of right"
+    },
+    {
+        "section": "291 CC",
+        "name": "Defence of movable property without claim of right"
+    },
+    {
+        "section": "292 CC",
+        "name": "Defence of premises against trespassers: removal of disorderly persons"
+    },
+    {
+        "section": "293 CC",
+        "name": "Defence of possession of real property or vessel with claim of right"
+    },
+    {
+        "section": "294 CC",
+        "name": "Exercise of right of way or easement"
+    },
+    {
+        "section": "295 CC",
+        "name": "Correction of child, servant, etc."
+    },
+    {
+        "section": "296 CC",
+        "name": "Use of force for Ulde"
+    },
+    {
+        "section": "297 CC",
+        "name": "Surgical operations"
+    },
+    {
+        "section": "298 CC",
+        "name": "Excessive force"
+    },
+    {
+        "section": "299 CC",
+        "name": "Consent to death immaterial"
+    },
+    {
+        "section": "300 CC",
+        "name": "Duty to provide necessaries"
+    },
+    {
+        "section": "301 CC",
+        "name": "Duty of head of family"
+    },
+    {
+        "section": "302 CC",
+        "name": "Duty of masters"
+    },
+    {
+        "section": "303 CC",
+        "name": "Duty of persons doing dangerous acts"
+    },
+    {
+        "section": "304 CC",
+        "name": "Duty of persons in charge of dangerous things"
+    },
+    {
+        "section": "305 CC",
+        "name": "Duty to do certain acts"
+    },
+    {
+        "section": "305A CC",
+        "name": "Breach of contract of person employed in certain services"
+    },
+    {
+        "section": "306 CC",
+        "name": "Killing of a human being unlawful"
+    },
+    {
+        "section": "307 CC",
+        "name": "When a child becomes a human being"
+    },
+    {
+        "section": "308 CC",
+        "name": "Definition of killing"
+    },
+    {
+        "section": "309 CC",
+        "name": "Death by acts done at childbirth"
+    },
+    {
+        "section": "310 CC",
+        "name": "Causing death by threats"
+    },
+    {
+        "section": "311 CC",
+        "name": "Acceleration of death"
+    },
+    {
+        "section": "312 CC",
+        "name": "When injury or death might be prevented by proper precaution"
+    },
+    {
+        "section": "313 CC",
+        "name": "Injury causing death in consequence of subsequent treatment"
+    },
+    {
+        "section": "314 CC",
+        "name": "Limitation as to time of death"
+    },
+    {
+        "section": "315 CC",
+        "name": "Unlawful homicide"
+    },
+    {
+        "section": "316 CC",
+        "name": "Definition of murder"
+    },
+    {
+        "section": "317 CC",
+        "name": "Definition of manslaughter"
+    },
+    {
+        "section": "318 CC",
+        "name": "Killing on provocation"
+    },
+    {
+        "section": "319 CC",
+        "name": "Punishment of murder: provision for juvenile juveniles: provision for pregnant women"
+    },
+    {
+        "section": "320 CC",
+        "name": "Attempt to murder"
+    },
+    {
+        "section": "321 CC",
+        "name": "Attempt to murder by convict"
+    },
+    {
+        "section": "322 CC",
+        "name": "Accessory after the fact to murder"
+    },
+    {
+        "section": "323 CC",
+        "name": "Written threats to murder"
+    },
+    {
+        "section": "324 CC",
+        "name": "Conspiring to murder"
+    },
+    {
+        "section": "325 CC",
+        "name": "Punishment of manslaughter"
+    },
+    {
+        "section": "326 CC",
+        "name": "Aiding suicide"
+    },
+    {
+        "section": "327 CC",
+        "name": "Attempting to commit suicide"
+    },
+    {
+        "section": "327A CC",
+        "name": "Offence of infanticide"
+    },
+    {
+        "section": "328 CC",
+        "name": "Killing unborn child"
+    },
+    {
+        "section": "329 CC",
+        "name": "Concealing the birth of children"
+    },
+    {
+        "section": "329A CC",
+        "name": "Unlawful possession of human head"
+    },
+    {
+        "section": "330 CC",
+        "name": "Disabling in order to commit felony or misdemeanor"
+    },
+    {
+        "section": "331 CC",
+        "name": "Stupefying in order to commit felony or misdemeanor"
+    },
+    {
+        "section": "332 CC",
+        "name": "Acts intended to cause grievous harm or prevent arrest"
+    },
+    {
+        "section": "333 CC",
+        "name": "Preventing escape from wreck"
+    },
+    {
+        "section": "334 CC",
+        "name": "Intentionally endangering safety of persons travelling by railway"
+    },
+    {
+        "section": "335 CC",
+        "name": "Grievous harm"
+    },
+    {
+        "section": "336 CC",
+        "name": "Attempting to injure by explosive substances"
+    },
+    {
+        "section": "337 CC",
+        "name": "Maliciously administering poison with intent to harm"
+    },
+    {
+        "section": "338 CC",
+        "name": "Wounding and similar acts"
+    },
+    {
+        "section": "339 CC",
+        "name": "Failure to supply necessaries"
+    },
+    {
+        "section": "340 CC",
+        "name": "Endangering life or health of apprentices or servants"
+    },
+    {
+        "section": "341 CC",
+        "name": "Abandoning or exposing children"
+    },
+    {
+        "section": "342 CC",
+        "name": "Setting man-trap"
+    },
+    {
+        "section": "343 CC",
+        "name": "Reckless and negligent acts"
+    },
+    {
+        "section": "344 CC",
+        "name": "Negligent acts causing harm"
+    },
+    {
+        "section": "345 CC",
+        "name": "Sending unseaworthy ship to sea"
+    },
+    {
+        "section": "346 CC",
+        "name": "Endangering safety of person travelling by railway"
+    },
+    {
+        "section": "347 CC",
+        "name": "Endangering steamships by tampering with machinery"
+    },
+    {
+        "section": "348 CC",
+        "name": "The like by engineers"
+    },
+    {
+        "section": "349 CC",
+        "name": "Evading laws as to shipping dangerous goods"
+    },
+    {
+        "section": "350 CC",
+        "name": "Landing, etc., explosives"
+    },
+    {
+        "section": "351 CC",
+        "name": "Punishment of assault"
+    },
+    {
+        "section": "352 CC",
+        "name": "Assault with intent to commit unnatural offence"
+    },
+    {
+        "section": "353 CC",
+        "name": "Indecent assault on males"
+    },
+    {
+        "section": "354 CC",
+        "name": "Assaults on persons protecting wrecks"
+    },
+    {
+        "section": "355 CC",
+        "name": "Assaults occasioning harm"
+    },
+    {
+        "section": "356 CC",
+        "name": "Serious assaults"
+    },
+    {
+        "section": "357 CC",
+        "name": "Definition of rape"
+    },
+    {
+        "section": "358 CC",
+        "name": "Punishment of rape"
+    },
+    {
+        "section": "359 CC",
+        "name": "Attempt to commit rape"
+    },
+    {
+        "section": "360 CC",
+        "name": "Indecent assaults on females"
+    },
+    {
+        "section": "361 CC",
+        "name": "Abduction"
+    },
+    {
+        "section": "362 CC",
+        "name": "Abduction of girls under sixteen"
+    },
+    {
+        "section": "363 CC",
+        "name": "Ignorance of age of girl, or consent, no defence"
+    },
+    {
+        "section": "364 CC",
+        "name": "Kidnapping"
+    },
+    {
+        "section": "365 CC",
+        "name": "Deprivation of liberty"
+    },
+    {
+        "section": "366 CC",
+        "name": "Compelling action by intimidation"
+    },
+    {
+        "section": "367 CC",
+        "name": "Compelling action by assault"
+    },
+    {
+        "section": "368 CC",
+        "name": "Concealment of matters affecting liberty"
+    },
+    {
+        "section": "369 CC",
+        "name": "Slave dealing"
+    },
+    {
+        "section": "370 CC",
+        "name": "Bigamy"
+    },
+    {
+        "section": "371 CC",
+        "name": "Child-stealing"
+    },
+    {
+        "section": "372 CC",
+        "name": "Desertion of children"
+    },
+    {
+        "section": "373 CC",
+        "name": "Definition of defamatory matter"
+    },
+    {
+        "section": "374 CC",
+        "name": "Definition of publication"
+    },
+    {
+        "section": "375 CC",
+        "name": "Publication of defamatory matter"
+    },
+    {
+        "section": "376 CC",
+        "name": "Publishing defamatory matter within tent to extort"
+    },
+    {
+        "section": "377 CC",
+        "name": "Publication of truth for public benefit"
+    },
+    {
+        "section": "378 CC",
+        "name": "Cases in which publication is absolutely privileged"
+    },
+    {
+        "section": "379 CC",
+        "name": "Cases in which publication is conditionally privileged"
+    },
+    {
+        "section": "380 CC",
+        "name": "Publication in a periodical"
+    },
+    {
+        "section": "381 CC",
+        "name": "Protection of innocent sellers of books and newspapers"
+    },
+    {
+        "section": "382 CC",
+        "name": "Things capable of being stolen"
+    },
+    {
+        "section": "383 CC",
+        "name": "Definition of stealing"
+    },
+    {
+        "section": "384 CC",
+        "name": "Special cases"
+    },
+    {
+        "section": "385 CC",
+        "name": "Funds, etc, held under direction"
+    },
+    {
+        "section": "386 CC",
+        "name": "Funds, etc, received by agents for sale"
+    },
+    {
+        "section": "387 CC",
+        "name": "Money received for another"
+    },
+    {
+        "section": "388 CC",
+        "name": "Stealing by persons having an interest in thing stolen"
+    },
+    {
+        "section": "389 CC",
+        "name": "Husband and wife"
+    },
+    {
+        "section": "390 CC",
+        "name": "Punishment of stealing"
+    },
+    {
+        "section": "391 CC",
+        "name": "Concealing registers"
+    },
+    {
+        "section": "392 CC",
+        "name": "Concealing wills"
+    },
+    {
+        "section": "393 CC",
+        "name": "Concealing deeds"
+    },
+    {
+        "section": "394 CC",
+        "name": "Killing animals with intent to steal"
+    },
+    {
+        "section": "395 CC",
+        "name": "Severing with intent to steal"
+    },
+    {
+        "section": "396 CC",
+        "name": "Fraudulently dealing with minerals in mines"
+    },
+    {
+        "section": "397 CC",
+        "name": "Bringing stolen goods into Nigeria"
+    },
+    {
+        "section": "398 CC",
+        "name": "Fraudulent disposition of mortgaged goods"
+    },
+    {
+        "section": "399 CC",
+        "name": "Definition of mortgaged goods; consent of mortgagee"
+    },
+    {
+        "section": "400 CC",
+        "name": "Fraudulent appropriation of power"
+    },
+    {
+        "section": "401 CC",
+        "name": "Definition of robbery"
+    },
+    {
+        "section": "402 CC",
+        "name": "Punishment of robbery"
+    },
+    {
+        "section": "403 CC",
+        "name": "Punishment for attempted robbery, etc."
+    },
+    {
+        "section": "403A CC",
+        "name": "Conspiracy to commit robbery"
+    },
+    {
+        "section": "403B CC",
+        "name": "Definition of firearms and offensive weapons"
+    },
+    {
+        "section": "404 CC",
+        "name": "Public servants demanding"
+    },
+    {
+        "section": "405 CC",
+        "name": "property, etc. Assault with intent to steal"
+    },
+    {
+        "section": "406 CC",
+        "name": "Demanding property with menaces with intent to steal"
+    },
+    {
+        "section": "407 CC",
+        "name": "Demanding property by written threats"
+    },
+    {
+        "section": "408 CC",
+        "name": "Attempts at extortion by threats"
+    },
+    {
+        "section": "409 CC",
+        "name": "Procuring execution of deeds, etc., by threats"
+    },
+    {
+        "section": "410 CC",
+        "name": "Definitions"
+    },
+    {
+        "section": "411 CC",
+        "name": "Housebreaking: burglary"
+    },
+    {
+        "section": "412 CC",
+        "name": "Entering dwelling-house with intent to commit felony"
+    },
+    {
+        "section": "413 CC",
+        "name": "Breaking into building and committing felony"
+    },
+    {
+        "section": "414 CC",
+        "name": "Breaking into building with intent to commit felony"
+    },
+    {
+        "section": "415 CC",
+        "name": "Breaking into place of worship and committing felony"
+    },
+    {
+        "section": "416 CC",
+        "name": "Breaking into place of worship with intent to commit felony"
+    },
+    {
+        "section": "417 CC",
+        "name": "Persons found armed, etc., with intent to commit felony"
+    },
+    {
+        "section": "418 CC",
+        "name": "Definition"
+    },
+    {
+        "section": "419 CC",
+        "name": "Obtaining goods by false pretences"
+    },
+    {
+        "section": "419A CC",
+        "name": "Obtaining credit by false pretenses or other fraud"
+    },
+    {
+        "section": "419B CC",
+        "name": "Presumption as to false pretences in certain circumstances"
+    },
+    {
+        "section": "420 CC",
+        "name": "Obtaining execution of a security by false pretences"
+    },
+    {
+        "section": "421 CC",
+        "name": "Cheating"
+    },
+    {
+        "section": "422 CC",
+        "name": "Conspiracy to defraud"
+    },
+    {
+        "section": "423 CC",
+        "name": "Frauds on sale or mortgage of property"
+    },
+    {
+        "section": "424 CC",
+        "name": "Pretending to exercise witchcraft or tell fortunes"
+    },
+    {
+        "section": "425 CC",
+        "name": "Obtaining registration, etc., by false pretences"
+    },
+    {
+        "section": "427 CC",
+        "name": "Receiving stolen property, etc."
+    },
+    {
+        "section": "428 CC",
+        "name": "Unlawful possession of arms, etc., belonging to Armed or Police Forces"
+    },
+    {
+        "section": "429 CC",
+        "name": "Receiving after change of ownership"
+    },
+    {
+        "section": "430 CC",
+        "name": "Having possession of thing reasonably suspected of having been stolen"
+    },
+    {
+        "section": "431 CC",
+        "name": "Unlawfully using animals or vehicles"
+    },
+    {
+        "section": "432 CC",
+        "name": "Suspicion of stealing animals"
+    },
+    {
+        "section": "433 CC",
+        "name": "Taking reward for recovery of property obtained by means of felony or misdemeanor"
+    },
+    {
+        "section": "434 CC",
+        "name": "Trustees fraudulently disposing of trust property"
+    },
+    {
+        "section": "435 CC",
+        "name": "Directors and officers of corporations or companies fraudulently appropriating property or keeping fraudulent accounts, or falsifying books or accounts"
+    },
+    {
+        "section": "436 CC",
+        "name": "False statements by officials of Companies"
+    },
+    {
+        "section": "437 CC",
+        "name": "Defence"
+    },
+    {
+        "section": "438 CC",
+        "name": "Fraudulent false accounting"
+    },
+    {
+        "section": "439 CC",
+        "name": "False accounting by public officer"
+    },
+    {
+        "section": "440 CC",
+        "name": "Unlawful acts"
+    },
+    {
+        "section": "441 CC",
+        "name": "Acts done with intent to defraud"
+    },
+    {
+        "section": "442 CC",
+        "name": "Damage"
+    },
+    {
+        "section": "443 CC",
+        "name": "Arson"
+    },
+    {
+        "section": "444 CC",
+        "name": "Attempts to commit arson"
+    },
+    {
+        "section": "445 CC",
+        "name": "Setting fire to crops and growing plants"
+    },
+    {
+        "section": "446 CC",
+        "name": "Attempting to set fire to crops, etc."
+    },
+    {
+        "section": "447 CC",
+        "name": "Casting away ships"
+    },
+    {
+        "section": "448 CC",
+        "name": "Attempts to cast away ships"
+    },
+    {
+        "section": "449 CC",
+        "name": "Obstructing and injuring railways"
+    },
+    {
+        "section": "450 CC",
+        "name": "Injuring animals"
+    },
+    {
+        "section": "451 CC",
+        "name": "Malicious injuries in general. Punishment in special cases"
+    },
+    {
+        "section": "452 CC",
+        "name": "Attempts to destroy property by explosive"
+    },
+    {
+        "section": "453 CC",
+        "name": "Attempts to injure mines"
+    },
+    {
+        "section": "454 CC",
+        "name": "Interfering with signals used for purposes of navigation"
+    },
+    {
+        "section": "455 CC",
+        "name": "Interfering with navigation works"
+    },
+    {
+        "section": "456 CC",
+        "name": "Communicating infectious diseases to animals"
+    },
+    {
+        "section": "457 CC",
+        "name": "Removing boundary marks with intent to defraud"
+    },
+    {
+        "section": "458 CC",
+        "name": "Wilful damage, etc., to survey and boundary marks"
+    },
+    {
+        "section": "459 CC",
+        "name": "Obstructing railways"
+    },
+    {
+        "section": "459A CC",
+        "name": "Obstructing aircraft"
+    },
+    {
+        "section": "459B CC",
+        "name": "Trespass on aerodrome"
+    },
+    {
+        "section": "460 CC",
+        "name": "Penalties for damage, etc., to railway works"
+    },
+    {
+        "section": "461 CC",
+        "name": "Sending letters threatening to burn or destroy"
+    },
+    {
+        "section": "462 CC",
+        "name": "Arrest without warrant"
+    },
+    {
+        "section": "465 CC",
+        "name": "Definition of forgery"
+    },
+    {
+        "section": "466 CC",
+        "name": "Certain matters immaterial"
+    },
+    {
+        "section": "467 CC",
+        "name": "Punishment of forgery in general. Punishment in special cases"
+    },
+    {
+        "section": "468 CC",
+        "name": "Uttering false documents and counterfeit seals"
+    },
+    {
+        "section": "469 CC",
+        "name": "Uttering cancelled or exhausted documents"
+    },
+    {
+        "section": "470 CC",
+        "name": "Uttering cancelled stamps"
+    },
+    {
+        "section": "471 CC",
+        "name": "Procuring execution of documents by false pretences"
+    },
+    {
+        "section": "472 CC",
+        "name": "Obliterating crossings on cheques"
+    },
+    {
+        "section": "473 CC",
+        "name": "Making documents without authority"
+    },
+    {
+        "section": "474 CC",
+        "name": "Demanding property upon forged testamentary instruments"
+    },
+    {
+        "section": "475 CC",
+        "name": "Purchasing forged bank notes"
+    },
+    {
+        "section": "476 CC",
+        "name": "Falsifying warrants for money payable under public authority"
+    },
+    {
+        "section": "477 CC",
+        "name": "Falsification of register"
+    },
+    {
+        "section": "478 CC",
+        "name": "Sending false certificate of marriage to registrar"
+    },
+    {
+        "section": "479 CC",
+        "name": "False statements for the purpose of registers of births, deaths and marriages"
+    },
+    {
+        "section": "480 CC",
+        "name": "Instruments and materials for forgery"
+    },
+    {
+        "section": "480A CC",
+        "name": "Unlawful inquiries relating to the possibility of forgery"
+    },
+    {
+        "section": "481 CC",
+        "name": "Counterfeit stamps"
+    },
+    {
+        "section": "482 CC",
+        "name": "Paper for postal purposes"
+    },
+    {
+        "section": "483 CC",
+        "name": "Paper and dies for postage stamps"
+    },
+    {
+        "section": "484 CC",
+        "name": "Personation in general"
+    },
+    {
+        "section": "485 CC",
+        "name": "Falsely acknowledging deeds, recognizances, etc."
+    },
+    {
+        "section": "486 CC",
+        "name": "Personation of a person named in a certificate"
+    },
+    {
+        "section": "487 CC",
+        "name": "Lending, etc, certificate for personation"
+    },
+    {
+        "section": "488 CC",
+        "name": "Personation of person name dina testimonial or character"
+    },
+    {
+        "section": "489 CC",
+        "name": "Lending, etc., testimonial for personation"
+    },
+    {
+        "section": "490 CC",
+        "name": "Fraudulent dealing with property by debtors"
+    },
+    {
+        "section": "491 CC",
+        "name": "Making or dealing in infringing copies of copyright work"
+    },
+    {
+        "section": "492 CC",
+        "name": "Being in possession of plate for making infringing copies: giving unauthorized performances of copyright work"
+    },
+    {
+        "section": "493 CC",
+        "name": "Forfeiture of copies or plates"
+    },
+    {
+        "section": "494.(1)(a) CC",
+        "name": "Corrupt acceptance of gift"
+    },
+    {
+        "section": "494.(.(b) CC",
+        "name": "Corrupt gift to agent"
+    },
+    {
+        "section": "494.( (c) CC",
+        "name": "Gift to agent of receipt, etc, with intent to mislead principal"
+    },
+    {
+        "section": "495 CC",
+        "name": "Offences of cruelty"
+    },
+    {
+        "section": "496 CC",
+        "name": "Court may order destruction of animal"
+    },
+    {
+        "section": "497 CC",
+        "name": "Court may deprive person of ownership"
+    },
+    {
+        "section": "498 CC",
+        "name": "Power of police to take charge of animal or vehicle"
+    },
+    {
+        "section": "499 CC",
+        "name": "Definitions"
+    },
+    {
+        "section": "500 CC",
+        "name": "Interpretation"
+    },
+    {
+        "section": "501 CC",
+        "name": "Offences in relationships"
+    },
+    {
+        "section": "502 CC",
+        "name": "Entering ship or wharf without ticket"
+    },
+    {
+        "section": "503 CC",
+        "name": "Power to exclude drunken person from ship"
+    },
+    {
+        "section": "504 CC",
+        "name": "Jurisdiction"
+    },
+    {
+        "section": "505 CC",
+        "name": "Interpretation"
+    },
+    {
+        "section": "506 CC",
+        "name": "Obligation to complete voyage"
+    },
+    {
+        "section": "507 CC",
+        "name": "Offences by members of a crew"
+    },
+    {
+        "section": "508 CC",
+        "name": "Attempts to commit offences"
+    },
+    {
+        "section": "509 CC",
+        "name": "Punishment of attempts to commit felonies"
+    },
+    {
+        "section": "510 CC",
+        "name": "Punishment of attempts to commit misdemeanors"
+    },
+    {
+        "section": "511 CC",
+        "name": "Punishment of attempts to commits impel offences"
+    },
+    {
+        "section": "512 CC",
+        "name": "Reduction of punishment"
+    },
+    {
+        "section": "513 CC",
+        "name": "Attempts to procure commission of criminal acts"
+    },
+    {
+        "section": "514 CC",
+        "name": "Preparation to commit crimes with explosives, etc."
+    },
+    {
+        "section": "515 CC",
+        "name": "Neglect to prevent felony"
+    },
+    {
+        "section": "516 CC",
+        "name": "Conspiracy to commit felony"
+    },
+    {
+        "section": "516A CC",
+        "name": "Conspiracy to commit felony against law of a State"
+    },
+    {
+        "section": "517 CC",
+        "name": "Conspiracy to commit offence"
+    },
+    {
+        "section": "517A CC",
+        "name": "Conspiracy to commit offence against law of a State"
+    },
+    {
+        "section": "518 CC",
+        "name": "Other conspiracies"
+    },
+    {
+        "section": "518A CC",
+        "name": "Conspiracy in trade dispute"
+    },
+    {
+        "section": "519 CC",
+        "name": "Accessories after the fact to felonies"
+    },
+    {
+        "section": "520 CC",
+        "name": "Accessories after the fact to misdemeanors"
+    },
+    {
+        "section": "521 CC",
+        "name": "Accessories after the fact to simple offences"
+    }
+=======
     {"section": "37 CC", "name": "Treason"},
     {"section": "38 CC", "name": "Instigating invasion of Nigeria"},
     {"section": "40 CC", "name": "Concealment of treason"},
@@ -519,4 +2025,5 @@
     {"section": "Sec. 8 AFF", "name": "Conspiracy; aiding"},
     {"section": "Sec. 12 AFF", "name": "Duty to obtain subscriber's name and address"},
     {"section": "Sec. 13 AFF", "name": "Duties of telecommunication; internet service providers and internet cafe"}
+>>>>>>> main
 ]

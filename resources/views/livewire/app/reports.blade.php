@@ -1,8 +1,64 @@
+<<<<<<< HEAD
+<div x-data="{ 
+    activeTab: @entangle('tab'),
+    init() {
+        // Sync tab with URL parameter on page load
+        this.activeTab = @this.tab;
+    }
+}"
+=======
 <div x-data="{ activeTab: 'all' }"
+>>>>>>> main
      class="flex h-full flex-col gap-4 p-4 md:gap-6 md:p-6">
     <div class="h-max w-full bg-white shadow">
         <div class="border-b-2 p-4">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+<<<<<<< HEAD
+                @if (!$division)
+                    <div class="flex items-center gap-4">
+                        <!-- All Tab - Always visible -->
+                        <h3 x-on:click="activeTab = 'all'"
+                            :class="activeTab === 'all' ? 'text-blue-900' : 'text-gray-300'"
+                            class="cursor-pointer text-xl">All Reports</h3>
+
+                        @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
+                            <span class="text-gray-400">|</span>
+                        @endif
+
+                        @if (auth()->user()->can('create report'))
+                            <h3 x-on:click="activeTab = 'sent'"
+                                :class="activeTab === 'sent' ? 'text-blue-900' : 'text-gray-300'"
+                                class="cursor-pointer text-xl">Sent Reports</h3>
+                        @endif
+                        @if (auth()->user()->can('view reports'))
+                            @if (auth()->user()->cannot('create report'))
+                                <span x-intersect.once="activeTab = 'received'"></span>
+                            @else
+                                <span class="text-gray-400">|</span>
+                            @endif
+                            <h3 x-on:click="activeTab = 'received'"
+                                :class="activeTab === 'received' ? 'text-blue-900' : 'text-gray-300'"
+                                class="cursor-pointer text-xl">Received Reports</h3>
+                        @endif
+                    </div>
+                @else
+                    <div class="flex items-center gap-4">
+                        <h3 class="text-xl font-semibold text-blue-900">{{ $this->divisionName ?? 'Division' }} Reports</h3>
+                        
+                        <!-- Show tabs when viewing a division -->
+                        @if (auth()->user()->can('view divisions'))
+                            <span class="text-gray-400">|</span>
+                            <h3 x-on:click="activeTab = 'sent'"
+                                :class="activeTab === 'sent' ? 'text-blue-900' : 'text-gray-300'"
+                                class="cursor-pointer text-xl">Sent Reports</h3>
+                            <span class="text-gray-400">|</span>
+                            <h3 x-on:click="activeTab = 'received'"
+                                :class="activeTab === 'received' ? 'text-blue-900' : 'text-gray-300'"
+                                class="cursor-pointer text-xl">Received Reports</h3>
+                        @endif
+                    </div>
+                @endif
+=======
                 <div class="flex items-center gap-4">
                     <!-- All Tab - Always visible -->
                     <h3 x-on:click="activeTab = 'all'"
@@ -29,6 +85,7 @@
                             class="cursor-pointer text-xl">Received Reports</h3>
                     @endif
                 </div>
+>>>>>>> main
             </div>
             <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div class="flex w-fit flex-wrap items-center gap-4">
@@ -157,7 +214,11 @@
                         </div>
                     </div>
                 </div>
+<<<<<<< HEAD
+                @if (auth()->user()->can('create report') && !$division)
+=======
                 @if (auth()->user()->can('create report'))
+>>>>>>> main
                     <button x-data
                             x-on:click="$dispatch('show-create-report')"
                             class="flex h-max w-fit items-center justify-center gap-3 rounded-full bg-blue-950 p-2 font-semibold text-white md:h-auto md:pl-4 md:pr-8">
@@ -235,7 +296,11 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100 bg-white">
                     @forelse ($this->allReports as $report)
+<<<<<<< HEAD
+                        <x-reports.all-report-item :report="$report" :iteration="$loop->iteration" />
+=======
                         <x-reports.all-report-item :report="$report" />
+>>>>>>> main
                     @empty
                         <tr>
                             <td colspan="9"
@@ -277,11 +342,20 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
+<<<<<<< HEAD
+                @if (auth()->user()->can('create report') || $division)
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        @forelse ($this->sentReports as $report)
+                            <x-reports.report-item :report="$report"
+                                                   :received="false"
+                                                   :iteration="$loop->iteration" />
+=======
                 @if (auth()->user()->can('create report'))
                     <tbody class="divide-y divide-gray-100 bg-white">
                         @forelse ($this->sentReports as $report)
                             <x-reports.report-item :report="$report"
                                                    :received="false" />
+>>>>>>> main
                         @empty
                             <tr>
                                 <td colspan="8"
@@ -299,7 +373,11 @@
             </table>
 
             <!-- Sent Reports Pagination -->
+<<<<<<< HEAD
+            @if (auth()->user()->can('create report') || $division)
+=======
             @if (auth()->user()->can('create report'))
+>>>>>>> main
                 <div x-cloak
                      x-show="activeTab === 'sent'"
                      class="border-t border-gray-200 px-4 py-3">
@@ -327,11 +405,20 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
+<<<<<<< HEAD
+                @if (auth()->user()->can('view reports') || $division)
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        @forelse ($this->receivedReports as $report)
+                            <x-reports.report-item :report="$report"
+                                                   :received="true"
+                                                   :iteration="$loop->iteration" />
+=======
                 @if (auth()->user()->can('view reports'))
                     <tbody class="divide-y divide-gray-100 bg-white">
                         @forelse ($this->receivedReports as $report)
                             <x-reports.report-item :report="$report"
                                                    :received="true" />
+>>>>>>> main
                         @empty
                             <tr>
                                 <td colspan="8"
@@ -349,7 +436,11 @@
             </table>
 
             <!-- Received Reports Pagination -->
+<<<<<<< HEAD
+            @if (auth()->user()->can('view reports') || $division)
+=======
             @if (auth()->user()->can('view reports'))
+>>>>>>> main
                 <div x-cloak
                      x-show="activeTab === 'received'"
                      class="border-t border-gray-200 px-4 py-3">

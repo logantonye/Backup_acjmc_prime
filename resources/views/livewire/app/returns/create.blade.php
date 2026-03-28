@@ -84,10 +84,16 @@
                 </select>
             </div>
 
+<<<<<<< HEAD
+<div class="flex flex-col gap-2">
+                <label for="quarter">Quarter Assigned</label>
+                <select wire:model="quarter">
+=======
             <div class="flex flex-col gap-2">
                 <label for="quarter">Quarter Assigned</label>
                 <select wire:model="quarter"
                         required>
+>>>>>>> main
                     <option value="">Select Quarter</option>
                     @foreach ($this->quarters as $q)
                         <option value="{{ $q->id }}">{{ $q->name }}</option>

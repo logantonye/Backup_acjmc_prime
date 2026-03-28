@@ -26,6 +26,20 @@ class InformationFiled extends Component
 
     public ?string $endDate = null;
 
+<<<<<<< HEAD
+    #[Computed]
+    public function divisionName()
+    {
+        if (! $this->division) {
+            return null;
+        }
+        $user = \App\Models\User::find($this->division);
+
+        return $user?->profile?->fullName();
+    }
+
+=======
+>>>>>>> main
     public function mount(): void
     {
         abort_unless(Auth::user()->can('receive case file') || Auth::user()->can('view case file'), 403);
@@ -62,6 +76,22 @@ class InformationFiled extends Component
     #[Computed()]
     public function information()
     {
+<<<<<<< HEAD
+        // If filtering by division, get information filed from that division
+        if ($this->division) {
+            $divisionUser = \App\Models\User::find($this->division);
+            if ($divisionUser && $divisionUser->profile) {
+                $query = $divisionUser->profile->informationFiles()->with(['parties.category']);
+            } else {
+                $query = $this->getInformationFiledQuery()->with(['parties.category']);
+            }
+        } else {
+            if (Auth::user()->can('receive case file')) {
+                $query = Auth::user()->profile->informationFiles()->with(['parties.category']);
+            } else {
+                $query = $this->getInformationFiledQuery()->with(['parties.category']);
+            }
+=======
         if (Auth::user()->can('receive case file')) {
             $query = Auth::user()->profile->informationFiles()->with(['parties.category']);
         } else {
@@ -75,6 +105,7 @@ class InformationFiled extends Component
                     $userQuery->where('id', $this->division);
                 });
             });
+>>>>>>> main
         }
 
         if ($this->startDate) {

@@ -7,7 +7,11 @@
                         <tr>
                             <th class="w-12 whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">S/N</th>
                             <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
+<<<<<<< HEAD
+                            <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">
+=======
                             <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Complaint
+>>>>>>> main
                                 Crime Registration Number
                             </th>
                             <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700">Alleged
