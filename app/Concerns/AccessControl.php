@@ -200,7 +200,6 @@ trait AccessControl
         }
 
         if (empty($this->accessCaseFilesQueryModels)) {
-<<<<<<< HEAD
             // Only return profile's caseFiles if the profile has the caseFiles() method
             if (method_exists(Auth::user()->profile, 'caseFiles')) {
                 return Auth::user()->profile->caseFiles();
@@ -208,9 +207,6 @@ trait AccessControl
 
             // Return empty query if profile doesn't have caseFiles relationship
             return CaseFile::query()->whereRaw('1 = 0');
-=======
-            return Auth::user()->profile->caseFiles();
->>>>>>> main
         }
 
         $accessibleTypes = $this->accessCaseFilesQueryModels;
@@ -253,7 +249,6 @@ trait AccessControl
             $this->accessReturnsQueryModels = $this->getAccessControlModels('view returns');
         }
         if (empty($this->accessReturnsQueryModels)) {
-<<<<<<< HEAD
             // Only return profile's returns if the profile has the returns() method
             if (method_exists(Auth::user()->profile, 'returns')) {
                 return Auth::user()->profile->returns();
@@ -261,9 +256,6 @@ trait AccessControl
 
             // Return empty query if profile doesn't have returns relationship
             return Returns::query()->whereRaw('1 = 0');
-=======
-            return Auth::user()->profile->returns();
->>>>>>> main
         }
 
         return Returns::query()->whereIn('returnable_type', $this->accessReturnsQueryModels);
@@ -311,7 +303,6 @@ trait AccessControl
             $this->accessCourtCasesQueryModels = $this->getAccessControlModels('view court cases');
         }
         if (empty($this->accessCourtCasesQueryModels)) {
-<<<<<<< HEAD
             // Only return profile's courtCases if the profile has the courtCases() method
             if (method_exists(Auth::user()->profile, 'courtCases')) {
                 return Auth::user()->profile->courtCases();
@@ -319,9 +310,6 @@ trait AccessControl
 
             // Return empty query if profile doesn't have courtCases relationship
             return CourtCase::query()->whereRaw('1 = 0');
-=======
-            return Auth::user()->profile->courtCases();
->>>>>>> main
         }
 
         return CourtCase::query()->whereIn('caseable_type', $this->accessCourtCasesQueryModels);
@@ -333,7 +321,6 @@ trait AccessControl
             $this->accessCasesQueryModels = $this->getAccessControlModels('view cases');
         }
         if (empty($this->accessCasesQueryModels)) {
-<<<<<<< HEAD
             // Only return profile's cases if the profile has the cases() method
             if (method_exists(Auth::user()->profile, 'cases')) {
                 return Auth::user()->profile->cases();
@@ -341,9 +328,6 @@ trait AccessControl
 
             // Return empty query if profile doesn't have cases relationship
             return Cases::query()->whereRaw('1 = 0');
-=======
-            return Auth::user()->profile->cases();
->>>>>>> main
         }
 
         return Cases::query()->whereIn('caseable_type', $this->accessCasesQueryModels);
@@ -436,7 +420,6 @@ trait AccessControl
             $this->accessReportsQueryModels = $this->getAccessControlModels('view reports');
         }
         if (empty($this->accessReportsQueryModels)) {
-<<<<<<< HEAD
             // Only return profile's reports if the profile has the reports() method
             if (method_exists(Auth::user()->profile, 'reports')) {
                 return Auth::user()->profile->reports();
@@ -444,9 +427,6 @@ trait AccessControl
 
             // Return empty query if profile doesn't have reports relationship
             return Report::query()->whereRaw('1 = 0');
-=======
-            return Auth::user()->profile->reports();
->>>>>>> main
         }
 
         return Report::query()->whereIn('reportable_type', $this->accessReportsQueryModels);

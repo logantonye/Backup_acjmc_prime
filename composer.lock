@@ -8,18 +8,6 @@
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
-<<<<<<< HEAD
-            "version": "v3.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/barryvdh/laravel-dompdf.git",
-                "reference": "8e71b99fc53bb8eb77f316c3c452dd74ab7cb25d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/barryvdh/laravel-dompdf/zipball/8e71b99fc53bb8eb77f316c3c452dd74ab7cb25d",
-                "reference": "8e71b99fc53bb8eb77f316c3c452dd74ab7cb25d",
-=======
             "version": "v3.1.2",
             "source": {
                 "type": "git",
@@ -30,25 +18,16 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/barryvdh/laravel-dompdf/zipball/ee3b72b19ccdf57d0243116ecb2b90261344dedc",
                 "reference": "ee3b72b19ccdf57d0243116ecb2b90261344dedc",
->>>>>>> main
                 "shasum": ""
             },
             "require": {
                 "dompdf/dompdf": "^3.0",
-<<<<<<< HEAD
                 "illuminate/support": "^9|^10|^11|^12",
-=======
-                "illuminate/support": "^9|^10|^11|^12|^13.0",
->>>>>>> main
                 "php": "^8.1"
             },
             "require-dev": {
                 "larastan/larastan": "^2.7|^3.0",
-<<<<<<< HEAD
                 "orchestra/testbench": "^7|^8|^9|^10",
-=======
-                "orchestra/testbench": "^7|^8|^9.16|^10|^11.0",
->>>>>>> main
                 "phpro/grumphp": "^2.5",
                 "squizlabs/php_codesniffer": "^3.5"
             },
@@ -90,11 +69,7 @@
             ],
             "support": {
                 "issues": "https://github.com/barryvdh/laravel-dompdf/issues",
-<<<<<<< HEAD
                 "source": "https://github.com/barryvdh/laravel-dompdf/tree/v3.1.1"
-=======
-                "source": "https://github.com/barryvdh/laravel-dompdf/tree/v3.1.2"
->>>>>>> main
             },
             "funding": [
                 {
@@ -106,7 +81,6 @@
                     "type": "github"
                 }
             ],
-<<<<<<< HEAD
             "time": "2025-02-13T15:07:54+00:00"
         },
         {
@@ -121,22 +95,6 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/brick/math/zipball/618a8077b3c326045e10d5788ed713b341fcfe40",
                 "reference": "618a8077b3c326045e10d5788ed713b341fcfe40",
-=======
-            "time": "2026-02-21T08:51:10+00:00"
-        },
-        {
-            "name": "brick/math",
-            "version": "0.14.8",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/brick/math.git",
-                "reference": "63422359a44b7f06cae63c3b429b59e8efcc0629"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/brick/math/zipball/63422359a44b7f06cae63c3b429b59e8efcc0629",
-                "reference": "63422359a44b7f06cae63c3b429b59e8efcc0629",
->>>>>>> main
                 "shasum": ""
             },
             "require": {
@@ -175,11 +133,7 @@
             ],
             "support": {
                 "issues": "https://github.com/brick/math/issues",
-<<<<<<< HEAD
                 "source": "https://github.com/brick/math/tree/0.14.5"
-=======
-                "source": "https://github.com/brick/math/tree/0.14.8"
->>>>>>> main
             },
             "funding": [
                 {
@@ -187,7 +141,6 @@
                     "type": "github"
                 }
             ],
-<<<<<<< HEAD
             "time": "2026-02-03T18:06:51+00:00"
         },
         {
@@ -202,22 +155,6 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/kylekatarnls/carbon-cli/zipball/731abb683384d6296c8f35fe0e1db3fc7c1eaddd",
                 "reference": "731abb683384d6296c8f35fe0e1db3fc7c1eaddd",
-=======
-            "time": "2026-02-10T14:33:43+00:00"
-        },
-        {
-            "name": "carbon-cli/carbon-cli",
-            "version": "1.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/kylekatarnls/carbon-cli.git",
-                "reference": "737d80d7a76a3bde5876c71c29704a6ce4714f1d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/kylekatarnls/carbon-cli/zipball/737d80d7a76a3bde5876c71c29704a6ce4714f1d",
-                "reference": "737d80d7a76a3bde5876c71c29704a6ce4714f1d",
->>>>>>> main
                 "shasum": ""
             },
             "require": {
