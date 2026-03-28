@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Concerns\AccessControl;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -23,20 +24,17 @@ class DppInformationFiled extends Component
 
     public ?string $endDate = null;
 
-<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
         if (! $this->division) {
             return null;
         }
-        $user = \App\Models\User::find($this->division);
+        $user = User::find($this->division);
 
         return $user?->profile?->fullName();
     }
 
-=======
->>>>>>> main
     public function mount()
     {
         // Check for existing permissions - using similar logic to other DPP components
@@ -69,10 +67,9 @@ class DppInformationFiled extends Component
     #[Computed()]
     public function dppInformation()
     {
-<<<<<<< HEAD
         // If filtering by division, get information filed from that division
         if ($this->division) {
-            $divisionUser = \App\Models\User::find($this->division);
+            $divisionUser = User::find($this->division);
             if ($divisionUser && $divisionUser->profile) {
                 $query = $divisionUser->profile->dppInformationFiles();
             } else {
@@ -86,21 +83,6 @@ class DppInformationFiled extends Component
             } else {
                 $query = $this->getDppInformationFiledQuery();
             }
-=======
-        if (Auth::user()->can('send dpp legal advice')) {
-            $query = Auth::user()->profile->dppInformationFiles();
-        } else {
-            $query = $this->getDppInformationFiledQuery();
-        }
-
-        // Division filter
-        if ($this->division) {
-            $query->whereHasMorph('fileable', '*', function ($fileableQuery) {
-                $fileableQuery->whereHas('user', function ($userQuery) {
-                    $userQuery->where('id', $this->division);
-                });
-            });
->>>>>>> main
         }
 
         if ($this->startDate) {

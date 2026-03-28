@@ -4,6 +4,7 @@ namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
 use App\Models\PartyCategory;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -26,20 +27,17 @@ class InformationFiled extends Component
 
     public ?string $endDate = null;
 
-<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
         if (! $this->division) {
             return null;
         }
-        $user = \App\Models\User::find($this->division);
+        $user = User::find($this->division);
 
         return $user?->profile?->fullName();
     }
 
-=======
->>>>>>> main
     public function mount(): void
     {
         abort_unless(Auth::user()->can('receive case file') || Auth::user()->can('view case file'), 403);
@@ -76,10 +74,9 @@ class InformationFiled extends Component
     #[Computed()]
     public function information()
     {
-<<<<<<< HEAD
         // If filtering by division, get information filed from that division
         if ($this->division) {
-            $divisionUser = \App\Models\User::find($this->division);
+            $divisionUser = User::find($this->division);
             if ($divisionUser && $divisionUser->profile) {
                 $query = $divisionUser->profile->informationFiles()->with(['parties.category']);
             } else {
@@ -91,21 +88,6 @@ class InformationFiled extends Component
             } else {
                 $query = $this->getInformationFiledQuery()->with(['parties.category']);
             }
-=======
-        if (Auth::user()->can('receive case file')) {
-            $query = Auth::user()->profile->informationFiles()->with(['parties.category']);
-        } else {
-            $query = $this->getInformationFiledQuery()->with(['parties.category']);
-        }
-
-        // Division filter
-        if ($this->division) {
-            $query->whereHasMorph('fileable', '*', function ($fileableQuery) {
-                $fileableQuery->whereHas('user', function ($userQuery) {
-                    $userQuery->where('id', $this->division);
-                });
-            });
->>>>>>> main
         }
 
         if ($this->startDate) {

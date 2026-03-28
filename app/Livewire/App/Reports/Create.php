@@ -124,11 +124,7 @@ class Create extends Component
             $query->orWhere('profileable_type', $item);
         }
 
-<<<<<<< HEAD
         return $query->get()->map(fn ($user) => [
-=======
-        return $query->get()->map(fn($user) => [
->>>>>>> main
             'id' => $user->id,
             'name' => $user->profile->fullName(),
         ])->toArray();
@@ -152,11 +148,7 @@ class Create extends Component
         $report->inmates()->attach(collect($this->inmates)->pluck('id'));
         $report->nonCustodialConvicts()->attach(collect($this->non_custodial_convicts)->pluck('id'));
         if ($this->files) {
-<<<<<<< HEAD
             $report->files()->createMany(collect($this->files)->map(fn ($file) => [
-=======
-            $report->files()->createMany(collect($this->files)->map(fn($file) => [
->>>>>>> main
                 'path' => $this->temporaryUploadedFile($file, true),
             ])->toArray());
         }
@@ -164,11 +156,7 @@ class Create extends Component
         if ($recipient) {
             $recipient->profile->notifications()->create([
                 'title' => 'New Report Received',
-<<<<<<< HEAD
                 'message' => 'You have received a new report from '.Auth::user()->profile->fullName(),
-=======
-                'message' => 'You have received a new report from ' . Auth::user()->profile->fullName(),
->>>>>>> main
                 'link' => route('reports.detail', ['id' => $report->id]),
             ]);
         }

@@ -3,6 +3,7 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -27,20 +28,17 @@ class DppCaseFiles extends Component
 
     public ?string $endDate = null;
 
-<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
         if (! $this->division) {
             return null;
         }
-        $user = \App\Models\User::find($this->division);
+        $user = User::find($this->division);
 
         return $user?->profile?->fullName();
     }
 
-=======
->>>>>>> main
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -89,10 +87,9 @@ class DppCaseFiles extends Component
     #[Computed]
     public function dppCaseFiles()
     {
-<<<<<<< HEAD
         // If filtering by division, get case files from that division
         if ($this->division) {
-            $divisionUser = \App\Models\User::find($this->division);
+            $divisionUser = User::find($this->division);
             if ($divisionUser && $divisionUser->profile) {
                 $query = $divisionUser->profile->dppCaseFiles()
                     ->with(['suspects']);
@@ -115,31 +112,6 @@ class DppCaseFiles extends Component
 
         // Status filter (acknowledged/unacknowledged) - only when not filtering by division
         if (! $this->division && $this->status !== '') {
-=======
-        $profile = Auth::user()->profile;
-
-        $query = (Auth::user()->can('view dpp case file'))
-            ? $this->getDppCaseFilesQuery()
-            : $profile->dppCaseFiles()->with(['suspects']);
-
-        // Division filter
-        if ($this->division) {
-            $query->where(function ($q) {
-                $q->whereHasMorph('sendable', '*', function ($ownerQuery) {
-                    $ownerQuery->whereHas('user', function ($userQuery) {
-                        $userQuery->where('id', $this->division);
-                    });
-                })->orWhereHasMorph('receivable', '*', function ($receivableQuery) {
-                    $receivableQuery->whereHas('user', function ($userQuery) {
-                        $userQuery->where('id', $this->division);
-                    });
-                });
-            });
-        }
-
-        // Status filter (acknowledged/unacknowledged)
-        if ($this->status !== '') {
->>>>>>> main
             $column = 'receivable_acknowledged';
             if ($this->status === 'ack') {
                 $query->where($column, true);

@@ -3,12 +3,12 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+use App\Models\BailStatus;
 use App\Models\CaseCategory;
-<<<<<<< HEAD
 use App\Models\Cases as CasesModel;
-=======
->>>>>>> main
+use App\Models\CaseStatus;
 use App\Models\PartyCategory;
+use App\Models\User;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
@@ -23,10 +23,7 @@ class Cases extends Component
 
     public string $search = '';
 
-<<<<<<< HEAD
     #[Url]
-=======
->>>>>>> main
     public string $selectedCategory = 'all';
 
     public string $selectedStatus = 'all';
@@ -44,7 +41,6 @@ class Cases extends Component
 
     public function mount()
     {
-<<<<<<< HEAD
         // Allow access if user has 'view cases' permission OR
         // if they have 'view divisions' permission and are viewing a specific division
         if ($this->division) {
@@ -59,9 +55,6 @@ class Cases extends Component
             // User is viewing all cases, require 'view cases' permission
             $this->authorize('view cases');
         }
-=======
-        $this->authorize('view cases');
->>>>>>> main
 
         $this->categoryIds = PartyCategory::query()
             ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
@@ -142,20 +135,17 @@ class Cases extends Component
         $this->resetPage();
     }
 
-<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
         if (! $this->division) {
             return null;
         }
-        $user = \App\Models\User::find($this->division);
+        $user = User::find($this->division);
 
         return $user?->profile?->fullName();
     }
 
-=======
->>>>>>> main
     #[On('case-updated')]
     public function refreshCases(): void
     {
@@ -166,7 +156,6 @@ class Cases extends Component
     #[Computed()]
     public function cases()
     {
-<<<<<<< HEAD
         // If user has division parameter but doesn't have 'view cases' permission,
         // build query based on 'view divisions' permission instead
         if ($this->division && ! auth()->user()->can('view cases')) {
@@ -223,8 +212,6 @@ class Cases extends Component
                 ->paginate(15);
         }
 
-=======
->>>>>>> main
         return $this->getCasesQuery()
             ->with([
                 'category',
@@ -277,7 +264,6 @@ class Cases extends Component
     #[Computed()]
     public function owners()
     {
-<<<<<<< HEAD
         // If user doesn't have 'view cases' permission but has division parameter,
         // use the view divisions permission instead
         if ($this->division && ! auth()->user()->can('view cases')) {
@@ -305,8 +291,6 @@ class Cases extends Component
                 ->toArray();
         }
 
-=======
->>>>>>> main
         return $this->getCasesQuery()
             ->with('caseable')
             ->get()
@@ -337,13 +321,13 @@ class Cases extends Component
     #[Computed()]
     public function statuses()
     {
-        return \App\Models\CaseStatus::all(['id', 'name']);
+        return CaseStatus::all(['id', 'name']);
     }
 
     #[Computed()]
     public function bailStatuses()
     {
-        return \App\Models\BailStatus::all(['id', 'name']);
+        return BailStatus::all(['id', 'name']);
     }
 
     public function render()

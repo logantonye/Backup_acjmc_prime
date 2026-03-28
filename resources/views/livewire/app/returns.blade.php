@@ -4,19 +4,14 @@
         <div class="border-b-2 border-gray-300 p-4">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-<<<<<<< HEAD
                     @if ($division)
                         <h3 class="text-xl">{{ $this->divisionName ?? 'Division' }} Returns</h3>
                     @elseif (auth()->user()->can('create return'))
-=======
-                    @if (auth()->user()->can('create return'))
->>>>>>> main
                         <h3 x-on:click="activeTab = 'sent'"
                             :class="{ 'text-blue-900': activeTab === 'sent' }"
                             class="cursor-pointer text-xl">Sent Returns</h3>
                     @endif
                     @if (auth()->user()->can('view returns'))
-<<<<<<< HEAD
                         @if (!$division && auth()->user()->cannot('create return'))
                             <span x-intersect.once="activeTab = 'received'"></span>
                         @elseif (!$division && auth()->user()->can('create return'))
@@ -27,16 +22,6 @@
                                 :class="{ 'text-blue-900': activeTab === 'received' }"
                                 class="cursor-pointer text-xl">Received Returns</h3>
                         @endif
-=======
-                        @if (auth()->user()->cannot('create return'))
-                            <span x-intersect.once="activeTab = 'received'"></span>
-                        @else
-                            <span class="text-gray-400">|</span>
-                        @endif
-                        <h3 x-on:click="activeTab = 'received'"
-                            :class="{ 'text-blue-900': activeTab === 'received' }"
-                            class="cursor-pointer text-xl">Received Returns</h3>
->>>>>>> main
                     @endif
                 </div>
             </div>
@@ -208,11 +193,7 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
-<<<<<<< HEAD
                 @if (auth()->user()->can('create return') || $division)
-=======
-                @if (auth()->user()->can('create return'))
->>>>>>> main
                     <tbody class="divide-y divide-gray-100 bg-white">
                         @forelse ($this->sentReturns as $return)
                             <tr>
@@ -298,11 +279,7 @@
                         <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-gray-700"></th>
                     </tr>
                 </thead>
-<<<<<<< HEAD
                 @if (auth()->user()->can('view returns') || $division)
-=======
-                @if (auth()->user()->can('view returns'))
->>>>>>> main
                     <tbody class="divide-y divide-gray-100 bg-white">
                         @forelse ($this->receivedReturns as $return)
                             <tr>
@@ -360,11 +337,7 @@
             </table>
 
             <!-- Received Returns Pagination -->
-<<<<<<< HEAD
             @if (auth()->user()->can('view returns') || $division)
-=======
-            @if (auth()->user()->can('view returns'))
->>>>>>> main
                 <div x-cloak
                      x-show="activeTab === 'received'"
                      class="border-t border-gray-200 px-4 py-3">

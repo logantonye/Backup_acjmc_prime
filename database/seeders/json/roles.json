@@ -43,12 +43,7 @@
                     "App\\Models\\Profiles\\Police",
                     "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\Acjmc",
-<<<<<<< HEAD
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Dpp"
-=======
                     "App\\Models\\Profiles\\TacticalDivision"
->>>>>>> main
                 ]
             },
             {
@@ -105,12 +100,7 @@
                     "App\\Models\\Profiles\\Police",
                     "App\\Models\\Profiles\\Commissioner",
                     "App\\Models\\Profiles\\Acjmc",
-<<<<<<< HEAD
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Dpp"
-=======
                     "App\\Models\\Profiles\\TacticalDivision"
->>>>>>> main
                 ]
             },
             {
@@ -1163,12 +1153,6 @@
                 ]
             },
             {
-<<<<<<< HEAD
-                "name": "create suspect"
-            },
-            {
-=======
->>>>>>> main
                 "name": "view parties",
                 "models": [
                     "App\\Models\\Profiles\\AttorneyGeneral",

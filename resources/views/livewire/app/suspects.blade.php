@@ -292,11 +292,7 @@
                                                                  href="{{ route('suspects.detail', ['id' => $suspect->id]) }}"
                                                                  icon="eye"
                                                                  label="View Details" />
-<<<<<<< HEAD
                                                 @if (auth()->user()->hasRole('admin'))
-=======
-                                                @if (auth()->user()->can('create suspect'))
->>>>>>> main
                                                     <x-dropdown.item wire:click="$dispatch('edit-suspect', {suspectId: {{ $suspect->id }}})"
                                                                      icon="pencil-square"
                                                                      label="Edit Suspect" />
@@ -351,11 +347,7 @@
     </div>
 
     <!-- Edit Suspect Modal -->
-<<<<<<< HEAD
     @if (auth()->user()->hasRole('admin'))
-=======
-    @if (auth()->user()->can('create suspect'))
->>>>>>> main
         <livewire:app.suspects.edit />
     @endif
 </div>

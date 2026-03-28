@@ -88,11 +88,7 @@
                     $detailRows[] = ['label' => 'Full Name', 'value' => $fullName];
                 }
                 if ($prosecutorName !== '') {
-<<<<<<< HEAD
                     $detailRows[] = ['label' => 'Prosecuting Agency', 'value' => $prosecutorName];
-=======
-                    $detailRows[] = ['label' => 'Prosecutor', 'value' => $prosecutorName];
->>>>>>> main
                 }
                 if ($divisionName !== '') {
                     $detailRows[] = ['label' => 'Division', 'value' => $divisionName];
@@ -129,22 +125,14 @@
                 {{-- <div class="flex flex-col gap-2">
                     <h5 class="font-semibold text-blue-950">Photo</h5>
                     @if ($party->image)
-<<<<<<< HEAD
                         <div class="aspect-3/4 w-full overflow-hidden rounded-lg border-2 border-gray-300">
-=======
-                        <div class="aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-gray-300">
->>>>>>> main
                             <img src="{{ $party->image->file() }}"
                                  alt="{{ $primaryLabel }}'s photo"
                                  class="h-full w-full object-cover" />
                         </div>
                     @else
                         <div
-<<<<<<< HEAD
                              class="flex aspect-3/4 w-full items-center justify-center overflow-hidden rounded-lg border-2 border-gray-300 bg-gray-100 text-4xl font-bold text-gray-400">
-=======
-                             class="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-gray-300 bg-gray-100 text-4xl font-bold text-gray-400">
->>>>>>> main
                             {{ $initials }}
                         </div>
                     @endif

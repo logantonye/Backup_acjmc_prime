@@ -5,15 +5,11 @@
                 <div class="border-b-2 border-gray-300 p-4">
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center justify-between">
-<<<<<<< HEAD
                             @if ($division)
                                 <h3 class="text-xl text-blue-900">{{ $this->divisionName ?? 'Division' }} criminal cases</h3>
                             @else
                                 <h3 class="text-xl">All Cases</h3>
                             @endif
-=======
-                            <h3 class="text-xl">All Cases</h3>
->>>>>>> main
                         </div>
                     </div>
                     <div class="flex justify-between gap-4">

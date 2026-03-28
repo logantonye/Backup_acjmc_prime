@@ -12,7 +12,6 @@
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
                 @if ($role !== 'admin')
                     <!-- First Row -->
-<<<<<<< HEAD
                     @if ($role === 'commissioner')
                         <x-dashboard.stat-card title="Report"
                                                :value="$statsData['commissioner_reports'] ?? 0"
@@ -53,10 +52,6 @@
                                                :route="route('complaints')" />
 
                         <x-dashboard.stat-card title="Open Complaints"
-=======
-                    @if (auth()->user()->can('view complaints'))
-                        <x-dashboard.stat-card title="Complaint(s)"
->>>>>>> main
                                                :value="$statsData['open_complaints']"
                                                icon="document-text"
                                                color="red"
@@ -293,11 +288,7 @@
                                                :route="route('case-files', 'view')" />
                     @endif
 
-<<<<<<< HEAD
                     @if (auth()->user()->can('send legal advice') && $role !== 'commissioner')
-=======
-                    @if (auth()->user()->can('send legal advice'))
->>>>>>> main
                         <x-dashboard.stat-card title="Legal Advice"
                                                :value="$statsData['legal_advice']"
                                                icon="archive-box"
@@ -311,11 +302,7 @@
                                                :route="route('information-filed')" />
                     @endif
 
-<<<<<<< HEAD
                     @if (auth()->user()->can('view legal advice') && $role !== 'commissioner')
-=======
-                    @if (auth()->user()->can('view legal advice'))
->>>>>>> main
                         <x-dashboard.stat-card title="Legal Advice"
                                                :value="$statsData['legal_advice']"
                                                icon="archive-box"
