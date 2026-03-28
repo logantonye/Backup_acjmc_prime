@@ -197,7 +197,11 @@
                     $partiesByCategory = $case->parties->groupBy(
                         fn($party) => $party->category->name ?? 'Uncategorized',
                     );
+<<<<<<< HEAD
                     $categoryOrder = ['Complainant', 'Prosecuting Agency', 'Defendant/Suspect', 'Nominal Complainant'];
+=======
+                    $categoryOrder = ['Complainant', 'Prosecutor', 'Defendant', 'Nominal Complainant'];
+>>>>>>> main
                 @endphp
 
                 @foreach ($categoryOrder as $categoryName)
@@ -223,7 +227,11 @@
                                         @endphp
 
                                         <div
+<<<<<<< HEAD
                                              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-900 group-hover:bg-blue-200">
+=======
+                                             class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-900 group-hover:bg-blue-200">
+>>>>>>> main
                                             {{ $initials }}
                                         </div>
 
@@ -238,7 +246,11 @@
                                             @endif
                                         </div>
 
+<<<<<<< HEAD
                                         <svg class="h-5 w-5 shrink-0 text-gray-400 transition-colors group-hover:text-blue-600"
+=======
+                                        <svg class="h-5 w-5 flex-shrink-0 text-gray-400 transition-colors group-hover:text-blue-600"
+>>>>>>> main
                                              fill="none"
                                              stroke="currentColor"
                                              viewBox="0 0 24 24">

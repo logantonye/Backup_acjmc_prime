@@ -9,8 +9,11 @@ class DppInformationFiled extends Model
     protected $fillable = [
         'fileable_id',
         'fileable_type',
+<<<<<<< HEAD
         'receivable_id',
         'receivable_type',
+=======
+>>>>>>> main
         'ccr_number',
         'complainant',
         'ipo',
@@ -31,11 +34,14 @@ class DppInformationFiled extends Model
         return $this->morphTo();
     }
 
+<<<<<<< HEAD
     public function receivable()
     {
         return $this->morphTo();
     }
 
+=======
+>>>>>>> main
     public function suspects()
     {
         return $this->belongsToMany(Suspect::class, 'dpp_information_filed_suspect', 'dpp_information_filed_id', 'suspect_id');

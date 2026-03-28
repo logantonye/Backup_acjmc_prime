@@ -94,6 +94,7 @@
                     <h5 class="font-semibold text-blue-950">Court Location</h5>
                     <p class="text-base text-gray-600">{{ $complaint->court_location }}</p>
                 </div>
+<<<<<<< HEAD
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Bail Status</h5>
                     <p class="text-base text-gray-600">{{ $complaint->bail_status ?? 'N/A' }}</p>
@@ -105,6 +106,8 @@
                     </p>
                 </div>
 
+=======
+>>>>>>> main
                 <h5 class="font-semibold text-blue-950">Files Relating To Complaint</h5>
                 <div class="col-span-3 flex flex-col gap-2 md:col-span-1">
                     <div class="grid w-full max-w-[30%] grid-cols-3 gap-4">
@@ -217,7 +220,15 @@
                 <div class="grid grid-cols-2 pt-3">
                     <h5 class="font-semibold text-blue-950">Investigation Police Officer(s)</h5>
                     <p class="text-base text-gray-600">
+<<<<<<< HEAD
                         {{ $complaint->formattedOfficers() ?: 'N/A' }}
+=======
+                        @if (is_null($complaint->officers))
+                            N/A
+                        @else
+                            {{ implode(', ', json_decode((string) $complaint->officers ?? '', true) ?? []) }}
+                        @endif
+>>>>>>> main
                     </p>
                 </div>
                 <div class="grid grid-cols-2 pt-3">

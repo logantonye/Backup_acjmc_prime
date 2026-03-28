@@ -23,6 +23,7 @@ class DppInformationFiled extends Component
 
     public ?string $endDate = null;
 
+<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
@@ -34,6 +35,8 @@ class DppInformationFiled extends Component
         return $user?->profile?->fullName();
     }
 
+=======
+>>>>>>> main
     public function mount()
     {
         // Check for existing permissions - using similar logic to other DPP components
@@ -66,6 +69,7 @@ class DppInformationFiled extends Component
     #[Computed()]
     public function dppInformation()
     {
+<<<<<<< HEAD
         // If filtering by division, get information filed from that division
         if ($this->division) {
             $divisionUser = \App\Models\User::find($this->division);
@@ -82,6 +86,21 @@ class DppInformationFiled extends Component
             } else {
                 $query = $this->getDppInformationFiledQuery();
             }
+=======
+        if (Auth::user()->can('send dpp legal advice')) {
+            $query = Auth::user()->profile->dppInformationFiles();
+        } else {
+            $query = $this->getDppInformationFiledQuery();
+        }
+
+        // Division filter
+        if ($this->division) {
+            $query->whereHasMorph('fileable', '*', function ($fileableQuery) {
+                $fileableQuery->whereHas('user', function ($userQuery) {
+                    $userQuery->where('id', $this->division);
+                });
+            });
+>>>>>>> main
         }
 
         if ($this->startDate) {

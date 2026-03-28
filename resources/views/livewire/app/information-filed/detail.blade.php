@@ -25,7 +25,11 @@
                             <p class="text-sm text-gray-600">Parties Involved</p>
                             @php
                                 $groupedParties = $information->parties->groupBy('party_category_id');
+<<<<<<< HEAD
                                 $categories = ['Complainant', 'Nominal Complainant', 'Defendant/Suspect', 'Prosecuting Agency'];
+=======
+                                $categories = ['Complainant', 'Nominal Complainant', 'Defendant', 'Prosecutor'];
+>>>>>>> main
                                 $partiesByCategory = [];
 
                                 foreach ($categories as $categoryName) {
@@ -43,11 +47,19 @@
                                     }
                                 }
                             @endphp
+<<<<<<< HEAD
                             <p class="wrap-break-word text-start text-base font-medium">
                                 {!! empty($partiesByCategory) ? 'No parties recorded' : implode('<br>', $partiesByCategory) !!}
                             </p>
                             <p class="mt-4 text-sm text-gray-600">Alleged Offence(s)</p>
                             <p class="wrap-break-word text-base font-medium">
+=======
+                            <p class="break-words text-start text-base font-medium">
+                                {!! empty($partiesByCategory) ? 'No parties recorded' : implode('<br>', $partiesByCategory) !!}
+                            </p>
+                            <p class="mt-4 text-sm text-gray-600">Alleged Offence(s)</p>
+                            <p class="break-words text-base font-medium">
+>>>>>>> main
                                 {{ collect(json_decode($information->offences, true))->implode(', ') }}</p>
                         </div>
                     </div>

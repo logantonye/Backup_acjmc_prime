@@ -103,6 +103,7 @@ class Convicts extends Component
         $this->resetPage();
     }
 
+<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
@@ -114,6 +115,8 @@ class Convicts extends Component
         return $user?->profile?->fullName();
     }
 
+=======
+>>>>>>> main
     #[Computed()]
     public function convicts()
     {

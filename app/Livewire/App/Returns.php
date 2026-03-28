@@ -25,6 +25,7 @@ class Returns extends Component
 
     public function mount()
     {
+<<<<<<< HEAD
         // Allow access if user has returns permissions OR view divisions permission
         $hasReturnsPermission = Auth::user()->can('view returns') || Auth::user()->can('create return');
 
@@ -38,6 +39,10 @@ class Returns extends Component
             $this->authorize('view divisions');
             $allowedTypes = $this->getAccessControlModels('view divisions');
             abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+=======
+        if (Auth::user()->cannot('view returns') && Auth::user()->cannot('create return')) {
+            abort(403);
+>>>>>>> main
         }
     }
 
@@ -64,6 +69,7 @@ class Returns extends Component
     }
 
     #[Computed]
+<<<<<<< HEAD
     public function divisionName()
     {
         if (! $this->division) {
@@ -85,6 +91,12 @@ class Returns extends Component
             } else {
                 $query = $this->getReturnsQuery();
             }
+=======
+    public function receivedReturns()
+    {
+        if (! is_null($this->division)) {
+            $query = $this->getReturnsQuery();
+>>>>>>> main
         } else {
             $query = Auth::user()->returns();
         }
@@ -119,6 +131,7 @@ class Returns extends Component
     #[Computed]
     public function sentReturns()
     {
+<<<<<<< HEAD
         // If viewing a specific division, get returns from that division
         if ($this->division) {
             $divisionUser = \App\Models\User::find($this->division);
@@ -133,6 +146,17 @@ class Returns extends Component
 
         return $query
             ->with(['type', 'recipient'])
+=======
+        return Auth::user()->profile->returns()
+            ->with(['type', 'recipient'])
+            ->when($this->division, function ($query) {
+                $query->whereHasMorph('returnable', '*', function ($returnableQuery) {
+                    $returnableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            })
+>>>>>>> main
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $searchTerm = '%'.$this->search.'%';

@@ -27,6 +27,7 @@ class DppCaseFiles extends Component
 
     public ?string $endDate = null;
 
+<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
@@ -38,6 +39,8 @@ class DppCaseFiles extends Component
         return $user?->profile?->fullName();
     }
 
+=======
+>>>>>>> main
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -86,6 +89,7 @@ class DppCaseFiles extends Component
     #[Computed]
     public function dppCaseFiles()
     {
+<<<<<<< HEAD
         // If filtering by division, get case files from that division
         if ($this->division) {
             $divisionUser = \App\Models\User::find($this->division);
@@ -111,6 +115,31 @@ class DppCaseFiles extends Component
 
         // Status filter (acknowledged/unacknowledged) - only when not filtering by division
         if (! $this->division && $this->status !== '') {
+=======
+        $profile = Auth::user()->profile;
+
+        $query = (Auth::user()->can('view dpp case file'))
+            ? $this->getDppCaseFilesQuery()
+            : $profile->dppCaseFiles()->with(['suspects']);
+
+        // Division filter
+        if ($this->division) {
+            $query->where(function ($q) {
+                $q->whereHasMorph('sendable', '*', function ($ownerQuery) {
+                    $ownerQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                })->orWhereHasMorph('receivable', '*', function ($receivableQuery) {
+                    $receivableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            });
+        }
+
+        // Status filter (acknowledged/unacknowledged)
+        if ($this->status !== '') {
+>>>>>>> main
             $column = 'receivable_acknowledged';
             if ($this->status === 'ack') {
                 $query->where($column, true);

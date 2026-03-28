@@ -49,6 +49,7 @@ class LegalAdvices extends Component
                 $type != 'view',
             404,
         );
+<<<<<<< HEAD
 
         // Check if viewing a specific division
         $isDivisionView = request()->has('division');
@@ -90,6 +91,16 @@ class LegalAdvices extends Component
             } else {
                 $this->authorize('view legal advice');
             }
+=======
+        if ($type == 'sent') {
+            $this->authorize('send legal advice');
+        } elseif ($type == 'received') {
+            $this->authorize('receive legal advice');
+        } elseif ($type == 'forwarded') {
+            $this->authorize('forward legal advice');
+        } else {
+            $this->authorize('view legal advice');
+>>>>>>> main
         }
         $this->type = $type;
 
@@ -148,6 +159,7 @@ class LegalAdvices extends Component
     {
         $profile = Auth::user()->profile;
 
+<<<<<<< HEAD
         // If viewing a specific division and user doesn't have legal advice permissions
         if ($this->division && !Auth::user()->can('view legal advice') && !Auth::user()->can('forward legal advice') && !Auth::user()->can('receive legal advice') && !Auth::user()->can('send legal advice')) {
             // Use view divisions permission to get legal advices for that division
@@ -178,6 +190,23 @@ class LegalAdvices extends Component
             } elseif (Auth::user()->can('send legal advice')) {
                 $query->notOld();
             }
+=======
+        if (Auth::user()->can('forward legal advice')) {
+            $query = $profile
+                ->legalAdvices()
+                ->with(['parties.category', 'status'])
+                ->where('sent_at', '!=', null);
+        } elseif (Auth::user()->can('receive legal advice')) {
+            $query = $profile
+                ->legalAdvices()
+                ->with(['parties.category', 'status'])
+                ->where('forwarded_at', '!=', null);
+        } elseif (Auth::user()->can('send legal advice')) {
+            $query = $profile
+                ->legalAdvices()
+                ->with(['parties.category', 'status'])
+                ->notOld();
+>>>>>>> main
         } else {
             $query = $this->getLegalAdvicesQuery()
                 ->with(['parties.category', 'status'])

@@ -3,6 +3,7 @@
         <div class="h-max bg-white shadow md:col-span-2">
             <div class="border-b-2 border-gray-300 p-4">
                 <div class="flex items-center justify-between">
+<<<<<<< HEAD
                     @if ($division)
                         @if ($selectedCategory === 'Sex Offender')
                             <h3 class="text-xl text-blue-900">{{ $this->divisionName ?? 'Division' }} sex offenders</h3>
@@ -14,6 +15,9 @@
                     @else
                         <h3>All Convicts</h3>
                     @endif
+=======
+                    <h3>All Convicts</h3>
+>>>>>>> main
                     @can('create convict')
                         <button x-on:click="$dispatch('show-create-convict')"
                                 class="flex items-center gap-2 rounded-full bg-blue-950 py-2 pl-2 pr-2 text-white md:hidden md:gap-3 md:rounded-none md:pl-4 md:pr-8 md:font-semibold">

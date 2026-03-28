@@ -27,6 +27,7 @@ class DppLegalAdvices extends Component
 
     public ?string $endDate = null;
 
+<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
@@ -38,6 +39,8 @@ class DppLegalAdvices extends Component
         return $user?->profile?->fullName();
     }
 
+=======
+>>>>>>> main
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -86,6 +89,7 @@ class DppLegalAdvices extends Component
     #[Computed]
     public function dppLegalAdvices()
     {
+<<<<<<< HEAD
         // If filtering by division, get advices from that division
         if ($this->division) {
             $divisionUser = \App\Models\User::find($this->division);
@@ -110,6 +114,36 @@ class DppLegalAdvices extends Component
 
         // Status filter (acknowledged/unacknowledged) - only when not filtering by division
         if (! $this->division && $this->status !== '') {
+=======
+        $profile = Auth::user()->profile;
+
+        if (Auth::user()->can('receive dpp legal advice')) {
+            $query = $profile->dppLegalAdvices()->with(['status'])
+                ->where('sent_at', '!=', null);
+        } elseif (Auth::user()->can('send dpp legal advice')) {
+            $query = $profile->dppLegalAdvices()->with(['status']);
+        } else {
+            $query = $this->getDppLegalAdvicesQuery()->with(['status']);
+        }
+
+        // Division filter
+        if ($this->division) {
+            $query->where(function ($q) {
+                $q->whereHasMorph('sendable', '*', function ($sendableQuery) {
+                    $sendableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                })->orWhereHasMorph('receivable', '*', function ($receivableQuery) {
+                    $receivableQuery->whereHas('user', function ($userQuery) {
+                        $userQuery->where('id', $this->division);
+                    });
+                });
+            });
+        }
+
+        // Status filter (acknowledged/unacknowledged)
+        if ($this->status !== '') {
+>>>>>>> main
             $column = match ($this->type) {
                 'sent' => 'receivable_acknowledged',
                 'received' => 'receivable_acknowledged',

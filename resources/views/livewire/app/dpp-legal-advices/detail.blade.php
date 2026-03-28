@@ -31,7 +31,11 @@
                                     <div
                                          class="flex items-start space-x-4 rounded-lg border border-gray-200 bg-gray-50 p-4 transition-colors hover:bg-gray-100">
                                         <!-- Suspect Avatar -->
+<<<<<<< HEAD
                                         <div class="shrink-0">
+=======
+                                        <div class="flex-shrink-0">
+>>>>>>> main
                                             <div
                                                  class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-red-100 text-lg font-semibold text-red-900 shadow-sm">
                                                 {{ substr($suspect->fname, 0, 1) }}{{ substr($suspect->lname, 0, 1) }}
@@ -123,7 +127,11 @@
                     <div class="flex flex-col gap-2">
                         <h5 class="text-zinc-500">{{ $advice->sendable->fullName() }}'s advice</h5>
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+<<<<<<< HEAD
                             <p class="wrap-break-word text-start text-base font-medium">
+=======
+                            <p class="break-words text-start text-base font-medium">
+>>>>>>> main
                                 {{ $advice->status?->name }}</p>
                         </div>
                     </div>
@@ -155,6 +163,7 @@
                         </p>
                     </div>
                 @else
+<<<<<<< HEAD
                     @if ($advice->sent_at)
                         <div class="flex flex-col gap-2">
                             <h5 class="flex items-center gap-2 font-bold text-black-500">
@@ -198,12 +207,36 @@
                         </div>
                     @else
                         <!-- Modal and Update Button -->
+=======
+                    @if (is_null($advice->status))
+                        <div class="rounded-lg bg-yellow-50 p-4">
+                            <div class="flex items-center">
+                                <svg class="mr-2 h-5 w-5 text-yellow-400"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke="currentColor">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          stroke-width="2"
+                                          d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                                </svg>
+                                <span class="text-sm font-medium text-yellow-800">Drafted</span>
+                            </div>
+                            <p class="mt-2 text-xs text-yellow-700">
+                                This legal advice is currently a draft.
+                            </p>
+                        </div>
+>>>>>>> main
                         @can('send dpp legal advice')
                             <x-dialog z-index="z-5"
                                       title="Select Legal Advice Status"
                                       align="center"
+<<<<<<< HEAD
                                       id="custom"
                                       x-on:close-status-modal.window="$wireui.dialog.close('custom')">
+=======
+                                      id="custom">
+>>>>>>> main
                                 <x-select placeholder="Legal Advice Status"
                                           wire:model.live='status'
                                           :options="$this->statuses"
@@ -228,6 +261,7 @@
                                                  wire:model.live="charge_number"
                                                  placeholder="Enter charge number" />
                                     </div>
+<<<<<<< HEAD
                                  @endif
                                  @if ($status)
                                      <div class="mt-4">
@@ -243,6 +277,30 @@
                              <button x-on:click="$wireui.dialog({
                                              id: 'custom'
                                          })"
+=======
+                                @endif
+                                @isset($status)
+                                    <div class="mt-4 w-full">
+                                        <x-button primary
+                                                  spinner='send'
+                                                  full
+                                                  wire:click='send'
+                                                  label="Confirm" />
+                                    </div>
+                                @endisset
+                            </x-dialog>
+                            <x-layouts.errors />
+                            <button x-on:click="$wireui.dialog({
+                                            id: 'custom',
+                                             accept: {
+                                                label: 'Yes, Confirmed',
+                                                execute: () => $wire.call('send')
+                                            },
+                                            reject: {
+                                                label: 'Cancel'
+                                            }
+                                        })"
+>>>>>>> main
                                     wire:loading.attr="disabled"
                                     class="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50">
                                 <span wire:loading.remove
@@ -251,6 +309,7 @@
                                       wire:target="send">Updating...</span>
                             </button>
                         @endcan
+<<<<<<< HEAD
                     @endif
 
                     @if ($advice->sent_at && !$advice->received_at)
@@ -291,6 +350,64 @@
                                       wire:target="acknowledge">Acknowledging...</span>
                             </button>
                         </div>
+=======
+                    @else
+                        @if ($advice->status_id == 1)
+                            <div class="rounded-lg bg-blue-50 p-4">
+                                <div class="flex items-center">
+                                    <svg class="mr-2 h-5 w-5 text-blue-400"
+                                         fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke="currentColor">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                                    </svg>
+                                    <span class="text-sm font-medium text-blue-800">Information Filed</span>
+                                </div>
+                                {{-- <p class="mt-2 text-xs text-blue-700">
+                                This legal advice is awaiting acknowledgment.
+                            </p> --}}
+                            </div>
+                        @else
+                            <div class="rounded-lg bg-yellow-50 p-4">
+                                <div class="flex items-center">
+                                    <svg class="mr-2 h-5 w-5 text-yellow-400"
+                                         fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke="currentColor">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                                    </svg>
+                                    <span class="text-sm font-medium text-yellow-800">Pending</span>
+                                </div>
+                                <p class="mt-2 text-xs text-yellow-700">
+                                    This legal advice is awaiting acknowledgment.
+                                </p>
+                            </div>
+                        @endif
+                    @endif
+
+                    @if (Auth::user()->can('receive dpp legal advice'))
+                        <button x-on:confirm="{
+                                    title: 'Please confirm',
+                                    description: 'Are you sure you have physically received this advice file?',
+                                    accept: {
+                                            label: 'Yes, I confirm',
+                                            execute: () => $wire.call('acknowledge')
+                                        },
+                                }"
+                                wire:loading.attr="disabled"
+                                class="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50">
+                            <span wire:loading.remove
+                                  wire:target="acknowledge">Acknowledge Receipt</span>
+                            <span wire:loading
+                                  wire:target="acknowledge">Acknowledging...</span>
+                        </button>
+>>>>>>> main
                     @endif
                 @endif
 

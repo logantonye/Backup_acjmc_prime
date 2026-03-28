@@ -2,7 +2,11 @@
 
 <div class="flex flex-col justify-between gap-2 md:flex-row md:items-center">
     <div>
+<<<<<<< HEAD
         <h3 class="text-nowrap uppercase">Welcome {{ $user->fullName() }}</h3>
+=======
+        <h3 class="text-nowrap">Welcome {{ $user->fullName() }}</h3>
+>>>>>>> main
         <p class="hidden text-gray-400 md:block">Dashboard Reports</p>
     </div>
     <div class="flex flex-col gap-4 max-sm:w-fit sm:flex-row md:gap-6">

@@ -57,6 +57,7 @@ class Detail extends Component
                 'court_filed' => ['required'],
                 'charge_number' => ['required'],
             ]);
+<<<<<<< HEAD
 
             Auth::user()->profile->dppInformationFiles()->updateOrCreate(
                 [
@@ -80,13 +81,27 @@ class Detail extends Component
                 ->first();
 
             $informationFiled->suspects()->sync($this->advice->suspects->pluck('id'));
+=======
+            $informationFiled = Auth::user()->profile->dppInformationFiles()->create([
+                'ccr_number' => $this->advice->ccr_number,
+                'complainant' => $this->advice->complainant,
+                'ipo' => $this->advice->ipo,
+                'filed_at' => $this->date_filed,
+                'court_filed' => $this->court_filed,
+                'charge_number' => $this->charge_number,
+            ]);
+            $informationFiled->suspects()->attach($this->advice->suspects->pluck('id'));
+>>>>>>> main
         }
         $this->advice->update([
             'sent_at' => now(),
             'status_id' => $this->status,
         ]);
+<<<<<<< HEAD
         $this->advice->refresh();
         $this->dispatch('closeStatusModal');
+=======
+>>>>>>> main
         $this->advice->receivable->notifications()->create([
             'message' => "{$this->advice->sendable->fullName()} has sent legal advice to you",
             'title' => 'Legal Advice Received',
@@ -111,6 +126,7 @@ class Detail extends Component
     }
 
     #[Computed()]
+<<<<<<< HEAD
     public function informationFiled()
     {
         return Auth::user()->profile->dppInformationFiles()
@@ -121,6 +137,8 @@ class Detail extends Component
     }
 
     #[Computed()]
+=======
+>>>>>>> main
     public function statuses()
     {
         return LegalAdviceStatus::all(['id', 'name']);

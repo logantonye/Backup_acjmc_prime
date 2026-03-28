@@ -3,7 +3,10 @@
 namespace App\Livewire\App\Division;
 
 use App\Concerns\AccessControl;
+<<<<<<< HEAD
 use App\Models\User;
+=======
+>>>>>>> main
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -16,6 +19,7 @@ class Detail extends Component
     public function mount(int $id)
     {
         $this->authorize('view divisions');
+<<<<<<< HEAD
 
         // Get allowed profile types for viewing divisions
         $allowedTypes = $this->getAccessControlModels('view divisions');
@@ -25,6 +29,10 @@ class Detail extends Component
         $this->division = User::query()
             ->whereIn('profileable_type', $allowedTypes)
             ->with(['profile.user'])
+=======
+        $this->division = $this->getDivisionsQuery()
+            ->with(['profile'])
+>>>>>>> main
             ->findOrFail($id);
     }
 
@@ -40,7 +48,10 @@ class Detail extends Component
 
         // Count reports
         if (method_exists($this->division->profile, 'reports')) {
+<<<<<<< HEAD
             // Count reports created BY this division (reports they sent to others)
+=======
+>>>>>>> main
             $stats['reports_count'] = $this->division->profile->reports()->count();
         }
 
@@ -49,11 +60,16 @@ class Detail extends Component
             $stats['suspects_count'] = $this->division->profile->suspects()->count();
         }
 
+<<<<<<< HEAD
         // Count criminal cases
+=======
+        // Count magistrate cases
+>>>>>>> main
         if (method_exists($this->division->profile, 'cases')) {
             $stats['cases_count'] = $this->division->profile->cases()->count();
         }
 
+<<<<<<< HEAD
         // Count private complaints
         if (method_exists($this->division->profile, 'cases')) {
             $stats['private_complaints_count'] = $this->division->profile->cases()
@@ -68,11 +84,14 @@ class Detail extends Component
                 ->count();
         }
 
+=======
+>>>>>>> main
         // Count high court cases
         if (method_exists($this->division->profile, 'courtCases')) {
             $stats['court_cases_count'] = $this->division->profile->courtCases()->count();
         }
 
+<<<<<<< HEAD
         // Count bail applications (court cases with bail status)
         if (method_exists($this->division->profile, 'courtCases')) {
             $stats['bail_applications_count'] = $this->division->profile->courtCases()
@@ -90,6 +109,16 @@ class Detail extends Component
             $stats['juveniles_count'] = $this->division->profile->convicts()
                 ->where('category_id', \App\ConvictCategory::JUVENILE->value)
                 ->count();
+=======
+        // Count convicts
+        if (method_exists($this->division->profile, 'convicts')) {
+            $stats['convicts_count'] = $this->division->profile->convicts()->count();
+        }
+
+        // Count parties
+        if (method_exists($this->division->profile, 'parties')) {
+            $stats['parties_count'] = $this->division->profile->parties()->count();
+>>>>>>> main
         }
 
         // Count inmates
@@ -102,6 +131,7 @@ class Detail extends Component
             $stats['returns_count'] = $this->division->profile->returns()->count();
         }
 
+<<<<<<< HEAD
         // Count remand applications
         if (method_exists($this->division->profile, 'caseFiles')) {
             $stats['case_files_count'] = $this->division->profile->caseFiles()
@@ -116,6 +146,14 @@ class Detail extends Component
         }
 
         // Count received legal advices
+=======
+        // Count case files
+        if (method_exists($this->division->profile, 'caseFiles')) {
+            $stats['case_files_count'] = $this->division->profile->caseFiles()->count();
+        }
+
+        // Count legal advices
+>>>>>>> main
         if (method_exists($this->division->profile, 'legalAdvices')) {
             $stats['legal_advices_count'] = $this->division->profile->legalAdvices()->count();
         }
@@ -135,7 +173,11 @@ class Detail extends Component
             $stats['information_filed_count'] = $this->division->profile->informationFiles()->count();
         }
 
+<<<<<<< HEAD
         // Count DPP information filed (for this division)
+=======
+        // Count DPP information filed
+>>>>>>> main
         if (method_exists($this->division->profile, 'dppInformationFiles')) {
             $stats['dpp_information_filed_count'] = $this->division->profile->dppInformationFiles()->count();
         }
@@ -145,12 +187,18 @@ class Detail extends Component
             $stats['pod_reports_count'] = $this->division->profile->podReports()->count();
         }
 
+<<<<<<< HEAD
         // Count old DPP cases (from case files with OLD_DPP_CASE category)
         if (method_exists($this->division->profile, 'caseFiles')) {
             $stats['old_cases_count'] = $this->division->profile->caseFiles()
                 ->where('category', \App\Enums\CaseFileCategory::OldDppCases->value)
                 ->whereNotNull('sent_at')
                 ->count();
+=======
+        // Count old DPP cases
+        if (method_exists($this->division->profile, 'oldCases')) {
+            $stats['old_cases_count'] = $this->division->profile->oldCases()->count();
+>>>>>>> main
         }
 
         // Count non-custodial convicts

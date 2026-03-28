@@ -6,7 +6,10 @@ use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\Complaint;
 use App\Models\DppCaseFile;
+<<<<<<< HEAD
 use App\Models\DppInformationFiled;
+=======
+>>>>>>> main
 use App\Models\DppLegalAdvice;
 use App\Models\Report;
 use App\Models\Suspect;
@@ -70,11 +73,14 @@ class Dss extends Model
         return $this->morphMany(DppLegalAdvice::class, 'receivable');
     }
 
+<<<<<<< HEAD
     public function dppInformationFiles()
     {
         return $this->morphMany(DppInformationFiled::class, 'receivable');
     }
 
+=======
+>>>>>>> main
     public function user()
     {
         return $this->morphOne(\App\Models\User::class, 'profileable');

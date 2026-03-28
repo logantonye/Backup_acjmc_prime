@@ -3,7 +3,10 @@
 namespace App\Livewire\App;
 
 use App\Concerns\AccessControl;
+<<<<<<< HEAD
 use App\Models\CourtCase;
+=======
+>>>>>>> main
 use App\Models\PartyCategory;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -33,6 +36,7 @@ class CourtCases extends Component
 
     public function mount()
     {
+<<<<<<< HEAD
         // Allow access if user has 'view court cases' permission OR
         // if they have 'view divisions' permission and are viewing a specific division
         if ($this->division) {
@@ -47,6 +51,9 @@ class CourtCases extends Component
             // User is viewing all court cases, require 'view court cases' permission
             $this->authorize('view court cases');
         }
+=======
+        $this->authorize('view court cases');
+>>>>>>> main
 
         $this->categoryIds = PartyCategory::query()
             ->whereIn('name', ['Prosecutor', 'Complainant', 'Nominal Complainant', 'Defendant'])
@@ -120,6 +127,7 @@ class CourtCases extends Component
         $this->resetPage();
     }
 
+<<<<<<< HEAD
     #[Computed]
     public function divisionName()
     {
@@ -179,6 +187,11 @@ class CourtCases extends Component
                 ->paginate(15);
         }
 
+=======
+    #[Computed()]
+    public function cases()
+    {
+>>>>>>> main
         return $this->getCourtCasesQuery()
             ->with(['status', 'bailStatus', 'category', 'parties.category'])
             ->when($this->search, function ($query) {
@@ -221,6 +234,7 @@ class CourtCases extends Component
     #[Computed()]
     public function owners()
     {
+<<<<<<< HEAD
         // If user doesn't have 'view court cases' permission but has division parameter,
         // use the view divisions permission instead
         if ($this->division && ! auth()->user()->can('view court cases')) {
@@ -248,6 +262,8 @@ class CourtCases extends Component
                 ->toArray();
         }
 
+=======
+>>>>>>> main
         return $this->getCourtCasesQuery()
             ->with('caseable')
             ->get()

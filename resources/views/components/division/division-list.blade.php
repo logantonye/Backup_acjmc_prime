@@ -24,6 +24,7 @@
                 <div>
                     <h4 class="font-bold">{{ $division->profile->fullName() }}</h4>
                     <p class="text-xs">
+<<<<<<< HEAD
                         @php
                             $profileType = split_by_capitals(Str::of($division->profileable_type)->explode('\\')->last());
                             // Custom display names
@@ -34,6 +35,9 @@
                             };
                         @endphp
                         {{ $profileType }},
+=======
+                        {{ split_by_capitals(Str::of($division->profileable_type)->explode('\\')->last()) }},
+>>>>>>> main
                         {{ $division->profile->location }}
                     </p>
                 </div>
