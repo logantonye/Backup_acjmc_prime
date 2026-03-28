@@ -5,10 +5,13 @@ namespace App\Models\Profiles;
 use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\CaseFile;
+use App\Models\Cases;
 use App\Models\Convict;
 use App\Models\LegalAdvice;
+use App\Models\Party;
 use App\Models\Report;
 use App\Models\Returns;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class MagistrateCourt extends Model
@@ -24,7 +27,7 @@ class MagistrateCourt extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 
     public function caseFiles()
@@ -39,12 +42,12 @@ class MagistrateCourt extends Model
 
     public function cases()
     {
-        return $this->morphMany(\App\Models\Cases::class, 'caseable');
+        return $this->morphMany(Cases::class, 'caseable');
     }
 
     public function parties()
     {
-        return $this->morphMany(\App\Models\Party::class, 'partyable');
+        return $this->morphMany(Party::class, 'partyable');
     }
 
     public function convicts()

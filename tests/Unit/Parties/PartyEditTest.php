@@ -3,10 +3,11 @@
 use App\Livewire\App\Parties\Edit;
 use App\Models\Party;
 use App\Models\PartyStatus;
+use App\Models\User;
 use Livewire\Livewire;
 
 beforeEach(function () {
-    $this->actingAs(\App\Models\User::factory()->create());
+    $this->actingAs(User::factory()->create());
 });
 
 it('can mount with a party', function () {

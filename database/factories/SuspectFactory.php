@@ -2,10 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Police;
+use App\Models\Suspect;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Suspect>
+ * @extends Factory<Suspect>
  */
 class SuspectFactory extends Factory
 {
@@ -17,7 +19,7 @@ class SuspectFactory extends Factory
     public function definition(): array
     {
         return [
-            'profile_type' => \App\Models\Police::class,
+            'profile_type' => Police::class,
             'profile_id' => 1, // Use existing police record
             'suspect_status_id' => 1, // Use existing status
             'fname' => fake()->firstName(),

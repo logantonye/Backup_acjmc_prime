@@ -35,7 +35,7 @@ class Divisions extends Component
         $this->resetPage();
     }
 
-    #[\Livewire\Attributes\Computed()]
+    #[Computed()]
     public function divisions()
     {
         return $this->getDivisionsQuery()

@@ -6,7 +6,7 @@ use App\Models\Profiles\Police;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Profiles\Police>
+ * @extends Factory<Police>
  */
 class PoliceFactory extends Factory
 {

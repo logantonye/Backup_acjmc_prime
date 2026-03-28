@@ -13,12 +13,12 @@ it('can filter history by category', function () {
     $category2 = HistoryCategory::factory()->create(['name' => 'Category 2']);
 
     // Create some history records
-    \App\Models\History::factory()->create([
+    App\Models\History::factory()->create([
         'history_category_id' => $category1->id,
         'description' => 'Test action 1',
     ]);
 
-    \App\Models\History::factory()->create([
+    App\Models\History::factory()->create([
         'history_category_id' => $category2->id,
         'description' => 'Test action 2',
     ]);
@@ -35,12 +35,12 @@ it('can search history by description', function () {
 
     $category = HistoryCategory::factory()->create();
 
-    \App\Models\History::factory()->create([
+    App\Models\History::factory()->create([
         'history_category_id' => $category->id,
         'description' => 'User login action',
     ]);
 
-    \App\Models\History::factory()->create([
+    App\Models\History::factory()->create([
         'history_category_id' => $category->id,
         'description' => 'Report created',
     ]);

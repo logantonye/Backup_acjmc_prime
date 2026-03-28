@@ -1,6 +1,10 @@
 <?php
 
+use App\Concerns\AccessControl;
+use App\Livewire\App\Complaints\Create\Suspect;
+use App\Livewire\App\Complaints\Create\Suspects;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Attributes\On;
 
 uses(RefreshDatabase::class);
 
@@ -9,8 +13,8 @@ it('rebuilt suspect workflow works end to end', function () {
     // by testing the core functionality
 
     // Test 1: Verify AccessControl trait is properly used
-    $component = new \App\Livewire\App\Complaints\Create\Suspects;
-    expect(class_uses($component))->toContain(\App\Concerns\AccessControl::class);
+    $component = new Suspects;
+    expect(class_uses($component))->toContain(AccessControl::class);
     expect(method_exists($component, 'getSuspectsQuery'))->toBeTrue();
 
     // Test 2: Verify component structure is correct
@@ -19,7 +23,7 @@ it('rebuilt suspect workflow works end to end', function () {
     expect(method_exists($component, 'clearFilters'))->toBeTrue();
 
     // Test 3: Verify Suspect creation component has proper dispatch
-    $suspectComponent = new \App\Livewire\App\Complaints\Create\Suspect;
+    $suspectComponent = new Suspect;
     expect(method_exists($suspectComponent, 'submit'))->toBeTrue();
 
     // All components are properly structured
@@ -29,7 +33,7 @@ it('rebuilt suspect workflow works end to end', function () {
 it('suspect component broadcast event system is properly configured', function () {
     // Verify the event system is set up correctly
 
-    $suspectsComponent = new \App\Livewire\App\Complaints\Create\Suspects;
+    $suspectsComponent = new Suspects;
 
     // Check that the component has the On attribute for the broadcast event
     $reflection = new ReflectionClass($suspectsComponent);
@@ -39,7 +43,7 @@ it('suspect component broadcast event system is properly configured', function (
     $hasOnAttribute = false;
 
     foreach ($attributes as $attribute) {
-        if ($attribute->getName() === \Livewire\Attributes\On::class) {
+        if ($attribute->getName() === On::class) {
             $hasOnAttribute = true;
             break;
         }

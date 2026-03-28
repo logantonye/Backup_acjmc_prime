@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CaseFileCategory;
 use App\Livewire\App\LegalAdvices\Detail;
 use App\Models\LegalAdvice;
 use App\Models\LegalAdviceStatus;
@@ -54,7 +55,7 @@ beforeEach(function () {
         'ccr_number' => 'CCR123',
         'complainant' => 'Complainant',
         'remand_application_number' => 'RAN123',
-        'category' => \App\Enums\CaseFileCategory::OldDppCases,
+        'category' => CaseFileCategory::OldDppCases,
         'magistrate_name' => 'Name',
         'court_name' => 'Name',
         'court_number' => 'Name',

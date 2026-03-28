@@ -10,6 +10,8 @@ use App\Models\DppInformationFiled;
 use App\Models\DppLegalAdvice;
 use App\Models\InformationFiled;
 use App\Models\LegalAdvice;
+use App\Models\Party;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Dpp extends Model
@@ -25,7 +27,7 @@ class Dpp extends Model
 
     public function parties()
     {
-        return $this->morphMany(\App\Models\Party::class, 'partyable');
+        return $this->morphMany(Party::class, 'partyable');
     }
 
     public function caseFiles()
@@ -60,7 +62,7 @@ class Dpp extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 
     public function oldCases()

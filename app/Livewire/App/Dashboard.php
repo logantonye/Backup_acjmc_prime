@@ -8,6 +8,12 @@ use App\Concerns\AccessControl;
 use App\ConvictCategory;
 use App\CourtCaseCategory;
 use App\InmateCategory;
+use App\Models\BlogPost;
+use App\Models\Convict;
+use App\Models\DppCaseFile;
+use App\Models\DppInformationFiled;
+use App\Models\DppLegalAdvice;
+use App\Models\Report;
 use App\NonCustodialConvictCategoryEnum;
 use App\NonCustodialConvictStatus;
 use App\SuspectStatus;
@@ -143,17 +149,17 @@ class Dashboard extends Component
         }
 
         if (Auth::user()->can('manage blog')) {
-            $this->statsData['total_blog_posts'] = \App\Models\BlogPost::count();
-            $this->statsData['published_blog_posts'] = \App\Models\BlogPost::where('published', true)->count();
-            $this->statsData['draft_blog_posts'] = \App\Models\BlogPost::where('published', false)->count();
+            $this->statsData['total_blog_posts'] = BlogPost::count();
+            $this->statsData['published_blog_posts'] = BlogPost::where('published', true)->count();
+            $this->statsData['draft_blog_posts'] = BlogPost::where('published', false)->count();
         }
 
         if (Auth::user()->roles->first()->name === 'commissioner') {
-            $this->statsData['commissioner_reports'] = \App\Models\Report::count();
-            $this->statsData['commissioner_ccrr'] = \App\Models\Convict::count();
-            $this->statsData['commissioner_dpp_cases'] = \App\Models\DppCaseFile::count();
-            $this->statsData['commissioner_legal_advices'] = \App\Models\DppLegalAdvice::count();
-            $this->statsData['commissioner_information_filed'] = \App\Models\DppInformationFiled::count();
+            $this->statsData['commissioner_reports'] = Report::count();
+            $this->statsData['commissioner_ccrr'] = Convict::count();
+            $this->statsData['commissioner_dpp_cases'] = DppCaseFile::count();
+            $this->statsData['commissioner_legal_advices'] = DppLegalAdvice::count();
+            $this->statsData['commissioner_information_filed'] = DppInformationFiled::count();
         }
     }
 
