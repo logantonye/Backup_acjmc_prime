@@ -6,6 +6,7 @@ use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\Inmate;
 use App\Models\PodReport;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class PlaceOfDetention extends Model
@@ -21,7 +22,7 @@ class PlaceOfDetention extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 
     public function inmates()

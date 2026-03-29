@@ -10,6 +10,6 @@ class Quarter extends Model
 
     public function cases()
     {
-        return $this->hasMany(\App\Models\Cases::class);
+        return $this->hasMany(Cases::class);
     }
 }

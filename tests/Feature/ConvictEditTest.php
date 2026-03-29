@@ -2,7 +2,9 @@
 
 use App\Livewire\App\Convicts\Edit;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Livewire\Livewire;
+use Livewire\Testing\TestableLivewire;
 
 it('can mount the edit component', function () {
     $user = User::create([
@@ -16,7 +18,7 @@ it('can mount the edit component', function () {
 
     $component = Livewire::test(Edit::class);
 
-    expect($component)->toBeInstanceOf(\Livewire\Testing\TestableLivewire::class);
+    expect($component)->toBeInstanceOf(TestableLivewire::class);
 });
 
 it('requires proper authorization', function () {
@@ -29,5 +31,5 @@ it('requires proper authorization', function () {
     $this->actingAs($user);
 
     expect(fn () => Livewire::test(Edit::class))
-        ->toThrow(\Illuminate\Auth\Access\AuthorizationException::class);
+        ->toThrow(AuthorizationException::class);
 });

@@ -6,8 +6,10 @@ use App\Concerns\Models\SharedRelations;
 use App\Concerns\ProfileNameTrait;
 use App\Models\Convict;
 use App\Models\CourtCase;
+use App\Models\Party;
 use App\Models\Report;
 use App\Models\Returns;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class HighCourtFamilyCourt extends Model
@@ -25,7 +27,7 @@ class HighCourtFamilyCourt extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 
     public function courtCases()
@@ -35,7 +37,7 @@ class HighCourtFamilyCourt extends Model
 
     public function parties()
     {
-        return $this->morphMany(\App\Models\Party::class, 'partyable');
+        return $this->morphMany(Party::class, 'partyable');
     }
 
     public function convicts()

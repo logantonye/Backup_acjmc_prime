@@ -4,6 +4,7 @@ namespace App\Models\Profiles;
 
 use App\Concerns\Models\SharedRelations;
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -41,6 +42,6 @@ class Commissioner extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 }

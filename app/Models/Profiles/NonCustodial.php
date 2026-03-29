@@ -19,6 +19,7 @@ use App\Models\NonCustodialReports\RestorationInterventionScreeningForm;
 use App\Models\NonCustodialReports\SameDayCommunityServiceAssessmentForm;
 use App\Models\NonCustodialReports\WarningLetter;
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class NonCustodial extends Model
@@ -44,7 +45,7 @@ class NonCustodial extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 
     // Non-Custodial Report Forms

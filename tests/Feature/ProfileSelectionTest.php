@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\App\Messages;
+use App\Models\Message;
 use App\Models\Profiles\Police;
 use App\Models\User;
 use Livewire\Livewire;
@@ -95,7 +96,7 @@ test('last messages are preloaded to avoid N+1 queries', function () {
     $this->actingAs($user1);
 
     // Create a message
-    \App\Models\Message::create([
+    Message::create([
         'sender_id' => $profile1->id,
         'sender_type' => Police::class,
         'receiver_id' => $profile2->id,

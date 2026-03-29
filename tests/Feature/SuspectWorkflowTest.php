@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\App\Complaints\Create\Suspects;
 use App\Models\Suspect;
 use App\Models\SuspectStatus;
 use App\Models\User;
@@ -40,7 +41,7 @@ it('can filter suspects correctly', function () {
     ]);
 
     // Test the Suspects component
-    $component = Livewire::test(\App\Livewire\App\Complaints\Create\Suspects::class);
+    $component = Livewire::test(Suspects::class);
 
     // First check if component loads
     $component->assertSee('Link Suspect(s)');
@@ -86,7 +87,7 @@ it('select all respects current filters', function () {
     ]);
 
     // Test select all with filter
-    Livewire::test(\App\Livewire\App\Complaints\Create\Suspects::class)
+    Livewire::test(Suspects::class)
         ->set('search', 'John')
         ->call('selectAll')
         ->assertSet('selected', [$suspect1->id]); // Should only select filtered suspect
@@ -112,7 +113,7 @@ it('adds new suspect to list without clearing state', function () {
         'nationality' => 'Nigerian',
     ]);
 
-    $suspectsComponent = Livewire::test(\App\Livewire\App\Complaints\Create\Suspects::class)
+    $suspectsComponent = Livewire::test(Suspects::class)
         ->set('selected', [$existingSuspect->id])
         ->set('search', 'Existing');
 

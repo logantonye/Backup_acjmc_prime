@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\OffenceController;
 use App\Http\Controllers\Api\OfficerController;
+use App\Http\Controllers\FileUploadController;
 use App\Http\Controllers\Pdf\CaseController;
 use App\Http\Controllers\Pdf\ComplaintController;
 use App\Http\Controllers\Pdf\ConvictController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Pdf\ReportController;
 use App\Http\Controllers\Pdf\ReturnController;
 use App\Http\Controllers\Pdf\SuspectController;
 use App\Livewire\About;
+use App\Livewire\App\Admin\GenerateReport;
 use App\Livewire\App\Blog\BlogPosts;
 use App\Livewire\App\Blog\Create as BlogCreate;
 use App\Livewire\App\Blog\Edit as BlogEdit;
@@ -193,7 +195,7 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
         Route::get('in-detention', Detention::class)->name('suspects.detention');
     });
     Route::prefix('reports')->group(function () {
-        Route::get('generate', \App\Livewire\App\Admin\GenerateReport::class)->name('admin.reports.generate');
+        Route::get('generate', GenerateReport::class)->name('admin.reports.generate');
         Route::get('detail/{id}', ReportsDetail::class)->name('reports.detail');
         Route::get('pdf/{id}', ReportController::class)->name('report.pdf');
         Route::get('report', ReportsReport::class)->name('reports.report');
@@ -296,6 +298,6 @@ Route::middleware('auth:web')->prefix('user')->group(function () {
     });
 
     // File upload routes
-    Route::post('upload-file', [App\Http\Controllers\FileUploadController::class, 'upload'])->name('file.upload');
-    Route::delete('delete-file', [App\Http\Controllers\FileUploadController::class, 'delete'])->name('file.delete');
+    Route::post('upload-file', [FileUploadController::class, 'upload'])->name('file.upload');
+    Route::delete('delete-file', [FileUploadController::class, 'delete'])->name('file.delete');
 });

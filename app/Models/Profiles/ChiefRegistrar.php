@@ -7,6 +7,7 @@ use App\Concerns\ProfileNameTrait;
 use App\Models\CaseFile;
 use App\Models\LegalAdvice;
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class ChiefRegistrar extends Model
@@ -37,6 +38,6 @@ class ChiefRegistrar extends Model
 
     public function user()
     {
-        return $this->morphOne(\App\Models\User::class, 'profileable');
+        return $this->morphOne(User::class, 'profileable');
     }
 }

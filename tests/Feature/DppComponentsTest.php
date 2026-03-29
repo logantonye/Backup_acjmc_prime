@@ -1,5 +1,7 @@
 <?php
 
+use App\Livewire\DppInformationFiled;
+use App\Livewire\DppLegalAdvices;
 use App\Models\Profiles\Dpp;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,7 +37,7 @@ it('can render DppLegalAdvices component with sent type', function () {
         ->get(route('dpp-legal-advices', ['type' => 'sent']));
 
     $response->assertStatus(200);
-    $response->assertSeeLivewire(\App\Livewire\DppLegalAdvices::class);
+    $response->assertSeeLivewire(DppLegalAdvices::class);
 });
 
 it('can render DppLegalAdvices component with received type', function () {
@@ -52,12 +54,12 @@ it('can render DppInformationFiled component', function () {
         ->get(route('dpp-information-filed'));
 
     $response->assertStatus(200);
-    $response->assertSeeLivewire(\App\Livewire\DppInformationFiled::class);
+    $response->assertSeeLivewire(DppInformationFiled::class);
 });
 
 it('dpp legal advices component has correct properties', function () {
     Livewire::actingAs($this->user)
-        ->test(\App\Livewire\DppLegalAdvices::class, ['type' => 'sent'])
+        ->test(DppLegalAdvices::class, ['type' => 'sent'])
         ->assertSet('type', 'sent')
         ->assertSet('search', '')
         ->assertSet('status', '');
@@ -65,20 +67,20 @@ it('dpp legal advices component has correct properties', function () {
 
 it('dpp information filed component has correct properties', function () {
     Livewire::actingAs($this->user)
-        ->test(\App\Livewire\DppInformationFiled::class)
+        ->test(DppInformationFiled::class)
         ->assertSet('search', '');
 });
 
 it('can search in dpp legal advices component', function () {
     Livewire::actingAs($this->user)
-        ->test(\App\Livewire\DppLegalAdvices::class, ['type' => 'sent'])
+        ->test(DppLegalAdvices::class, ['type' => 'sent'])
         ->set('search', 'test search')
         ->assertSet('search', 'test search');
 });
 
 it('can search in dpp information filed component', function () {
     Livewire::actingAs($this->user)
-        ->test(\App\Livewire\DppInformationFiled::class)
+        ->test(DppInformationFiled::class)
         ->set('search', 'test search')
         ->assertSet('search', 'test search');
 });
