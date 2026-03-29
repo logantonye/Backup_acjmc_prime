@@ -26,10 +26,16 @@
             <tr>
                 <th>S/N</th>
                 <th>Category</th>
-                <th>Name</th>
+                <th>Full Name</th>
                 <th>Gender</th>
-                <th>Offence</th>
+                <th>Charge/Info No</th>
+                <th>Offence(s)</th>
+                <th>Section of Law</th>
+                <th>Date of Arraignment</th>
+                <th>Judge / Magistrate</th>
                 <th>Sentence</th>
+                <th>Date of Sentence</th>
+                <th>Date of Completion</th>
                 <th>Status</th>
             </tr>
         </thead>
@@ -40,8 +46,14 @@
                     <td>{{ $row['category'] }}</td>
                     <td>{{ $row['convict_name'] }}</td>
                     <td>{{ $row['gender'] }}</td>
+                    <td>{{ $row['charge_number'] ?? 'N/A' }}</td>
                     <td>{{ Str::limit($row['offence'], 40) }}</td>
+                    <td>{{ $row['section_of_law'] ?? 'N/A' }}</td>
+                    <td>{{ $row['arraigned_at'] ?? 'N/A' }}</td>
+                    <td>{{ $row['judge_magistrate'] ?? 'N/A' }}</td>
                     <td>{{ $row['sentence'] }}</td>
+                    <td>{{ $row['sentenced_at'] ?? 'N/A' }}</td>
+                    <td>{{ $row['released_at'] ?? 'N/A' }}</td>
                     <td>{{ $row['status'] }}</td>
                 </tr>
             @endforeach

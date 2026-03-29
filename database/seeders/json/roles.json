@@ -1,1512 +1,1637 @@
 [
-    {
-        "name": "police",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "transfer complaints",
-                "models": [
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Police"
-                ]
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "view transferred complaints"
-            },
-            {
-                "name": "create report",
-                "models": [
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\TacticalDivision"
-                ]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+  {
+    "name": "police",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "transfer complaints",
+        "models": [
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Police"
         ]
-    },
-    {
-        "name": "tactical-division",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "transfer complaints",
-                "models": [
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Police"
-                ]
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "view transferred complaints"
-            },
-            {
-                "name": "create report",
-                "models": [
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\TacticalDivision"
-                ]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "view transferred complaints"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Acjmc"
         ]
-    },
-    {
-        "name": "commissioner",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view divisions",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision"
-                ]
-            },
-            {
-                "name": "view suspects",
-                "models": ["App\\Models\\Profiles\\Police"]
-            },
-            {
-                "name": "view complaints",
-                "models": ["App\\Models\\Profiles\\Police"]
-            },
-            {
-                "name": "view transferred complaints",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision"
-                ]
-            },
-            {
-                "name": "create report",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\AttorneyGeneral"
-                ]
-            },
-            {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\Commissioner"
-                ]
-            },
-            {
-                "name": "view history",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision"
-                ]
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view dpp case file",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Dss"
-                ]
-            },
-            {
-                "name": "view dpp legal advice",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Dss"
-                ]
-            }
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\TacticalDivision"
         ]
-    },
-    {
-        "name": "pod",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "create pod report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view history"
-            }
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
         ]
-    },
-    {
-        "name": "dss",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
         ]
-    },
-    {
-        "name": "efcc",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      }
+    ]
+  },
+  {
+    "name": "tactical-division",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "transfer complaints",
+        "models": [
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Police"
         ]
-    },
-    {
-        "name": "ndlea",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "view transferred complaints"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Acjmc"
         ]
-    },
-    {
-        "name": "naptip",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\TacticalDivision"
         ]
-    },
-    {
-        "name": "civil-defence",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "file complaints"
-            },
-            {
-                "name": "view complaints"
-            },
-            {
-                "name": "create suspect"
-            },
-            {
-                "name": "view suspects"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "send dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "receive dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
         ]
-    },
-    {
-        "name": "attorney-general",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\Commissioner"
-                ]
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\ChiefJudge"
-                ]
-            },
-            {
-                "name": "view divisions",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view history",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view old case files",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view dpp case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            }
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
         ]
-    },
-    {
-        "name": "dpp",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "receive case file",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            },
-            {
-                "name": "receive dpp case file",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\CivilDefence"
-                ]
-            },
-            {
-                "name": "send legal advice",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            },
-            {
-                "name": "send dpp legal advice",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\CivilDefence"
-                ]
-            },
-            {
-                "name": "create old case file",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
-            },
-            {
-                "name": "view old case files"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "create party"
-            },
-            {
-                "name": "view parties"
-            }
+      }
+    ]
+  },
+  {
+    "name": "commissioner",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view divisions",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision"
         ]
-    },
-    {
-        "name": "chief-judge",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view history",
-                "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view convicts",
-                "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view divisions",
-                "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            }
+      },
+      {
+        "name": "view suspects",
+        "models": [
+          "App\\Models\\Profiles\\Police"
         ]
-    },
-    {
-        "name": "chief-registrar",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view history",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view returns",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view convicts",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\HighCourt"
-                ]
-            },
-            {
-                "name": "view divisions",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "forward legal advice",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
-            },
-            {
-                "name": "forward case file",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "create report",
-                "models": [
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view cases",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view parties",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view returns",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view case file",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
-            },
-            {
-                "name": "view legal advice",
-                "models": ["App\\Models\\Profiles\\MagistrateCourt"]
-            }
+      },
+      {
+        "name": "view complaints",
+        "models": [
+          "App\\Models\\Profiles\\Police"
         ]
-    },
-    {
-        "name": "high-court",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\HighCourt"
-                ]
-            },
-            {
-                "name": "view court cases"
-            },
-            {
-                "name": "create court case"
-            },
-            {
-                "name": "view parties"
-            },
-            {
-                "name": "create party"
-            },
-            {
-                "name": "create return",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view convicts"
-            },
-            {
-                "name": "create convict"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            }
+      },
+      {
+        "name": "view transferred complaints",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision"
         ]
-    },
-    {
-        "name": "high-court-division",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\HighCourt"
-                ]
-            },
-            {
-                "name": "view court cases"
-            },
-            {
-                "name": "create court case"
-            },
-            {
-                "name": "view parties"
-            },
-            {
-                "name": "create party"
-            },
-            {
-                "name": "create return",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view convicts"
-            },
-            {
-                "name": "create convict"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            }
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\AttorneyGeneral"
         ]
-    },
-    {
-        "name": "magistrate-court",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view cases"
-            },
-            {
-                "name": "create case"
-            },
-            {
-                "name": "view parties"
-            },
-            {
-                "name": "create party"
-            },
-            {
-                "name": "create return",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view convicts"
-            },
-            {
-                "name": "create convict"
-            },
-            {
-                "name": "receive legal advice"
-            },
-            {
-                "name": "send case file",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            }
+      },
+      {
+        "name": "view reports",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\Commissioner"
         ]
-    },
-    {
-        "name": "magistrate-court-division",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "view cases"
-            },
-            {
-                "name": "create case"
-            },
-            {
-                "name": "view parties"
-            },
-            {
-                "name": "create party"
-            },
-            {
-                "name": "create return",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view convicts"
-            },
-            {
-                "name": "create convict"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            },
-            {
-                "name": "receive legal advice"
-            },
-            {
-                "name": "send case file",
-                "models": ["App\\Models\\Profiles\\ChiefRegistrar"]
-            }
+      },
+      {
+        "name": "view history",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision"
         ]
-    },
-    {
-        "name": "custodial",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "create inmate"
-            },
-            {
-                "name": "view inmates"
-            },
-            {
-                "name": "generate inmates report"
-            }
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
         ]
-    },
-    {
-        "name": "non-custodial",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\Acjmc"
-                ]
-            },
-            {
-                "name": "create non custodial convict"
-            },
-            {
-                "name": "view non custodial convicts"
-            },
-            {
-                "name": "create non custodial report"
-            },
-            {
-                "name": "view non custodial reports"
-            },
-            {
-                "name": "generate non custodial convicts report"
-            }
+      },
+      {
+        "name": "view dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Dss"
         ]
-    },
-    {
-        "name": "admin",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view divisions",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "manage users",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view suspects",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view parties",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view complaints",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view transferred complaints",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view cases",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view court cases",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view convicts",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view inmates",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view non custodial convicts",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "view returns",
-                "models": [
-                    "App\\Models\\Profiles\\AttorneyGeneral",
-                    "App\\Models\\Profiles\\ChiefJudge",
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\Custodial",
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Dss",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\NonCustodial",
-                    "App\\Models\\Profiles\\PlaceOfDetention",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            },
-            {
-                "name": "manage roles"
-            },
-            {
-                "name": "manage permissions"
-            },
-            {
-                "name": "view pod reports",
-                "models": ["App\\Models\\Profiles\\PlaceOfDetention"]
-            },
-            {
-                "name": "view divisions",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "view case file",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view legal advice",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view old case files",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view dpp case file",
-                "models": [
-                    "App\\Models\\Profiles\\Dpp",
-                    "App\\Models\\Profiles\\Naptip",
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Dss"
-                ]
-            },
-            {
-                "name": "view dpp legal advice",
-                "models": ["App\\Models\\Profiles\\Dpp"]
-            },
-            {
-                "name": "generate returns",
-                "models": [
-                    "App\\Models\\Profiles\\MagistrateCourt",
-                    "App\\Models\\Profiles\\HighCourt",
-                    "App\\Models\\Profiles\\HighCourtFamilyCourt",
-                    "App\\Models\\Profiles\\MagistrateFamilyCourt"
-                ]
-            },
-            {
-                "name": "generate convicts report"
-            },
-            {
-                "name": "generate inmates report"
-            },
-            {
-                "name": "generate non custodial convicts report"
-            },
-            {
-                "name": "generate reports",
-                "models": [
-                    "App\\Models\\Profiles\\Police",
-                    "App\\Models\\Profiles\\TacticalDivision",
-                    "App\\Models\\Profiles\\Ndlea",
-                    "App\\Models\\Profiles\\CivilDefence",
-                    "App\\Models\\Profiles\\Efcc",
-                    "App\\Models\\Profiles\\Dss"
-                ]
-            },
-            {
-                "name": "manage blog"
-            },
-            {
-                "name": "manage contacts"
-            },
-            {
-                "name": "manage incidents"
-            }
+      },
+      {
+        "name": "view dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Dss"
         ]
-    },
-    {
-        "name": "ccrr",
-        "permissions": [
-            {
-                "name": "view stats"
-            },
-            {
-                "name": "view history"
-            },
-            {
-                "name": "message",
-                "models": [
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry",
-                    "App\\Models\\Profiles\\Acjmc",
-                    "App\\Models\\Profiles\\Commissioner",
-                    "App\\Models\\Profiles\\ChiefRegistrar"
-                ]
-            },
-            {
-                "name": "view convicts"
-            },
-            {
-                "name": "generate convicts report"
-            },
-            {
-                "name": "create report",
-                "models": ["App\\Models\\Profiles\\Acjmc"]
-            },
-            {
-                "name": "view reports",
-                "models": [
-                    "App\\Models\\Profiles\\ChiefRegistrar",
-                    "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
-                ]
-            }
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  },
+  {
+    "name": "pod",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Acjmc"
         ]
-    }
+      },
+      {
+        "name": "create pod report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view history"
+      }
+    ]
+  },
+  {
+    "name": "dss",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "efcc",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ndlea",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "naptip",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "civil-defence",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "file complaints"
+      },
+      {
+        "name": "view complaints"
+      },
+      {
+        "name": "create suspect"
+      },
+      {
+        "name": "view suspects"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "send dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "receive dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "attorney-general",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view reports",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\Commissioner"
+        ]
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\ChiefJudge"
+        ]
+      },
+      {
+        "name": "view divisions",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view history",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view old case files",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  },
+  {
+    "name": "dpp",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "receive case file",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "receive dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\CivilDefence"
+        ]
+      },
+      {
+        "name": "send legal advice",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "send dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\CivilDefence"
+        ]
+      },
+      {
+        "name": "create old case file",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt"
+        ]
+      },
+      {
+        "name": "view old case files"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "create party"
+      },
+      {
+        "name": "view parties"
+      }
+    ]
+  },
+  {
+    "name": "chief-judge",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view history",
+        "models": [
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view convicts",
+        "models": [
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view divisions",
+        "models": [
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view reports",
+        "models": [
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  },
+  {
+    "name": "chief-registrar",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view history",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view returns",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view convicts",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\HighCourt"
+        ]
+      },
+      {
+        "name": "view divisions",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "forward legal advice",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt"
+        ]
+      },
+      {
+        "name": "forward case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view reports",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view cases",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view parties",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view returns",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view case file",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt"
+        ]
+      },
+      {
+        "name": "view legal advice",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt"
+        ]
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  },
+  {
+    "name": "high-court",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\HighCourt"
+        ]
+      },
+      {
+        "name": "view court cases"
+      },
+      {
+        "name": "create court case"
+      },
+      {
+        "name": "view parties"
+      },
+      {
+        "name": "create party"
+      },
+      {
+        "name": "create return",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view convicts"
+      },
+      {
+        "name": "create convict"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "high-court-division",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\HighCourt"
+        ]
+      },
+      {
+        "name": "view court cases"
+      },
+      {
+        "name": "create court case"
+      },
+      {
+        "name": "view parties"
+      },
+      {
+        "name": "create party"
+      },
+      {
+        "name": "create return",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view convicts"
+      },
+      {
+        "name": "create convict"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "magistrate-court",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view cases"
+      },
+      {
+        "name": "create case"
+      },
+      {
+        "name": "view parties"
+      },
+      {
+        "name": "create party"
+      },
+      {
+        "name": "create return",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view convicts"
+      },
+      {
+        "name": "create convict"
+      },
+      {
+        "name": "receive legal advice"
+      },
+      {
+        "name": "send case file",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "magistrate-court-division",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "view cases"
+      },
+      {
+        "name": "create case"
+      },
+      {
+        "name": "view parties"
+      },
+      {
+        "name": "create party"
+      },
+      {
+        "name": "create return",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view convicts"
+      },
+      {
+        "name": "create convict"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "receive legal advice"
+      },
+      {
+        "name": "send case file",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "custodial",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "create inmate"
+      },
+      {
+        "name": "view inmates"
+      },
+      {
+        "name": "generate inmates report"
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  },
+  {
+    "name": "non-custodial",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "create non custodial convict"
+      },
+      {
+        "name": "view non custodial convicts"
+      },
+      {
+        "name": "create non custodial report"
+      },
+      {
+        "name": "view non custodial reports"
+      },
+      {
+        "name": "generate non custodial convicts report"
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  },
+  {
+    "name": "admin",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view reports",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view divisions",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "manage users",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view suspects",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view parties",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view complaints",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view transferred complaints",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view cases",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view court cases",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view convicts",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view inmates",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view non custodial convicts",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "view returns",
+        "models": [
+          "App\\Models\\Profiles\\AttorneyGeneral",
+          "App\\Models\\Profiles\\ChiefJudge",
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\Custodial",
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Dss",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\NonCustodial",
+          "App\\Models\\Profiles\\PlaceOfDetention",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "manage roles"
+      },
+      {
+        "name": "manage permissions"
+      },
+      {
+        "name": "view pod reports",
+        "models": [
+          "App\\Models\\Profiles\\PlaceOfDetention"
+        ]
+      },
+      {
+        "name": "view divisions",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "view case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view old case files",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view dpp case file",
+        "models": [
+          "App\\Models\\Profiles\\Dpp",
+          "App\\Models\\Profiles\\Naptip",
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Dss"
+        ]
+      },
+      {
+        "name": "view dpp legal advice",
+        "models": [
+          "App\\Models\\Profiles\\Dpp"
+        ]
+      },
+      {
+        "name": "generate returns",
+        "models": [
+          "App\\Models\\Profiles\\MagistrateCourt",
+          "App\\Models\\Profiles\\HighCourt",
+          "App\\Models\\Profiles\\HighCourtFamilyCourt",
+          "App\\Models\\Profiles\\MagistrateFamilyCourt"
+        ]
+      },
+      {
+        "name": "generate convicts report"
+      },
+      {
+        "name": "generate inmates report"
+      },
+      {
+        "name": "generate non custodial convicts report"
+      },
+      {
+        "name": "generate reports",
+        "models": [
+          "App\\Models\\Profiles\\Police",
+          "App\\Models\\Profiles\\TacticalDivision",
+          "App\\Models\\Profiles\\Ndlea",
+          "App\\Models\\Profiles\\CivilDefence",
+          "App\\Models\\Profiles\\Efcc",
+          "App\\Models\\Profiles\\Dss"
+        ]
+      },
+      {
+        "name": "manage blog"
+      },
+      {
+        "name": "manage contacts"
+      },
+      {
+        "name": "manage incidents"
+      }
+    ]
+  },
+  {
+    "name": "ccrr",
+    "permissions": [
+      {
+        "name": "view stats"
+      },
+      {
+        "name": "view history"
+      },
+      {
+        "name": "message",
+        "models": [
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry",
+          "App\\Models\\Profiles\\Acjmc",
+          "App\\Models\\Profiles\\Commissioner",
+          "App\\Models\\Profiles\\ChiefRegistrar"
+        ]
+      },
+      {
+        "name": "view convicts"
+      },
+      {
+        "name": "generate convicts report"
+      },
+      {
+        "name": "create report",
+        "models": [
+          "App\\Models\\Profiles\\Acjmc"
+        ]
+      },
+      {
+        "name": "view reports",
+        "models": [
+          "App\\Models\\Profiles\\ChiefRegistrar",
+          "App\\Models\\Profiles\\CentralCriminalRecordRegistry"
+        ]
+      },
+      {
+        "name": "generate reports"
+      }
+    ]
+  }
 ]

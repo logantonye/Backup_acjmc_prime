@@ -25,14 +25,15 @@
         <thead>
             <tr>
                 <th>S/N</th>
-                <th>Category</th>
-                <th>Name</th>
+                <th>Convict Category</th>
+                <th>Name of Convict</th>
                 <th>Gender</th>
-                <th>Offence</th>
-                <th>Charge No</th>
-                <th>Conviction Date</th>
+                <th>Offence(s)</th>
+                <th>Charge/Info No</th>
+                <th>Date of Conviction</th>
                 <th>Sentence</th>
-                <th>Court</th>
+                <th>Convicting Court</th>
+                <th>Type of Conviction</th>
             </tr>
         </thead>
         <tbody>
@@ -47,6 +48,7 @@
                     <td>{{ $row['conviction_date'] }}</td>
                     <td>{{ $row['sentence'] }}</td>
                     <td>{{ $row['court_name'] }}</td>
+                    <td>{{ $row['conviction_type'] ?? 'N/A' }}</td>
                 </tr>
             @endforeach
         </tbody>
