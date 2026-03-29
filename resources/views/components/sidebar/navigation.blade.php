@@ -57,6 +57,18 @@
                             label="Complaints" />
     @endif
 
+    @if (auth()->user()->can('view transferred complaints'))
+        <x-sidebar.nav-item route="transferred"
+                            icon="arrow-right"
+                            label="Transferred Complaints" />
+    @endif
+
+    @if (auth()->user()->can('view suspects'))
+        <x-sidebar.nav-item route="suspects"
+                            icon="users"
+                            label="Suspects" />
+    @endif
+
     @if (auth()->user()->can('view cases'))
         <x-sidebar.nav-item icon="clipboard-document-list"
                             label="Magistrate Court Cases"
@@ -70,16 +82,12 @@
                             route="cases.court" />
     @endif
 
-    @if ((auth()->user()->can('view returns') || auth()->user()->can('create return')) && auth()->user()->roles->first()->name !== 'chief-registrar')
+    @if (
+        (auth()->user()->can('view returns') || auth()->user()->can('create return')) &&
+            auth()->user()->roles->first()->name !== 'chief-registrar')
         <x-sidebar.nav-item icon="document"
                             label="Returns"
                             route="returns" />
-    @endif
-
-    @if (auth()->user()->can('view transferred complaints'))
-        <x-sidebar.nav-item route="transferred"
-                            icon="arrow-right"
-                            label="Transferred Complaints" />
     @endif
 
     @if (auth()->user()->can('view convicts'))
@@ -98,42 +106,6 @@
         <x-sidebar.nav-item icon="users"
                             label="Inmates"
                             route="inmates" />
-    @endif
-
-    {{-- @if (auth()->user()->can('view parties'))
-        <x-sidebar.nav-item icon="users"
-                            label="Parties / Suspects"
-                            route="parties" />
-    @endif --}}
-
-    @if (auth()->user()->can('view suspects'))
-        <x-sidebar.nav-item route="suspects"
-                            icon="users"
-                            label="Suspects" />
-    @endif
-
-    @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
-        <x-sidebar.nav-item route="reports"
-                            icon="clipboard-document-list"
-                            label="Reports" />
-    @endif
-
-    @if (auth()->user()->can('generate reports'))
-        <x-sidebar.nav-item route="admin.reports.generate"
-                            icon="document-chart-bar"
-                            label="Generate Reports" />
-    @endif
-
-    @if (auth()->user()->can('create pod report') || auth()->user()->can('view pod reports'))
-        <x-sidebar.nav-item route="pod-reports"
-                            icon="clipboard-document-list"
-                            label="Magistrate POD Inspection" />
-    @endif
-
-    @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
-        <x-sidebar.nav-item icon="light-bulb"
-                            label="Received Old DPP Case Files"
-                            route="old-cases" />
     @endif
 
     {{-- @can('create non custodial report')
@@ -228,6 +200,12 @@
                             routeParams='received' />
     @endif
 
+    @if (auth()->user()->can('create old case file') || auth()->user()->can('view old case files'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Received Old DPP Case Files"
+                            route="old-cases" />
+    @endif
+
     @if (auth()->user()->can('view case file') && $role != 'chief-registrar')
         <x-sidebar.nav-item icon="folder"
                             label="Received DPP Case Files"
@@ -235,27 +213,29 @@
                             routeParams='view' />
     @endif
 
-@if (auth()->user()->can('send legal advice') && !auth()->user()->can('receive dpp legal advice'))
-            <li class="flex flex-col gap-2">
-                <div class="flex flex-row space-x-2">
-                    <a class="{{ request()->routeIs('legal-advice') ? 'text-blue-950 border-blue-950' : '' }} relative flex items-center gap-3 border-l-4 border-transparent p-4 text-gray-500"
-                       wire:navigate
-                       href="{{ route('legal-advice', ['type' => 'sent']) }}">
-                        <x-icon name="light-bulb"
-                                class="h-6" />
-                        Legal Advice
-                    </a>
-                    <livewire:components.legal-advice-badge />
-                </div>
-            </li>
-            @endif
+    @if (auth()->user()->can('send legal advice') && !auth()->user()->can('receive dpp legal advice'))
+        <li class="flex flex-col gap-2">
+            <div class="flex flex-row space-x-2">
+                <a class="{{ request()->routeIs('legal-advice') ? 'text-blue-950 border-blue-950' : '' }} relative flex items-center gap-3 border-l-4 border-transparent p-4 text-gray-500"
+                   wire:navigate
+                   href="{{ route('legal-advice', ['type' => 'sent']) }}">
+                    <x-icon name="light-bulb"
+                            class="h-6" />
+                    Legal Advice
+                </a>
+                <livewire:components.legal-advice-badge />
+            </div>
+        </li>
+    @endif
 
-            @if (auth()->user()->can('view legal advice') && $role != 'chief-registrar' && !auth()->user()->can('receive dpp legal advice'))
-                <x-sidebar.nav-item icon="light-bulb"
-                                    label="Legal Advice"
-                                    route="legal-advice"
-                                    routeParams='view' />
-            @endif
+    @if (auth()->user()->can('view legal advice') &&
+            $role != 'chief-registrar' &&
+            !auth()->user()->can('receive dpp legal advice'))
+        <x-sidebar.nav-item icon="light-bulb"
+                            label="Legal Advice"
+                            route="legal-advice"
+                            routeParams='view' />
+    @endif
 
     @if (auth()->user()->can('forward legal advice'))
         <x-sidebar.nav-item icon="light-bulb"
@@ -278,6 +258,30 @@
                             routeParams='received' />
     @endif
 
+    @if (auth()->user()->can('receive case file') || auth()->user()->can('view case file'))
+        <x-sidebar.nav-item :route="in_array($role, ['police', 'tactical-division']) ? 'dpp-information-filed' : 'information-filed'"
+                            icon="document-text"
+                            label="Information Filed" />
+    @endif
+
+    @if (auth()->user()->can('create report') || auth()->user()->can('view reports'))
+        <x-sidebar.nav-item route="reports"
+                            icon="clipboard-document-list"
+                            label="Reports" />
+    @endif
+
+    @if (auth()->user()->can('generate reports'))
+        <x-sidebar.nav-item route="admin.reports.generate"
+                            icon="document-chart-bar"
+                            label="Generate Reports" />
+    @endif
+
+    @if (auth()->user()->can('create pod report') || auth()->user()->can('view pod reports'))
+        <x-sidebar.nav-item route="pod-reports"
+                            icon="clipboard-document-list"
+                            label="Magistrate POD Inspection" />
+    @endif
+
     @if (auth()->user()->can('view history'))
         <x-sidebar.nav-item route="history"
                             icon="clock"
@@ -297,12 +301,6 @@
         <x-sidebar.nav-item route="divisions"
                             icon="building-office-2"
                             label="{{ $label }}" />
-    @endif
-
-    @if (auth()->user()->can('receive case file') || auth()->user()->can('view case file'))
-        <x-sidebar.nav-item :route="in_array($role, ['police', 'tactical-division']) ? 'dpp-information-filed' : 'information-filed'"
-                            icon="document-text"
-                            label="Information Filed" />
     @endif
 
     @if (auth()->user()->can('manage users'))
