@@ -17,6 +17,7 @@ use App\Models\Profiles\Police;
 use App\Models\Profiles\TacticalDivision;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Carbon;
+use Illuminate\View\View;
 use Livewire\Component;
 
 class GenerateReport extends Component
@@ -346,7 +347,7 @@ class GenerateReport extends Component
 
         $query = $this->getSuspectsQuery()
             ->whereIn('profile_type', $profileTypes)
-            ->with(['profile', 'offences', 'status']);
+            ->with(['profile', 'complaints.offences', 'status']);
 
         if ($this->startDate) {
             $query->whereDate('arrested_at', '>=', Carbon::parse($this->startDate));
@@ -376,7 +377,7 @@ class GenerateReport extends Component
                 'division_name' => $suspect->profile?->name ?? 'N/A',
                 'suspect_name' => trim("{$suspect->fname} {$suspect->mname} {$suspect->lname}") ?: 'N/A',
                 'gender' => $suspect->gender ?? 'N/A',
-                'offence' => $suspect->offences->pluck('name')->implode(', ') ?: 'N/A',
+                'offence' => $suspect->complaints->flatMap(fn ($complaint) => $complaint->offences->pluck('name'))->unique()->implode(', ') ?: 'N/A',
                 'arrest_date' => $suspect->arrested_at?->format('d/m/Y') ?? 'N/A',
                 'status' => $suspect->status?->name ?? 'N/A',
                 'release_date' => $suspect->released_at?->format('d/m/Y') ?? 'N/A',
@@ -587,7 +588,7 @@ class GenerateReport extends Component
 
         $query = DppCaseFile::query()
             ->whereIn('sendable_type', $profileTypes)
-            ->with(['sendable', 'suspects', 'suspects.offences']);
+            ->with(['sendable', 'suspects.complaints.offences']);
 
         if ($this->startDate) {
             $query->whereDate('sent_at', '>=', Carbon::parse($this->startDate));
@@ -610,7 +611,7 @@ class GenerateReport extends Component
             )->filter()->implode(', ') ?: 'N/A';
 
             $suspectOffences = $dppCaseFile->suspects->flatMap(
-                fn ($s) => $s->offences->pluck('name')
+                fn ($s) => $s->complaints->flatMap(fn ($complaint) => $complaint->offences->pluck('name'))
             )->unique()->implode(', ') ?: 'N/A';
 
             $data[] = [
@@ -640,7 +641,7 @@ class GenerateReport extends Component
 
         $query = DppCaseFile::query()
             ->whereIn('sendable_type', $profileTypes)
-            ->with(['sendable', 'suspects', 'suspects.offences']);
+            ->with(['sendable', 'suspects.complaints.offences']);
 
         if ($this->startDate) {
             $query->whereDate('sent_at', '>=', Carbon::parse($this->startDate));
@@ -659,7 +660,7 @@ class GenerateReport extends Component
             )->filter()->implode(', ') ?: 'N/A';
 
             $suspectOffences = $dppCaseFile->suspects->flatMap(
-                fn ($s) => $s->offences->pluck('name')
+                fn ($s) => $s->complaints->flatMap(fn ($complaint) => $complaint->offences->pluck('name'))
             )->unique()->implode(', ') ?: 'N/A';
 
             $data[] = [
@@ -901,7 +902,7 @@ class GenerateReport extends Component
         $this->previewData = [];
     }
 
-    public function render(): \Illuminate\View\View
+    public function render(): View
     {
         return view('livewire.app.admin.generate-report');
     }
