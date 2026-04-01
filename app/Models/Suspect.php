@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Suspect extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'suspect_status_id',
         'profile_id',

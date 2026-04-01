@@ -2,8 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Police;
+use App\Models\Profiles\Police;
 use App\Models\Suspect;
+use App\Models\SuspectStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,8 +21,10 @@ class SuspectFactory extends Factory
     {
         return [
             'profile_type' => Police::class,
-            'profile_id' => 1, // Use existing police record
-            'suspect_status_id' => 1, // Use existing status
+            'profile_id' => Police::factory()->create()->id,
+            'creator_type' => Police::class,
+            'creator_id' => Police::factory()->create()->id,
+            'suspect_status_id' => SuspectStatus::firstOrCreate(['name' => 'Detained'])->id,
             'fname' => fake()->firstName(),
             'mname' => fake()->firstName(),
             'lname' => fake()->lastName(),

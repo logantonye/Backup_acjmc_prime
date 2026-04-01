@@ -4,11 +4,14 @@ namespace App\Models;
 
 use App\Observers\ComplaintsObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[ObservedBy(ComplaintsObserver::class)]
 class Complaint extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'complaint_id',
         'complaint_type',

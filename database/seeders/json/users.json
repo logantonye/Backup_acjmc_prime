@@ -1,116 +1,1077 @@
 [
-    {"email": "borikiri-division@riversstateacjmc.org", "name": "Borikiri Division", "role": "police"},
-    {"email": "cps-division@riversstateacjmc.org", "name": "CPS Division", "role": "police"},
-    {"email": "azikiwe-division@riversstateacjmc.org", "name": "Azikiwe Division", "role": "police"},
-    {"email": "diobu-division@riversstateacjmc.org", "name": "Diobu Division", "role": "police"},
-    {"email": "oldgra-division@riversstateacjmc.org", "name": "Old GRA Division", "role": "police"},
-    {"email": "abalipark-division@riversstateacjmc.org", "name": "Abali Park Division", "role": "police"},
-    {"email": "saniabacha-division@riversstateacjmc.org", "name": "Sani Abacha Division", "role": "police"},
-    {"email": "nkpolu-division@riversstateacjmc.org", "name": "Nkpolu Division", "role": "police"},
-    {"email": "abuloma-division@riversstateacjmc.org", "name": "Abuloma Division", "role": "police"},
-    {"email": "oluobasanjo-division@riversstateacjmc.org", "name": "Olu-Obasanjo Division", "role": "police"},
-    {"email": "environmental-division@riversstateacjmc.org", "name": "Environmental Division", "role": "police"},
-    {"email": "rumuolumeni-division@riversstateacjmc.org", "name": "Rumuolumeni Division", "role": "police"},
-    {"email": "ozuoba-division@riversstateacjmc.org", "name": "Ozuoba Division", "role": "police"},
-    {"email": "rumukpani-division@riversstateacjmc.org", "name": "Rumukpani Division", "role": "police"},
-    {"email": "rumuepiirikon-division@riversstateacjmc.org", "name": "Rumuepirikon Division", "role": "police"},
-    {"email": "specialarea-division@riversstateacjmc.org", "name": "Special Area Division", "role": "police"},
-    {"email": "eliparanwo-division@riversstateacjmc.org", "name": "Eliparanwo Division", "role": "police"},
-    {"email": "choba-division@riversstateacjmc.org", "name": "Choba Division", "role": "police"},
-    {"email": "agip-division@riversstateacjmc.org", "name": "Agip Division", "role": "police"},
-    {"email": "aluu-division@riversstateacjmc.org", "name": "Aluu Division", "role": "police"},
-    {"email": "bori-division@riversstateacjmc.org", "name": "Bori Division", "role": "police"},
-    {"email": "ngo-division@riversstateacjmc.org", "name": "Ngo Division", "role": "police"},
-    {"email": "tai-division@riversstateacjmc.org", "name": "Tai Division", "role": "police"},
-    {"email": "unyeada-division@riversstateacjmc.org", "name": "Unyeada Division", "role": "police"},
-    {"email": "koroma-division@riversstateacjmc.org", "name": "Koroma Division", "role": "police"},
-    {"email": "bonny-division@riversstateacjmc.org", "name": "Bonny Division", "role": "police"},
-    {"email": "kpor-division@riversstateacjmc.org", "name": "Kpor Division", "role": "police"},
-    {"email": "taabaa-division@riversstateacjmc.org", "name": "Taabaa Division", "role": "police"},
-    {"email": "opobo-nkoro-division@riversstateacjmc.org", "name": "Opobo/Nkoro Division", "role": "police"},
-    {"email": "finima-division@riversstateacjmc.org", "name": "Finima Division", "role": "police"},
-    {"email": "asarama-division@riversstateacjmc.org", "name": "Asarama Division", "role": "police"},
-    {"email": "emohua-division@riversstateacjmc.org", "name": "Emohua Division", "role": "police"},
-    {"email": "ahoada-division@riversstateacjmc.org", "name": "Ahoada Division", "role": "police"},
-    {"email": "akinima-division@riversstateacjmc.org", "name": "Akinima Division", "role": "police"},
-    {"email": "rumuji-division@riversstateacjmc.org", "name": "Rumuji Division", "role": "police"},
-    {"email": "ndoni-division@riversstateacjmc.org", "name": "Ndoni Division", "role": "police"},
-    {"email": "omoku-division@riversstateacjmc.org", "name": "Omoku Division", "role": "police"},
-    {"email": "okwuzi-division@riversstateacjmc.org", "name": "Okwuzi Division", "role": "police"},
-    {"email": "egi-division@riversstateacjmc.org", "name": "Egi Division", "role": "police"},
-    {"email": "obirikom-division@riversstateacjmc.org", "name": "Obirikom Division", "role": "police"},
-    {"email": "onne-division@riversstateacjmc.org", "name": "Onne Division", "role": "police"},
-    {"email": "akpajo-division@riversstateacjmc.org", "name": "Akpajo Division", "role": "police"},
-    {"email": "ogu-bolo-division@riversstateacjmc.org", "name": "Ogu/Bolo Division", "role": "police"},
-    {"email": "okirika-division@riversstateacjmc.org", "name": "Okirika Division", "role": "police"},
-    {"email": "refinery-division@riversstateacjmc.org", "name": "Refinery Division", "role": "police"},
-    {"email": "eleme-division@riversstateacjmc.org", "name": "Eleme Division", "role": "police"},
-    {"email": "abonnema-division@riversstateacjmc.org", "name": "Abonnema Division", "role": "police"},
-    {"email": "abua-odual-division@riversstateacjmc.org", "name": "Abua/Odual Division", "role": "police"},
-    {"email": "degema-division@riversstateacjmc.org", "name": "Degema Division", "role": "police"},
-    {"email": "abalama-division@riversstateacjmc.org", "name": "Abalama Division", "role": "police"},
-    {"email": "buguma-division@riversstateacjmc.org", "name": "Buguma Division", "role": "police"},
-    {"email": "okporo-division@riversstateacjmc.org", "name": "Okporo Division", "role": "police"},
-    {"email": "elekahia-division@riversstateacjmc.org", "name": "Elekahia Division", "role": "police"},
-    {"email": "woji-division@riversstateacjmc.org", "name": "Woji Division", "role": "police"},
-    {"email": "transamadi-division@riversstateacjmc.org", "name": "Trans-Amadi Division", "role": "police"},
-    {"email": "miniokoro-division@riversstateacjmc.org", "name": "Mini-Okoro Division", "role": "police"},
-    {"email": "elelenwo-division@riversstateacjmc.org", "name": "Elelenwo Division", "role": "police"},
-    {"email": "oyigbo-division@riversstateacjmc.org", "name": "Oyigbo Division", "role": "police"},
-    {"email": "umuebulu-division@riversstateacjmc.org", "name": "Umuebulu Division", "role": "police"},
-    {"email": "eberiomuma-division@riversstateacjmc.org", "name": "Eberi Omuma Division", "role": "police"},
-    {"email": "afam-division@riversstateacjmc.org", "name": "Afam Division", "role": "police"},
-    {"email": "elimgbu-division@riversstateacjmc.org", "name": "Elimgbu Division", "role": "police"},
-    {"email": "eneka-division@riversstateacjmc.org", "name": "Eneka Division", "role": "police"},
-    {"email": "isiokpo-division@riversstateacjmc.org", "name": "Isiokpo Division", "role": "police"},
-    {"email": "okehi-division@riversstateacjmc.org", "name": "Okehi Division", "role": "police"},
-    {"email": "ubima-division@riversstateacjmc.org", "name": "Ubima Division", "role": "police"},
-    {"email": "egbeda-division@riversstateacjmc.org", "name": "Egbeda Division", "role": "police"},
-    {"email": "elele-division@riversstateacjmc.org", "name": "Elele Division", "role": "police"},
-    {"email": "igwuruta-division@riversstateacjmc.org", "name": "Igwuruta Division", "role": "police"},
-    {"email": "ozuzu-division@riversstateacjmc.org", "name": "Ozuzu Division", "role": "police"},
-    {"email": "omagwa-division@riversstateacjmc.org", "name": "Omagwa Division", "role": "police"},
-    {"email": "state-intelligence-department@riversstateacjmc.org", "name": "State Intelligence Department", "role": "tactical-division"},
-    {"email": "anti-cultism@riversstateacjmc.org", "name": "Anti-Cultism", "role": "tactical-division"},
-    {"email": "c4i-intelligence@riversstateacjmc.org", "name": "C4i Intelligence", "role": "tactical-division"},
-    {"email": "cp-monitoring-unit@riversstateacjmc.org", "name": "C.P Monitoring Unit", "role": "tactical-division"},
-    {"email": "c4i-zebra@riversstateacjmc.org", "name": "C4i (Zebra)", "role": "tactical-division"},
-    {"email": "intelligence-surveillance@riversstateacjmc.org", "name": "Intelligence Surveillance", "role": "tactical-division"},
-    {"email": "operation-sting@riversstateacjmc.org", "name": "Operation Sting", "role": "tactical-division"},
-    {"email": "anti-kidnapping@riversstateacjmc.org", "name": "Anti-Kidnapping", "role": "tactical-division"},
-    {"email": "c4i-strike-force-octopus@riversstateacjmc.org", "name": "C4i Strike Force (Octopus)", "role": "tactical-division"},
-    {"email": "cp-x-squad@riversstateacjmc.org", "name": "CP X-Squad", "role": "tactical-division"},
-    {"email": "operation-restore@riversstateacjmc.org", "name": "Operation Restore", "role": "tactical-division"},
-    {"email": "marine@riversstateacjmc.org", "name": "Marine", "role": "tactical-division"},
-    {"email": "state-traffic@riversstateacjmc.org", "name": "State Traffic", "role": "tactical-division"},
-    {"email": "rapid-response-squad@riversstateacjmc.org", "name": "Rapid Response Squad", "role": "tactical-division"},
-    {"email": "cp-strike-force@riversstateacjmc.org", "name": "CP Strike Force", "role": "tactical-division"},
-    {"email": "explosive-ordinance-device@riversstateacjmc.org", "name": "Explosive Ordinance Device", "role": "tactical-division"},
-    {"email": "commander-hawk@riversstateacjmc.org", "name": "Commander Hawk", "role": "tactical-division"},
-    {"email": "safer-highway@riversstateacjmc.org", "name": "Safer Highway", "role": "tactical-division"},
-    {"email": "special-operation-intelligence@riversstateacjmc.org", "name": "Special Operation Intelligence", "role": "tactical-division"},
-    {"email": "tiger@riversstateacjmc.org", "name": "Tiger", "role": "tactical-division"},
-    {"email": "commissionerofpolice@riversstateacjmc.org", "name": "Commissioner Of Police", "role": "commissioner"},
-    {"email": "ccrr@riversstateacjmc.org", "name": "Central Criminal Record Registry", "role": "ccrr"},
-    {"email": "dpp@riversstateacjmc.org", "name": "Dpp Department", "role": "dpp"},
-    {"email": "chief-registrar@riversstateacjmc.org", "name": "Chief Registrar", "role": "chief-registrar"},
-    {"email": "non-custodial@riversstateacjmc.org", "name": "Non Custodial", "role": "non-custodial"},
-    {"email": "custodial@riversstateacjmc.org", "name": "Custodial Service", "role": "custodial"},
-    {"email": "attorney-general@riversstateacjmc.org", "name": "Attorney General", "role": "attorney-general"},
-    {"email": "acjmc@riversstateacjmc.org", "name": "Admin Acjmc", "role": "admin"},
-    {"email": "dss@riversstateacjmc.org", "name": "Dss Acjmc", "role": "dss"},
-    {"email": "ndlea@riversstateacjmc.org", "name": "Ndlea Acjmc", "role": "ndlea"},
-    {"email": "naptip@riversstateacjmc.org", "name": "Naptip Acjmc", "role": "naptip"},
-    {"email": "civildefence@riversstateacjmc.org", "name": "Civil Defence Acjmc", "role": "civil-defence"},
-    {"email": "efcc@riversstateacjmc.org", "name": "Efcc Acjmc", "role": "efcc"},
-    {"email": "chief-judge@riversstateacjmc.org", "name": "Chief Judge", "role": "chief-judge"},
-    {"email": "portharcourt-custodial@riversstateacjmc.org", "name": "Porthacourt Custodial Service", "role": "custodial"},
-    {"email": "ahoada-judicial@riversstateacjmc.org", "name": "Ahoada Judicial Division", "role": "high-court"},
-    {"email": "bori-judicial@riversstateacjmc.org", "name": "Bori Judicial Division", "role": "high-court"},
-    {"email": "andoni-judicial@riversstateacjmc.org", "name": "Andoni Judicial (Family Court)", "role": "high-court-division"},
-    {"email": "kogi-judicial@riversstateacjmc.org", "name": "Kogi Judicial (Family Court)", "role": "high-court-division"},
-    {"email": "abua@riversstateacjmc.org", "name": "Abua", "role": "magistrate-court"},
-    {"email": "abuloma@riversstateacjmc.org", "name": "Abuloma", "role": "magistrate-court"},
-    {"email": "andoni@riversstateacjmc.org", "name": "Andoni", "role": "magistrate-court-division"},
-    {"email": "jane@riversstateacjmc.org", "name": "Place Of Detention", "role": "pod"}
+    {
+        "email": "borikiri-division@riversstateacjmc.org",
+        "name": "Borikiri Division",
+        "role": "police"
+    },
+    {
+        "email": "cps-division@riversstateacjmc.org",
+        "name": "CPS Division",
+        "role": "police"
+    },
+    {
+        "email": "azikiwe-division@riversstateacjmc.org",
+        "name": "Azikiwe Division",
+        "role": "police"
+    },
+    {
+        "email": "diobu-division@riversstateacjmc.org",
+        "name": "Diobu Division",
+        "role": "police"
+    },
+    {
+        "email": "oldgra-division@riversstateacjmc.org",
+        "name": "Old GRA Division",
+        "role": "police"
+    },
+    {
+        "email": "abalipark-division@riversstateacjmc.org",
+        "name": "Abali Park Division",
+        "role": "police"
+    },
+    {
+        "email": "saniabacha-division@riversstateacjmc.org",
+        "name": "Sani Abacha Division",
+        "role": "police"
+    },
+    {
+        "email": "nkpolu-division@riversstateacjmc.org",
+        "name": "Nkpolu Division",
+        "role": "police"
+    },
+    {
+        "email": "abuloma-division@riversstateacjmc.org",
+        "name": "Abuloma Division",
+        "role": "police"
+    },
+    {
+        "email": "oluobasanjo-division@riversstateacjmc.org",
+        "name": "Olu-Obasanjo Division",
+        "role": "police"
+    },
+    {
+        "email": "environmental-division@riversstateacjmc.org",
+        "name": "Environmental Division",
+        "role": "police"
+    },
+    {
+        "email": "rumuolumeni-division@riversstateacjmc.org",
+        "name": "Rumuolumeni Division",
+        "role": "police"
+    },
+    {
+        "email": "ozuoba-division@riversstateacjmc.org",
+        "name": "Ozuoba Division",
+        "role": "police"
+    },
+    {
+        "email": "rumukpani-division@riversstateacjmc.org",
+        "name": "Rumukpani Division",
+        "role": "police"
+    },
+    {
+        "email": "rumuepiirikon-division@riversstateacjmc.org",
+        "name": "Rumuepirikon Division",
+        "role": "police"
+    },
+    {
+        "email": "specialarea-division@riversstateacjmc.org",
+        "name": "Special Area Division",
+        "role": "police"
+    },
+    {
+        "email": "eliparanwo-division@riversstateacjmc.org",
+        "name": "Eliparanwo Division",
+        "role": "police"
+    },
+    {
+        "email": "choba-division@riversstateacjmc.org",
+        "name": "Choba Division",
+        "role": "police"
+    },
+    {
+        "email": "agip-division@riversstateacjmc.org",
+        "name": "Agip Division",
+        "role": "police"
+    },
+    {
+        "email": "aluu-division@riversstateacjmc.org",
+        "name": "Aluu Division",
+        "role": "police"
+    },
+    {
+        "email": "bori-division@riversstateacjmc.org",
+        "name": "Bori Division",
+        "role": "police"
+    },
+    {
+        "email": "ngo-division@riversstateacjmc.org",
+        "name": "Ngo Division",
+        "role": "police"
+    },
+    {
+        "email": "tai-division@riversstateacjmc.org",
+        "name": "Tai Division",
+        "role": "police"
+    },
+    {
+        "email": "unyeada-division@riversstateacjmc.org",
+        "name": "Unyeada Division",
+        "role": "police"
+    },
+    {
+        "email": "koroma-division@riversstateacjmc.org",
+        "name": "Koroma Division",
+        "role": "police"
+    },
+    {
+        "email": "bonny-division@riversstateacjmc.org",
+        "name": "Bonny Division",
+        "role": "police"
+    },
+    {
+        "email": "kpor-division@riversstateacjmc.org",
+        "name": "Kpor Division",
+        "role": "police"
+    },
+    {
+        "email": "taabaa-division@riversstateacjmc.org",
+        "name": "Taabaa Division",
+        "role": "police"
+    },
+    {
+        "email": "opobo-nkoro-division@riversstateacjmc.org",
+        "name": "Opobo/Nkoro Division",
+        "role": "police"
+    },
+    {
+        "email": "finima-division@riversstateacjmc.org",
+        "name": "Finima Division",
+        "role": "police"
+    },
+    {
+        "email": "asarama-division@riversstateacjmc.org",
+        "name": "Asarama Division",
+        "role": "police"
+    },
+    {
+        "email": "emohua-division@riversstateacjmc.org",
+        "name": "Emohua Division",
+        "role": "police"
+    },
+    {
+        "email": "ahoada-division@riversstateacjmc.org",
+        "name": "Ahoada Division",
+        "role": "police"
+    },
+    {
+        "email": "akinima-division@riversstateacjmc.org",
+        "name": "Akinima Division",
+        "role": "police"
+    },
+    {
+        "email": "rumuji-division@riversstateacjmc.org",
+        "name": "Rumuji Division",
+        "role": "police"
+    },
+    {
+        "email": "ndoni-division@riversstateacjmc.org",
+        "name": "Ndoni Division",
+        "role": "police"
+    },
+    {
+        "email": "omoku-division@riversstateacjmc.org",
+        "name": "Omoku Division",
+        "role": "police"
+    },
+    {
+        "email": "okwuzi-division@riversstateacjmc.org",
+        "name": "Okwuzi Division",
+        "role": "police"
+    },
+    {
+        "email": "egi-division@riversstateacjmc.org",
+        "name": "Egi Division",
+        "role": "police"
+    },
+    {
+        "email": "obirikom-division@riversstateacjmc.org",
+        "name": "Obirikom Division",
+        "role": "police"
+    },
+    {
+        "email": "onne-division@riversstateacjmc.org",
+        "name": "Onne Division",
+        "role": "police"
+    },
+    {
+        "email": "akpajo-division@riversstateacjmc.org",
+        "name": "Akpajo Division",
+        "role": "police"
+    },
+    {
+        "email": "ogu-bolo-division@riversstateacjmc.org",
+        "name": "Ogu/Bolo Division",
+        "role": "police"
+    },
+    {
+        "email": "okirika-division@riversstateacjmc.org",
+        "name": "Okirika Division",
+        "role": "police"
+    },
+    {
+        "email": "refinery-division@riversstateacjmc.org",
+        "name": "Refinery Division",
+        "role": "police"
+    },
+    {
+        "email": "eleme-division@riversstateacjmc.org",
+        "name": "Eleme Division",
+        "role": "police"
+    },
+    {
+        "email": "abonnema-division@riversstateacjmc.org",
+        "name": "Abonnema Division",
+        "role": "police"
+    },
+    {
+        "email": "abua-odual-division@riversstateacjmc.org",
+        "name": "Abua/Odual Division",
+        "role": "police"
+    },
+    {
+        "email": "degema-division@riversstateacjmc.org",
+        "name": "Degema Division",
+        "role": "police"
+    },
+    {
+        "email": "abalama-division@riversstateacjmc.org",
+        "name": "Abalama Division",
+        "role": "police"
+    },
+    {
+        "email": "buguma-division@riversstateacjmc.org",
+        "name": "Buguma Division",
+        "role": "police"
+    },
+    {
+        "email": "okporo-division@riversstateacjmc.org",
+        "name": "Okporo Division",
+        "role": "police"
+    },
+    {
+        "email": "elekahia-division@riversstateacjmc.org",
+        "name": "Elekahia Division",
+        "role": "police"
+    },
+    {
+        "email": "woji-division@riversstateacjmc.org",
+        "name": "Woji Division",
+        "role": "police"
+    },
+    {
+        "email": "transamadi-division@riversstateacjmc.org",
+        "name": "Trans-Amadi Division",
+        "role": "police"
+    },
+    {
+        "email": "miniokoro-division@riversstateacjmc.org",
+        "name": "Mini-Okoro Division",
+        "role": "police"
+    },
+    {
+        "email": "elelenwo-division@riversstateacjmc.org",
+        "name": "Elelenwo Division",
+        "role": "police"
+    },
+    {
+        "email": "oyigbo-division@riversstateacjmc.org",
+        "name": "Oyigbo Division",
+        "role": "police"
+    },
+    {
+        "email": "umuebulu-division@riversstateacjmc.org",
+        "name": "Umuebulu Division",
+        "role": "police"
+    },
+    {
+        "email": "eberiomuma-division@riversstateacjmc.org",
+        "name": "Eberi Omuma Division",
+        "role": "police"
+    },
+    {
+        "email": "afam-division@riversstateacjmc.org",
+        "name": "Afam Division",
+        "role": "police"
+    },
+    {
+        "email": "elimgbu-division@riversstateacjmc.org",
+        "name": "Elimgbu Division",
+        "role": "police"
+    },
+    {
+        "email": "eneka-division@riversstateacjmc.org",
+        "name": "Eneka Division",
+        "role": "police"
+    },
+    {
+        "email": "isiokpo-division@riversstateacjmc.org",
+        "name": "Isiokpo Division",
+        "role": "police"
+    },
+    {
+        "email": "okehi-division@riversstateacjmc.org",
+        "name": "Okehi Division",
+        "role": "police"
+    },
+    {
+        "email": "ubima-division@riversstateacjmc.org",
+        "name": "Ubima Division",
+        "role": "police"
+    },
+    {
+        "email": "egbeda-division@riversstateacjmc.org",
+        "name": "Egbeda Division",
+        "role": "police"
+    },
+    {
+        "email": "elele-division@riversstateacjmc.org",
+        "name": "Elele Division",
+        "role": "police"
+    },
+    {
+        "email": "igwuruta-division@riversstateacjmc.org",
+        "name": "Igwuruta Division",
+        "role": "police"
+    },
+    {
+        "email": "ozuzu-division@riversstateacjmc.org",
+        "name": "Ozuzu Division",
+        "role": "police"
+    },
+    {
+        "email": "omagwa-division@riversstateacjmc.org",
+        "name": "Omagwa Division",
+        "role": "police"
+    },
+    {
+        "email": "state-intelligence-department@riversstateacjmc.org",
+        "name": "State Intelligence Department",
+        "role": "tactical-division"
+    },
+    {
+        "email": "anti-cultism@riversstateacjmc.org",
+        "name": "Anti-Cultism",
+        "role": "tactical-division"
+    },
+    {
+        "email": "c4i-intelligence@riversstateacjmc.org",
+        "name": "C4i Intelligence",
+        "role": "tactical-division"
+    },
+    {
+        "email": "cp-monitoring-unit@riversstateacjmc.org",
+        "name": "C.P Monitoring Unit",
+        "role": "tactical-division"
+    },
+    {
+        "email": "c4i-zebra@riversstateacjmc.org",
+        "name": "C4i (Zebra)",
+        "role": "tactical-division"
+    },
+    {
+        "email": "intelligence-surveillance@riversstateacjmc.org",
+        "name": "Intelligence Surveillance",
+        "role": "tactical-division"
+    },
+    {
+        "email": "operation-sting@riversstateacjmc.org",
+        "name": "Operation Sting",
+        "role": "tactical-division"
+    },
+    {
+        "email": "anti-kidnapping@riversstateacjmc.org",
+        "name": "Anti-Kidnapping",
+        "role": "tactical-division"
+    },
+    {
+        "email": "c4i-strike-force-octopus@riversstateacjmc.org",
+        "name": "C4i Strike Force (Octopus)",
+        "role": "tactical-division"
+    },
+    {
+        "email": "cp-x-squad@riversstateacjmc.org",
+        "name": "CP X-Squad",
+        "role": "tactical-division"
+    },
+    {
+        "email": "operation-restore@riversstateacjmc.org",
+        "name": "Operation Restore",
+        "role": "tactical-division"
+    },
+    {
+        "email": "marine@riversstateacjmc.org",
+        "name": "Marine",
+        "role": "tactical-division"
+    },
+    {
+        "email": "state-traffic@riversstateacjmc.org",
+        "name": "State Traffic",
+        "role": "tactical-division"
+    },
+    {
+        "email": "rapid-response-squad@riversstateacjmc.org",
+        "name": "Rapid Response Squad",
+        "role": "tactical-division"
+    },
+    {
+        "email": "cp-strike-force@riversstateacjmc.org",
+        "name": "CP Strike Force",
+        "role": "tactical-division"
+    },
+    {
+        "email": "explosive-ordinance-device@riversstateacjmc.org",
+        "name": "Explosive Ordinance Device",
+        "role": "tactical-division"
+    },
+    {
+        "email": "commander-hawk@riversstateacjmc.org",
+        "name": "Commander Hawk",
+        "role": "tactical-division"
+    },
+    {
+        "email": "safer-highway@riversstateacjmc.org",
+        "name": "Safer Highway",
+        "role": "tactical-division"
+    },
+    {
+        "email": "special-operation-intelligence@riversstateacjmc.org",
+        "name": "Special Operation Intelligence",
+        "role": "tactical-division"
+    },
+    {
+        "email": "tiger@riversstateacjmc.org",
+        "name": "Tiger",
+        "role": "tactical-division"
+    },
+    {
+        "email": "commissionerofpolice@riversstateacjmc.org",
+        "name": "Commissioner Of Police",
+        "role": "commissioner"
+    },
+    {
+        "email": "ccrr@riversstateacjmc.org",
+        "name": "Central Criminal Record Registry",
+        "role": "ccrr"
+    },
+    {
+        "email": "dpp@riversstateacjmc.org",
+        "name": "Dpp Department",
+        "role": "dpp"
+    },
+    {
+        "email": "chief-registrar@riversstateacjmc.org",
+        "name": "Chief Registrar",
+        "role": "chief-registrar"
+    },
+    {
+        "email": "non-custodial@riversstateacjmc.org",
+        "name": "Non Custodial",
+        "role": "non-custodial"
+    },
+    {
+        "email": "custodial@riversstateacjmc.org",
+        "name": "Custodial Service",
+        "role": "custodial"
+    },
+    {
+        "email": "attorney-general@riversstateacjmc.org",
+        "name": "Attorney General",
+        "role": "attorney-general"
+    },
+    {
+        "email": "acjmc@riversstateacjmc.org",
+        "name": "Admin Acjmc",
+        "role": "admin"
+    },
+    {
+        "email": "dss@riversstateacjmc.org",
+        "name": "Dss Acjmc",
+        "role": "dss"
+    },
+    {
+        "email": "ndlea@riversstateacjmc.org",
+        "name": "Ndlea Acjmc",
+        "role": "ndlea"
+    },
+    {
+        "email": "naptip@riversstateacjmc.org",
+        "name": "Naptip Acjmc",
+        "role": "naptip"
+    },
+    {
+        "email": "civildefence@riversstateacjmc.org",
+        "name": "Civil Defence Acjmc",
+        "role": "civil-defence"
+    },
+    {
+        "email": "efcc@riversstateacjmc.org",
+        "name": "Efcc Acjmc",
+        "role": "efcc"
+    },
+    {
+        "email": "chief-judge@riversstateacjmc.org",
+        "name": "Chief Judge",
+        "role": "chief-judge"
+    },
+    {
+        "email": "portharcourt-custodial@riversstateacjmc.org",
+        "name": "Porthacourt Custodial Service",
+        "role": "custodial"
+    },
+    {
+        "email": "ph-mc1@riversstateacjmc.org",
+        "name": "Magistrate Court 1 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc2@riversstateacjmc.org",
+        "name": "Magistrate Court 2 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc3@riversstateacjmc.org",
+        "name": "Magistrate Court 3 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc4@riversstateacjmc.org",
+        "name": "Magistrate Court 4 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc5@riversstateacjmc.org",
+        "name": "Magistrate Court 5 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc6@riversstateacjmc.org",
+        "name": "Magistrate Court 6 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc7@riversstateacjmc.org",
+        "name": "Magistrate Court 7 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc8@riversstateacjmc.org",
+        "name": "Magistrate Court 8 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc9@riversstateacjmc.org",
+        "name": "Magistrate Court 9 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc10@riversstateacjmc.org",
+        "name": "Magistrate Court 10 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc11@riversstateacjmc.org",
+        "name": "Magistrate Court 11 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc12@riversstateacjmc.org",
+        "name": "Magistrate Court 12 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc13@riversstateacjmc.org",
+        "name": "Magistrate Court 13 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc14@riversstateacjmc.org",
+        "name": "Magistrate Court 14 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc15@riversstateacjmc.org",
+        "name": "Magistrate Court 15 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc16@riversstateacjmc.org",
+        "name": "Magistrate Court 16 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc17@riversstateacjmc.org",
+        "name": "Magistrate Court 17 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc18@riversstateacjmc.org",
+        "name": "Magistrate Court 18 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc19@riversstateacjmc.org",
+        "name": "Magistrate Court 19 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc20@riversstateacjmc.org",
+        "name": "Magistrate Court 20 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc21@riversstateacjmc.org",
+        "name": "Magistrate Court 21 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc22@riversstateacjmc.org",
+        "name": "Magistrate Court 22 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-mc23@riversstateacjmc.org",
+        "name": "Magistrate Court 23 (Ph Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-npa@riversstateacjmc.org",
+        "name": "Magistrate Court N.P.A (Port Harcourt Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-abuloma@riversstateacjmc.org",
+        "name": "Magistrate Court Abuloma (Abuloma Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-onne@riversstateacjmc.org",
+        "name": "Magistrate Court Onne (Onne Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-okirika@riversstateacjmc.org",
+        "name": "Magistrate Court Okirika (Okirika Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-ozuoba@riversstateacjmc.org",
+        "name": "Magistrate Court Choba (Choba Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-akabuka@riversstateacjmc.org",
+        "name": "Magistrate Court Akabuka (Akabuka Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-egbema@riversstateacjmc.org",
+        "name": "Magistrate Court Egbema (Egbema Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-ndoni@riversstateacjmc.org",
+        "name": "Magistrate Court Ndoni (Nodni Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-elele@riversstateacjmc.org",
+        "name": "Magistrate Court Elele (Elele Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-ubima@riversstateacjmc.org",
+        "name": "Magistrate Court Ubima (Ubima Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-okehi@riversstateacjmc.org",
+        "name": "Magistrate Court Okehi (Okehi Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-eberi-omuma@riversstateacjmc.org",
+        "name": "Magistrate Court Omuma (Omuma Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-nihi@riversstateacjmc.org",
+        "name": "Magistrate Court Nihi (Nihi Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc1-rumuepirikom@riversstateacjmc.org",
+        "name": "Magistrate Court 1 Rumuepirikom (Rumuepirikom Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc2-rumuepirikom@riversstateacjmc.org",
+        "name": "Magistrate Court 2 Rumuepirikom (Rumuepirikom Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-rumuji@riversstateacjmc.org",
+        "name": "Magistrate Court Rumuji (Rumuji Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-bonny@riversstateacjmc.org",
+        "name": "Magistrate Court Bonny (Bonny Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-bori@riversstateacjmc.org",
+        "name": "Magistrate Court Bori (Bori Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-taabaa@riversstateacjmc.org",
+        "name": "Magistrate Court Taabaa (Taabaa Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-nchia@riversstateacjmc.org",
+        "name": "Magistrate Court Nchia (Taabaa Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc1-elimgbu@riversstateacjmc.org",
+        "name": "Magistrate Court 1 Elimgbu (Elimgbu Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc2-elimgbu@riversstateacjmc.org",
+        "name": "Magistrate Court 2 Elimgbu (Elimgbu Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc1-rumuodomanya@riversstateacjmc.org",
+        "name": "Magistrate Court 1 Rumuodomanya (Rumuodomanya Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc2-rumuodomanya@riversstateacjmc.org",
+        "name": "Magistrate Court 2 Rumuodomanya (Rumuodomanya Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-elelenwo@riversstateacjmc.org",
+        "name": "Magistrate Court Elelenwo (Elelenwo Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-omoku@riversstateacjmc.org",
+        "name": "Magistrate Court Omoku (Omoku Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-ahoada@riversstateacjmc.org",
+        "name": "Magistrate Court Ahoada (Ahoada Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-igwuruta@riversstateacjmc.org",
+        "name": "Magistrate Court Igwuruta (Igwuruta Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-saakpenwa@riversstateacjmc.org",
+        "name": "Magistrate Court Saakpenwa (Saakpenwa Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-kpor@riversstateacjmc.org",
+        "name": "Magistrate Court Kpor (Kpor Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-buguma@riversstateacjmc.org",
+        "name": "Magistrate Court Buguma (Buguma Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-degema@riversstateacjmc.org",
+        "name": "Magistrate Court Degema (Degema Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-abua@riversstateacjmc.org",
+        "name": "Magistrate Court Abua (Abua Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-edeoha@riversstateacjmc.org",
+        "name": "Magistrate Court Edeoha (Edeoha Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-akinima@riversstateacjmc.org",
+        "name": "Magistrate Court Akinima (Akinima Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-oyigbo@riversstateacjmc.org",
+        "name": "Magistrate Court Oyigbo (Oyigbo Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-umuagbai@riversstateacjmc.org",
+        "name": "Magistrate Court Umuagbai (Umuagbai Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-isiokpo@riversstateacjmc.org",
+        "name": "Magistrate Court Isiokpo (Isiokpo Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-ngo@riversstateacjmc.org",
+        "name": "Magistrate Court Ngo (Ngo Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-ogu@riversstateacjmc.org",
+        "name": "Magistrate Court Ogu (Ogu Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "mc-opobo@riversstateacjmc.org",
+        "name": "Magistrate Court Opobo (Opobo Judicial Division)",
+        "role": "magistrate-court"
+    },
+    {
+        "email": "ph-hc1@riversstateacjmc.org",
+        "name": "High Court 1 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc2@riversstateacjmc.org",
+        "name": "High Court 2 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc3@riversstateacjmc.org",
+        "name": "High Court 3 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc4@riversstateacjmc.org",
+        "name": "High Court 4 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc5@riversstateacjmc.org",
+        "name": "High Court 5 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc6@riversstateacjmc.org",
+        "name": "High Court 6 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc7@riversstateacjmc.org",
+        "name": "High Court 7 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc8@riversstateacjmc.org",
+        "name": "High Court 8 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc9@riversstateacjmc.org",
+        "name": "High Court 9 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc10@riversstateacjmc.org",
+        "name": "High Court 10 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc11@riversstateacjmc.org",
+        "name": "High Court 11 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc12@riversstateacjmc.org",
+        "name": "High Court 12 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc13@riversstateacjmc.org",
+        "name": "High Court 13 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc14@riversstateacjmc.org",
+        "name": "High Court 14 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc15@riversstateacjmc.org",
+        "name": "High Court 15 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc16@riversstateacjmc.org",
+        "name": "High Court 16 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc17@riversstateacjmc.org",
+        "name": "High Court 17 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc18@riversstateacjmc.org",
+        "name": "High Court 18 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc19@riversstateacjmc.org",
+        "name": "High Court 19 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc20@riversstateacjmc.org",
+        "name": "High Court 20 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc21@riversstateacjmc.org",
+        "name": "High Court 21 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc22@riversstateacjmc.org",
+        "name": "High Court 22 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc23@riversstateacjmc.org",
+        "name": "High Court 23 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc24@riversstateacjmc.org",
+        "name": "High Court 24 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc25@riversstateacjmc.org",
+        "name": "High Court 25 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc26@riversstateacjmc.org",
+        "name": "High Court 26 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc27@riversstateacjmc.org",
+        "name": "High Court 27 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc28@riversstateacjmc.org",
+        "name": "High Court 28 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc29@riversstateacjmc.org",
+        "name": "High Court 29 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc30@riversstateacjmc.org",
+        "name": "High Court 30 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc31@riversstateacjmc.org",
+        "name": "High Court 31 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc32@riversstateacjmc.org",
+        "name": "High Court 32 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "ph-hc33@riversstateacjmc.org",
+        "name": "High Court 33 (Ph Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-omoku@riversstateacjmc.org",
+        "name": "High Court Omoku (Omoku Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-ahoada@riversstateacjmc.org",
+        "name": "High Court Ahoada (Ahoada Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-okehi@riversstateacjmc.org",
+        "name": "High Court Okehi (Okehi Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-oyigbo@riversstateacjmc.org",
+        "name": "High Court Oyigbo (Oyigbo Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-bori@riversstateacjmc.org",
+        "name": "High Court Bori (Oyigbo Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-saakpenwa@riversstateacjmc.org",
+        "name": "High Court Saakpenwa (Saakpenwa Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-degema@riversstateacjmc.org",
+        "name": "High Court Degema (Degema Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-okirika@riversstateacjmc.org",
+        "name": "High Court Okirika (Okirika Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-isiokpo@riversstateacjmc.org",
+        "name": "High Court Isiokpo (Isiokpo Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-nchia@riversstateacjmc.org",
+        "name": "High Court Nchia (Nchia Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "hc-emohua@riversstateacjmc.org",
+        "name": "High Court Emohua (Emohua Judicial Division)",
+        "role": "high-court"
+    },
+    {
+        "email": "jane@riversstateacjmc.org",
+        "name": "Place Of Detention",
+        "role": "pod"
+    }
 ]

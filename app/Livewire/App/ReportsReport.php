@@ -147,8 +147,16 @@ class ReportsReport extends Component
 
         // Prepare data for display
         $this->offences = array_keys($offenceCounts);
-        $this->profiles = array_unique(array_values($profileMap));
         $this->reportData = $offenceCounts;
+
+        // Only include profiles that actually appear in the report data
+        $profilesWithData = [];
+        foreach ($offenceCounts as $profileCounts) {
+            foreach (array_keys($profileCounts) as $profileName) {
+                $profilesWithData[] = $profileName;
+            }
+        }
+        $this->profiles = array_values(array_unique($profilesWithData));
 
         // Prepare chart data
         $this->prepareChartData();
@@ -161,23 +169,37 @@ class ReportsReport extends Component
 
     private function prepareChartData()
     {
-        $totals = [];
+        $colors = [
+            'rgba(59,130,246,0.8)',
+            'rgba(16,185,129,0.8)',
+            'rgba(245,158,11,0.8)',
+            'rgba(239,68,68,0.8)',
+            'rgba(139,92,246,0.8)',
+            'rgba(236,72,153,0.8)',
+            'rgba(20,184,166,0.8)',
+            'rgba(251,146,60,0.8)',
+            'rgba(99,102,241,0.8)',
+            'rgba(34,197,94,0.8)',
+        ];
 
-        foreach ($this->offences as $offence) {
-            $totals[] = array_sum($this->reportData[$offence] ?? []);
+        $datasets = [];
+        foreach ($this->profiles as $i => $profile) {
+            $data = [];
+            foreach ($this->offences as $offence) {
+                $data[] = $this->reportData[$offence][$profile] ?? 0;
+            }
+            $datasets[] = [
+                'label' => $profile,
+                'data' => $data,
+                'backgroundColor' => $colors[$i % 10],
+                'borderColor' => str_replace('0.8', '1', $colors[$i % 10]),
+                'borderWidth' => 1,
+            ];
         }
 
         $this->chartData = [
             'labels' => $this->offences,
-            'datasets' => [
-                [
-                    'label' => 'Total',
-                    'data' => $totals,
-                    'backgroundColor' => 'rgba(59, 130, 246, 0.8)',
-                    'borderColor' => 'rgba(59, 130, 246, 1)',
-                    'borderWidth' => 1,
-                ],
-            ],
+            'datasets' => $datasets,
         ];
     }
 
