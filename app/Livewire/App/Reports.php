@@ -23,6 +23,9 @@ class Reports extends Component
     public ?string $division = null;
 
     #[Url]
+    public ?string $role = null;
+
+    #[Url]
     public string $tab = 'all';
 
     public ?string $startDate = null;
@@ -50,23 +53,26 @@ class Reports extends Component
             abort_unless(Auth::user()->can('view divisions'), 403);
         }
 
-        // If no division is specified and user has view reports permission,
-        // default to showing reports from their own division
-        if (! $this->division && Auth::user()->can('view reports')) {
-            $this->division = Auth::id();
-        }
+        // When filtering by role (admin nav), skip division-based defaults
+        if (! $this->role) {
+            // If no division is specified and user has view reports permission,
+            // default to showing reports from their own division
+            if (! $this->division && Auth::user()->can('view reports')) {
+                $this->division = Auth::id();
+            }
 
-        // If division is specified, default to 'sent' tab since division detail
-        // counts reports sent by the division
-        if ($this->division && $this->tab === 'all') {
-            $this->tab = 'sent';
-        }
+            // If division is specified, default to 'sent' tab since division detail
+            // counts reports sent by the division
+            if ($this->division && $this->tab === 'all') {
+                $this->tab = 'sent';
+            }
 
-        // If division is specified, verify user has access to view that division
-        if ($this->division) {
-            $this->authorize('view divisions');
-            $allowedTypes = $this->getAccessControlModels('view divisions');
-            abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            // If division is specified, verify user has access to view that division
+            if ($this->division) {
+                $this->authorize('view divisions');
+                $allowedTypes = $this->getAccessControlModels('view divisions');
+                abort_if(empty($allowedTypes), 403, 'You do not have access to view this division.');
+            }
         }
     }
 
@@ -107,6 +113,44 @@ class Reports extends Component
     #[Computed]
     public function allReports()
     {
+        // When filtering by role (admin navigation), show all reports for that role type
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+            $query = $this->getReportsQuery()
+                ->with(['type', 'reportable', 'recipient'])
+                ->when(! empty($models), function ($q) use ($models) {
+                    $q->whereIn('reportable_type', $models);
+                })
+                ->when($this->search, function ($query) {
+                    $query->where(function ($q) {
+                        $searchTerm = '%'.$this->search.'%';
+                        $q->where('title', 'like', $searchTerm)
+                            ->orWhere('description', 'like', $searchTerm)
+                            ->orWhere('status', 'like', $searchTerm)
+                            ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
+                                $typeQuery->where('name', 'like', $searchTerm);
+                            });
+                    });
+                })
+                ->when($this->startDate, function ($query) {
+                    $query->whereDate('created_at', '>=', $this->startDate);
+                })
+                ->when($this->endDate, function ($query) {
+                    $query->whereDate('created_at', '<=', $this->endDate);
+                })
+                ->orderBy('created_at', 'asc')
+                ->get()
+                ->map(fn ($r) => (object) array_merge((array) $r->toArray(), ['report_direction' => 'all']));
+
+            return new LengthAwarePaginator(
+                $query->forPage(request()->get('all_page', 1), 15),
+                $query->count(),
+                15,
+                request()->get('all_page', 1),
+                ['path' => request()->url(), 'pageName' => 'all_page']
+            );
+        }
+
         $receivedReports = collect();
         $sentReports = collect();
 
@@ -246,6 +290,30 @@ class Reports extends Component
     #[Computed]
     public function receivedReports()
     {
+        // When filtering by role (admin navigation), show all reports for that role type
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+
+            return $this->getReportsQuery()
+                ->with(['type', 'reportable'])
+                ->when(! empty($models), fn ($q) => $q->whereIn('reportable_type', $models))
+                ->when($this->search, function ($query) {
+                    $query->where(function ($q) {
+                        $searchTerm = '%'.$this->search.'%';
+                        $q->where('title', 'like', $searchTerm)
+                            ->orWhere('description', 'like', $searchTerm)
+                            ->orWhere('status', 'like', $searchTerm)
+                            ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
+                                $typeQuery->where('name', 'like', $searchTerm);
+                            });
+                    });
+                })
+                ->when($this->startDate, fn ($q) => $q->whereDate('created_at', '>=', $this->startDate))
+                ->when($this->endDate, fn ($q) => $q->whereDate('created_at', '<=', $this->endDate))
+                ->orderBy('created_at', 'asc')
+                ->paginate(15, ['*'], 'received_page');
+        }
+
         // Get reports based on user's permissions
         if (Auth::user()->can('view reports')) {
             return Auth::user()->reports()
@@ -327,6 +395,30 @@ class Reports extends Component
     #[Computed]
     public function sentReports()
     {
+        // When filtering by role (admin navigation), show all reports for that role type
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+
+            return $this->getReportsQuery()
+                ->with(['type', 'recipient', 'reportable'])
+                ->when(! empty($models), fn ($q) => $q->whereIn('reportable_type', $models))
+                ->when($this->search, function ($query) {
+                    $query->where(function ($q) {
+                        $searchTerm = '%'.$this->search.'%';
+                        $q->where('title', 'like', $searchTerm)
+                            ->orWhere('description', 'like', $searchTerm)
+                            ->orWhere('status', 'like', $searchTerm)
+                            ->orWhereHas('type', function ($typeQuery) use ($searchTerm) {
+                                $typeQuery->where('name', 'like', $searchTerm);
+                            });
+                    });
+                })
+                ->when($this->startDate, fn ($q) => $q->whereDate('created_at', '>=', $this->startDate))
+                ->when($this->endDate, fn ($q) => $q->whereDate('created_at', '<=', $this->endDate))
+                ->orderBy('created_at', 'asc')
+                ->paginate(15, ['*'], 'sent_page');
+        }
+
         // If filtering by division, get reports sent from that division
         if ($this->division) {
             $divisionUser = User::find($this->division);

@@ -609,4 +609,37 @@ trait AccessControl
                 Auth::user()->roles->first()->id
             ) ?? [];
     }
+
+    /**
+     * Map a role slug to the corresponding model class names for filtering.
+     * Used by the admin navigation to show role-specific data.
+     */
+    public static function modelsForAdminRoleFilter(string $role): array
+    {
+        $map = [
+            'chief-judge'             => ['App\\Models\\Profiles\\ChiefJudge'],
+            'attorney-general'        => ['App\\Models\\Profiles\\AttorneyGeneral'],
+            'commissioner'            => ['App\\Models\\Profiles\\Commissioner'],
+            'chief-registrar'         => ['App\\Models\\Profiles\\ChiefRegistrar'],
+            'police'                  => ['App\\Models\\Profiles\\Police', 'App\\Models\\Profiles\\TacticalDivision'],
+            'other-agencies'          => [
+                'App\\Models\\Profiles\\Dss',
+                'App\\Models\\Profiles\\Efcc',
+                'App\\Models\\Profiles\\Ndlea',
+                'App\\Models\\Profiles\\Naptip',
+                'App\\Models\\Profiles\\CivilDefence',
+            ],
+            'high-court'              => ['App\\Models\\Profiles\\HighCourt'],
+            'high-court-division'     => ['App\\Models\\Profiles\\HighCourtFamilyCourt'],
+            'magistrate-court'        => ['App\\Models\\Profiles\\MagistrateCourt'],
+            'magistrate-court-division' => ['App\\Models\\Profiles\\MagistrateFamilyCourt'],
+            'ccrr'                    => ['App\\Models\\Profiles\\CentralCriminalRecordRegistry'],
+            'dpp'                     => ['App\\Models\\Profiles\\Dpp'],
+            'custodial'               => ['App\\Models\\Profiles\\Custodial'],
+            'non-custodial'           => ['App\\Models\\Profiles\\NonCustodial'],
+            'pod'                     => ['App\\Models\\Profiles\\PlaceOfDetention'],
+        ];
+
+        return $map[$role] ?? [];
+    }
 }

@@ -30,6 +30,9 @@ class CourtCases extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public string $sortBy = 'created_at';
 
     public string $sortDirection = 'desc';
@@ -178,6 +181,12 @@ class CourtCases extends Component
                         });
                     });
                 })
+                ->when($this->role, function ($query) {
+                    $models = static::modelsForAdminRoleFilter($this->role);
+                    if (! empty($models)) {
+                        $query->whereIn('caseable_type', $models);
+                    }
+                })
                 ->orderBy($this->sortBy, $this->sortDirection)
                 ->paginate(15);
         }
@@ -216,6 +225,12 @@ class CourtCases extends Component
                         $userQuery->where('id', $this->division);
                     });
                 });
+            })
+            ->when($this->role, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('caseable_type', $models);
+                }
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(15);

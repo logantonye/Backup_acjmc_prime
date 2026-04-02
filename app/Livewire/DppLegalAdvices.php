@@ -22,6 +22,9 @@ class DppLegalAdvices extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public string $status = '';
 
     public ?string $startDate = null;
@@ -106,6 +109,17 @@ class DppLegalAdvices extends Component
                 $query = $profile->dppLegalAdvices()->with(['status']);
             } else {
                 $query = $this->getDppLegalAdvicesQuery()->with(['status']);
+            }
+        }
+
+        // Role filter for admin navigation
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+            if (! empty($models)) {
+                $query->where(function ($q) use ($models) {
+                    $q->whereIn('sendable_type', $models)
+                        ->orWhereIn('receivable_type', $models);
+                });
             }
         }
 

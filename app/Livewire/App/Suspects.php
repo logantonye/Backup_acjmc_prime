@@ -22,6 +22,9 @@ class Suspects extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public ?string $startDate = null;
 
     public ?string $endDate = null;
@@ -117,6 +120,12 @@ class Suspects extends Component
                         $userQuery->where('id', $this->division);
                     });
                 });
+            })
+            ->when($this->role, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('profile_type', $models);
+                }
             })
             ->orderBy('created_at', 'desc')
             ->paginate(15);
