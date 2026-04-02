@@ -73,6 +73,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="reports"
@@ -105,11 +106,12 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="reports"
                                 icon="clipboard-document-list"
-                                label="Report"
+                                label="Reports"
                                 :routeParams="['role' => 'attorney-general']" />
         </ul>
     </li>
@@ -137,6 +139,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="reports"
@@ -169,6 +172,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="case-files"
@@ -213,6 +217,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="complaints"
@@ -265,6 +270,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="complaints"
@@ -317,6 +323,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="cases.court"
@@ -361,6 +368,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="cases.court"
@@ -405,6 +413,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="cases"
@@ -457,6 +466,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="convicts"
@@ -493,6 +503,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="cases"
@@ -545,6 +556,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="case-files"
@@ -569,7 +581,7 @@
                                 :routeParams="['type' => 'view', 'role' => 'dpp']" />
             <x-sidebar.nav-item route="reports"
                                 icon="clipboard-document-list"
-                                label="Report"
+                                label="Reports"
                                 :routeParams="['role' => 'dpp']" />
         </ul>
     </li>
@@ -597,6 +609,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="inmates"
@@ -637,6 +650,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="non-custodial-convicts"
@@ -673,6 +687,7 @@
             </svg>
         </button>
         <ul x-show="open"
+            x-transition
            
             class="ml-4 flex flex-col gap-1 border-l border-gray-200 pl-2">
             <x-sidebar.nav-item route="pod-reports"
