@@ -56,7 +56,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="building-library"
+                <x-icon name="building-office-2"
                         class="h-6" />
                 Chief Judge
             </span>
@@ -89,7 +89,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="scale"
+                <x-icon name="document-text"
                         class="h-6" />
                 Attorney General
             </span>
@@ -122,7 +122,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="shield-check"
+                <x-icon name="shield-exclamation"
                         class="h-6" />
                 Commissioner of Police
             </span>
@@ -253,7 +253,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="building-office"
+                <x-icon name="building-office-2"
                         class="h-6" />
                 Other Law Enforcement Agencies
             </span>
@@ -306,7 +306,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="building-columns"
+                <x-icon name="building-office-2"
                         class="h-6" />
                 High Court
             </span>
@@ -351,7 +351,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="building-columns"
+                <x-icon name="building-office-2"
                         class="h-6" />
                 Family Court (High Court Division)
             </span>
@@ -539,7 +539,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="briefcase"
+                <x-icon name="folder"
                         class="h-6" />
                 DPP
             </span>
@@ -633,7 +633,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="user-group"
+                <x-icon name="users"
                         class="h-6" />
                 Non-Custodial
             </span>
@@ -670,7 +670,7 @@
         <button x-on:click="open = !open"
                 class="flex w-full items-center justify-between gap-3 border-l-4 border-transparent p-4 text-gray-500 hover:text-blue-950">
             <span class="flex items-center gap-3">
-                <x-icon name="clipboard-document-check"
+                <x-icon name="clipboard-document-list"
                         class="h-6" />
                 Magistrate POPD
             </span>
