@@ -24,6 +24,9 @@ class Complaints extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public ?string $startDate = null;
 
     public ?string $endDate = null;
@@ -152,6 +155,12 @@ class Complaints extends Component
                         });
                     });
                 });
+            })
+            ->when($this->role, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('complaint_type', $models);
+                }
             })
             ->orderBy('created_at', 'asc')
             ->paginate(15);

@@ -22,6 +22,9 @@ class Convicts extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public string $selectedGender = 'all';
 
     public string $sortBy = 'created_at';
@@ -151,6 +154,12 @@ class Convicts extends Component
                         $userQuery->where('id', $this->division);
                     });
                 });
+            })
+            ->when($this->role, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('convictable_type', $models);
+                }
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(15);

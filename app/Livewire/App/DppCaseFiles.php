@@ -22,6 +22,9 @@ class DppCaseFiles extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public string $status = '';
 
     public ?string $startDate = null;
@@ -108,6 +111,17 @@ class DppCaseFiles extends Component
         // Division filter - only apply if not already filtered by division param
         if (! $this->division) {
             // Original division filter logic removed as we now handle it above
+        }
+
+        // Role filter for admin navigation
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+            if (! empty($models)) {
+                $query->where(function ($q) use ($models) {
+                    $q->whereIn('sendable_type', $models)
+                        ->orWhereIn('receivable_type', $models);
+                });
+            }
         }
 
         // Status filter (acknowledged/unacknowledged) - only when not filtering by division

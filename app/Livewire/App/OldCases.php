@@ -22,6 +22,9 @@ class OldCases extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public string $status = '';
 
     public ?string $startDate = null;
@@ -88,6 +91,18 @@ class OldCases extends Component
                     });
                 });
             });
+        }
+
+        // Role filter for admin navigation
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+            if (! empty($models)) {
+                $query->where(function ($q) use ($models) {
+                    $q->whereIn('sendable_type', $models)
+                        ->orWhereIn('forwardable_type', $models)
+                        ->orWhereIn('receivable_type', $models);
+                });
+            }
         }
 
         if ($this->status !== '') {

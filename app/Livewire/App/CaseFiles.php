@@ -27,6 +27,9 @@ class CaseFiles extends Component
     public ?string $division = null;
 
     #[Url]
+    public ?string $role = null;
+
+    #[Url]
     public ?int $category = null;
 
     public string $status = '';
@@ -203,6 +206,18 @@ class CaseFiles extends Component
                         });
                     });
             });
+        }
+
+        // Role filter for admin navigation
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+            if (! empty($models)) {
+                $query->where(function ($q) use ($models) {
+                    $q->whereIn('fileable_type', $models)
+                        ->orWhereIn('forwardable_type', $models)
+                        ->orWhereIn('receivable_type', $models);
+                });
+            }
         }
 
         // Status filter (acknowledged/unacknowledged) depends on which column is relevant to type

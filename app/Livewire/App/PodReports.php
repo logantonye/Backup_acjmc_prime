@@ -19,6 +19,9 @@ class PodReports extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public function mount()
     {
         abort_unless(
@@ -46,6 +49,12 @@ class PodReports extends Component
                         $userQuery->where('id', $this->division);
                     });
                 });
+            })
+            ->when($this->role, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('reportable_type', $models);
+                }
             })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {

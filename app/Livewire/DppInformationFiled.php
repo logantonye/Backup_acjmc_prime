@@ -20,6 +20,9 @@ class DppInformationFiled extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public ?string $startDate = null;
 
     public ?string $endDate = null;
@@ -91,6 +94,13 @@ class DppInformationFiled extends Component
 
         if ($this->endDate) {
             $query->whereDate('created_at', '<=', $this->endDate);
+        }
+
+        if ($this->role) {
+            $models = static::modelsForAdminRoleFilter($this->role);
+            if (! empty($models)) {
+                $query->whereIn('fileable_type', $models);
+            }
         }
 
         if ($this->search) {

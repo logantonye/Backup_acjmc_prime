@@ -20,6 +20,9 @@ class Returns extends Component
     #[Url]
     public ?string $division = null;
 
+    #[Url]
+    public ?string $role = null;
+
     public ?string $startDate = null;
 
     public ?string $endDate = null;
@@ -86,12 +89,20 @@ class Returns extends Component
             } else {
                 $query = $this->getReturnsQuery();
             }
+        } elseif ($this->role) {
+            $query = $this->getReturnsQuery();
         } else {
             $query = Auth::user()->returns();
         }
 
         return $query
             ->with(['type', 'returnable'])
+            ->when($this->role && ! $this->division, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('returnable_type', $models);
+                }
+            })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $searchTerm = '%'.$this->search.'%';
@@ -128,12 +139,20 @@ class Returns extends Component
             } else {
                 $query = Auth::user()->profile->returns();
             }
+        } elseif ($this->role) {
+            $query = $this->getReturnsQuery();
         } else {
             $query = Auth::user()->profile->returns();
         }
 
         return $query
             ->with(['type', 'recipient'])
+            ->when($this->role && ! $this->division, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('returnable_type', $models);
+                }
+            })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $searchTerm = '%'.$this->search.'%';

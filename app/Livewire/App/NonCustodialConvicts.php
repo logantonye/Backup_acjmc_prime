@@ -21,6 +21,9 @@ class NonCustodialConvicts extends Component
     public ?string $division = null;
 
     #[Url]
+    public ?string $role = null;
+
+    #[Url]
     public string $statusFilter = 'all';
 
     #[Url]
@@ -130,6 +133,12 @@ class NonCustodialConvicts extends Component
                         $userQuery->where('id', $this->division);
                     });
                 });
+            })
+            ->when($this->role, function ($query) {
+                $models = static::modelsForAdminRoleFilter($this->role);
+                if (! empty($models)) {
+                    $query->whereIn('convictable_type', $models);
+                }
             })
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
